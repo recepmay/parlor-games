@@ -1,0 +1,664 @@
+{
+  "sets": [
+    {
+      "id": "mountains",
+      "title": "Mountains",
+      "unit": "m",
+      "measure": "height",
+      "items": [
+        {
+          "label": "Mount Everest",
+          "value": 8849
+        },
+        {
+          "label": "K2",
+          "value": 8611
+        },
+        {
+          "label": "Kilimanjaro",
+          "value": 5895
+        },
+        {
+          "label": "Mont Blanc",
+          "value": 4806
+        },
+        {
+          "label": "Matterhorn",
+          "value": 4478
+        },
+        {
+          "label": "Mount Fuji",
+          "value": 3776
+        },
+        {
+          "label": "Ben Nevis",
+          "value": 1345
+        },
+        {
+          "label": "Table Mountain",
+          "value": 1085
+        }
+      ]
+    },
+    {
+      "id": "rivers",
+      "title": "Rivers",
+      "unit": "km",
+      "measure": "length",
+      "items": [
+        {
+          "label": "Nile",
+          "value": 6650
+        },
+        {
+          "label": "Amazon",
+          "value": 6400
+        },
+        {
+          "label": "Yangtze",
+          "value": 6300
+        },
+        {
+          "label": "Danube",
+          "value": 2850
+        },
+        {
+          "label": "Rhine",
+          "value": 1230
+        },
+        {
+          "label": "Seine",
+          "value": 777
+        },
+        {
+          "label": "Thames",
+          "value": 346
+        }
+      ]
+    },
+    {
+      "id": "planets",
+      "title": "Planets",
+      "unit": "km",
+      "measure": "diameter",
+      "items": [
+        {
+          "label": "Jupiter",
+          "value": 139820
+        },
+        {
+          "label": "Saturn",
+          "value": 116460
+        },
+        {
+          "label": "Uranus",
+          "value": 50724
+        },
+        {
+          "label": "Neptune",
+          "value": 49244
+        },
+        {
+          "label": "Earth",
+          "value": 12742
+        },
+        {
+          "label": "Venus",
+          "value": 12104
+        },
+        {
+          "label": "Mars",
+          "value": 6779
+        },
+        {
+          "label": "Mercury",
+          "value": 4879
+        }
+      ]
+    },
+    {
+      "id": "buildings",
+      "title": "Landmarks",
+      "unit": "m",
+      "measure": "height",
+      "items": [
+        {
+          "label": "Burj Khalifa",
+          "value": 828
+        },
+        {
+          "label": "Empire State Building",
+          "value": 443
+        },
+        {
+          "label": "Eiffel Tower",
+          "value": 330
+        },
+        {
+          "label": "Great Pyramid of Giza",
+          "value": 139
+        },
+        {
+          "label": "Big Ben",
+          "value": 96
+        },
+        {
+          "label": "Leaning Tower of Pisa",
+          "value": 56
+        },
+        {
+          "label": "Colosseum",
+          "value": 48
+        }
+      ]
+    },
+    {
+      "id": "inventions",
+      "title": "Inventions",
+      "unit": "",
+      "measure": "year",
+      "items": [
+        {
+          "label": "Printing press",
+          "value": 1440
+        },
+        {
+          "label": "Telephone",
+          "value": 1876
+        },
+        {
+          "label": "Light bulb",
+          "value": 1879
+        },
+        {
+          "label": "Aeroplane",
+          "value": 1903
+        },
+        {
+          "label": "Television",
+          "value": 1927
+        },
+        {
+          "label": "World Wide Web",
+          "value": 1989
+        },
+        {
+          "label": "iPhone",
+          "value": 2007
+        }
+      ]
+    },
+    {
+      "id": "lakes",
+      "title": "Lakes",
+      "unit": "km²",
+      "measure": "area",
+      "items": [
+        {
+          "label": "Caspian Sea",
+          "value": 371000
+        },
+        {
+          "label": "Lake Superior",
+          "value": 82100
+        },
+        {
+          "label": "Lake Victoria",
+          "value": 59900
+        },
+        {
+          "label": "Lake Michigan",
+          "value": 58000
+        },
+        {
+          "label": "Lake Baikal",
+          "value": 31500
+        },
+        {
+          "label": "Lake Ontario",
+          "value": 18960
+        },
+        {
+          "label": "Lake Geneva",
+          "value": 580
+        },
+        {
+          "label": "Lake Como",
+          "value": 146
+        }
+      ]
+    },
+    {
+      "id": "islands",
+      "title": "Islands",
+      "unit": "km²",
+      "measure": "area",
+      "items": [
+        {
+          "label": "Greenland",
+          "value": 2166000
+        },
+        {
+          "label": "New Guinea",
+          "value": 786000
+        },
+        {
+          "label": "Borneo",
+          "value": 743000
+        },
+        {
+          "label": "Madagascar",
+          "value": 587000
+        },
+        {
+          "label": "Great Britain",
+          "value": 209000
+        },
+        {
+          "label": "Iceland",
+          "value": 103000
+        },
+        {
+          "label": "Sicily",
+          "value": 25700
+        },
+        {
+          "label": "Crete",
+          "value": 8300
+        }
+      ]
+    },
+    {
+      "id": "animal-lifespan",
+      "title": "Animal lifespans",
+      "unit": "years",
+      "measure": "typical lifespan",
+      "items": [
+        {
+          "label": "Greenland shark",
+          "value": 272
+        },
+        {
+          "label": "Galápagos tortoise",
+          "value": 150
+        },
+        {
+          "label": "Bowhead whale",
+          "value": 200
+        },
+        {
+          "label": "Human",
+          "value": 80
+        },
+        {
+          "label": "African elephant",
+          "value": 65
+        },
+        {
+          "label": "Horse",
+          "value": 27
+        },
+        {
+          "label": "Dog",
+          "value": 12
+        },
+        {
+          "label": "Hamster",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "animal-weight",
+      "title": "Animal weights",
+      "unit": "kg",
+      "measure": "weight",
+      "items": [
+        {
+          "label": "Blue whale",
+          "value": 150000
+        },
+        {
+          "label": "African elephant",
+          "value": 6000
+        },
+        {
+          "label": "Hippopotamus",
+          "value": 1500
+        },
+        {
+          "label": "Polar bear",
+          "value": 450
+        },
+        {
+          "label": "Lion",
+          "value": 190
+        },
+        {
+          "label": "Wolf",
+          "value": 45
+        },
+        {
+          "label": "Domestic cat",
+          "value": 4
+        },
+        {
+          "label": "Hamster",
+          "value": 0.1
+        }
+      ]
+    },
+    {
+      "id": "countries-pop",
+      "title": "Populations",
+      "unit": "million people",
+      "measure": "population",
+      "items": [
+        {
+          "label": "India",
+          "value": 1430
+        },
+        {
+          "label": "United States",
+          "value": 335
+        },
+        {
+          "label": "Brazil",
+          "value": 216
+        },
+        {
+          "label": "Japan",
+          "value": 124
+        },
+        {
+          "label": "Germany",
+          "value": 84
+        },
+        {
+          "label": "Australia",
+          "value": 26
+        },
+        {
+          "label": "Sweden",
+          "value": 10.5
+        },
+        {
+          "label": "Iceland",
+          "value": 0.38
+        }
+      ]
+    },
+    {
+      "id": "cities-pop",
+      "title": "City populations",
+      "unit": "million people",
+      "measure": "population",
+      "items": [
+        {
+          "label": "Tokyo area",
+          "value": 37
+        },
+        {
+          "label": "Delhi",
+          "value": 33
+        },
+        {
+          "label": "Cairo",
+          "value": 22
+        },
+        {
+          "label": "London",
+          "value": 9
+        },
+        {
+          "label": "Paris",
+          "value": 2.1
+        },
+        {
+          "label": "Rome",
+          "value": 2.8
+        },
+        {
+          "label": "Zurich",
+          "value": 0.43
+        },
+        {
+          "label": "Reykjavik",
+          "value": 0.14
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "title": "Speeds",
+      "unit": "km/h",
+      "measure": "top speed",
+      "items": [
+        {
+          "label": "Peregrine falcon (diving)",
+          "value": 389
+        },
+        {
+          "label": "Cheetah",
+          "value": 104
+        },
+        {
+          "label": "Racehorse",
+          "value": 70
+        },
+        {
+          "label": "Usain Bolt",
+          "value": 44
+        },
+        {
+          "label": "Domestic cat",
+          "value": 48
+        },
+        {
+          "label": "Garden snail",
+          "value": 0.05
+        },
+        {
+          "label": "Tortoise",
+          "value": 0.3
+        }
+      ]
+    },
+    {
+      "id": "wonders",
+      "title": "Ancient and modern landmarks",
+      "unit": "m",
+      "measure": "height",
+      "items": [
+        {
+          "label": "Burj Khalifa",
+          "value": 828
+        },
+        {
+          "label": "Eiffel Tower",
+          "value": 330
+        },
+        {
+          "label": "Great Pyramid of Giza",
+          "value": 139
+        },
+        {
+          "label": "Statue of Liberty",
+          "value": 93
+        },
+        {
+          "label": "Big Ben",
+          "value": 96
+        },
+        {
+          "label": "Leaning Tower of Pisa",
+          "value": 56
+        },
+        {
+          "label": "Colosseum",
+          "value": 48
+        },
+        {
+          "label": "Stonehenge",
+          "value": 7
+        }
+      ]
+    },
+    {
+      "id": "planets-moons",
+      "title": "Planets by moons",
+      "unit": "moons",
+      "measure": "number of moons",
+      "items": [
+        {
+          "label": "Saturn",
+          "value": 274
+        },
+        {
+          "label": "Jupiter",
+          "value": 95
+        },
+        {
+          "label": "Uranus",
+          "value": 28
+        },
+        {
+          "label": "Neptune",
+          "value": 16
+        },
+        {
+          "label": "Mars",
+          "value": 2
+        },
+        {
+          "label": "Earth",
+          "value": 1
+        },
+        {
+          "label": "Venus",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "history-events",
+      "title": "Historic events",
+      "unit": "",
+      "measure": "year",
+      "items": [
+        {
+          "label": "Fall of the Western Roman Empire",
+          "value": 476
+        },
+        {
+          "label": "Battle of Hastings",
+          "value": 1066
+        },
+        {
+          "label": "Columbus reaches the Americas",
+          "value": 1492
+        },
+        {
+          "label": "French Revolution begins",
+          "value": 1789
+        },
+        {
+          "label": "World War I begins",
+          "value": 1914
+        },
+        {
+          "label": "Moon landing",
+          "value": 1969
+        },
+        {
+          "label": "Berlin Wall falls",
+          "value": 1989
+        },
+        {
+          "label": "First iPhone",
+          "value": 2007
+        }
+      ]
+    },
+    {
+      "id": "composers",
+      "title": "Composer birth years",
+      "unit": "",
+      "measure": "birth year",
+      "items": [
+        {
+          "label": "Bach",
+          "value": 1685
+        },
+        {
+          "label": "Mozart",
+          "value": 1756
+        },
+        {
+          "label": "Beethoven",
+          "value": 1770
+        },
+        {
+          "label": "Chopin",
+          "value": 1810
+        },
+        {
+          "label": "Tchaikovsky",
+          "value": 1840
+        },
+        {
+          "label": "Debussy",
+          "value": 1862
+        },
+        {
+          "label": "Stravinsky",
+          "value": 1882
+        },
+        {
+          "label": "Philip Glass",
+          "value": 1937
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "title": "Space distances from the Sun",
+      "unit": "million km",
+      "measure": "distance from the Sun",
+      "items": [
+        {
+          "label": "Neptune",
+          "value": 4495
+        },
+        {
+          "label": "Uranus",
+          "value": 2871
+        },
+        {
+          "label": "Saturn",
+          "value": 1434
+        },
+        {
+          "label": "Jupiter",
+          "value": 779
+        },
+        {
+          "label": "Mars",
+          "value": 228
+        },
+        {
+          "label": "Earth",
+          "value": 150
+        },
+        {
+          "label": "Venus",
+          "value": 108
+        },
+        {
+          "label": "Mercury",
+          "value": 58
+        }
+      ]
+    }
+  ]
+}

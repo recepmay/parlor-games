@@ -1,0 +1,160 @@
+.scene {
+  border-radius: var(--radius-lg);
+  background: var(--cobalt-100);
+  overflow: hidden;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ground {
+  fill: var(--mint-500);
+}
+
+.fulcrum {
+  fill: var(--ink-800);
+}
+
+.beam {
+  transform-origin: 200px 125px;
+  transform-box: view-box;
+  transition: transform 520ms var(--ease-spring);
+}
+
+.plank {
+  fill: var(--sun-500);
+}
+
+.rider {
+  transition: transform 700ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.youRider circle:first-child {
+  fill: var(--color-you);
+}
+
+.cpuRider rect {
+  fill: var(--color-cpu);
+}
+
+.eye {
+  fill: var(--mist-0);
+}
+
+.flungLeft {
+  animation: fling-left 1.6s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+
+.flungRight {
+  animation: fling-right 1.6s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+
+.wordArea {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+}
+
+.wordArea > :first-child {
+  width: 100%;
+}
+
+.word {
+  display: flex;
+  gap: 0.15em;
+  font-family: var(--font-display);
+  font-size: var(--size-3xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink-300);
+}
+
+.done {
+  color: var(--color-you);
+}
+
+.reject {
+  animation: shake 300ms var(--ease-out);
+}
+
+.input {
+  width: min(100%, 18rem);
+  padding: 0.85rem 1.2rem;
+  border: 3px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+  font-family: var(--font-display);
+  font-size: var(--size-lg);
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.input:focus {
+  border-color: var(--color-you);
+  outline: none;
+}
+
+.cpuTrack {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.cpuLabel {
+  font-size: var(--size-sm);
+  font-weight: 700;
+  color: var(--flame-300);
+}
+
+.cpuBar {
+  flex: 1;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-cpu-soft);
+  overflow: hidden;
+}
+
+.cpuFill {
+  height: 100%;
+  background: var(--color-cpu);
+  transform-origin: left;
+  animation: grow var(--cpu-ms) linear forwards;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes fling-left {
+  to {
+    transform: translate(-220px, -190px) rotate(-540deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fling-right {
+  to {
+    transform: translate(220px, -190px) rotate(540deg);
+    opacity: 0;
+  }
+}

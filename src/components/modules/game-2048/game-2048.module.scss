@@ -1,0 +1,69 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  width: min(100%, 26rem);
+  margin-inline: auto;
+  padding: var(--space-2);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+  touch-action: none;
+}
+
+.tile {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--ink-100);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 6vw, 2rem);
+  font-weight: 800;
+  color: var(--ink-950);
+  font-variant-numeric: tabular-nums;
+}
+
+.tile[data-value='2'] {
+  background: var(--cobalt-100);
+}
+
+.tile[data-value='4'] {
+  background: var(--cobalt-300);
+}
+
+.tile[data-value='8'] {
+  background: var(--grape-300);
+}
+
+.tile[data-value='16'] {
+  background: var(--grape-500);
+}
+
+.tile[data-value='32'] {
+  background: var(--rose-500);
+  color: var(--mist-0);
+}
+
+.tile[data-value='64'] {
+  background: var(--flame-500);
+  color: var(--mist-0);
+}
+
+.tile[data-value='128'],
+.tile[data-value='256'] {
+  background: var(--sun-300);
+}
+
+.tile[data-value='512'],
+.tile[data-value='1024'],
+.tile[data-value='2048'],
+.tile[data-value='big'] {
+  background: var(--mint-500);
+}
+
+.pad {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}

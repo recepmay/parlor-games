@@ -1,0 +1,17 @@
+.frame {
+  width: min(100%, 17rem);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+
+  /* A dark mat and lip: a light frame glares against the dark surface. */
+  box-shadow:
+    0 0 0 3px var(--mist-100),
+    0 8px 0 3px var(--mist-100);
+  margin-block-end: var(--space-2);
+}
+
+.flag {
+  display: block;
+  width: 100%;
+  height: auto;
+}

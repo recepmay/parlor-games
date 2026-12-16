@@ -1,0 +1,24 @@
+import Heading from '@/components/atoms/heading/heading';
+import Text from '@/components/atoms/text/text';
+import GameCatalog from '@/components/organisms/game-catalog/game-catalog';
+import PageTemplate from '@/components/templates/page-template/page-template';
+import { getTranslator } from '@/libraries/getters/get-translator';
+
+import styles from './page.module.scss';
+
+export default function HomePage() {
+  const { t } = getTranslator();
+  return (
+    <PageTemplate>
+      <section className={styles.hero}>
+        <Heading as="h1" size="hero">
+          {t('home.title')}
+        </Heading>
+        <Text className={styles.lead} size="lg" tone="muted">
+          {t('home.lead')}
+        </Text>
+      </section>
+      <GameCatalog />
+    </PageTemplate>
+  );
+}

@@ -1,0 +1,62 @@
+.arena {
+  display: block;
+  width: min(100%, 38rem);
+  margin-inline: auto;
+  aspect-ratio: 1;
+  user-select: none;
+}
+
+.ring {
+  fill: #6b4a2f;
+}
+
+.floor {
+  fill: #b98c5a;
+}
+
+.mark {
+  fill: none;
+  stroke: #8a6234;
+  stroke-width: 0.6;
+  stroke-dasharray: 2 2;
+}
+
+.discYou {
+  fill: var(--color-you);
+  stroke: #fff;
+  stroke-width: 1;
+}
+
+.discCpu {
+  fill: var(--color-cpu);
+  stroke: #fff;
+  stroke-width: 1;
+}
+
+.aimLine {
+  stroke: var(--sun-500);
+  stroke-dasharray: 2 2;
+  stroke-width: 0.9;
+}
+
+.pullLine {
+  stroke: var(--color-text);
+  stroke-width: 0.9;
+  opacity: 0.7;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.slider {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--size-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}

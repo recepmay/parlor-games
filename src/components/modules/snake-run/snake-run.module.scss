@@ -1,0 +1,49 @@
+.gate {
+  width: min(100%, 30rem);
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-size, 14), 1fr);
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+}
+
+.cell {
+  display: block;
+  margin: 1px;
+  border-radius: 25%;
+}
+
+.body {
+  background: var(--mint-500);
+}
+
+.head {
+  background: var(--mint-300);
+}
+
+.apple {
+  border-radius: 50%;
+  background: var(--flame-500);
+}
+
+.pad {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* The bonus mouse: a small grey body with ears, so it reads differently from the apple. */
+.mouse {
+  position: relative;
+  border-radius: 50% 50% 40% 40%;
+  background: var(--sun-300);
+  box-shadow: inset 0 0 0 2px var(--sun-600);
+}

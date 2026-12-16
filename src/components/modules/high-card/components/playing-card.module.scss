@@ -1,0 +1,83 @@
+.card {
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 7;
+  border-radius: 0.7rem;
+  flex: none;
+}
+
+.md {
+  width: 3.7rem;
+}
+
+.lg {
+  width: 6.4rem;
+}
+
+.face {
+  background: var(--mist-0);
+  color: var(--ink-900);
+  box-shadow:
+    inset 0 0 0 2px var(--ink-200),
+    0 3px 0 0 var(--ink-200);
+}
+
+.red {
+  color: var(--red-500);
+}
+
+.back {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 6px, rgb(255 255 255 / 16%) 6px 9px),
+    var(--grape-500);
+  box-shadow:
+    inset 0 0 0 4px var(--mist-0),
+    0 3px 0 0 var(--grape-600);
+}
+
+.corner {
+  position: absolute;
+  top: 7%;
+  left: 9%;
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+}
+
+.rank {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1em;
+}
+
+.md .rank {
+  font-size: 1.05rem;
+}
+
+.lg .rank {
+  font-size: 1.8rem;
+}
+
+.cornerSuit {
+  width: 0.8em;
+  height: 0.8em;
+  margin-top: 2px;
+}
+
+.md .cornerSuit {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.lg .cornerSuit {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.centre {
+  position: absolute;
+  right: 12%;
+  bottom: 10%;
+  width: 48%;
+  height: 48%;
+}

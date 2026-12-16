@@ -1,0 +1,20 @@
+/// Styles for viewports narrower than the breakpoint.
+@mixin media-query-below($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}
+
+/// Styles for viewports at least as wide as the breakpoint.
+@mixin media-query-from($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+/// Styles for people who ask the system to reduce motion.
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

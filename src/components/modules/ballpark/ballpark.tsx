@@ -1,0 +1,178 @@
+'use client';
+
+import { type FormEvent, useEffect, useId, useMemo, useRef, useState } from 'react';
+
+import type { GameProps } from '@/types/game';
+
+import ScoreBoard from '@/components/atoms/score-board/score-board';
+import StatusLine from '@/components/atoms/status-line/status-line';
+import Button from '@/components/molecules/button/button';
+import { useContent, useT } from '@/libraries/contexts/i18n-context';
+import { sample } from '@/libraries/utilities/random';
+import layout from '@/styles/layout.module.scss';
+
+import {
+  type BallparkQuestion,
+  cpuGuess,
+  judge,
+  parseNumber,
+  ROUND_COUNT,
+  roundWinner,
+  type RoundWinner,
+} from './ballpark.logic';
+import styles from './ballpark.module.scss';
+
+interface Played {
+  cpu: number;
+  winner: RoundWinner;
+  you: number;
+}
+
+function Ballpark({ difficulty, onFinish }: GameProps) {
+  const { locale, t } = useT();
+  const { ballpark } = useContent();
+  const inputId = useId();
+  const errorId = useId();
+  const questions = useMemo(
+    () => sample<BallparkQuestion>(ballpark.questions as BallparkQuestion[], ROUND_COUNT),
+    [ballpark.questions]
+  );
+  const [index, setIndex] = useState(0);
+  const [text, setText] = useState('');
+  const [invalid, setInvalid] = useState(false);
+  const [played, setPlayed] = useState<null | Played>(null);
+  const [score, setScore] = useState({ cpu: 0, you: 0 });
+  const inputRef = useRef<HTMLInputElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
+
+  const question = questions[index] as BallparkQuestion;
+  const formatAmount = (value: number) =>
+    question.kind === 'year' ? String(value) : value.toLocaleString(locale);
+
+  useEffect(() => {
+    if (played) nextRef.current?.focus();
+    else inputRef.current?.focus();
+  }, [played, index]);
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (played) return;
+    const you = parseNumber(text);
+    if (you === null) {
+      setInvalid(true);
+      return;
+    }
+    setInvalid(false);
+    const cpu = cpuGuess(question, difficulty);
+    const winner = roundWinner(question, you, cpu);
+    setPlayed({ cpu, winner, you });
+    setScore((previousScore) => ({
+      cpu: previousScore.cpu + (winner === 'cpu' ? 1 : 0),
+      you: previousScore.you + (winner === 'you' ? 1 : 0),
+    }));
+  };
+
+  const next = () => {
+    if (index + 1 >= ROUND_COUNT) {
+      onFinish({
+        outcome: judge(score.you, score.cpu),
+        summary: t('race.summary', { cpu: score.cpu, you: score.you }),
+      });
+      return;
+    }
+    setIndex(index + 1);
+    setPlayed(null);
+    setText('');
+  };
+
+  const status = played
+    ? played.winner === 'you'
+      ? { text: t('play.ballpark.youCloser'), tone: 'you' as const }
+      : played.winner === 'cpu'
+        ? { text: t('play.ballpark.cpuCloser'), tone: 'cpu' as const }
+        : { text: t('play.ballpark.tie'), tone: 'neutral' as const }
+    : {
+        text:
+          question.kind === 'year'
+            ? t('play.ballpark.hintYear')
+            : t('play.ballpark.hintQuantity', { unit: question.unit }),
+        tone: 'neutral' as const,
+      };
+
+  return (
+    <div className={layout.stack}>
+      <ScoreBoard
+        cpu={{ label: t('common.cpu'), score: score.cpu }}
+        middle={t('race.round', { current: index + 1, total: ROUND_COUNT })}
+        you={{ label: t('common.you'), score: score.you }}
+      />
+
+      <div className={layout.prompt}>
+        <h3 className={layout.promptTitle}>{question.prompt}</h3>
+      </div>
+
+      <form className={styles.form} noValidate onSubmit={submit}>
+        <label className={styles.srOnly} htmlFor={inputId}>
+          {t('play.ballpark.inputLabel')}
+        </label>
+        <input
+          aria-describedby={invalid ? errorId : undefined}
+          aria-invalid={invalid}
+          autoComplete="off"
+          className={styles.input}
+          disabled={played !== null}
+          id={inputId}
+          inputMode="decimal"
+          onChange={(event) => {
+            setText(event.target.value);
+            setInvalid(false);
+          }}
+          placeholder={t('play.ballpark.placeholder')}
+          ref={inputRef}
+          value={text}
+        />
+        {!played && (
+          <Button type="submit" variant="accent">
+            {t('play.ballpark.lockIn')}
+          </Button>
+        )}
+      </form>
+      {invalid && (
+        <p className={styles.error} id={errorId} role="alert">
+          {t('play.ballpark.invalid')}
+        </p>
+      )}
+
+      {played && (
+        <dl className={styles.reveal}>
+          <div>
+            <dt>{t('common.you')}</dt>
+            <dd>{formatAmount(played.you)}</dd>
+          </div>
+          <div className={styles.truth}>
+            <dt>{t('play.ballpark.answer')}</dt>
+            <dd>{formatAmount(question.answer)}</dd>
+          </div>
+          <div>
+            <dt>{t('common.cpu')}</dt>
+            <dd>{formatAmount(played.cpu)}</dd>
+          </div>
+        </dl>
+      )}
+
+      <StatusLine tone={status.tone}>{status.text}</StatusLine>
+
+      <div className={layout.actionSlot}>
+        {played && (
+          <Button icon="next" iconAfter onClick={next} ref={nextRef}>
+            {index + 1 >= ROUND_COUNT ? t('race.seeResult') : t('race.next')}
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+Ballpark.displayName = 'Ballpark';
+
+export default Ballpark;

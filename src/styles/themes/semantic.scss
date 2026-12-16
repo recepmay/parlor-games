@@ -1,0 +1,82 @@
+/*
+ * SEMANTIC ALIASES
+ * These describe *purpose*, not appearance. Components use only these.
+ */
+:root {
+  /* Surfaces (dark theme) */
+  --color-bg: var(--mist-100);
+  --color-surface: var(--mist-0);
+  --color-surface-sunken: var(--mist-50);
+  --color-surface-strong: var(--ink-900);
+
+  /* Text */
+  --color-text: var(--ink-950);
+  --color-text-muted: var(--ink-600);
+  --color-text-faint: var(--ink-500);
+  --color-text-inverse: var(--on-brand);
+
+  /* Lines */
+  --color-border: var(--mist-200);
+  --color-border-strong: var(--ink-200);
+
+  /* Outline of interactive controls: at least 3:1 against surfaces (WCAG 1.4.11). */
+  --color-control-border: #7b74b8;
+  --color-focus: var(--cobalt-300);
+
+  /* Actions */
+  --color-action: var(--ink-900);
+  --color-action-edge: var(--ink-600);
+  --color-action-text: var(--mist-100);
+  --color-accent: var(--flame-500);
+  --color-accent-edge: var(--flame-600);
+  --color-accent-soft: var(--flame-100);
+
+  /* Feedback */
+  --color-success: var(--mint-500);
+  --color-success-edge: var(--mint-600);
+  --color-success-soft: var(--mint-100);
+  --color-danger: var(--red-500);
+  --color-danger-edge: var(--red-600);
+  --color-danger-soft: var(--red-100);
+  --color-warning: var(--sun-500);
+  --color-warning-soft: var(--sun-100);
+  --color-info: var(--cobalt-500);
+  --color-info-soft: var(--cobalt-100);
+
+  /* Players */
+  --color-you: var(--cobalt-500);
+  --color-you-edge: var(--cobalt-600);
+  --color-you-soft: var(--cobalt-100);
+  --color-cpu: var(--flame-500);
+  --color-cpu-edge: var(--flame-600);
+  --color-cpu-soft: var(--flame-100);
+
+  /* Game categories (shared by tiles, badges and filters) */
+  --cat-word: var(--cobalt-500);
+  --cat-word-soft: var(--cobalt-100);
+  --cat-word-ink: var(--on-brand);
+  --cat-brain: var(--grape-500);
+  --cat-brain-soft: var(--grape-100);
+  --cat-brain-ink: var(--on-brand);
+  --cat-quick: var(--flame-500);
+  --cat-quick-soft: var(--flame-100);
+  --cat-quick-ink: var(--on-bright);
+  --cat-world: var(--mint-500);
+  --cat-world-soft: var(--mint-100);
+  --cat-world-ink: var(--on-bright);
+  --cat-trivia: var(--sun-500);
+  --cat-trivia-soft: var(--sun-100);
+  --cat-trivia-ink: var(--on-bright);
+  --cat-bluff: var(--rose-500);
+  --cat-bluff-soft: var(--rose-100);
+  --cat-bluff-ink: var(--on-bright);
+
+  /* Typography roles */
+  --font-display: var(--font-display-stack);
+  --font-body: var(--font-body-stack);
+
+  /* Elevation: a hard offset edge instead of a blurred shadow */
+  --edge-sm: 0 3px 0 0 var(--color-border-strong);
+  --edge-md: 0 5px 0 0 var(--color-border-strong);
+  --lift: 0 12px 30px -12px rgb(0 0 0 / 55%);
+}

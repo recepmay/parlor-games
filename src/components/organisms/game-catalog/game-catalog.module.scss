@@ -1,0 +1,50 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+
+.root {
+  scroll-margin-top: var(--space-5);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.count {
+  font-size: var(--size-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+}
+
+/* One square cell per game: tiles share a size, so rows line up and nothing reflows on hover. */
+.grid > li {
+  display: grid;
+  aspect-ratio: 1;
+  min-width: 0;
+}
+
+/* Phones: two compact columns instead of one oversized tile per row. */
+@include media-query-below($breakpoint-small) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+}

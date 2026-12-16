@@ -1,0 +1,2211 @@
+{
+  "questions": [
+    {
+      "prompt": "Name something you take on a beach trip",
+      "answers": [
+        {
+          "text": "Sunscreen",
+          "aliases": ["sun cream", "suncream", "sun lotion", "sun block", "sunblock"],
+          "count": 28
+        },
+        {
+          "text": "Towel",
+          "aliases": ["towels", "beach towel"],
+          "count": 24
+        },
+        {
+          "text": "Sunglasses",
+          "aliases": ["shades", "sun glasses"],
+          "count": 16
+        },
+        {
+          "text": "Swimsuit",
+          "aliases": [
+            "swimming costume",
+            "swimwear",
+            "bikini",
+            "trunks",
+            "bathing suit",
+            "swim trunks"
+          ],
+          "count": 12
+        },
+        {
+          "text": "Umbrella",
+          "aliases": ["parasol", "beach umbrella"],
+          "count": 8
+        },
+        {
+          "text": "Snacks",
+          "aliases": ["food", "picnic", "sandwiches", "drinks"],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name a fruit that is yellow",
+      "answers": [
+        {
+          "text": "Banana",
+          "aliases": ["bananas"],
+          "count": 46
+        },
+        {
+          "text": "Lemon",
+          "aliases": ["lemons"],
+          "count": 30
+        },
+        {
+          "text": "Pineapple",
+          "aliases": ["pineapples"],
+          "count": 11
+        },
+        {
+          "text": "Mango",
+          "aliases": ["mangoes", "mangos"],
+          "count": 5
+        },
+        {
+          "text": "Grapefruit",
+          "aliases": [],
+          "count": 3
+        },
+        {
+          "text": "Melon",
+          "aliases": ["honeydew", "cantaloupe"],
+          "count": 2
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you do first thing in the morning",
+      "answers": [
+        {
+          "text": "Brush teeth",
+          "aliases": ["brush my teeth", "clean teeth", "toothbrush"],
+          "count": 29
+        },
+        {
+          "text": "Drink coffee",
+          "aliases": ["coffee", "make coffee", "tea", "drink tea", "have coffee"],
+          "count": 24
+        },
+        {
+          "text": "Check phone",
+          "aliases": ["phone", "look at phone", "check my phone", "check messages"],
+          "count": 19
+        },
+        {
+          "text": "Shower",
+          "aliases": ["take a shower", "have a shower", "wash"],
+          "count": 14
+        },
+        {
+          "text": "Make bed",
+          "aliases": ["make the bed", "tidy bed"],
+          "count": 7
+        },
+        {
+          "text": "Eat breakfast",
+          "aliases": ["breakfast", "have breakfast"],
+          "count": 5
+        }
+      ]
+    },
+    {
+      "prompt": "Name an animal people keep as a pet",
+      "answers": [
+        {
+          "text": "Dog",
+          "aliases": ["dogs", "puppy"],
+          "count": 52
+        },
+        {
+          "text": "Cat",
+          "aliases": ["cats", "kitten"],
+          "count": 33
+        },
+        {
+          "text": "Fish",
+          "aliases": ["goldfish"],
+          "count": 7
+        },
+        {
+          "text": "Rabbit",
+          "aliases": ["rabbits", "bunny"],
+          "count": 4
+        },
+        {
+          "text": "Hamster",
+          "aliases": ["hamsters"],
+          "count": 3
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you find in a kitchen",
+      "answers": [
+        {
+          "text": "Fridge",
+          "aliases": ["refrigerator", "freezer"],
+          "count": 27
+        },
+        {
+          "text": "Oven",
+          "aliases": ["stove", "cooker", "hob"],
+          "count": 22
+        },
+        {
+          "text": "Sink",
+          "aliases": ["tap", "faucet"],
+          "count": 18
+        },
+        {
+          "text": "Knife",
+          "aliases": ["knives"],
+          "count": 13
+        },
+        {
+          "text": "Kettle",
+          "aliases": [],
+          "count": 8
+        },
+        {
+          "text": "Toaster",
+          "aliases": [],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name a reason people are late",
+      "answers": [
+        {
+          "text": "Traffic",
+          "aliases": ["traffic jam", "heavy traffic"],
+          "count": 36
+        },
+        {
+          "text": "Overslept",
+          "aliases": ["slept in", "alarm", "woke up late", "oversleeping", "sleeping in"],
+          "count": 22
+        },
+        {
+          "text": "Forgot something",
+          "aliases": ["forgot keys", "forgot my keys", "lost keys", "forgetting something"],
+          "count": 14
+        },
+        {
+          "text": "Bad weather",
+          "aliases": ["weather", "rain", "snow"],
+          "count": 10
+        },
+        {
+          "text": "Car trouble",
+          "aliases": ["car broke down", "breakdown", "flat tyre", "flat tire"],
+          "count": 8
+        },
+        {
+          "text": "Got lost",
+          "aliases": ["lost", "wrong turn", "getting lost"],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name a popular pizza topping",
+      "answers": [
+        {
+          "text": "Cheese",
+          "aliases": ["mozzarella", "extra cheese"],
+          "count": 30
+        },
+        {
+          "text": "Pepperoni",
+          "aliases": ["salami"],
+          "count": 29
+        },
+        {
+          "text": "Mushrooms",
+          "aliases": ["mushroom"],
+          "count": 14
+        },
+        {
+          "text": "Onions",
+          "aliases": ["onion"],
+          "count": 8
+        },
+        {
+          "text": "Olives",
+          "aliases": ["olive"],
+          "count": 7
+        },
+        {
+          "text": "Pineapple",
+          "aliases": [],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name something people lose all the time",
+      "answers": [
+        {
+          "text": "Keys",
+          "aliases": ["key", "car keys", "house keys"],
+          "count": 38
+        },
+        {
+          "text": "Phone",
+          "aliases": ["mobile", "cell phone", "mobile phone", "smartphone"],
+          "count": 20
+        },
+        {
+          "text": "Wallet",
+          "aliases": ["purse"],
+          "count": 17
+        },
+        {
+          "text": "Glasses",
+          "aliases": ["spectacles", "specs", "sunglasses"],
+          "count": 11
+        },
+        {
+          "text": "Umbrella",
+          "aliases": ["umbrellas"],
+          "count": 8
+        },
+        {
+          "text": "Remote control",
+          "aliases": ["remote", "tv remote"],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "prompt": "Name a sport played with a ball",
+      "answers": [
+        {
+          "text": "Football",
+          "aliases": ["soccer"],
+          "count": 41
+        },
+        {
+          "text": "Basketball",
+          "aliases": [],
+          "count": 21
+        },
+        {
+          "text": "Tennis",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Baseball",
+          "aliases": [],
+          "count": 9
+        },
+        {
+          "text": "Volleyball",
+          "aliases": [],
+          "count": 7
+        },
+        {
+          "text": "Golf",
+          "aliases": [],
+          "count": 5
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you see in the sky",
+      "answers": [
+        {
+          "text": "Clouds",
+          "aliases": ["cloud"],
+          "count": 32
+        },
+        {
+          "text": "Sun",
+          "aliases": ["the sun"],
+          "count": 27
+        },
+        {
+          "text": "Moon",
+          "aliases": ["the moon"],
+          "count": 15
+        },
+        {
+          "text": "Stars",
+          "aliases": ["star"],
+          "count": 14
+        },
+        {
+          "text": "Planes",
+          "aliases": ["plane", "airplane", "aeroplane", "aircraft"],
+          "count": 7
+        },
+        {
+          "text": "Birds",
+          "aliases": ["bird"],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you wear on your feet",
+      "answers": [
+        {
+          "text": "Shoes",
+          "aliases": ["shoe"],
+          "count": 30
+        },
+        {
+          "text": "Socks",
+          "aliases": ["sock"],
+          "count": 30
+        },
+        {
+          "text": "Sandals",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Boots",
+          "aliases": ["boot", "wellies"],
+          "count": 12
+        },
+        {
+          "text": "Slippers",
+          "aliases": ["slipper"],
+          "count": 8
+        },
+        {
+          "text": "Sneakers",
+          "aliases": ["trainers", "sneaker"],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name a day of the week people look forward to",
+      "answers": [
+        {
+          "text": "Friday",
+          "aliases": ["fri"],
+          "count": 44
+        },
+        {
+          "text": "Saturday",
+          "aliases": ["sat"],
+          "count": 26
+        },
+        {
+          "text": "Sunday",
+          "aliases": ["sun"],
+          "count": 18
+        },
+        {
+          "text": "Thursday",
+          "aliases": ["thu"],
+          "count": 5
+        },
+        {
+          "text": "Wednesday",
+          "aliases": ["wed"],
+          "count": 3
+        }
+      ]
+    },
+    {
+      "prompt": "Name a vegetable",
+      "answers": [
+        {
+          "text": "Carrot",
+          "aliases": ["carrots"],
+          "count": 26
+        },
+        {
+          "text": "Potato",
+          "aliases": ["potatoes"],
+          "count": 22
+        },
+        {
+          "text": "Broccoli",
+          "aliases": [],
+          "count": 16
+        },
+        {
+          "text": "Tomato",
+          "aliases": ["tomatoes"],
+          "count": 12
+        },
+        {
+          "text": "Onion",
+          "aliases": ["onions"],
+          "count": 9
+        },
+        {
+          "text": "Cucumber",
+          "aliases": ["cucumbers"],
+          "count": 7
+        }
+      ]
+    },
+    {
+      "prompt": "Name something that comes in pairs",
+      "answers": [
+        {
+          "text": "Shoes",
+          "aliases": ["shoe"],
+          "count": 31
+        },
+        {
+          "text": "Socks",
+          "aliases": ["sock"],
+          "count": 25
+        },
+        {
+          "text": "Gloves",
+          "aliases": ["glove"],
+          "count": 14
+        },
+        {
+          "text": "Eyes",
+          "aliases": ["eye"],
+          "count": 10
+        },
+        {
+          "text": "Earrings",
+          "aliases": ["earring"],
+          "count": 9
+        },
+        {
+          "text": "Twins",
+          "aliases": ["twin"],
+          "count": 5
+        }
+      ]
+    },
+    {
+      "prompt": "Name a place people go on holiday",
+      "answers": [
+        {
+          "text": "Beach",
+          "aliases": ["the beach", "seaside", "coast"],
+          "count": 34
+        },
+        {
+          "text": "Mountains",
+          "aliases": ["mountain", "ski resort", "skiing"],
+          "count": 20
+        },
+        {
+          "text": "Spain",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Italy",
+          "aliases": [],
+          "count": 11
+        },
+        {
+          "text": "Greece",
+          "aliases": [],
+          "count": 8
+        },
+        {
+          "text": "Paris",
+          "aliases": ["france"],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name something people do at a birthday party",
+      "answers": [
+        {
+          "text": "Eat cake",
+          "aliases": ["cake", "have cake"],
+          "count": 33
+        },
+        {
+          "text": "Sing",
+          "aliases": ["sing happy birthday", "singing"],
+          "count": 22
+        },
+        {
+          "text": "Open presents",
+          "aliases": ["presents", "open gifts", "gifts"],
+          "count": 17
+        },
+        {
+          "text": "Blow out candles",
+          "aliases": ["candles", "blow candles", "make a wish"],
+          "count": 15
+        },
+        {
+          "text": "Play games",
+          "aliases": ["games", "party games"],
+          "count": 8
+        },
+        {
+          "text": "Dance",
+          "aliases": ["dancing"],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you put on toast",
+      "answers": [
+        {
+          "text": "Butter",
+          "aliases": ["spread"],
+          "count": 34
+        },
+        {
+          "text": "Jam",
+          "aliases": ["jelly", "marmalade", "preserves"],
+          "count": 24
+        },
+        {
+          "text": "Peanut butter",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Honey",
+          "aliases": [],
+          "count": 9
+        },
+        {
+          "text": "Cheese",
+          "aliases": [],
+          "count": 7
+        },
+        {
+          "text": "Avocado",
+          "aliases": [],
+          "count": 7
+        },
+        {
+          "text": "Chocolate spread",
+          "aliases": ["nutella"],
+          "count": 5
+        }
+      ]
+    },
+    {
+      "prompt": "Name a type of weather",
+      "answers": [
+        {
+          "text": "Rain",
+          "aliases": ["rainy", "showers"],
+          "count": 32
+        },
+        {
+          "text": "Sunny",
+          "aliases": ["sun", "sunshine"],
+          "count": 26
+        },
+        {
+          "text": "Snow",
+          "aliases": ["snowy"],
+          "count": 14
+        },
+        {
+          "text": "Wind",
+          "aliases": ["windy"],
+          "count": 11
+        },
+        {
+          "text": "Fog",
+          "aliases": ["foggy", "mist"],
+          "count": 8
+        },
+        {
+          "text": "Thunderstorm",
+          "aliases": ["storm", "thunder", "lightning"],
+          "count": 9
+        }
+      ]
+    },
+    {
+      "prompt": "Name a school subject",
+      "answers": [
+        {
+          "text": "Maths",
+          "aliases": ["math", "mathematics"],
+          "count": 30
+        },
+        {
+          "text": "English",
+          "aliases": [],
+          "count": 20
+        },
+        {
+          "text": "Science",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "History",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Geography",
+          "aliases": [],
+          "count": 9
+        },
+        {
+          "text": "Art",
+          "aliases": [],
+          "count": 8
+        },
+        {
+          "text": "Music",
+          "aliases": [],
+          "count": 7
+        }
+      ]
+    },
+    {
+      "prompt": "Name a musical instrument",
+      "answers": [
+        {
+          "text": "Guitar",
+          "aliases": [],
+          "count": 28
+        },
+        {
+          "text": "Piano",
+          "aliases": ["keyboard"],
+          "count": 26
+        },
+        {
+          "text": "Drums",
+          "aliases": ["drum"],
+          "count": 14
+        },
+        {
+          "text": "Violin",
+          "aliases": ["fiddle"],
+          "count": 10
+        },
+        {
+          "text": "Flute",
+          "aliases": [],
+          "count": 8
+        },
+        {
+          "text": "Trumpet",
+          "aliases": [],
+          "count": 7
+        },
+        {
+          "text": "Saxophone",
+          "aliases": ["sax"],
+          "count": 7
+        }
+      ]
+    },
+    {
+      "prompt": "Name a colour of the rainbow",
+      "answers": [
+        {
+          "text": "Red",
+          "aliases": [],
+          "count": 24
+        },
+        {
+          "text": "Blue",
+          "aliases": [],
+          "count": 20
+        },
+        {
+          "text": "Green",
+          "aliases": [],
+          "count": 17
+        },
+        {
+          "text": "Yellow",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Orange",
+          "aliases": [],
+          "count": 11
+        },
+        {
+          "text": "Purple",
+          "aliases": ["violet"],
+          "count": 9
+        },
+        {
+          "text": "Indigo",
+          "aliases": [],
+          "count": 5
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you plug in",
+      "answers": [
+        {
+          "text": "Phone",
+          "aliases": ["mobile", "charger"],
+          "count": 27
+        },
+        {
+          "text": "Laptop",
+          "aliases": ["computer"],
+          "count": 18
+        },
+        {
+          "text": "Kettle",
+          "aliases": [],
+          "count": 15
+        },
+        {
+          "text": "Television",
+          "aliases": ["tv"],
+          "count": 14
+        },
+        {
+          "text": "Lamp",
+          "aliases": ["light"],
+          "count": 10
+        },
+        {
+          "text": "Toaster",
+          "aliases": [],
+          "count": 8
+        },
+        {
+          "text": "Hairdryer",
+          "aliases": ["hair dryer"],
+          "count": 8
+        }
+      ]
+    },
+    {
+      "prompt": "Name a thing you do when you cannot sleep",
+      "answers": [
+        {
+          "text": "Read",
+          "aliases": ["read a book", "reading"],
+          "count": 22
+        },
+        {
+          "text": "Count sheep",
+          "aliases": ["counting sheep"],
+          "count": 20
+        },
+        {
+          "text": "Watch tv",
+          "aliases": ["television", "watch television"],
+          "count": 15
+        },
+        {
+          "text": "Use your phone",
+          "aliases": ["phone", "scroll", "scrolling"],
+          "count": 16
+        },
+        {
+          "text": "Drink milk",
+          "aliases": ["warm milk"],
+          "count": 9
+        },
+        {
+          "text": "Get up",
+          "aliases": [],
+          "count": 9
+        },
+        {
+          "text": "Listen to music",
+          "aliases": ["music"],
+          "count": 9
+        }
+      ]
+    },
+    {
+      "prompt": "Name a fast food restaurant",
+      "answers": [
+        {
+          "text": "McDonald's",
+          "aliases": ["mcdonalds", "mcdonald", "maccas"],
+          "count": 40
+        },
+        {
+          "text": "Burger King",
+          "aliases": [],
+          "count": 20
+        },
+        {
+          "text": "KFC",
+          "aliases": ["kentucky fried chicken"],
+          "count": 18
+        },
+        {
+          "text": "Subway",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Pizza Hut",
+          "aliases": [],
+          "count": 6
+        },
+        {
+          "text": "Domino's",
+          "aliases": ["dominos"],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name something with wheels",
+      "answers": [
+        {
+          "text": "Car",
+          "aliases": [],
+          "count": 32
+        },
+        {
+          "text": "Bicycle",
+          "aliases": ["bike"],
+          "count": 24
+        },
+        {
+          "text": "Bus",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Skateboard",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Train",
+          "aliases": [],
+          "count": 8
+        },
+        {
+          "text": "Suitcase",
+          "aliases": [],
+          "count": 7
+        },
+        {
+          "text": "Wheelbarrow",
+          "aliases": [],
+          "count": 4
+        },
+        {
+          "text": "Motorbike",
+          "aliases": ["motorcycle"],
+          "count": 3
+        }
+      ]
+    },
+    {
+      "prompt": "Name an ice cream flavour",
+      "answers": [
+        {
+          "text": "Vanilla",
+          "aliases": [],
+          "count": 34
+        },
+        {
+          "text": "Chocolate",
+          "aliases": [],
+          "count": 28
+        },
+        {
+          "text": "Strawberry",
+          "aliases": [],
+          "count": 18
+        },
+        {
+          "text": "Mint",
+          "aliases": ["mint choc chip", "mint chocolate chip"],
+          "count": 7
+        },
+        {
+          "text": "Cookie dough",
+          "aliases": ["cookies and cream"],
+          "count": 6
+        },
+        {
+          "text": "Pistachio",
+          "aliases": [],
+          "count": 4
+        },
+        {
+          "text": "Caramel",
+          "aliases": [],
+          "count": 3
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you do in the bathroom",
+      "answers": [
+        {
+          "text": "Brush your teeth",
+          "aliases": ["brush teeth", "teeth", "clean teeth"],
+          "count": 28
+        },
+        {
+          "text": "Shower",
+          "aliases": ["take a shower", "wash"],
+          "count": 24
+        },
+        {
+          "text": "Wash your hands",
+          "aliases": ["wash hands"],
+          "count": 15
+        },
+        {
+          "text": "Bath",
+          "aliases": ["take a bath"],
+          "count": 12
+        },
+        {
+          "text": "Shave",
+          "aliases": [],
+          "count": 8
+        },
+        {
+          "text": "Use the toilet",
+          "aliases": ["toilet", "pee"],
+          "count": 8
+        },
+        {
+          "text": "Comb your hair",
+          "aliases": ["brush hair", "brush your hair"],
+          "count": 5
+        }
+      ]
+    },
+    {
+      "prompt": "Name a type of shop",
+      "answers": [
+        {
+          "text": "Supermarket",
+          "aliases": ["grocery", "grocery store"],
+          "count": 26
+        },
+        {
+          "text": "Bakery",
+          "aliases": [],
+          "count": 16
+        },
+        {
+          "text": "Pharmacy",
+          "aliases": ["chemist"],
+          "count": 12
+        },
+        {
+          "text": "Bookshop",
+          "aliases": ["bookstore", "book shop"],
+          "count": 11
+        },
+        {
+          "text": "Butcher",
+          "aliases": [],
+          "count": 9
+        },
+        {
+          "text": "Clothes shop",
+          "aliases": ["clothing store", "clothes store"],
+          "count": 14
+        },
+        {
+          "text": "Florist",
+          "aliases": [],
+          "count": 6
+        },
+        {
+          "text": "Newsagent",
+          "aliases": [],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name a farm animal",
+      "answers": [
+        {
+          "text": "Cow",
+          "aliases": ["cows"],
+          "count": 28
+        },
+        {
+          "text": "Pig",
+          "aliases": ["pigs"],
+          "count": 20
+        },
+        {
+          "text": "Sheep",
+          "aliases": [],
+          "count": 16
+        },
+        {
+          "text": "Chicken",
+          "aliases": ["hen", "chickens"],
+          "count": 16
+        },
+        {
+          "text": "Horse",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Goat",
+          "aliases": [],
+          "count": 6
+        },
+        {
+          "text": "Duck",
+          "aliases": [],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "prompt": "Name a month with a holiday in it",
+      "answers": [
+        {
+          "text": "December",
+          "aliases": ["christmas"],
+          "count": 40
+        },
+        {
+          "text": "January",
+          "aliases": ["new year"],
+          "count": 14
+        },
+        {
+          "text": "April",
+          "aliases": ["easter"],
+          "count": 12
+        },
+        {
+          "text": "October",
+          "aliases": ["halloween"],
+          "count": 11
+        },
+        {
+          "text": "July",
+          "aliases": [],
+          "count": 8
+        },
+        {
+          "text": "February",
+          "aliases": ["valentines"],
+          "count": 8
+        },
+        {
+          "text": "November",
+          "aliases": ["thanksgiving"],
+          "count": 7
+        }
+      ]
+    },
+    {
+      "prompt": "Name a superhero",
+      "answers": [
+        {
+          "text": "Superman",
+          "aliases": [],
+          "count": 26
+        },
+        {
+          "text": "Batman",
+          "aliases": [],
+          "count": 26
+        },
+        {
+          "text": "Spider-Man",
+          "aliases": ["spiderman"],
+          "count": 20
+        },
+        {
+          "text": "Iron Man",
+          "aliases": ["ironman"],
+          "count": 10
+        },
+        {
+          "text": "Wonder Woman",
+          "aliases": [],
+          "count": 7
+        },
+        {
+          "text": "Hulk",
+          "aliases": ["the hulk"],
+          "count": 6
+        },
+        {
+          "text": "Thor",
+          "aliases": [],
+          "count": 5
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you do at a wedding",
+      "answers": [
+        {
+          "text": "Dance",
+          "aliases": ["dancing"],
+          "count": 24
+        },
+        {
+          "text": "Eat",
+          "aliases": ["eat cake", "cake"],
+          "count": 18
+        },
+        {
+          "text": "Cry",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Take photos",
+          "aliases": ["photos", "photographs", "take pictures"],
+          "count": 14
+        },
+        {
+          "text": "Give speeches",
+          "aliases": ["speech", "speeches"],
+          "count": 10
+        },
+        {
+          "text": "Drink",
+          "aliases": ["drink champagne", "toast"],
+          "count": 12
+        },
+        {
+          "text": "Throw confetti",
+          "aliases": ["confetti"],
+          "count": 8
+        }
+      ]
+    },
+    {
+      "prompt": "Name a fruit that is red",
+      "answers": [
+        {
+          "text": "Strawberry",
+          "aliases": ["strawberries"],
+          "count": 30
+        },
+        {
+          "text": "Apple",
+          "aliases": [],
+          "count": 26
+        },
+        {
+          "text": "Cherry",
+          "aliases": ["cherries"],
+          "count": 16
+        },
+        {
+          "text": "Raspberry",
+          "aliases": ["raspberries"],
+          "count": 10
+        },
+        {
+          "text": "Watermelon",
+          "aliases": [],
+          "count": 8
+        },
+        {
+          "text": "Tomato",
+          "aliases": [],
+          "count": 6
+        },
+        {
+          "text": "Cranberry",
+          "aliases": [],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "prompt": "Name a type of bird",
+      "answers": [
+        {
+          "text": "Robin",
+          "aliases": [],
+          "count": 18
+        },
+        {
+          "text": "Eagle",
+          "aliases": [],
+          "count": 16
+        },
+        {
+          "text": "Owl",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Pigeon",
+          "aliases": ["dove"],
+          "count": 14
+        },
+        {
+          "text": "Parrot",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Duck",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Penguin",
+          "aliases": [],
+          "count": 9
+        },
+        {
+          "text": "Sparrow",
+          "aliases": [],
+          "count": 7
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you do on a rainy day",
+      "answers": [
+        {
+          "text": "Watch tv",
+          "aliases": ["watch television", "watch a film", "watch a movie", "movie"],
+          "count": 26
+        },
+        {
+          "text": "Read",
+          "aliases": ["read a book", "reading"],
+          "count": 20
+        },
+        {
+          "text": "Stay indoors",
+          "aliases": ["stay in", "stay home", "stay at home"],
+          "count": 16
+        },
+        {
+          "text": "Play games",
+          "aliases": ["board games", "play a game", "video games"],
+          "count": 14
+        },
+        {
+          "text": "Bake",
+          "aliases": ["baking", "cook"],
+          "count": 10
+        },
+        {
+          "text": "Sleep",
+          "aliases": ["nap"],
+          "count": 8
+        },
+        {
+          "text": "Puddle jumping",
+          "aliases": ["jump in puddles", "splash in puddles"],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name a European capital",
+      "answers": [
+        {
+          "text": "Paris",
+          "aliases": [],
+          "count": 28
+        },
+        {
+          "text": "London",
+          "aliases": [],
+          "count": 24
+        },
+        {
+          "text": "Rome",
+          "aliases": [],
+          "count": 16
+        },
+        {
+          "text": "Berlin",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Madrid",
+          "aliases": [],
+          "count": 9
+        },
+        {
+          "text": "Amsterdam",
+          "aliases": [],
+          "count": 6
+        },
+        {
+          "text": "Vienna",
+          "aliases": [],
+          "count": 5
+        }
+      ]
+    },
+    {
+      "prompt": "Name a pet that is not a cat or a dog",
+      "answers": [
+        {
+          "text": "Hamster",
+          "aliases": [],
+          "count": 20
+        },
+        {
+          "text": "Rabbit",
+          "aliases": ["bunny"],
+          "count": 20
+        },
+        {
+          "text": "Goldfish",
+          "aliases": ["fish"],
+          "count": 18
+        },
+        {
+          "text": "Guinea pig",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Parrot",
+          "aliases": ["bird"],
+          "count": 10
+        },
+        {
+          "text": "Snake",
+          "aliases": [],
+          "count": 8
+        },
+        {
+          "text": "Turtle",
+          "aliases": ["tortoise"],
+          "count": 7
+        },
+        {
+          "text": "Horse",
+          "aliases": [],
+          "count": 5
+        }
+      ]
+    },
+    {
+      "prompt": "Name a thing you can find in a bedroom",
+      "answers": [
+        {
+          "text": "Bed",
+          "aliases": [],
+          "count": 34
+        },
+        {
+          "text": "Wardrobe",
+          "aliases": ["closet"],
+          "count": 16
+        },
+        {
+          "text": "Pillow",
+          "aliases": ["pillows"],
+          "count": 14
+        },
+        {
+          "text": "Lamp",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Mirror",
+          "aliases": [],
+          "count": 9
+        },
+        {
+          "text": "Alarm clock",
+          "aliases": ["clock"],
+          "count": 9
+        },
+        {
+          "text": "Dresser",
+          "aliases": ["chest of drawers"],
+          "count": 8
+        }
+      ]
+    },
+    {
+      "prompt": "Name a hot drink",
+      "answers": [
+        {
+          "text": "Tea",
+          "aliases": [],
+          "count": 34
+        },
+        {
+          "text": "Coffee",
+          "aliases": [],
+          "count": 34
+        },
+        {
+          "text": "Hot chocolate",
+          "aliases": ["cocoa"],
+          "count": 18
+        },
+        {
+          "text": "Latte",
+          "aliases": [],
+          "count": 5
+        },
+        {
+          "text": "Mulled wine",
+          "aliases": [],
+          "count": 4
+        },
+        {
+          "text": "Chai",
+          "aliases": [],
+          "count": 3
+        },
+        {
+          "text": "Herbal tea",
+          "aliases": [],
+          "count": 2
+        }
+      ]
+    },
+    {
+      "prompt": "Name a type of transport",
+      "answers": [
+        {
+          "text": "Car",
+          "aliases": [],
+          "count": 26
+        },
+        {
+          "text": "Bus",
+          "aliases": [],
+          "count": 20
+        },
+        {
+          "text": "Train",
+          "aliases": [],
+          "count": 18
+        },
+        {
+          "text": "Plane",
+          "aliases": ["aeroplane", "airplane"],
+          "count": 14
+        },
+        {
+          "text": "Bicycle",
+          "aliases": ["bike"],
+          "count": 10
+        },
+        {
+          "text": "Boat",
+          "aliases": ["ship", "ferry"],
+          "count": 7
+        },
+        {
+          "text": "Taxi",
+          "aliases": ["cab"],
+          "count": 5
+        }
+      ]
+    },
+    {
+      "prompt": "Name something that is round",
+      "answers": [
+        {
+          "text": "Ball",
+          "aliases": ["football", "basketball"],
+          "count": 26
+        },
+        {
+          "text": "Wheel",
+          "aliases": [],
+          "count": 16
+        },
+        {
+          "text": "Sun",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Moon",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Plate",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Coin",
+          "aliases": [],
+          "count": 9
+        },
+        {
+          "text": "Orange",
+          "aliases": [],
+          "count": 7
+        },
+        {
+          "text": "Clock",
+          "aliases": [],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you do before going out",
+      "answers": [
+        {
+          "text": "Brush your teeth",
+          "aliases": ["brush teeth", "teeth"],
+          "count": 18
+        },
+        {
+          "text": "Get dressed",
+          "aliases": ["dress", "put on clothes"],
+          "count": 24
+        },
+        {
+          "text": "Put on shoes",
+          "aliases": ["shoes", "put your shoes on"],
+          "count": 16
+        },
+        {
+          "text": "Check your phone",
+          "aliases": ["phone"],
+          "count": 10
+        },
+        {
+          "text": "Do your hair",
+          "aliases": ["hair", "brush your hair"],
+          "count": 12
+        },
+        {
+          "text": "Take your keys",
+          "aliases": ["keys", "grab keys"],
+          "count": 12
+        },
+        {
+          "text": "Put on makeup",
+          "aliases": ["makeup"],
+          "count": 8
+        }
+      ]
+    },
+    {
+      "prompt": "Name a type of cheese",
+      "answers": [
+        {
+          "text": "Cheddar",
+          "aliases": [],
+          "count": 30
+        },
+        {
+          "text": "Brie",
+          "aliases": [],
+          "count": 16
+        },
+        {
+          "text": "Mozzarella",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Parmesan",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Feta",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Gouda",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Swiss",
+          "aliases": ["emmental"],
+          "count": 8
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you do at the beach",
+      "answers": [
+        {
+          "text": "Swim",
+          "aliases": ["swimming"],
+          "count": 24
+        },
+        {
+          "text": "Sunbathe",
+          "aliases": ["sunbathing", "tan"],
+          "count": 18
+        },
+        {
+          "text": "Build a sandcastle",
+          "aliases": ["sandcastle", "sandcastles"],
+          "count": 18
+        },
+        {
+          "text": "Play volleyball",
+          "aliases": ["volleyball"],
+          "count": 8
+        },
+        {
+          "text": "Paddle",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Collect shells",
+          "aliases": ["shells", "seashells"],
+          "count": 10
+        },
+        {
+          "text": "Read",
+          "aliases": [],
+          "count": 6
+        },
+        {
+          "text": "Eat ice cream",
+          "aliases": ["ice cream"],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name a type of dance",
+      "answers": [
+        {
+          "text": "Salsa",
+          "aliases": [],
+          "count": 16
+        },
+        {
+          "text": "Ballet",
+          "aliases": [],
+          "count": 20
+        },
+        {
+          "text": "Waltz",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Hip hop",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Tango",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Breakdance",
+          "aliases": ["breakdancing"],
+          "count": 8
+        },
+        {
+          "text": "Tap",
+          "aliases": ["tap dance"],
+          "count": 8
+        },
+        {
+          "text": "Disco",
+          "aliases": [],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you do at a party",
+      "answers": [
+        {
+          "text": "Dance",
+          "aliases": ["dancing"],
+          "count": 28
+        },
+        {
+          "text": "Eat",
+          "aliases": ["eat food"],
+          "count": 16
+        },
+        {
+          "text": "Drink",
+          "aliases": [],
+          "count": 16
+        },
+        {
+          "text": "Talk",
+          "aliases": ["chat", "socialise"],
+          "count": 14
+        },
+        {
+          "text": "Play games",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Sing",
+          "aliases": ["karaoke"],
+          "count": 9
+        },
+        {
+          "text": "Take photos",
+          "aliases": ["photos"],
+          "count": 7
+        }
+      ]
+    },
+    {
+      "prompt": "Name something found in a classroom",
+      "answers": [
+        {
+          "text": "Desk",
+          "aliases": ["table", "desks"],
+          "count": 24
+        },
+        {
+          "text": "Whiteboard",
+          "aliases": ["blackboard", "board"],
+          "count": 20
+        },
+        {
+          "text": "Chair",
+          "aliases": [],
+          "count": 16
+        },
+        {
+          "text": "Teacher",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Pen",
+          "aliases": ["pencil"],
+          "count": 12
+        },
+        {
+          "text": "Book",
+          "aliases": ["books"],
+          "count": 8
+        },
+        {
+          "text": "Clock",
+          "aliases": [],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name a vegetable that is green",
+      "answers": [
+        {
+          "text": "Broccoli",
+          "aliases": [],
+          "count": 24
+        },
+        {
+          "text": "Peas",
+          "aliases": ["pea"],
+          "count": 18
+        },
+        {
+          "text": "Cucumber",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Lettuce",
+          "aliases": ["salad"],
+          "count": 14
+        },
+        {
+          "text": "Spinach",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Cabbage",
+          "aliases": [],
+          "count": 8
+        },
+        {
+          "text": "Green beans",
+          "aliases": ["beans"],
+          "count": 6
+        },
+        {
+          "text": "Courgette",
+          "aliases": ["zucchini"],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "prompt": "Name a sport you play in water",
+      "answers": [
+        {
+          "text": "Swimming",
+          "aliases": ["swim"],
+          "count": 34
+        },
+        {
+          "text": "Water polo",
+          "aliases": [],
+          "count": 16
+        },
+        {
+          "text": "Surfing",
+          "aliases": ["surf"],
+          "count": 14
+        },
+        {
+          "text": "Diving",
+          "aliases": ["dive"],
+          "count": 12
+        },
+        {
+          "text": "Rowing",
+          "aliases": ["row"],
+          "count": 8
+        },
+        {
+          "text": "Sailing",
+          "aliases": [],
+          "count": 8
+        },
+        {
+          "text": "Canoeing",
+          "aliases": ["kayaking"],
+          "count": 8
+        }
+      ]
+    },
+    {
+      "prompt": "Name something that flies",
+      "answers": [
+        {
+          "text": "Bird",
+          "aliases": ["birds"],
+          "count": 30
+        },
+        {
+          "text": "Plane",
+          "aliases": ["aeroplane", "airplane"],
+          "count": 26
+        },
+        {
+          "text": "Bee",
+          "aliases": ["bees"],
+          "count": 12
+        },
+        {
+          "text": "Butterfly",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Helicopter",
+          "aliases": [],
+          "count": 8
+        },
+        {
+          "text": "Kite",
+          "aliases": [],
+          "count": 7
+        },
+        {
+          "text": "Drone",
+          "aliases": [],
+          "count": 7
+        }
+      ]
+    },
+    {
+      "prompt": "Name a type of footwear",
+      "answers": [
+        {
+          "text": "Trainers",
+          "aliases": ["sneakers", "running shoes"],
+          "count": 28
+        },
+        {
+          "text": "Boots",
+          "aliases": ["boot"],
+          "count": 20
+        },
+        {
+          "text": "Sandals",
+          "aliases": [],
+          "count": 16
+        },
+        {
+          "text": "Slippers",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Heels",
+          "aliases": ["high heels"],
+          "count": 10
+        },
+        {
+          "text": "Wellies",
+          "aliases": ["wellington boots", "rain boots"],
+          "count": 8
+        },
+        {
+          "text": "Loafers",
+          "aliases": [],
+          "count": 4
+        },
+        {
+          "text": "Flip flops",
+          "aliases": ["flipflops"],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "prompt": "Name a type of fish",
+      "answers": [
+        {
+          "text": "Salmon",
+          "aliases": [],
+          "count": 22
+        },
+        {
+          "text": "Tuna",
+          "aliases": [],
+          "count": 20
+        },
+        {
+          "text": "Cod",
+          "aliases": [],
+          "count": 18
+        },
+        {
+          "text": "Goldfish",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Shark",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Trout",
+          "aliases": [],
+          "count": 8
+        },
+        {
+          "text": "Haddock",
+          "aliases": [],
+          "count": 5
+        },
+        {
+          "text": "Mackerel",
+          "aliases": [],
+          "count": 5
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you do on holiday",
+      "answers": [
+        {
+          "text": "Relax",
+          "aliases": ["rest"],
+          "count": 18
+        },
+        {
+          "text": "Swim",
+          "aliases": [],
+          "count": 16
+        },
+        {
+          "text": "Sunbathe",
+          "aliases": ["sunbathing", "tan"],
+          "count": 16
+        },
+        {
+          "text": "Sightseeing",
+          "aliases": ["sightsee", "visit places", "explore"],
+          "count": 16
+        },
+        {
+          "text": "Eat out",
+          "aliases": ["eat", "eat local food"],
+          "count": 12
+        },
+        {
+          "text": "Take photos",
+          "aliases": ["photos"],
+          "count": 10
+        },
+        {
+          "text": "Shop",
+          "aliases": ["shopping"],
+          "count": 8
+        },
+        {
+          "text": "Sleep",
+          "aliases": [],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "prompt": "Name a type of nut",
+      "answers": [
+        {
+          "text": "Peanut",
+          "aliases": ["peanuts"],
+          "count": 26
+        },
+        {
+          "text": "Almond",
+          "aliases": ["almonds"],
+          "count": 18
+        },
+        {
+          "text": "Walnut",
+          "aliases": ["walnuts"],
+          "count": 14
+        },
+        {
+          "text": "Cashew",
+          "aliases": ["cashews"],
+          "count": 14
+        },
+        {
+          "text": "Hazelnut",
+          "aliases": ["hazelnuts"],
+          "count": 12
+        },
+        {
+          "text": "Pistachio",
+          "aliases": ["pistachios"],
+          "count": 8
+        },
+        {
+          "text": "Pecan",
+          "aliases": ["pecans"],
+          "count": 8
+        }
+      ]
+    },
+    {
+      "prompt": "Name a type of tree",
+      "answers": [
+        {
+          "text": "Oak",
+          "aliases": [],
+          "count": 28
+        },
+        {
+          "text": "Pine",
+          "aliases": ["fir"],
+          "count": 20
+        },
+        {
+          "text": "Maple",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Birch",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Willow",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Apple",
+          "aliases": ["apple tree"],
+          "count": 8
+        },
+        {
+          "text": "Palm",
+          "aliases": ["palm tree"],
+          "count": 8
+        }
+      ]
+    },
+    {
+      "prompt": "Name a board game",
+      "answers": [
+        {
+          "text": "Monopoly",
+          "aliases": [],
+          "count": 26
+        },
+        {
+          "text": "Chess",
+          "aliases": [],
+          "count": 24
+        },
+        {
+          "text": "Scrabble",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Cluedo",
+          "aliases": ["clue"],
+          "count": 12
+        },
+        {
+          "text": "Risk",
+          "aliases": [],
+          "count": 8
+        },
+        {
+          "text": "Snakes and ladders",
+          "aliases": [],
+          "count": 8
+        },
+        {
+          "text": "Draughts",
+          "aliases": ["checkers"],
+          "count": 5
+        },
+        {
+          "text": "Ludo",
+          "aliases": [],
+          "count": 3
+        }
+      ]
+    }
+  ]
+}

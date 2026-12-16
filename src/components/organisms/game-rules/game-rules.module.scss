@@ -1,0 +1,66 @@
+.root {
+  /* Lets the content height animate to and from auto. Browsers without it simply snap. */
+  interpolate-size: allow-keywords;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-border-strong);
+}
+
+.summary {
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+/* The arrow is part of the line (inside), with room before the title, instead of hugging the border. */
+.summary::marker {
+  content: '\25B8\00a0\00a0';
+  color: var(--color-text-muted);
+}
+
+.root[open] > .summary::marker {
+  content: '\25BE\00a0\00a0';
+}
+
+.summary > * {
+  display: inline;
+}
+
+.list {
+  margin: var(--space-3) 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  line-height: 1.5;
+  max-width: 62ch;
+}
+
+.list li::marker {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.note {
+  margin-top: var(--space-3);
+  font-size: var(--size-xs);
+  color: var(--color-text-faint);
+}
+
+.root::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--duration-base, 250ms) ease,
+    content-visibility var(--duration-base, 250ms) allow-discrete;
+}
+
+.root[open]::details-content {
+  block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root::details-content {
+    transition: none;
+  }
+}

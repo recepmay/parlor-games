@@ -1,0 +1,102 @@
+.boards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.boardTitle {
+  margin-bottom: var(--space-2);
+}
+
+.grid {
+  /* Open water is a mid blue, clearly lighter than the dark board frame and clearly darker than a ship. */
+  --water: #3a4fc4;
+  --water-hover: #5870ee;
+  --ship: var(--sun-500);
+
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  padding: 6px;
+  width: min(100%, 22rem);
+  margin-inline: auto;
+  border-radius: var(--radius-md);
+  background: var(--cobalt-100);
+}
+
+.small {
+  width: min(100%, 15rem);
+}
+
+.cell {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: var(--water);
+  transition: background var(--duration-fast);
+}
+
+button.cell:hover:not(:disabled) {
+  background: var(--water-hover);
+}
+
+.target:disabled {
+  cursor: default;
+}
+
+.ship {
+  background: var(--ship);
+}
+
+.previewOk {
+  background: var(--color-success);
+}
+
+.previewBad {
+  background: var(--color-danger);
+}
+
+.hit {
+  background: var(--color-cpu) !important;
+}
+
+.hit::after,
+.miss::after {
+  content: '';
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  background: var(--mist-100);
+  animation: pop 260ms var(--ease-spring);
+}
+
+.miss {
+  background: var(--mist-50);
+}
+
+.miss::after {
+  inset: 38%;
+  background: var(--ink-600);
+}
+
+.sunk {
+  background: var(--red-600) !important;
+}
+
+.sunk::after {
+  background: var(--ink-950);
+}
+
+.reveal {
+  background: var(--sun-100);
+  box-shadow: inset 0 0 0 2px var(--sun-500);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}

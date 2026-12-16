@@ -1,0 +1,6 @@
+.next
+node_modules
+coverage
+package-lock.json
+src/libraries/constants/five-letter-words.json
+src/libraries/constants/turkey-provinces.json

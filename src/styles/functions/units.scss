@@ -1,0 +1,7 @@
+@use 'sass:math';
+@use '../variables/typography' as *;
+
+/// Converts a pixel value to rem, so layouts scale with the root font size.
+@function rem($pixels) {
+  @return math.div($pixels, $fontSize-base) * 1rem;
+}

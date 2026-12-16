@@ -1,0 +1,563 @@
+{
+  "groups": [
+    {
+      "id": "taller",
+      "question": "Which is taller?",
+      "unit": "m",
+      "items": [
+        {
+          "label": "Burj Khalifa",
+          "value": 828
+        },
+        {
+          "label": "Empire State Building",
+          "value": 443
+        },
+        {
+          "label": "Eiffel Tower",
+          "value": 330
+        },
+        {
+          "label": "Great Pyramid of Giza",
+          "value": 139
+        },
+        {
+          "label": "Big Ben",
+          "value": 96
+        },
+        {
+          "label": "Leaning Tower of Pisa",
+          "value": 56
+        },
+        {
+          "label": "Colosseum",
+          "value": 48
+        }
+      ]
+    },
+    {
+      "id": "faster",
+      "question": "Which is faster at top speed?",
+      "unit": "km/h",
+      "items": [
+        {
+          "label": "Peregrine falcon (diving)",
+          "value": 389
+        },
+        {
+          "label": "Cheetah",
+          "value": 104
+        },
+        {
+          "label": "Ostrich",
+          "value": 70
+        },
+        {
+          "label": "Sprinter at full speed",
+          "value": 44
+        },
+        {
+          "label": "African elephant",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "id": "longer",
+      "question": "Which river is longer?",
+      "unit": "km",
+      "items": [
+        {
+          "label": "Nile",
+          "value": 6650
+        },
+        {
+          "label": "Amazon",
+          "value": 6400
+        },
+        {
+          "label": "Danube",
+          "value": 2850
+        },
+        {
+          "label": "Rhine",
+          "value": 1230
+        },
+        {
+          "label": "Seine",
+          "value": 777
+        },
+        {
+          "label": "Thames",
+          "value": 346
+        }
+      ]
+    },
+    {
+      "id": "heavier",
+      "question": "Which is heavier?",
+      "unit": "kg",
+      "items": [
+        {
+          "label": "Blue whale",
+          "value": 150000
+        },
+        {
+          "label": "African elephant",
+          "value": 6000
+        },
+        {
+          "label": "Hippopotamus",
+          "value": 1500
+        },
+        {
+          "label": "Giraffe",
+          "value": 1200
+        },
+        {
+          "label": "Lion",
+          "value": 190
+        },
+        {
+          "label": "Adult human",
+          "value": 75
+        }
+      ]
+    },
+    {
+      "id": "bigger",
+      "question": "Which planet is wider?",
+      "unit": "km",
+      "items": [
+        {
+          "label": "Jupiter",
+          "value": 139820
+        },
+        {
+          "label": "Saturn",
+          "value": 116460
+        },
+        {
+          "label": "Uranus",
+          "value": 50724
+        },
+        {
+          "label": "Earth",
+          "value": 12742
+        },
+        {
+          "label": "Mars",
+          "value": 6779
+        },
+        {
+          "label": "Mercury",
+          "value": 4879
+        }
+      ]
+    },
+    {
+      "id": "later",
+      "question": "Which came later?",
+      "unit": "",
+      "items": [
+        {
+          "label": "Printing press",
+          "value": 1440
+        },
+        {
+          "label": "Telephone",
+          "value": 1876
+        },
+        {
+          "label": "Light bulb",
+          "value": 1879
+        },
+        {
+          "label": "Aeroplane",
+          "value": 1903
+        },
+        {
+          "label": "Television",
+          "value": 1927
+        },
+        {
+          "label": "World Wide Web",
+          "value": 1989
+        },
+        {
+          "label": "iPhone",
+          "value": 2007
+        }
+      ]
+    },
+    {
+      "id": "heavier-animals",
+      "question": "Which animal is heavier?",
+      "unit": "kg",
+      "items": [
+        {
+          "label": "Blue whale",
+          "value": 150000
+        },
+        {
+          "label": "African elephant",
+          "value": 6000
+        },
+        {
+          "label": "Giraffe",
+          "value": 1200
+        },
+        {
+          "label": "Lion",
+          "value": 190
+        },
+        {
+          "label": "Wolf",
+          "value": 45
+        },
+        {
+          "label": "Domestic cat",
+          "value": 4
+        },
+        {
+          "label": "Hamster",
+          "value": 0.1
+        }
+      ]
+    },
+    {
+      "id": "populous",
+      "question": "Which country has more people?",
+      "unit": "million",
+      "items": [
+        {
+          "label": "India",
+          "value": 1430
+        },
+        {
+          "label": "United States",
+          "value": 335
+        },
+        {
+          "label": "Brazil",
+          "value": 216
+        },
+        {
+          "label": "Japan",
+          "value": 124
+        },
+        {
+          "label": "Germany",
+          "value": 84
+        },
+        {
+          "label": "Australia",
+          "value": 26
+        },
+        {
+          "label": "Sweden",
+          "value": 10.5
+        },
+        {
+          "label": "Iceland",
+          "value": 0.38
+        }
+      ]
+    },
+    {
+      "id": "longer-lived",
+      "question": "Which animal lives longer?",
+      "unit": "years",
+      "items": [
+        {
+          "label": "Greenland shark",
+          "value": 272
+        },
+        {
+          "label": "Galápagos tortoise",
+          "value": 150
+        },
+        {
+          "label": "Human",
+          "value": 80
+        },
+        {
+          "label": "Elephant",
+          "value": 65
+        },
+        {
+          "label": "Dog",
+          "value": 12
+        },
+        {
+          "label": "Hamster",
+          "value": 2
+        },
+        {
+          "label": "Housefly",
+          "value": 0.07
+        }
+      ]
+    },
+    {
+      "id": "farther-sun",
+      "question": "Which planet is farther from the Sun?",
+      "unit": "million km",
+      "items": [
+        {
+          "label": "Neptune",
+          "value": 4495
+        },
+        {
+          "label": "Uranus",
+          "value": 2871
+        },
+        {
+          "label": "Saturn",
+          "value": 1434
+        },
+        {
+          "label": "Jupiter",
+          "value": 779
+        },
+        {
+          "label": "Mars",
+          "value": 228
+        },
+        {
+          "label": "Earth",
+          "value": 150
+        },
+        {
+          "label": "Venus",
+          "value": 108
+        },
+        {
+          "label": "Mercury",
+          "value": 58
+        }
+      ]
+    },
+    {
+      "id": "higher",
+      "question": "Which mountain is higher?",
+      "unit": "m",
+      "items": [
+        {
+          "label": "Mount Everest",
+          "value": 8849
+        },
+        {
+          "label": "Kilimanjaro",
+          "value": 5895
+        },
+        {
+          "label": "Mont Blanc",
+          "value": 4806
+        },
+        {
+          "label": "Mount Fuji",
+          "value": 3776
+        },
+        {
+          "label": "Ben Nevis",
+          "value": 1345
+        },
+        {
+          "label": "Table Mountain",
+          "value": 1085
+        }
+      ]
+    },
+    {
+      "id": "bigger-lake",
+      "question": "Which lake is bigger?",
+      "unit": "km²",
+      "items": [
+        {
+          "label": "Caspian Sea",
+          "value": 371000
+        },
+        {
+          "label": "Lake Superior",
+          "value": 82100
+        },
+        {
+          "label": "Lake Victoria",
+          "value": 59900
+        },
+        {
+          "label": "Lake Baikal",
+          "value": 31500
+        },
+        {
+          "label": "Lake Ontario",
+          "value": 18960
+        },
+        {
+          "label": "Lake Geneva",
+          "value": 580
+        }
+      ]
+    },
+    {
+      "id": "bigger-island",
+      "question": "Which island is bigger?",
+      "unit": "km²",
+      "items": [
+        {
+          "label": "Greenland",
+          "value": 2166000
+        },
+        {
+          "label": "Borneo",
+          "value": 743000
+        },
+        {
+          "label": "Madagascar",
+          "value": 587000
+        },
+        {
+          "label": "Great Britain",
+          "value": 209000
+        },
+        {
+          "label": "Iceland",
+          "value": 103000
+        },
+        {
+          "label": "Sicily",
+          "value": 25700
+        },
+        {
+          "label": "Crete",
+          "value": 8300
+        }
+      ]
+    },
+    {
+      "id": "hotter",
+      "question": "Which is hotter?",
+      "unit": "°C",
+      "items": [
+        {
+          "label": "Surface of the Sun",
+          "value": 5500
+        },
+        {
+          "label": "Lava",
+          "value": 1100
+        },
+        {
+          "label": "Boiling water",
+          "value": 100
+        },
+        {
+          "label": "Hot coffee",
+          "value": 80
+        },
+        {
+          "label": "Human body",
+          "value": 37
+        },
+        {
+          "label": "Freezer",
+          "value": -18
+        }
+      ]
+    },
+    {
+      "id": "calories",
+      "question": "Which has more calories per 100 g?",
+      "unit": "kcal",
+      "items": [
+        {
+          "label": "Olive oil",
+          "value": 884
+        },
+        {
+          "label": "Butter",
+          "value": 717
+        },
+        {
+          "label": "Chocolate",
+          "value": 546
+        },
+        {
+          "label": "Bread",
+          "value": 265
+        },
+        {
+          "label": "Rice (cooked)",
+          "value": 130
+        },
+        {
+          "label": "Apple",
+          "value": 52
+        },
+        {
+          "label": "Cucumber",
+          "value": 15
+        }
+      ]
+    },
+    {
+      "id": "movies-long",
+      "question": "Which film is longer?",
+      "unit": "minutes",
+      "items": [
+        {
+          "label": "The Lord of the Rings: The Return of the King (extended)",
+          "value": 263
+        },
+        {
+          "label": "Titanic",
+          "value": 194
+        },
+        {
+          "label": "The Godfather",
+          "value": 175
+        },
+        {
+          "label": "Forrest Gump",
+          "value": 142
+        },
+        {
+          "label": "Toy Story",
+          "value": 81
+        },
+        {
+          "label": "Dumbo (1941)",
+          "value": 64
+        }
+      ]
+    },
+    {
+      "id": "more-legs",
+      "question": "Which has more legs?",
+      "unit": "legs",
+      "items": [
+        {
+          "label": "Centipede (house centipede)",
+          "value": 30
+        },
+        {
+          "label": "Spider",
+          "value": 8
+        },
+        {
+          "label": "Beetle",
+          "value": 6
+        },
+        {
+          "label": "Dog",
+          "value": 4
+        },
+        {
+          "label": "Human",
+          "value": 2
+        }
+      ]
+    }
+  ]
+}

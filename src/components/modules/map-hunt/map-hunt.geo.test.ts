@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest';
+
+import { getMapData, MAP_SET_IDS, targetsOf } from './map-hunt.geo';
+
+describe('map geometry', () => {
+  it('has every set drawable with non-empty paths and unique target names', () => {
+    MAP_SET_IDS.forEach((id) => {
+      const data = getMapData(id);
+      const targets = targetsOf(data);
+      expect(targets.length, id).toBeGreaterThanOrEqual(10);
+      targets.forEach((t) => expect(t.path.length, `${id}/${t.name}`).toBeGreaterThan(10));
+      expect(new Set(targets.map((t) => t.name)).size, id).toBe(targets.length);
+      expect(new Set(targets.map((t) => t.id)).size, id).toBe(targets.length);
+    });
+  });
+
+  it('gives every drawn region, targets or not, a unique id (React keys)', () => {
+    MAP_SET_IDS.forEach((id) => {
+      const ids = getMapData(id).regions.map((mapRegion) => mapRegion.id);
+      expect(new Set(ids).size, id).toBe(ids.length);
+    });
+  });
+
+  it('draws all 81 Turkish provinces as targets', () => {
+    expect(targetsOf(getMapData('turkey'))).toHaveLength(81);
+  });
+
+  it('draws exactly the fifty US states as targets, with enough of each level to play', () => {
+    const states = targetsOf(getMapData('usa'));
+    expect(states).toHaveLength(50);
+    expect(states.map((state) => state.name)).toEqual(
+      expect.arrayContaining(['Texas', 'Alaska', 'Hawaii', 'Rhode Island'])
+    );
+    (['easy', 'medium', 'hard'] as const).forEach((level) =>
+      expect(states.filter((state) => state.level === level).length).toBeGreaterThanOrEqual(10)
+    );
+  });
+
+  it('keeps each continent to its own countries', () => {
+    const names = (id: Parameters<typeof getMapData>[0]) =>
+      targetsOf(getMapData(id)).map((t) => t.name);
+    expect(names('europe')).toEqual(expect.arrayContaining(['France', 'Germany', 'Spain']));
+    expect(names('europe')).not.toContain('Brazil');
+    expect(names('africa')).toEqual(expect.arrayContaining(['Egypt', 'Kenya']));
+    expect(names('africa')).not.toContain('France');
+    expect(names('asia')).toEqual(expect.arrayContaining(['Japan', 'India']));
+    expect(names('americas')).toEqual(expect.arrayContaining(['Brazil', 'Canada']));
+    expect(names('world').length).toBeGreaterThan(60);
+  });
+
+  it('is cached: the same object comes back', () => {
+    expect(getMapData('europe')).toBe(getMapData('europe'));
+  });
+});

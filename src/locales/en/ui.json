@@ -1,0 +1,1148 @@
+{
+  "site": {
+    "name": "Parlor",
+    "metaTitle": "Parlor: 40 classic games to play against the CPU or a friend",
+    "metaDescription": "Word games, brain teasers, reflex tests and trivia. Free to play in your browser, no sign-up.",
+    "homeLabel": "Parlor home",
+    "navLabel": "Main",
+    "allGames": "All games",
+    "footer": "Parlor is an independent project. Your wins and losses are saved only in this browser."
+  },
+  "home": {
+    "title": "Forty games, one table.",
+    "lead": "Race a CPU at flags, sink its fleet, out-bid it or out-wait it. Pick a game, pick a difficulty and play. Most games also work with a friend on the same screen.",
+    "catalogHeading": "Choose a game",
+    "filterLabel": "Filter games by type",
+    "filterAll": "All",
+    "count": "{count} games",
+    "record": "Won {wins} of {played}"
+  },
+  "categories": {
+    "word": "Words",
+    "brain": "Brain",
+    "quick": "Reflex",
+    "world": "World",
+    "trivia": "Trivia",
+    "bluff": "Mind games"
+  },
+  "modes": {
+    "cpu": "Versus CPU",
+    "local": "Two players"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  },
+  "common": {
+    "you": "You",
+    "cpu": "CPU",
+    "player1": "Player 1",
+    "player2": "Player 2",
+    "loading": "Loading the game"
+  },
+  "game": {
+    "back": "All games",
+    "backToGames": "Back to all games",
+    "originalName": "original name",
+    "mode": "Mode",
+    "difficulty": "Difficulty",
+    "restart": "Restart",
+    "record": "Your record: {wins} won, {losses} lost, {draws} drawn",
+    "stageLabel": "Game board",
+    "infoLabel": "Round info",
+    "infoEmpty": "What happens each round shows up here.",
+    "playAgain": "Play again",
+    "howToPlay": "How to play"
+  },
+  "result": {
+    "solo": {
+      "win": "You cleared every level!",
+      "lose": "Not this time"
+    },
+    "win": "You won!",
+    "lose": "You lost",
+    "draw": "It's a draw",
+    "banner": {
+      "win": "You won!",
+      "lose": "You lost"
+    },
+    "local": {
+      "win": "Player 1 wins!",
+      "lose": "Player 2 wins!",
+      "draw": "It's a draw"
+    }
+  },
+  "notFound": {
+    "title": "That game isn't here",
+    "body": "The page you asked for doesn't exist. Head back to the full list and pick another game.",
+    "cta": "See all games"
+  },
+  "race": {
+    "round": "Round {current} of {total}",
+    "timeLeft": "Time left in this round",
+    "youFirst": "You got there first!",
+    "cpuFirst": "The CPU got there first.",
+    "nobody": "Nobody scored this round.",
+    "cpuMissed": "The CPU guessed wrong and is out of this round.",
+    "youMissed": "Wrong answer. You're out of this round.",
+    "next": "Next round",
+    "seeResult": "See the result",
+    "summary": "Final score: you {you}, CPU {cpu}",
+    "typed": {
+      "label": "Your answer",
+      "placeholder": "Type your answer",
+      "submit": "Answer",
+      "wrong": "Not that one. Wrong guesses: {count}. Keep trying.",
+      "answerWas": "The answer was {answer}.",
+      "slotsLabel": "Answer with {count} letters"
+    }
+  },
+  "games": {
+    "tic-tac-toe": {
+      "title": "Tic-Tac-Toe",
+      "tagline": "Three in a row. First to two rounds.",
+      "rules": [
+        "Players take turns placing X and O on a 3×3 board. X moves first, and the first move alternates each round.",
+        "Three marks in a row, across, down or diagonally, wins the round.",
+        "A full board with no line is a draw, and the round is played again.",
+        "The first player to win two rounds wins the match."
+      ],
+      "note": "Switch to two-player mode to play a friend on the same screen."
+    },
+    "top-answer": {
+      "title": "We Asked 100",
+      "tagline": "Guess what most people said.",
+      "rules": [
+        "Each question was put to 100 people. Type the answer you think they gave most often.",
+        "You score the number of people who gave your answer. An answer nobody gave scores nothing.",
+        "The CPU answers too, and it can pick the same answer as you. Both of you score.",
+        "After five questions, the higher total wins. Small typos and common alternatives are accepted."
+      ],
+      "note": "The survey results are sample data written for this project, not real poll results."
+    },
+    "catapult": {
+      "title": "Catapult",
+      "tagline": "Type faster and fling your rival.",
+      "rules": [
+        "A word appears. Type it before the CPU finishes and before the clock runs out.",
+        "Whoever finishes first pulls the see-saw one step their way. If nobody finishes in time, it stays put.",
+        "Get three words ahead and your opponent is flung off the catapult."
+      ],
+      "note": "A wrong letter is ignored and the box shakes, so only correct letters count towards the word."
+    },
+    "map-hunt": {
+      "title": "Map Hunt",
+      "tagline": "Find the place on the map first.",
+      "rules": [
+        "Choose a map: the provinces of Turkey, the states of the USA, a continent, or the whole world.",
+        "A place name appears. Click that place on the map before the CPU does.",
+        "The first correct click wins the round. A wrong click knocks you out of that round.",
+        "After ten rounds, the player who won more rounds wins."
+      ],
+      "note": "Countries too small to click reliably are drawn on the map but never asked about."
+    },
+    "five-letters": {
+      "title": "Five Letters",
+      "tagline": "Crack the hidden word in six tries.",
+      "rules": [
+        "You and the CPU are solving the same hidden five-letter word on separate boards.",
+        "Type a real five-letter word and press Enter. Each tile shows how close the letter is.",
+        "Green means the right letter in the right place. Yellow means the letter is in the word but elsewhere. Grey means it is not in the word.",
+        "Solve it first to win. You get six guesses, and you can see how many the CPU has used."
+      ],
+      "note": "If you use up your guesses and the CPU solves it, the CPU wins. If neither solves it, it is a draw."
+    },
+    "owl-run": {
+      "title": "Owl Run",
+      "tagline": "Run when it sleeps. Freeze when it looks.",
+      "rules": [
+        "Hold the button or the space bar to run towards the finish line. Let go to stand still.",
+        "While the owl sleeps, run. When its eyes half open, get ready to stop.",
+        "If you move while the owl is watching, you go back to the start and freeze for a moment.",
+        "First to reach the finish line wins."
+      ],
+      "note": "You get a split second of forgiveness after the owl's eyes snap open."
+    },
+    "line-up": {
+      "title": "Line Up",
+      "tagline": "Put five things in the right order.",
+      "rules": [
+        "You get five items and a rule, such as west to east or smallest to largest.",
+        "Drag the items, or use the up and down buttons, until they are in the order you think is right.",
+        "Press Check to score. Each item in exactly the right place is worth one point.",
+        "The CPU scores too. After four rounds, the higher total wins."
+      ],
+      "note": "Countries are placed by their longitude or land area. Other sets are curated lists."
+    },
+    "hangman": {
+      "title": "Hangman",
+      "tagline": "Guess the word before the figure is built.",
+      "rules": [
+        "A secret word is shown as blank slots. Pick letters to guess it.",
+        "A correct letter fills every matching slot.",
+        "A wrong letter adds one part to the figure: head, body, two arms and two legs.",
+        "Reveal the whole word before all six parts are on and you win."
+      ],
+      "note": "The figure is built up piece by piece on a platform, and the row below shows the parts you have earned."
+    },
+    "sealed-bids": {
+      "title": "Sealed Bids",
+      "tagline": "Guess what it is worth. Bid in secret.",
+      "rules": [
+        "You and the CPU each start with 150 coins. Six items go up for auction one at a time, from a dirty sock to a treasure chest.",
+        "Look at the item and its condition, guess what it is worth, then secretly bid some of your coins. The highest bid you can place depends on the kind of item.",
+        "The higher bid wins the item and pays what it bid. The loser keeps their coins, and a tie means nobody buys it.",
+        "After each round the item's real value is revealed. Winning at a price below its value earns you the difference. Overpay and you lose money.",
+        "When all six items have sold, the side worth more wins, counting coins left plus the value of the items won."
+      ],
+      "note": "This is a first-price auction. These details are our own interpretation of the original description."
+    },
+    "dead-stop": {
+      "title": "Dead Stop",
+      "tagline": "Stop it dead on the mark.",
+      "rules": [
+        "Six rounds alternate between two challenges, and they get faster each time.",
+        "Cut: a blade sweeps along a rope. Stop it at the requested percentage.",
+        "Fill: a block slides along a track. Stop it so it covers the gap exactly.",
+        "Each round scores 0 to 100 for you and for the CPU. The higher total wins."
+      ],
+      "note": "You can press the space bar instead of the button."
+    },
+    "clean-cut": {
+      "title": "Clean Cut",
+      "tagline": "Slice it to the exact percentage.",
+      "rules": [
+        "Five rounds, each with a different object: a watermelon, a diamond, the Eiffel Tower and more.",
+        "Drag a straight line across the object to cut it. You can also use the sliders and the Cut button.",
+        "You are asked to cut it in half, or to slice off a share such as 42%. The smaller piece is the one that is measured.",
+        "Each round scores 0 to 100 for you and for the CPU, losing 5 points for every percentage point you are off. The higher total wins."
+      ],
+      "note": "The percentages are measured from the exact outline you see, so what the pieces show is what you cut."
+    },
+    "ballpark": {
+      "title": "Ballpark",
+      "tagline": "Closest guess wins the round.",
+      "rules": [
+        "Each question has a numeric answer. Type your best estimate.",
+        "The CPU guesses too. The guess closest to the truth wins the round.",
+        "For quantities, closeness is relative, so being half or double is equally far off. For years, it is the gap in years.",
+        "After six questions, the player with more round wins takes the match."
+      ],
+      "note": "Numbers like 1,234 and 1 234 are both accepted."
+    },
+    "mole-hole": {
+      "title": "Mole Hole",
+      "tagline": "Tap the moles. Dodge the bombs.",
+      "rules": [
+        "Nine holes, thirty seconds. Moles and bombs pop up fast and disappear just as quickly.",
+        "Regular moles score 3. Sick green moles are only worth 1. Golden moles are worth 10, but they leave sooner.",
+        "Tap a bomb and you lose 5.",
+        "The CPU is tapping too. Whoever taps a mole first gets the points. Most points after thirty seconds wins."
+      ],
+      "note": "Keys 1 to 9 tap the holes, row by row, if you'd rather not use the mouse."
+    },
+    "rock-paper-scissors": {
+      "title": "Rock Paper Scissors",
+      "tagline": "First to win two rounds.",
+      "rules": [
+        "Both players pick rock, paper or scissors at the same time.",
+        "Rock beats scissors, scissors beats paper, and paper beats rock.",
+        "Matching picks are a draw, and the round is replayed.",
+        "The first player to win two rounds wins the match."
+      ],
+      "note": "In two-player mode, the screen asks players to look away while the other picks."
+    },
+    "capitals": {
+      "title": "Capitals",
+      "tagline": "Match each country with its capital.",
+      "rules": [
+        "Each question gives you a country and asks for its capital, or gives a capital and asks for its country.",
+        "Pick one of four answers. The first correct answer wins the round.",
+        "A wrong answer knocks you out of that round.",
+        "After ten rounds, the player who won more rounds wins."
+      ],
+      "note": "Countries with more than one capital, and capitals shared by two countries, are never asked about."
+    },
+    "penalty-shootout": {
+      "title": "Penalty Shootout",
+      "tagline": "Pick a corner to score or to save.",
+      "rules": [
+        "Each side takes five kicks, one after the other. Both sides get the same number of kicks.",
+        "When you kick, pick one of the four corners. The goalkeeper picks a corner to dive to. A different corner is a goal.",
+        "When you defend, pick the corner you think the kicker will aim for.",
+        "Most goals after five kicks wins, and the shootout ends early if one side can no longer catch up. If it is level, sudden death follows."
+      ],
+      "note": "The CPU learns which corners you favour, so mix it up."
+    },
+    "sink-the-fleet": {
+      "title": "Sink the Fleet",
+      "tagline": "Hide two ships. Sink theirs first.",
+      "rules": [
+        "Place two ships on your 6×6 grid: one that is three squares long and one that is two. Ships cannot overlap.",
+        "Take turns firing at a square on the enemy grid. You are told whether it was a hit or a miss.",
+        "A ship is sunk when every square of it has been hit.",
+        "Sink both enemy ships first to win."
+      ],
+      "note": "A 6×6 grid with two ships follows the original description. The CPU never sees where your ships are."
+    },
+    "which-is-more": {
+      "title": "Which Is More",
+      "tagline": "Two options. Pick the bigger one.",
+      "rules": [
+        "Two things are compared on one measure, such as height, speed or size.",
+        "Pick the one that really is greater. The first correct pick wins the round.",
+        "A wrong pick knocks you out of that round.",
+        "After ten rounds, the player who won more rounds wins."
+      ],
+      "note": "Country questions use land area and the number of land borders."
+    },
+    "high-card": {
+      "title": "High Card",
+      "tagline": "Play your best card at the right time.",
+      "rules": [
+        "You and the CPU are each dealt seven cards from one deck.",
+        "Each round, you both play one card. The higher card wins the round. Aces are high.",
+        "Equal ranks are a tie, and nobody scores. Suits never matter.",
+        "Played cards are gone for good. After seven rounds, the player who won more rounds wins."
+      ],
+      "note": "The CPU never sees which card you choose before it plays."
+    },
+    "inner-clock": {
+      "title": "Inner Clock",
+      "tagline": "Count in your head. Stop on time.",
+      "rules": [
+        "You are given a target number of seconds.",
+        "Press Start. The clock is visible for two seconds, then it hides.",
+        "Count in your head and press Stop when you think the target time has passed.",
+        "Over three rounds, the player who is closer in more rounds wins. Total error breaks a tie."
+      ],
+      "note": "The CPU has its own inner clock, and it is not perfect either."
+    },
+    "flag-quiz": {
+      "title": "Flag Quiz",
+      "tagline": "Name the country from its flag.",
+      "rules": [
+        "A flag appears with four possible countries.",
+        "The first correct answer wins the round.",
+        "A wrong answer knocks you out of that round.",
+        "After ten rounds, the player who won more rounds wins."
+      ],
+      "note": "The wrong answers come from the same part of the world when possible, so they look plausible."
+    },
+    "word-hunt": {
+      "title": "Word Hunt",
+      "tagline": "Drag across the letters to find words.",
+      "rules": [
+        "Seven words from one theme are hidden in a 10×10 grid. They can run in any direction, even backwards.",
+        "Drag across the letters of a word to select it. You can also tap the first and last letter, or use the arrow keys with Enter.",
+        "Each word can only be found once, by you or by the CPU.",
+        "The first player to find four of the seven words wins."
+      ],
+      "note": "Found words are coloured by who found them."
+    },
+    "memory-grid": {
+      "title": "Memory Grid",
+      "tagline": "Memorise the board, then recall it.",
+      "rules": [
+        "A 4×4 grid shows some icons for 15 seconds. You can end the memorising early.",
+        "The icons are hidden. You are asked where each icon was, one at a time. Tap the right square.",
+        "One mistake ends the game. Every correct level adds more icons.",
+        "Clear all six levels to win."
+      ],
+      "note": "This is a solo challenge: you win by clearing every level, and lose on the first mistake."
+    },
+    "fill-the-word": {
+      "title": "Fill the Word",
+      "tagline": "Solve the clue and type the word.",
+      "rules": [
+        "A clue appears with blank slots for each letter of the answer.",
+        "Type the answer and press Answer. The first correct answer wins the round.",
+        "A wrong guess doesn't lock you out. Keep trying while more letters are revealed.",
+        "After eight rounds, the player who won more rounds wins."
+      ],
+      "note": "Small typos are forgiven on longer words."
+    },
+    "emoji-cinema": {
+      "title": "Emoji Cinema",
+      "tagline": "Name the film or show from the emoji.",
+      "rules": [
+        "A row of emoji hints at a film or TV show. Work out the title.",
+        "Type it and press Answer. The first correct answer wins the round.",
+        "A wrong guess doesn't lock you out. More letters of the title are revealed over time.",
+        "After six rounds, the player who won more rounds wins."
+      ],
+      "note": "Common short titles are accepted, such as Nemo for Finding Nemo."
+    },
+    "four-in-a-row": {
+      "title": "Four in a Row",
+      "tagline": "Line up four discs before your rival.",
+      "rules": [
+        "Take turns dropping a disc into one of the seven columns. It falls to the lowest free square.",
+        "Four discs of your colour in a row, across, down or diagonally, wins.",
+        "If the board fills up with no line, it is a draw."
+      ],
+      "note": "Switch to two-player mode to play a friend on the same screen."
+    },
+    "plate-code": {
+      "title": "Plate Code",
+      "tagline": "Match each Turkish province with its plate code.",
+      "rules": [
+        "Ten rounds alternate between two questions: which province uses a plate code, and which code belongs to a province.",
+        "Pick one of four answers. Whoever answers correctly first wins the round.",
+        "A wrong answer locks you out of the round.",
+        "Easy rounds use the best-known provinces. Hard rounds use all 81."
+      ],
+      "note": "Plate codes run from 01 (Adana) to 81 (Düzce)."
+    },
+    "scramble": {
+      "title": "Scramble",
+      "tagline": "Put the jumbled letters back in order.",
+      "rules": [
+        "The letters of a word are shuffled. Type the original word.",
+        "Wrong guesses do not lock you out, and extra letters of the answer appear over time.",
+        "First to type the word wins the round.",
+        "Easy words are short. Hard words are long."
+      ],
+      "note": "Press Enter to send your answer."
+    },
+    "brand-quiz": {
+      "title": "Brand Quiz",
+      "tagline": "Name the brand from its clue.",
+      "rules": [
+        "Each round shows a short clue about a well-known brand.",
+        "Pick one of four brands from the same field. The first correct answer wins the round.",
+        "A wrong answer locks you out of that round.",
+        "Easy brands are household names. Hard ones are more niche."
+      ],
+      "note": "Clues describe the brand without naming it."
+    },
+    "bullseye": {
+      "title": "Bullseye",
+      "tagline": "Lock the aim and land closest to the centre.",
+      "rules": [
+        "Press Start, then lock the moving vertical line to set the horizontal aim.",
+        "Lock the moving horizontal line next to set the vertical aim. Your dart lands where the two lines cross.",
+        "The dart closest to the centre wins the round. Three rounds are played, and the aim speeds up each round.",
+        "The CPU throws a dart too, with an aim that depends on the difficulty."
+      ],
+      "note": "You can press the space bar instead of the lock button."
+    },
+    "quick-type": {
+      "title": "Quick Type",
+      "tagline": "Type the sentence before the CPU does.",
+      "rules": [
+        "Press Start to reveal a short sentence.",
+        "Type it exactly. A wrong letter turns red and you have to fix it before you can go on.",
+        "The first to finish the sentence wins the round. Three rounds are played.",
+        "Pasting is turned off."
+      ],
+      "note": "Sentences are lowercase, so the shift key is rarely needed."
+    },
+    "wall-race": {
+      "title": "Wall Race",
+      "tagline": "Reach the far side first, and build walls to slow the CPU.",
+      "rules": [
+        "Each turn you either move your pawn one square or place one wall.",
+        "A wall is two squares long. You have ten, and so does the CPU.",
+        "You may not wall a pawn in completely: every pawn must always have a path to its goal.",
+        "If the opponent is right next to you, jump over them. If a wall is behind them, step diagonally around them.",
+        "The first pawn to reach the opposite edge wins."
+      ],
+      "note": "Choose Move to see where you can step, or Wall to see where a wall fits. You can use the Tab and Enter keys."
+    },
+    "tower-stack": {
+      "title": "Tower Stack",
+      "tagline": "Stack floors faster than the CPU, and keep your tower standing.",
+      "rules": [
+        "Press Start. A new floor slides back and forth above your tower.",
+        "Drop it at the right moment. Any part that overhangs the floor below is cut off, so the next floor gets narrower.",
+        "A perfect drop keeps the full width.",
+        "If a floor misses completely, your tower falls and you lose. The CPU builds its own tower at the same time.",
+        "Reach ten floors first to win."
+      ],
+      "note": "You can press the space bar instead of the drop button."
+    },
+    "ring-push": {
+      "title": "Ring Push",
+      "tagline": "Flick your disc and knock the CPU's off the ring.",
+      "rules": [
+        "You and the CPU each have a disc on a round wooden ring.",
+        "Drag your disc back and let go to shoot the other way. The further you pull, the harder the flick.",
+        "The CPU flicks at the very same moment, and you cannot see its aim. Go full speed straight at it and you may slide off the ring yourself.",
+        "A disc that slides off the ring loses the round. The first to win two rounds wins the match."
+      ],
+      "note": "Prefer the keyboard? Use the direction and power sliders, then press Push."
+    },
+    "landmark-pin": {
+      "title": "Landmark Pin",
+      "tagline": "Spot the monument, then drop a pin where it stands.",
+      "rules": [
+        "Each round shows a photo of a famous landmark. Drop a pin on the map where you think it is.",
+        "Drag the map to move around and scroll, pinch or use the zoom buttons to get closer. The closer you zoom, the more exact your pin.",
+        "Lock in your pin. The CPU drops its own, and the answer is revealed.",
+        "Whoever lands closer wins the round. Best of five."
+      ],
+      "note": "Photos are loaded from Wikipedia. If one cannot load, a text clue is shown instead. Keyboard: arrows pan, plus and minus zoom, Enter drops a pin at the centre."
+    },
+    "game-2048": {
+      "title": "2048",
+      "tagline": "Slide and merge tiles to reach the CPU's target.",
+      "rules": [
+        "Slide all the tiles with the arrow keys, a swipe or the buttons. Tiles with the same number merge into one.",
+        "Every move adds a new 2 or 4 on the board.",
+        "The CPU names a target tile. Build that tile before the board fills up and you win.",
+        "If no move is left before you get there, you lose."
+      ],
+      "note": "Easy aims for 256, medium for 512 and hard for 1024."
+    },
+    "minesweeper": {
+      "title": "Minesweeper",
+      "tagline": "Clear the field without touching a mine.",
+      "rules": [
+        "Open squares to clear the field. A number tells you how many of the eight squares around it hold a mine.",
+        "Your first click is always safe and opens an area.",
+        "Right-click a square, or turn on flag mode on a phone, to flag a mine you have found.",
+        "Open every safe square to win. Open a mine and you lose."
+      ],
+      "note": "Easy has 8 mines on an 8 by 8 field, medium 16 on 10 by 10 and hard 36 on 14 by 12."
+    },
+    "snake-run": {
+      "title": "Snake",
+      "tagline": "Eat the apples, avoid the walls and your own tail.",
+      "rules": [
+        "Steer the snake with the arrow keys, W A S D or the buttons.",
+        "Each apple you eat makes the snake one square longer.",
+        "Now and then a yellow mouse appears. It is worth two apples and makes you grow two squares, but it vanishes if you are too slow.",
+        "Hitting a wall or your own body ends the run.",
+        "Eat the CPU's target number of apples to win."
+      ],
+      "note": "Easy needs 8 apples at a slow pace, medium 12 and hard 18 at a fast pace."
+    }
+  },
+  "play": {
+    "ticTacToe": {
+      "boardLabel": "Tic-tac-toe board",
+      "cellLabel": "Row {row}, column {col}: {state}",
+      "empty": "empty",
+      "firstTo": "First to {count} rounds",
+      "turn": "{name} to play ({mark})",
+      "cpuThinking": "The CPU is thinking…",
+      "roundWon": "{name} wins the round.",
+      "roundWonYou": "You win the round.",
+      "drawReplay": "A draw. Replaying the round.",
+      "nextRound": "Next round"
+    },
+    "topAnswer": {
+      "survey": "We asked 100 people:",
+      "prompt": "Type the answer you think they gave most.",
+      "inputLabel": "Your answer",
+      "placeholder": "Type an answer",
+      "submit": "Lock it in",
+      "boardLabel": "Survey answers",
+      "hidden": "Hidden",
+      "youScored": "You scored {points}!",
+      "youMissed": "Nobody said “{typed}”. No points."
+    },
+    "catapult": {
+      "sceneLabel": "The catapult see-saw, showing who is ahead",
+      "prompt": "Type the word before the CPU does.",
+      "inputLabel": "Type the word",
+      "placeholder": "Start typing",
+      "wordLabel": "Word to type: {word}",
+      "timeLeft": "Time left for this word",
+      "leadNeeded": "Get {count} words ahead",
+      "youPull": "You pulled the see-saw your way.",
+      "cpuPulls": "The CPU pulled it back.",
+      "tooSlow": "Too slow. Nobody pulled.",
+      "launchedCpu": "The CPU is flung off the catapult!",
+      "launchedYou": "You are flung off the catapult!"
+    },
+    "mapHunt": {
+      "pickTitle": "Choose a map",
+      "pickHelp": "You can play a different map each time.",
+      "find": "Find {name}",
+      "help": "Click the place on the map.",
+      "sets": {
+        "turkey": "Turkey: provinces",
+        "europe": "Europe",
+        "asia": "Asia",
+        "africa": "Africa",
+        "americas": "The Americas",
+        "world": "The world",
+        "usa": "USA: states"
+      }
+    },
+    "fiveLetters": {
+      "prompt": "Type a five-letter word.",
+      "gridLabel": "Your guesses",
+      "keyboardLabel": "On-screen keyboard",
+      "tileLabel": "{letter}, {state}",
+      "state": {
+        "correct": "right place",
+        "present": "wrong place",
+        "absent": "not in the word"
+      },
+      "enter": "Enter",
+      "backspace": "Delete the last letter",
+      "backspaceShort": "Del",
+      "cpuBoard": "The CPU's board",
+      "cpuGuesses": "CPU: {count} of {max} guesses",
+      "notAWord": "That isn't in the word list.",
+      "tooShort": "Not enough letters.",
+      "youSolved": "You solved it first!",
+      "cpuSolved": "The CPU solved it. The word was {word}.",
+      "nobody": "Nobody solved it. The word was {word}.",
+      "outOfTries": "You're out of guesses. Waiting for the CPU…",
+      "answerWas": "The word was {word}."
+    },
+    "owlRun": {
+      "intro": "Hold the button or the space bar to run.",
+      "start": "Start running",
+      "hold": "Hold to run",
+      "fieldLabel": "Race track. The owl is {phase}.",
+      "phase": {
+        "sleeping": "Run!",
+        "warning": "Get ready to stop…",
+        "watching": "Freeze!"
+      },
+      "message": {
+        "go": "Go! Run while the owl sleeps.",
+        "caught": "Caught moving! Back to the start.",
+        "cpuCaught": "The CPU was caught moving!",
+        "won": "You reached the finish line!",
+        "lost": "The CPU reached the finish line first."
+      }
+    },
+    "lineUp": {
+      "listLabel": "Items to put in order",
+      "help": "Drag the items, or use the arrows, then press Check.",
+      "westEast": "Sort these countries from west to east.",
+      "west": "West",
+      "east": "East",
+      "areaAsc": "Sort these countries by land area, smallest first.",
+      "areaDesc": "Sort these countries by land area, largest first.",
+      "setPrompt": "Sort these {set}: {dir}.",
+      "dir": {
+        "smallest": "smallest first",
+        "largest": "largest first",
+        "earliest": "earliest first",
+        "latest": "latest first"
+      },
+      "moveUp": "Move {item} up",
+      "moveDown": "Move {item} down",
+      "moved": "{item} is now number {position}",
+      "check": "Check my order",
+      "result": "You got {you} of {total} in place. The CPU got {cpu}.",
+      "correctOrder": "The correct order:",
+      "degEast": "{deg}° east",
+      "degWest": "{deg}° west",
+      "areaValue": "{value} km²"
+    },
+    "hangman": {
+      "category": "Category: {category}",
+      "figureLabel": "The figure so far: {count} of {total} parts",
+      "wordLabel": "Secret word with {length} letters",
+      "keyboardLabel": "Letters",
+      "missesLeft": "{left} wrong guesses left",
+      "won": "You saved the word!",
+      "lost": "The figure is complete. You lose.",
+      "wordWas": "The word was {word}."
+    },
+    "sealedBids": {
+      "prompt": "Guess the value and place your secret bid.",
+      "yourChips": "Your coins",
+      "cpuChips": "CPU coins",
+      "worth": "{name} worth",
+      "condition": "Condition: {condition}",
+      "conditions": {
+        "worn": "Worn",
+        "good": "Good",
+        "pristine": "Pristine"
+      },
+      "worthHidden": "Worth: ?",
+      "worthReveal": "Worth {value} coins",
+      "bidLabel": "Your bid (0 to {max})",
+      "sliderLabel": "Bid amount",
+      "invalid": "Enter a whole number from 0 to {max}.",
+      "lockIn": "Lock in bid",
+      "youWonProfit": "You win the {item} for {you} coins. It was worth {value}: a profit of {delta}.",
+      "youWonLoss": "You win the {item} for {you} coins. It was worth {value}: a loss of {delta}.",
+      "youWonEven": "You win the {item} for {you} coins. It was worth exactly {value}.",
+      "cpuWon": "The CPU wins the {item} for {cpu} coins. It was worth {value}.",
+      "tied": "Both bid {bid}: a tie, so nobody buys the {item}. It was worth {value}.",
+      "historyCaption": "Items so far",
+      "colItem": "Item",
+      "colWorth": "Worth",
+      "colWinner": "Winner",
+      "noSale": "No sale",
+      "summary": "Final worth: you {you} coins, CPU {cpu} coins.",
+      "items": {
+        "dirty-sock": {
+          "name": "Dirty sock",
+          "hint": "Smells like a gym bag."
+        },
+        "old-boot": {
+          "name": "Old boot",
+          "hint": "The sole is flapping loose."
+        },
+        "rubber-duck": {
+          "name": "Rubber duck",
+          "hint": "Squeaks when squeezed."
+        },
+        "teddy-bear": {
+          "name": "Teddy bear",
+          "hint": "Soft and well loved."
+        },
+        "brass-lantern": {
+          "name": "Brass lantern",
+          "hint": "Still glows warm."
+        },
+        "pocket-watch": {
+          "name": "Pocket watch",
+          "hint": "Ticks with a steady beat."
+        },
+        "pearl-necklace": {
+          "name": "Pearl necklace",
+          "hint": "A gold clasp and a long strand."
+        },
+        "ancient-vase": {
+          "name": "Ancient vase",
+          "hint": "Painted by hand, long ago."
+        },
+        "diamond-ring": {
+          "name": "Diamond ring",
+          "hint": "Sparkles in every light."
+        },
+        "diamond": {
+          "name": "Diamond",
+          "hint": "A big, clear stone."
+        },
+        "golden-crown": {
+          "name": "Golden crown",
+          "hint": "Fit for a king."
+        },
+        "treasure-chest": {
+          "name": "Treasure chest",
+          "hint": "Locked tight, and heavy."
+        }
+      }
+    },
+    "deadStop": {
+      "prompt": "Press Stop at the right moment.",
+      "cutAt": "Cut at {percent}%",
+      "cutHelp": "Stop the blade as close as you can to the mark.",
+      "cutLabel": "A rope marked from 0 to 100. Cut at {percent} percent.",
+      "cutButton": "Cut!",
+      "fillGap": "Fill the gap",
+      "fillHelp": "Stop the block so it covers the gap exactly.",
+      "fillLabel": "A track with a gap, and a block sliding along it.",
+      "dropButton": "Drop!",
+      "youBetter": "You scored {you}, the CPU {cpu}.",
+      "cpuBetter": "The CPU scored {cpu}, you {you}.",
+      "level": "Both scored {score}."
+    },
+    "cleanCut": {
+      "prompt": "Drag across the shape to cut it.",
+      "half": "Cut the {shape} in half",
+      "slice": "Slice off {percent}% of the {shape}",
+      "help": "Drag a straight line across the shape. Either piece can count: only the smaller one is measured.",
+      "boardLabel": "A {shape} to cut. Drag across it to make a straight cut.",
+      "keyboardLegend": "Cut with sliders",
+      "angle": "Blade angle",
+      "position": "Blade position",
+      "cutButton": "Cut",
+      "target": "Target",
+      "targetDetail": "{small}% / {big}%",
+      "cutDetail": "{small}% / {big}%, {score} points",
+      "youBetter": "You scored {you}, the CPU {cpu}.",
+      "cpuBetter": "The CPU scored {cpu}, you {you}.",
+      "level": "Both scored {score}.",
+      "shapes": {
+        "watermelon": "watermelon",
+        "diamond": "diamond",
+        "eiffel-tower": "Eiffel Tower",
+        "star": "star",
+        "heart": "heart",
+        "moon": "moon",
+        "lightning": "lightning bolt",
+        "leaf": "leaf",
+        "house": "house",
+        "arrow": "arrow",
+        "bell": "bell",
+        "butterfly": "butterfly",
+        "cat-face": "cat face",
+        "circle": "circle",
+        "cross": "cross",
+        "crown": "crown",
+        "fish": "fish",
+        "flower": "flower",
+        "flowerpot": "flowerpot",
+        "gear": "gear",
+        "hexagon": "hexagon",
+        "kite": "kite",
+        "mushroom": "mushroom",
+        "octagon": "octagon",
+        "pentagon": "pentagon",
+        "pine-tree": "pine tree",
+        "rocket": "rocket",
+        "sailboat": "sailboat",
+        "shield": "shield",
+        "sparkle": "sparkle",
+        "square": "square",
+        "teardrop": "teardrop",
+        "triangle": "triangle"
+      }
+    },
+    "ballpark": {
+      "inputLabel": "Your estimate",
+      "placeholder": "Type a number",
+      "lockIn": "Lock in guess",
+      "hintQuantity": "Answer in {unit}.",
+      "hintYear": "Answer with a year.",
+      "invalid": "Enter a number, like 1500.",
+      "answer": "Answer",
+      "youCloser": "Your guess was closer!",
+      "cpuCloser": "The CPU's guess was closer.",
+      "tie": "Equally close. Nobody scores."
+    },
+    "moleHole": {
+      "lawnLabel": "Nine holes",
+      "holeLabel": "Hole {number}",
+      "hole": {
+        "mole": "Hole {number}, mole",
+        "golden": "Hole {number}, golden mole",
+        "sick": "Hole {number}, sick mole",
+        "bomb": "Hole {number}, bomb"
+      },
+      "start": "Start",
+      "timeLeft": "{seconds}s left",
+      "readyPrompt": "Tap the moles, not the bombs. Ready?",
+      "playPrompt": "Tap the moles! Dodge the bombs.",
+      "overWin": "Time's up. You collected the most points.",
+      "overLose": "Time's up. The CPU collected more points.",
+      "overDraw": "Time's up. It's a tie.",
+      "hitPlus": "+{points}",
+      "hitMinus": "−{points}",
+      "keysHint": "Keys 1 to 9 tap the holes, row by row."
+    },
+    "rockPaperScissors": {
+      "firstTo": "First to {count} rounds",
+      "chooseMove": "Choose your move",
+      "versus": "versus",
+      "hidden": "Hidden",
+      "move": {
+        "rock": "Rock",
+        "paper": "Paper",
+        "scissors": "Scissors"
+      },
+      "pick": "{name}, choose your move.",
+      "handOver": "{name}, pass the device. It is {name}'s turn next.",
+      "ready": "{name}, press when you are ready.",
+      "draw": "A draw. Go again.",
+      "roundWon": "{name} wins the round.",
+      "roundWonYou": "You win the round.",
+      "nextRound": "Next round",
+      "replay": "Replay the round"
+    },
+    "capitals": {
+      "capitalOf": "What is the capital of {country}?",
+      "countryOf": "{capital} is the capital of which country?"
+    },
+    "penaltyShootout": {
+      "goalLabel": "The goal",
+      "zone": {
+        "topLeft": "Top left corner",
+        "topRight": "Top right corner",
+        "bottomLeft": "Bottom left corner",
+        "bottomRight": "Bottom right corner"
+      },
+      "pickShot": "Your kick. Pick a corner to shoot at.",
+      "pickDive": "Their kick. Pick a corner to dive to.",
+      "kick": "Here it comes…",
+      "goal": "Goal!",
+      "saved": "Saved!",
+      "pending": "Not taken yet",
+      "pipGoal": "Goal",
+      "pipMiss": "Saved",
+      "youWin": "You win the shootout!",
+      "cpuWins": "The CPU wins the shootout."
+    },
+    "sinkTheFleet": {
+      "yourWaters": "Your waters",
+      "enemyWaters": "Enemy waters",
+      "yourFleet": "Your fleet",
+      "enemyFleet": "Enemy fleet",
+      "cellLabel": "Row {row}, column {col}",
+      "fireLabel": "Fire at row {row}, column {col}: {state}",
+      "stateHit": "hit",
+      "stateMiss": "miss",
+      "stateUnknown": "not fired at",
+      "placeShip": "Place your ship of length {length}.",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical",
+      "randomise": "Place randomly",
+      "clear": "Clear",
+      "fleetReady": "Your fleet is ready.",
+      "start": "Start the battle",
+      "yourShot": "Your shot. Pick a square.",
+      "shipsAfloat": "Ships afloat",
+      "youHit": "Hit!",
+      "youMissed": "Miss.",
+      "youSunk": "You sank a ship of length {length}!",
+      "cpuHit": "The CPU hit one of your ships.",
+      "cpuMissed": "The CPU missed.",
+      "cpuSunk": "The CPU sank your ship of length {length}.",
+      "youSankAll": "You sank the whole fleet!",
+      "cpuSankAll": "The CPU sank your whole fleet."
+    },
+    "whichIsMore": {
+      "larger": "Which country is larger?",
+      "moreBorders": "Which country has more land borders?",
+      "unitArea": "km²",
+      "unitBorders": "borders"
+    },
+    "highCard": {
+      "yourHand": "Your hand",
+      "cpuHand": "CPU hand: {count} cards",
+      "faceDown": "Face-down card",
+      "choose": "Choose a card to play.",
+      "playLabel": "Play {card}",
+      "cardLabel": "{rank} of {suit}",
+      "suit": {
+        "spades": "spades",
+        "hearts": "hearts",
+        "diamonds": "diamonds",
+        "clubs": "clubs"
+      },
+      "youWin": "Your {yours} beats {theirs}.",
+      "cpuWins": "The CPU's {theirs} beats your {yours}.",
+      "tie": "Two {rank}s. A tie.",
+      "nextRound": "Next round"
+    },
+    "innerClock": {
+      "target": "Stop at {seconds} seconds",
+      "help": "The clock hides after two seconds. Keep counting.",
+      "clockLabel": "Stopwatch",
+      "targetLabel": "Target",
+      "ready": "Your target is {seconds} seconds. Press Start.",
+      "start": "Start",
+      "stop": "Stop",
+      "watch": "Watch the clock…",
+      "hidden": "Keep counting in your head.",
+      "youCloser": "You were closer: off by {you}s against the CPU's {cpu}s.",
+      "cpuCloser": "The CPU was closer: off by {cpu}s against your {you}s.",
+      "tied": "Dead level.",
+      "summary": "Total error: you {you}s, CPU {cpu}s"
+    },
+    "flagQuiz": {
+      "question": "Whose flag is this?",
+      "flagLabel": "A national flag to identify"
+    },
+    "wordHunt": {
+      "theme": "Theme: {theme}",
+      "gridLabel": "Letter grid",
+      "cellLabel": "{letter}, row {row}, column {col}",
+      "listLabel": "Words to find",
+      "help": "Find {need} words before the CPU does.",
+      "pickEnd": "Now choose the last letter.",
+      "miss": "That's not one of the words.",
+      "youWon": "You found most of the words!",
+      "cpuWon": "The CPU found most of the words."
+    },
+    "memoryGrid": {
+      "level": "Level {current} of {total}",
+      "gridLabel": "Memory grid",
+      "cellLabel": "Square {number}",
+      "timerLabel": "Time left to memorise",
+      "memorise": "Memorise the icons. {seconds} seconds left.",
+      "ready": "I'm ready",
+      "recall": "Question {current} of {total}.",
+      "whereWas": "Where was the {icon}?",
+      "icons": {
+        "pic-star": "star",
+        "pic-heart": "heart",
+        "pic-moon": "moon",
+        "pic-sun": "sun",
+        "pic-leaf": "leaf",
+        "pic-cloud": "cloud",
+        "pic-bolt": "lightning bolt",
+        "pic-anchor": "anchor",
+        "pic-bell": "bell",
+        "pic-key": "key",
+        "pic-music": "music note",
+        "pic-gem": "gem",
+        "pic-flame": "flame",
+        "pic-snow": "snowflake",
+        "pic-umbrella": "umbrella",
+        "pic-crown": "crown"
+      },
+      "wrong": "Wrong square. Here is where everything was.",
+      "levelClear": "Level {level} cleared!",
+      "nextLevel": "Next level",
+      "allClear": "Every level cleared!",
+      "summaryLost": "You reached level {level} of {total}.",
+      "summaryWon": "You cleared all {total} levels.",
+      "setupTitle": "Set up your board",
+      "setupHint": "A bigger grid is harder to scan. More icons mean more to remember.",
+      "gridSize": "Grid size",
+      "density": "Icons per level",
+      "densities": {
+        "few": "Fewer",
+        "normal": "Normal",
+        "many": "More"
+      },
+      "setupSummary": "{levels} levels, from {first} icons up to {last}.",
+      "begin": "Start"
+    },
+    "fillTheWord": {
+      "clueLabel": "Clue"
+    },
+    "emojiCinema": {
+      "film": "Film",
+      "show": "TV show",
+      "emojiLabel": "Emoji clue"
+    },
+    "fourInARow": {
+      "boardLabel": "Connect four board",
+      "dropLabel": "Drop a disc in column {col}",
+      "turn": "{name} to play",
+      "won": "{name} wins!",
+      "wonYou": "You win!",
+      "draw": "The board is full. It's a draw.",
+      "cpuThinking": "The CPU is thinking…",
+      "discsPlaced": "Discs placed"
+    },
+    "plateCode": {
+      "whichProvince": "Which province uses this plate code?",
+      "whichCode": "What is the plate code of this province?",
+      "plateLabel": "A number plate with the code {code}."
+    },
+    "scramble": {
+      "label": "Unscramble the word"
+    },
+    "brandQuiz": {
+      "question": "Which brand is this?"
+    },
+    "bullseye": {
+      "start": "Start",
+      "ready": "Ready when you are.",
+      "lockHorizontal": "Lock the horizontal aim.",
+      "lockVertical": "Now lock the vertical aim.",
+      "lockHorizontalButton": "Lock horizontal",
+      "lockVerticalButton": "Lock vertical",
+      "keyHint": "Press the space bar to lock.",
+      "boardLabel": "A dartboard with ten rings.",
+      "youCloser": "Your dart is closer!",
+      "cpuCloser": "The CPU's dart is closer.",
+      "tied": "Both darts landed the same distance away.",
+      "points": "You scored {you}, the CPU {cpu}."
+    },
+    "quickType": {
+      "start": "Start",
+      "ready": "Press Start to see the sentence.",
+      "typing": "Type the sentence.",
+      "mistake": "Mistake. Fix it to keep going.",
+      "youFirst": "You finished first at {speed} words per minute.",
+      "cpuFirst": "The CPU finished first.",
+      "inputLabel": "Type the sentence here"
+    },
+    "wallRace": {
+      "wallsLeft": "Walls left",
+      "boardLabel": "A nine by nine board. Your pawn starts at the bottom, the CPU's at the top.",
+      "pickMove": "Your turn. Pick a highlighted square.",
+      "pickWall": "Your turn. Pick where to put a wall.",
+      "cpuTurn": "The CPU is thinking.",
+      "youWon": "You reached the far side first!",
+      "cpuWon": "The CPU reached its goal first.",
+      "action": "What to do this turn",
+      "move": "Move",
+      "wall": "Wall ({count} left)",
+      "moveTo": "Move to row {row}, column {column}",
+      "placeHorizontal": "Place a horizontal wall below row {row}, from column {column}",
+      "placeVertical": "Place a vertical wall right of column {column}, from row {row}",
+      "summary": "Walls left: you {you}, CPU {cpu}"
+    },
+    "towerStack": {
+      "start": "Start",
+      "ready": "Ready when you are.",
+      "playing": "Build!",
+      "floors": "Floors",
+      "yourTower": "Your tower, {floors} floors",
+      "cpuTower": "The CPU's tower, {floors} floors",
+      "drop": "Drop",
+      "keyHint": "Press the space bar to drop the floor.",
+      "youFell": "Your tower fell.",
+      "cpuFell": "The CPU's tower fell!",
+      "youTop": "You reached the top first!",
+      "cpuTop": "The CPU reached the top first.",
+      "summary": "Floors built: you {you}, CPU {cpu}"
+    },
+    "ringPush": {
+      "yourShot": "Your flick. The CPU flicks at the same moment.",
+      "sliding": "Sliding…",
+      "cpuFell": "The CPU's disc fell off!",
+      "youFell": "Your disc fell off.",
+      "bothFell": "Both discs fell off.",
+      "firstTo": "First to {count}",
+      "ringLabel": "A round wooden ring with two discs.",
+      "direction": "Direction",
+      "power": "Power",
+      "push": "Push",
+      "hint": "Drag your disc backwards, then let go."
+    },
+    "landmarkPin": {
+      "pinHint": "Drag the map and click to drop your pin.",
+      "readyToLock": "Move the pin if you like, then lock it in.",
+      "lockIn": "Lock in pin",
+      "wonRound": "Closer than the CPU.",
+      "lostRound": "The CPU was closer.",
+      "drewRound": "A tie.",
+      "distances": "You: {you} km away. CPU: {cpu} km away.",
+      "photoAlt": "A famous landmark. Find where it is on the map.",
+      "imageLoading": "Loading the photo…",
+      "imageFailed": "The photo could not be loaded. Clue: {hint}.",
+      "mapLabel": "World map.",
+      "keyboardHint": "Arrow keys move, plus and minus zoom, Enter drops a pin.",
+      "resetView": "Whole world",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
+    },
+    "game2048": {
+      "target": "Target",
+      "best": "Best tile: {tile}",
+      "boardLabel": "The 2048 board.",
+      "hint": "Reach the {tile} tile. Arrow keys or swipe.",
+      "up": "Up",
+      "down": "Down",
+      "left": "Left",
+      "right": "Right",
+      "reached": "You built the {tile} tile.",
+      "stuck": "No moves left. Best tile: {tile}."
+    },
+    "minesweeper": {
+      "mines": "Mines",
+      "flagsLeft": "Flags left: {count}",
+      "boardLabel": "The minefield.",
+      "cell": "Row {row}, column {column}",
+      "flagMode": "Flag mode",
+      "hint": "Right-click or use flag mode to mark a mine.",
+      "boom": "You opened a mine.",
+      "cleared": "You cleared the field."
+    },
+    "snakeRun": {
+      "title": "Apples",
+      "goal": "Goal",
+      "apples": "You",
+      "start": "Start",
+      "boardLabel": "The snake board.",
+      "hint": "Eat {count} apples. Catch the yellow mouse for two.",
+      "up": "Up",
+      "down": "Down",
+      "left": "Left",
+      "right": "Right",
+      "crashed": "You crashed after {count} apples.",
+      "won": "You ate all {count} apples."
+    }
+  }
+}

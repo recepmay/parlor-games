@@ -1,0 +1,229 @@
+import type { GeometryCollection, Topology } from 'topojson-specification';
+
+import { geoMercator, geoNaturalEarth1, geoPath, type GeoProjection } from 'd3-geo';
+import { feature } from 'topojson-client';
+import statesAtlas from 'us-atlas/states-albers-10m.json';
+import atlas from 'world-atlas/countries-110m.json';
+
+import { COUNTRIES, type Region } from '@/libraries/constants/countries';
+import provinces from '@/libraries/constants/turkey-provinces.json';
+
+export const MAP_SET_IDS = [
+  'turkey',
+  'usa',
+  'europe',
+  'asia',
+  'africa',
+  'americas',
+  'world',
+] as const;
+export interface MapData {
+  regions: MapRegion[];
+  viewBox: string;
+}
+
+export interface MapRegion {
+  id: string;
+  /** How well known the region is. Sets of countries leave this out and use the country tiers. */
+  level?: 'easy' | 'hard' | 'medium';
+  name: string;
+  path: string;
+  /** Targets can be asked about and clicked; the rest is drawn for context only. */
+  target: boolean;
+}
+
+export type MapSetId = (typeof MAP_SET_IDS)[number];
+
+const WIDTH = 800;
+const HEIGHT = 520;
+const PADDING = 8;
+
+interface WorldSetConfig {
+  /** [west, south, east, north] */
+  bounds: readonly [number, number, number, number];
+  /** Smaller countries are drawn but never asked about: they would be too small to click. */
+  minArea: number;
+  projection: 'mercator' | 'naturalEarth';
+  region: null | Region;
+}
+
+const WORLD_SETS: Record<Exclude<MapSetId, 'turkey' | 'usa'>, WorldSetConfig> = {
+  africa: { bounds: [-20, -36, 53, 38], minArea: 9000, projection: 'mercator', region: 'Africa' },
+  americas: {
+    bounds: [-170, -56, -30, 72],
+    minArea: 12000,
+    projection: 'mercator',
+    region: 'Americas',
+  },
+  asia: { bounds: [25, -11, 150, 56], minArea: 12000, projection: 'mercator', region: 'Asia' },
+  europe: { bounds: [-25, 34, 45, 72], minArea: 10000, projection: 'mercator', region: 'Europe' },
+  world: { bounds: [-180, -58, 180, 84], minArea: 60000, projection: 'naturalEarth', region: null },
+};
+
+const topology = atlas as unknown as Topology;
+const countryShapes = feature(
+  topology,
+  topology.objects.countries as GeometryCollection<{ name: string }>
+).features;
+const byNumeric = new Map(COUNTRIES.map((country) => [country.numeric, country]));
+
+function projectionFor(config: WorldSetConfig): GeoProjection {
+  const [west, south, east, north] = config.bounds;
+  const projection = config.projection === 'mercator' ? geoMercator() : geoNaturalEarth1();
+  return projection.fitExtent(
+    [
+      [PADDING, PADDING],
+      [WIDTH - PADDING, HEIGHT - PADDING],
+    ],
+    {
+      coordinates: [
+        [west, south],
+        [east, north],
+        [west, north],
+        [east, south],
+      ],
+      type: 'MultiPoint',
+    }
+  );
+}
+
+const inside = (lat: number, lng: number, [west, south, east, north]: WorldSetConfig['bounds']) =>
+  lng >= west && lng <= east && lat >= south && lat <= north;
+
+function buildTurkey(): MapData {
+  return {
+    regions: provinces.provinces.map((point) => ({
+      id: point.id,
+      name: point.name,
+      path: point.path,
+      target: true,
+    })),
+    viewBox: provinces.viewBox.join(' '),
+  };
+}
+
+function buildWorldSet(id: Exclude<MapSetId, 'turkey' | 'usa'>): MapData {
+  const config = WORLD_SETS[id];
+  const path = geoPath(projectionFor(config));
+  const regions: MapRegion[] = [];
+  for (const shape of countryShapes) {
+    const distance = path(shape);
+    if (!distance) continue;
+    const country = byNumeric.get(String(shape.id));
+    const target = Boolean(
+      country &&
+      (config.region === null || country.region === config.region) &&
+      country.area >= config.minArea &&
+      inside(country.lat, country.lng, config.bounds)
+    );
+    // Some 110m shapes (Kosovo, Somaliland, ...) have no numeric id, so fall back to the unique name.
+    regions.push({
+      id: country?.code ?? `x${String(shape.id ?? shape.properties.name)}`,
+      name: country?.name ?? shape.properties.name,
+      path: distance,
+      target,
+    });
+  }
+  // Context first, targets last, so targets sit on top and receive the pointer.
+  regions.sort(
+    (firstMapRegion, secondMapRegion) =>
+      Number(firstMapRegion.target) - Number(secondMapRegion.target)
+  );
+  return { regions, viewBox: `0 0 ${WIDTH} ${HEIGHT}` };
+}
+
+/** The fifty states by how familiar they are: the other entries in the atlas (DC, territories) are left out. */
+const STATE_LEVELS: Record<string, 'easy' | 'hard' | 'medium'> = {
+  Alabama: 'medium',
+  Alaska: 'easy',
+  Arizona: 'easy',
+  Arkansas: 'hard',
+  California: 'easy',
+  Colorado: 'easy',
+  Connecticut: 'hard',
+  Delaware: 'hard',
+  Florida: 'easy',
+  Georgia: 'easy',
+  Hawaii: 'easy',
+  Idaho: 'medium',
+  Illinois: 'easy',
+  Indiana: 'medium',
+  Iowa: 'medium',
+  Kansas: 'medium',
+  Kentucky: 'medium',
+  Louisiana: 'easy',
+  Maine: 'medium',
+  Maryland: 'hard',
+  Massachusetts: 'easy',
+  Michigan: 'easy',
+  Minnesota: 'medium',
+  Mississippi: 'medium',
+  Missouri: 'medium',
+  Montana: 'medium',
+  Nebraska: 'medium',
+  Nevada: 'easy',
+  'New Hampshire': 'hard',
+  'New Jersey': 'hard',
+  'New Mexico': 'medium',
+  'New York': 'easy',
+  'North Carolina': 'medium',
+  'North Dakota': 'hard',
+  Ohio: 'easy',
+  Oklahoma: 'medium',
+  Oregon: 'easy',
+  Pennsylvania: 'easy',
+  'Rhode Island': 'hard',
+  'South Carolina': 'medium',
+  'South Dakota': 'hard',
+  Tennessee: 'medium',
+  Texas: 'easy',
+  Utah: 'easy',
+  Vermont: 'hard',
+  Virginia: 'medium',
+  Washington: 'easy',
+  'West Virginia': 'hard',
+  Wisconsin: 'medium',
+  Wyoming: 'medium',
+};
+
+function buildUsa(): MapData {
+  const states = statesAtlas as unknown as Topology;
+  const shapes = feature(states, states.objects.states as GeometryCollection<{ name: string }>);
+  // The atlas is already projected (Albers, with Alaska and Hawaii moved below the mainland).
+  const path = geoPath();
+  const regions: MapRegion[] = [];
+  for (const shape of shapes.features) {
+    const distance = path(shape);
+    const level = STATE_LEVELS[shape.properties.name];
+    if (!distance) continue;
+    regions.push({
+      id: `us-${shape.properties.name.toLowerCase().replaceAll(' ', '-')}`,
+      level,
+      name: shape.properties.name,
+      path: distance,
+      target: level !== undefined,
+    });
+  }
+  regions.sort(
+    (firstMapRegion, secondMapRegion) =>
+      Number(firstMapRegion.target) - Number(secondMapRegion.target)
+  );
+  return { regions, viewBox: '0 0 975 610' };
+}
+
+const cache = new Map<MapSetId, MapData>();
+
+/** Geometry for a map set. Built once per set and cached; it is a few hundred paths at most. */
+export function getMapData(id: MapSetId): MapData {
+  let data = cache.get(id);
+  if (!data) {
+    if (id === 'turkey') data = buildTurkey();
+    else if (id === 'usa') data = buildUsa();
+    else data = buildWorldSet(id);
+    cache.set(id, data);
+  }
+  return data;
+}
+
+export const targetsOf = (data: MapData): MapRegion[] =>
+  data.regions.filter((mapRegion) => mapRegion.target);

@@ -1,0 +1,129 @@
+.arena {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.versus {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-text-faint);
+}
+
+.slot {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2);
+  border-radius: var(--radius-lg);
+}
+
+.you {
+  background: var(--color-you-soft);
+  color: var(--cobalt-300);
+}
+
+.cpu {
+  background: var(--color-cpu-soft);
+  color: var(--flame-300);
+}
+
+.slotLabel,
+.slotMove {
+  font-weight: 700;
+  font-size: var(--size-sm);
+}
+
+.slotMoveEmpty {
+  visibility: hidden;
+}
+
+.slotArt {
+  display: grid;
+  place-items: center;
+  width: min(100%, 8rem);
+  aspect-ratio: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--mist-0);
+}
+
+.landed {
+  animation: land 420ms var(--ease-spring);
+}
+
+.revealed {
+  width: 78%;
+}
+
+.hidden {
+  max-width: 100%;
+  padding-inline: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--size-lg);
+  font-weight: 800;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--color-text-faint);
+}
+
+.controls {
+  display: grid;
+}
+
+/* Moves, hand-over and next buttons share one cell so swapping them never resizes the panel. */
+.controls > * {
+  grid-area: 1 / 1;
+}
+
+.controlAction {
+  display: flex;
+  align-items: flex-start;
+  padding-block-start: var(--space-2);
+  justify-content: center;
+}
+
+.moveHidden {
+  visibility: hidden;
+}
+
+.moves {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.move {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-2);
+  border: 2px solid var(--color-control-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--edge-sm);
+  font-weight: 700;
+  transition: border-color var(--duration-fast);
+}
+
+.move:hover {
+  border-color: var(--color-text);
+}
+
+.move:active {
+  box-shadow: 0 1px 0 0 var(--color-border-strong);
+}
+
+.moveArt {
+  width: 4.4rem;
+  height: 4.4rem;
+}
+
+@keyframes land {
+  from {
+    transform: translateY(-16px) rotate(-8deg) scale(0.8);
+    opacity: 0;
+  }
+}

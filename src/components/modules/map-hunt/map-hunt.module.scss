@@ -1,0 +1,63 @@
+.sets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 68vh;
+  border-radius: var(--radius-lg);
+
+  /* The sea: a quiet, dark blue so land reads clearly against it. */
+  background: var(--color-surface-sunken);
+}
+
+.region {
+  /* SVG paths with tabindex get a browser focus box around their whole bounding box; suppress it. */
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  stroke: var(--mist-0);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition: fill var(--duration-fast);
+}
+
+.context {
+  fill: var(--ink-200);
+  pointer-events: none;
+}
+
+.target {
+  fill: var(--cat-world);
+  cursor: pointer;
+}
+
+.target:hover {
+  fill: var(--mint-300);
+}
+
+.target:focus,
+.target:focus-visible {
+  outline: none;
+}
+
+/* Keyboard focus follows the region's own outline instead of a rectangle. */
+.target:focus-visible {
+  stroke: var(--ink-950);
+  stroke-width: 2.5;
+}
+
+.correct,
+.correct:hover {
+  fill: var(--color-success-edge);
+}
+
+.wrong,
+.wrong:hover {
+  fill: var(--color-danger);
+}

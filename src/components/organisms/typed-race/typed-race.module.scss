@@ -1,0 +1,70 @@
+@use '@/styles/mixins/media-query' as *;
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.wrong {
+  animation: shake 360ms var(--ease-out);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.input {
+  flex: 1 1 14rem;
+  max-width: 24rem;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--ink-400);
+  border-radius: var(--radius-pill);
+  background: var(--mist-0);
+  font: inherit;
+  font-size: var(--size-lg);
+  font-weight: 650;
+}
+
+.input:disabled {
+  opacity: 0.6;
+}
+
+.note {
+  min-height: 1.4em;
+  margin: 0;
+  text-align: center;
+  font-size: var(--size-sm);
+  font-weight: 600;
+  color: var(--red-300);
+}
+
+.answer {
+  margin: 0;
+  text-align: center;
+  font-weight: 650;
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+@include reduced-motion {
+  .wrong {
+    animation: none;
+  }
+}

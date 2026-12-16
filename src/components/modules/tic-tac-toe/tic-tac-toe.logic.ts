@@ -1,0 +1,75 @@
+import type { Difficulty } from '@/types/game';
+
+import { chance, pick } from '@/libraries/utilities/random';
+
+export type Board = readonly Cell[];
+export type Cell = Mark | null;
+export type Mark = 'O' | 'X';
+
+export const LINES: readonly (readonly [number, number, number])[] = [
+  [0, 1, 2],
+  [3, 4, 5],
+  [6, 7, 8],
+  [0, 3, 6],
+  [1, 4, 7],
+  [2, 5, 8],
+  [0, 4, 8],
+  [2, 4, 6],
+];
+
+export const emptyBoard = (): Board => Array<Cell>(9).fill(null);
+
+export function getWinner(board: Board): null | { line: readonly number[]; mark: Mark } {
+  for (const line of LINES) {
+    const [firstCell, secondCell, thirdCell] = line;
+    const mark = board[firstCell];
+    if (mark && mark === board[secondCell] && mark === board[thirdCell]) return { line, mark };
+  }
+  return null;
+}
+
+export const isFull = (board: Board) => board.every((cell) => cell !== null);
+
+export function legalMoves(board: Board): number[] {
+  return board.flatMap((cell, index) => (cell === null ? [index] : []));
+}
+
+export const other = (mark: Mark): Mark => (mark === 'X' ? 'O' : 'X');
+
+/** All moves that are optimal for `me`. */
+export function bestMoves(board: Board, evaluatingPlayer: Mark): number[] {
+  const scored = legalMoves(board).map((move) => ({
+    move,
+    value: score(
+      place(board, move, evaluatingPlayer),
+      other(evaluatingPlayer),
+      evaluatingPlayer,
+      1
+    ),
+  }));
+  const top = Math.max(...scored.map((entry) => entry.value));
+  return scored.filter((entry) => entry.value === top).map((entry) => entry.move);
+}
+
+function place(board: Board, index: number, mark: Mark): Board {
+  return board.map((cell, cellIndex) => (cellIndex === index ? mark : cell));
+}
+
+/** Full-depth minimax from `me`'s point of view. +1 win, 0 draw, −1 loss; faster wins score higher. */
+function score(board: Board, turn: Mark, evaluatingPlayer: Mark, depth: number): number {
+  const winner = getWinner(board);
+  if (winner) return winner.mark === evaluatingPlayer ? 10 - depth : depth - 10;
+  if (isFull(board)) return 0;
+  const results = legalMoves(board).map((move) =>
+    score(place(board, move, turn), other(turn), evaluatingPlayer, depth + 1)
+  );
+  return turn === evaluatingPlayer ? Math.max(...results) : Math.min(...results);
+}
+
+const PERFECT_CHANCE: Record<Difficulty, number> = { easy: 0.25, hard: 1, medium: 0.7 };
+
+export function chooseCpuMove(board: Board, cpu: Mark, difficulty: Difficulty): number {
+  const moves = legalMoves(board);
+  if (chance(PERFECT_CHANCE[difficulty])) return pick(bestMoves(board, cpu));
+  return pick(moves);
+}

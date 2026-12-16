@@ -1,0 +1,109 @@
+/*
+ * PRIMITIVE TOKENS
+ * Raw design values only. Components never read these directly —
+ * they consume the semantic aliases in semantic.css. To re-skin the
+ * site, change the primitives or re-point an alias.
+ */
+:root {
+  /*
+   * Neutrals are theme-relative: a higher number always means MORE contrast
+   * against the page. In this dark theme ink-950 is the lightest text colour
+   * and ink-50 is the faintest raised fill; mist-* are the page and surfaces.
+   * Fixed colours that must not follow the theme live in --on-bright / --on-brand.
+   */
+  --ink-950: #f4f2ff;
+  --ink-900: #e6e3fa;
+  --ink-800: #cfcaee;
+  --ink-600: #aaa3d6;
+  --ink-500: #9a93c8;
+  --ink-400: #948dc2;
+  --ink-300: #4d477f;
+  --ink-200: #3b3668;
+  --ink-100: #2c2757;
+  --ink-50: #26214f;
+
+  /* Mist: the page (100), sunken wells (50), raised surfaces (0), hairlines (200) */
+  --mist-0: #211d4b;
+  --mist-50: #181536;
+  --mist-100: #131030;
+  --mist-200: #342f62;
+
+  /* Text that sits on a bright brand fill, in any theme */
+  --on-bright: #120e2b;
+  --on-brand: #fff;
+
+  /* Hues. 500 = main fill, 600 = pressed / edge, 300 = text on dark tints, 100 = dark tint */
+  --cobalt-600: #2540db;
+  --cobalt-500: #3556ff;
+  --cobalt-300: #9fb0ff;
+  --cobalt-100: #1f2766;
+  --flame-600: #e2430f;
+  --flame-500: #ff5a2b;
+  --flame-300: #ffa68a;
+  --flame-100: #4a2418;
+  --sun-600: #d99a00;
+  --sun-500: #ffc21a;
+  --sun-300: #ffd96b;
+  --sun-100: #473810;
+  --mint-600: #0d9c6b;
+  --mint-500: #17c98b;
+  --mint-300: #78e3bc;
+  --mint-100: #0f3f2f;
+  --rose-600: #e0508f;
+  --rose-500: #ff7ab6;
+  --rose-300: #ffaed3;
+  --rose-100: #4a1f38;
+  --grape-600: #6c3fe0;
+  --grape-500: #7a4ef0;
+  --grape-300: #c2aaff;
+  --grape-100: #33266f;
+  --red-600: #c92a42;
+  --red-500: #e5384f;
+  --red-300: #ff8fa0;
+  --red-100: #4a1c28;
+
+  /* Type */
+  --font-display-stack:
+    'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body-stack: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+  --size-2xs: 0.75rem;
+  --size-xs: 0.8125rem;
+  --size-sm: 0.9375rem;
+  --size-md: 1.0625rem;
+  --size-lg: 1.25rem;
+  --size-xl: 1.625rem;
+  --size-2xl: 2.25rem;
+  --size-3xl: clamp(2.5rem, 6vw, 4.5rem);
+  --size-4xl: clamp(3rem, 9vw, 7rem);
+
+  /* Space (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Radius */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --duration-slow: 480ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Layout */
+  --content-width: 76rem;
+  --game-width: 66rem;
+  --arena-width: 84rem;
+}

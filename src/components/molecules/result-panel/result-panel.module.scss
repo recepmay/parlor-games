@@ -1,0 +1,56 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--panel-bg);
+  outline: none;
+  animation: arrive var(--duration-slow) var(--ease-spring);
+}
+
+.win {
+  --panel-bg: var(--color-success-soft);
+  --panel-badge: var(--color-success);
+}
+
+.lose {
+  --panel-bg: var(--color-danger-soft);
+  --panel-badge: var(--color-danger);
+}
+
+.draw {
+  --panel-bg: var(--color-warning-soft);
+  --panel-badge: var(--color-warning);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--panel-badge);
+  color: var(--on-bright);
+  flex: none;
+}
+
+.copy {
+  flex: 1 1 14rem;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(12px) scale(0.98);
+    opacity: 0;
+  }
+}

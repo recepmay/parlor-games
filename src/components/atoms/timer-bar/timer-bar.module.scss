@@ -1,0 +1,34 @@
+.track {
+  height: 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink-100);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transform-origin: left center;
+  animation: drain var(--timer-duration) linear forwards;
+}
+
+.paused {
+  animation-play-state: paused;
+}
+
+@keyframes drain {
+  0% {
+    transform: scaleX(1);
+    background: var(--color-success);
+  }
+
+  60% {
+    background: var(--color-warning);
+  }
+
+  100% {
+    transform: scaleX(0);
+    background: var(--color-danger);
+  }
+}

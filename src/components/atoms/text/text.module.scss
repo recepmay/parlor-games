@@ -1,0 +1,53 @@
+.root {
+  max-width: 65ch;
+}
+
+.sm {
+  font-size: var(--size-sm);
+}
+
+.md {
+  font-size: var(--size-md);
+}
+
+.lg {
+  font-size: var(--size-lg);
+  line-height: 1.45;
+}
+
+.default {
+  color: var(--color-text);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.faint {
+  color: var(--color-text-faint);
+}
+
+.success {
+  color: var(--color-success-edge);
+}
+
+.danger {
+  color: var(--red-300);
+}
+
+.regular {
+  font-weight: 400;
+}
+
+.medium {
+  font-weight: 560;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.center {
+  text-align: center;
+  margin-inline: auto;
+}

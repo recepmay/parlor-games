@@ -1,0 +1,18 @@
+.wide,
+.game,
+.arena {
+  margin-inline: auto;
+  padding-block: var(--space-5) 0;
+}
+
+.wide {
+  width: min(100% - 2rem, var(--content-width));
+}
+
+.game {
+  width: min(100% - 2rem, var(--game-width));
+}
+
+.arena {
+  width: min(100% - 2rem, var(--arena-width));
+}

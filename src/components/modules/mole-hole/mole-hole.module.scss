@@ -1,0 +1,141 @@
+@use '@/styles/mixins/media-query' as *;
+
+.lawn {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
+  background: var(--mint-100);
+  user-select: none;
+}
+
+.hole {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hole:disabled {
+  cursor: default;
+}
+
+/* The dark opening, behind the animal. */
+.pit {
+  position: absolute;
+  inset: auto 4% 8%;
+  height: 36%;
+  border-radius: 50%;
+  background: #1d130c;
+}
+
+/* The lip of earth, in front of the animal, so it rises out of the hole. */
+.mound {
+  position: absolute;
+  inset: auto 4% 0;
+  height: 30%;
+  border-radius: 50%;
+  background: #4a3424;
+  pointer-events: none;
+}
+
+/*
+ * The window the animal rises in. Its bottom edge sits behind the mound (the mound is at least
+ * 25% tall everywhere the animal is wide), and overflow is clipped there, so nothing shows below
+ * the lip while it climbs.
+ */
+.target {
+  position: absolute;
+  inset: 0 0 25%;
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.target > .art {
+  animation: rise 140ms ease-out;
+}
+
+.art {
+  width: 64%;
+  max-height: 100%;
+}
+
+.claimed > .art {
+  animation: none;
+}
+
+.claimed {
+  filter: brightness(1.25);
+}
+
+.byYou {
+  filter: drop-shadow(0 0 6px var(--color-you));
+}
+
+.byCpu {
+  filter: drop-shadow(0 0 6px var(--color-cpu));
+}
+
+.points {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.05rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-you);
+  color: var(--on-brand);
+  font-size: var(--size-sm);
+  font-weight: 800;
+  pointer-events: none;
+  animation: float 300ms ease-out;
+}
+
+.pointsCpu {
+  background: var(--color-cpu);
+  color: var(--on-bright);
+}
+
+.penalty {
+  background: var(--red-600);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes float {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+.hole:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+@include reduced-motion {
+  .target > .art,
+  .points {
+    animation: none;
+  }
+}
+
+.gate {
+  border-radius: var(--radius-xl);
+}

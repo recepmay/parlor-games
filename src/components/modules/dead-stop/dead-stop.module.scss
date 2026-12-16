@@ -1,0 +1,147 @@
+.bar {
+  position: relative;
+  height: 7rem;
+  margin-inline: 0.75rem;
+
+  /* The tick labels hang below the bar; keep the button clear of them. */
+  margin-bottom: 2.5rem;
+}
+
+.fillBar {
+  /* Room under the rail for the CPU's block, so it never reaches the controls below. */
+  height: 9.5rem;
+}
+
+.rope {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1.7rem;
+  translate: 0 -50%;
+  border-radius: var(--radius-pill);
+  background: repeating-linear-gradient(
+    115deg,
+    var(--sun-500) 0 0.55rem,
+    var(--sun-300) 0.55rem 1.1rem
+  );
+}
+
+.tick {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 1.2rem;
+  border-left: 2px solid var(--ink-300);
+}
+
+.tick span {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  translate: -50% 0;
+  font-size: var(--size-2xs);
+  font-weight: 650;
+  color: var(--color-text-faint);
+}
+
+.blade {
+  position: absolute;
+  top: 0;
+  bottom: 1.2rem;
+  width: 0.5rem;
+  translate: -50% 0;
+  border-radius: var(--radius-pill);
+  background: var(--ink-900);
+  box-shadow: 0 0 0 3px var(--mist-0);
+}
+
+.blade::before {
+  content: '';
+  position: absolute;
+  top: -0.4rem;
+  left: 50%;
+  translate: -50% 0;
+  border: 0.7rem solid transparent;
+  border-top-color: var(--ink-900);
+}
+
+.cutDone {
+  background: var(--color-you);
+}
+
+.cutDone::before {
+  border-top-color: var(--color-you);
+}
+
+.mark {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 1.7rem;
+  width: 0;
+  border-left: 3px dashed;
+}
+
+.targetMark {
+  border-color: var(--color-success-edge);
+}
+
+.cpuMark {
+  border-color: var(--color-cpu);
+}
+
+.rail {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 3.2rem;
+  translate: 0 -50%;
+  border-radius: var(--radius-md);
+  background: var(--ink-100);
+}
+
+.gap {
+  position: absolute;
+  top: 50%;
+  height: 3.2rem;
+  translate: 0 -50%;
+  border-radius: var(--radius-sm);
+  border: 3px dashed var(--ink-400);
+  background: var(--mist-0);
+}
+
+.block {
+  position: absolute;
+  top: 50%;
+  height: 2.6rem;
+  translate: 0 -50%;
+  border-radius: var(--radius-sm);
+  background: var(--color-you);
+  box-shadow: inset 0 -5px 0 var(--color-you-edge);
+}
+
+.dropped {
+  animation: settle 220ms var(--ease-spring);
+}
+
+.ghostBlock {
+  position: absolute;
+  top: 50%;
+  height: 2.6rem;
+  translate: 0 calc(-50% + 3.4rem);
+  border-radius: var(--radius-sm);
+  background: var(--color-cpu);
+  opacity: 0.85;
+}
+
+.ghostLabel {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  font-size: var(--size-xs);
+  font-weight: 700;
+  color: var(--on-bright);
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(-10px);
+  }
+}

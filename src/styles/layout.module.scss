@@ -1,0 +1,89 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+
+/* Layout helpers shared by every game. */
+.stack {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: stretch;
+}
+
+.center {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.prompt {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  padding-block: var(--space-3);
+  text-align: center;
+}
+
+.promptTitle {
+  font-family: var(--font-display);
+  font-size: var(--size-2xl);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.optionsStack {
+  grid-template-columns: 1fr;
+}
+
+@include media-query-below($breakpoint-extraSmall) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hint {
+  font-size: var(--size-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.shake {
+  animation: shake 360ms var(--ease-out);
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+.pop {
+  animation: pop 320ms var(--ease-spring);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.82);
+  }
+}
+
+/* Always rendered under the play area so a button appearing in it does not push the page. */
+.actionSlot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+}

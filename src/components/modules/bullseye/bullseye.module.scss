@@ -1,0 +1,54 @@
+.board {
+  display: block;
+  width: min(100%, 26rem);
+  margin-inline: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #17132f;
+}
+
+.ringLight {
+  fill: #d9d4ff;
+}
+
+.ringDark {
+  fill: #5b52a8;
+}
+
+.bull {
+  fill: var(--sun-500);
+}
+
+.frame {
+  fill: none;
+  stroke: var(--color-control-border);
+  stroke-width: 1.5;
+}
+
+.aim,
+.aimLocked {
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.aim {
+  stroke: var(--sun-500);
+  stroke-width: 3;
+}
+
+.aimLocked {
+  stroke: var(--mint-300);
+  stroke-width: 2;
+}
+
+.dartYou {
+  fill: var(--cobalt-500);
+  stroke: #fff;
+  stroke-width: 0.8;
+}
+
+.dartCpu {
+  fill: var(--flame-500);
+  stroke: #fff;
+  stroke-width: 0.8;
+}

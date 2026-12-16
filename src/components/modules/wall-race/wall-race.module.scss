@@ -1,0 +1,61 @@
+.board {
+  display: block;
+  width: min(100%, 30rem);
+  margin-inline: auto;
+  aspect-ratio: 1;
+  touch-action: manipulation;
+}
+
+.cell {
+  fill: var(--ink-100);
+}
+
+.cellMove {
+  cursor: pointer;
+  fill: var(--cobalt-100);
+  stroke: var(--cobalt-300);
+  stroke-width: 0.6;
+}
+
+.cellMove:hover,
+.cellMove:focus-visible {
+  fill: var(--color-you-soft);
+  outline: none;
+  stroke: var(--color-text);
+}
+
+.wall {
+  fill: var(--sun-500);
+}
+
+.wallPreview {
+  fill: var(--sun-300);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.wallTarget {
+  cursor: pointer;
+  fill: var(--sun-500);
+  opacity: 0.18;
+}
+
+.wallTarget:hover,
+.wallTarget:focus-visible {
+  opacity: 0.35;
+  outline: none;
+}
+
+.pawnYou {
+  fill: var(--color-you);
+  stroke: #fff;
+  stroke-width: 0.9;
+  pointer-events: none;
+}
+
+.pawnCpu {
+  fill: var(--color-cpu);
+  stroke: #fff;
+  stroke-width: 0.9;
+  pointer-events: none;
+}

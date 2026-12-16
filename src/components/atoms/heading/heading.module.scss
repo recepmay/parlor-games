@@ -1,0 +1,36 @@
+.root {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  font-variation-settings: 'wdth' 92;
+}
+
+.hero {
+  font-size: var(--size-4xl);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  font-variation-settings: 'wdth' 80;
+}
+
+.xl {
+  font-size: var(--size-3xl);
+  letter-spacing: -0.04em;
+}
+
+.lg {
+  font-size: var(--size-2xl);
+}
+
+.md {
+  font-size: var(--size-xl);
+  line-height: 1.1;
+}
+
+.sm {
+  font-size: var(--size-lg);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}

@@ -1,0 +1,44 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.25rem;
+}
+
+/* A word's slots never split across lines. */
+.word {
+  display: flex;
+  gap: 6px;
+}
+
+.slot {
+  display: grid;
+  place-items: center;
+  width: clamp(1.9rem, 7vw, 2.75rem);
+  height: clamp(2.4rem, 9vw, 3.4rem);
+  border-bottom: 4px solid var(--color-text);
+  border-radius: 4px 4px 0 0;
+  background: var(--ink-50);
+  font-family: var(--font-display);
+  font-size: var(--size-xl);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.filled {
+  background: var(--cobalt-100);
+}
+
+.missed {
+  /* Letters shown at the end of a round are the answer, so they read as correct, not as a mistake. */
+  background: var(--color-success-soft);
+  color: var(--mint-300);
+}
+
+.mark {
+  align-self: end;
+  font-family: var(--font-display);
+  font-size: var(--size-xl);
+  font-weight: 800;
+  padding-bottom: 0.25rem;
+}

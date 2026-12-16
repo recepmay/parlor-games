@@ -1,0 +1,212 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+
+.root {
+  --tile-bg: var(--cat-word);
+  --tile-ink: var(--cat-word-ink);
+
+  /* Every silhouette is a percentage radius so shapes interpolate cleanly into each other. */
+  --tile-shape: 22%;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  /* Fills the (square) list cell so every tile in a row has the same box. */
+  height: 100%;
+  padding: var(--space-5);
+  overflow: hidden;
+  border-radius: var(--tile-shape);
+  background: var(--tile-bg);
+  color: var(--tile-ink);
+  text-decoration: none;
+  isolation: isolate;
+
+  /* Ease-out with no overshoot: a spring curve dips below 0 and flashes a sharp corner. */
+  transition:
+    border-radius 420ms cubic-bezier(0.25, 0.8, 0.25, 1),
+    box-shadow 420ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hover "slots the piece in": the silhouette settles into a soft square. The box never moves. */
+.root:hover,
+.root:focus-visible {
+  border-radius: 22%;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tile-bg) 55%, transparent);
+}
+
+.word {
+  --tile-bg: var(--cat-word);
+  --tile-ink: var(--cat-word-ink);
+}
+
+.brain {
+  --tile-bg: var(--cat-brain);
+  --tile-ink: var(--cat-brain-ink);
+}
+
+.quick {
+  --tile-bg: var(--cat-quick);
+  --tile-ink: var(--cat-quick-ink);
+}
+
+.world {
+  --tile-bg: var(--cat-world);
+  --tile-ink: var(--cat-world-ink);
+}
+
+.trivia {
+  --tile-bg: var(--cat-trivia);
+  --tile-ink: var(--cat-trivia-ink);
+}
+
+.bluff {
+  --tile-bg: var(--cat-bluff);
+  --tile-ink: var(--cat-bluff-ink);
+}
+
+/* Silhouettes. Percent radii only, so the morph to 22% on hover is a straight interpolation. */
+.arch {
+  --tile-shape: 50% 50% 8% 8% / 42% 42% 8% 8%;
+}
+
+.pill {
+  --tile-shape: 50% / 30%;
+}
+
+.tab {
+  --tile-shape: 24% 6% 24% 6%;
+}
+
+.leaf {
+  --tile-shape: 4% 40% 4% 18%;
+}
+
+.circle {
+  --tile-shape: 50%;
+}
+
+.squircle {
+  --tile-shape: 36%;
+}
+
+.pebble {
+  --tile-shape: 58% 42% 55% 45% / 52% 56% 44% 48%;
+}
+
+/* Every silhouette has at least one heavily rounded corner, so all tiles keep their text in the middle. */
+.arch,
+.tab,
+.leaf,
+.circle,
+.pebble,
+.squircle,
+.pill {
+  justify-content: center;
+  gap: var(--space-3);
+  align-items: center;
+  text-align: center;
+  padding: var(--space-6);
+}
+
+/* Contents */
+.glyph {
+  position: absolute;
+  right: -1.25rem;
+  bottom: -1.25rem;
+  z-index: -1;
+  opacity: 0.22;
+  transform: rotate(-12deg);
+  transition: transform 520ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
+}
+
+.root:hover .glyph,
+.root:focus-visible .glyph {
+  transform: rotate(0deg) scale(1.08);
+}
+
+.arch .glyph,
+.tab .glyph,
+.leaf .glyph,
+.circle .glyph,
+.pebble .glyph,
+.squircle .glyph,
+.pill .glyph {
+  right: 50%;
+  bottom: -2rem;
+  translate: 50% 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.category {
+  font-size: var(--size-xs);
+  font-weight: 650;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--size-xl);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variation-settings: 'wdth' 88;
+  text-wrap: balance;
+}
+
+.aka {
+  font-size: var(--size-sm);
+  font-weight: 500;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--size-xs);
+  font-weight: 650;
+}
+
+.arch .meta,
+.tab .meta,
+.leaf .meta,
+.circle .meta,
+.pebble .meta,
+.squircle .meta,
+.pill .meta {
+  justify-content: center;
+}
+
+.record {
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--tile-ink) 16%, transparent);
+}
+
+@include media-query-below($breakpoint-small) {
+  .root {
+    padding: var(--space-3);
+  }
+
+  .arch,
+  .tab,
+  .leaf,
+  .circle,
+  .pebble,
+  .squircle,
+  .pill {
+    padding: var(--space-3);
+  }
+
+  .title {
+    font-size: var(--size-lg);
+  }
+}

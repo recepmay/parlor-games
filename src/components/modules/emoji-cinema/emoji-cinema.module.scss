@@ -1,0 +1,14 @@
+.kind {
+  margin: 0;
+  font-size: var(--size-sm);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.emoji {
+  margin: 0;
+  font-size: clamp(3rem, 14vw, 5rem);
+  line-height: 1.15;
+  letter-spacing: 0.1em;
+  text-align: center;
+}

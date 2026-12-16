@@ -1,0 +1,150 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+
+.root {
+  --banner-total: 2600ms;
+
+  /* In the flow under the info panel, so the sticky column always reserves room for it and never covers what is below the game. */
+  position: relative;
+  z-index: 5;
+  margin-top: var(--space-2);
+
+  /* Never blocks the board or the buttons underneath. */
+  pointer-events: none;
+  animation: banner-life var(--banner-total) ease-in-out both;
+}
+
+.win {
+  --banner-bg: #0a7350;
+  --banner-ink: #fff;
+  --banner-badge: var(--sun-500);
+  --banner-badge-ink: var(--on-bright);
+}
+
+.lose {
+  --banner-bg: #a81d35;
+  --banner-ink: #fff;
+  --banner-badge: #ffd4da;
+  --banner-badge-ink: #8d1428;
+}
+
+/* The card hangs from the bottom edge of the info panel and unrolls downwards like a scroll. */
+.content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: var(--banner-bg);
+  color: var(--banner-ink);
+  box-shadow: 0 14px 28px -12px rgb(0 0 0 / 60%);
+  transform-origin: top;
+  animation: unroll 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--banner-badge);
+  color: var(--banner-badge-ink);
+}
+
+.win .icon {
+  animation: crown-up 900ms 350ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.lose .icon {
+  animation: face-down 900ms 350ms cubic-bezier(0.3, 0.1, 0.2, 1) both;
+}
+
+.text {
+  display: grid;
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--size-lg);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'wdth' 88;
+}
+
+.subtitle {
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
+
+@include media-query-from($breakpoint-large) {
+  .root {
+    animation: none;
+  }
+
+  .content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .badge {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content,
+  .win .icon,
+  .lose .icon {
+    animation: none;
+  }
+}
+
+@keyframes banner-life {
+  0%,
+  82% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes unroll {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: scaleY(0.7);
+  }
+
+  to {
+    clip-path: inset(0 0 -1rem 0);
+    transform: none;
+  }
+}
+
+@keyframes crown-up {
+  from {
+    transform: translateY(150%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes face-down {
+  from {
+    transform: translateY(-150%);
+  }
+
+  to {
+    transform: none;
+  }
+}

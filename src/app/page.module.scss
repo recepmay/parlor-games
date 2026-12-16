@@ -1,0 +1,13 @@
+.hero {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-7) var(--space-7);
+}
+
+.hero h1 {
+  max-width: 14ch;
+}
+
+.lead {
+  max-width: 34ch;
+}
