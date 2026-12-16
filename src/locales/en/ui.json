@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Parlor",
-    "metaTitle": "Parlor: 40 classic games to play against the CPU or a friend",
+    "metaTitle": "Parlor: {count} classic games to play against the CPU or a friend",
     "metaDescription": "Word games, brain teasers, reflex tests and trivia. Free to play in your browser, no sign-up.",
     "homeLabel": "Parlor home",
     "navLabel": "Main",
@@ -9,7 +9,7 @@
     "footer": "Parlor is an independent project. Your wins and losses are saved only in this browser."
   },
   "home": {
-    "title": "Forty games, one table.",
+    "title": "{count} games, one table.",
     "lead": "Race a CPU at flags, sink its fleet, out-bid it or out-wait it. Pick a game, pick a difficulty and play. Most games also work with a friend on the same screen.",
     "catalogHeading": "Choose a game",
     "filterLabel": "Filter games by type",
@@ -505,7 +505,7 @@
         "Right-click a square, or turn on flag mode on a phone, to flag a mine you have found.",
         "Open every safe square to win. Open a mine and you lose."
       ],
-      "note": "Easy has 8 mines on an 8 by 8 field, medium 16 on 10 by 10 and hard 36 on 14 by 12."
+      "note": "Easy has 8 mines on an 8 by 8 field, medium 16 on 10 by 10 and hard 30 on 12 by 12."
     },
     "snake-run": {
       "title": "Snake",

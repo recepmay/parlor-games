@@ -10,6 +10,7 @@ import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import Button from '@/components/molecules/button/button';
 import { useContent, useT } from '@/libraries/contexts/i18n-context';
+import { focusOnMount } from '@/libraries/utilities/focus';
 import { shuffle } from '@/libraries/utilities/random';
 import layout from '@/styles/layout.module.scss';
 
@@ -156,6 +157,8 @@ function LineUp({ difficulty, onFinish }: GameProps) {
           const right = locked && correct[position] === id;
           const wrong = locked && !right;
           return (
+            // Dragging is an extra for pointer users. The move buttons in each row are the keyboard path.
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
             <li
               className={classNames(
                 styles.row,
@@ -225,7 +228,7 @@ function LineUp({ difficulty, onFinish }: GameProps) {
             {t('play.lineUp.check')}
           </Button>
         ) : (
-          <Button autoFocus icon="next" iconAfter onClick={next}>
+          <Button icon="next" iconAfter onClick={next} ref={focusOnMount}>
             {index + 1 >= ROUND_COUNT ? t('race.seeResult') : t('race.next')}
           </Button>
         )}

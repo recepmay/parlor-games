@@ -31,8 +31,9 @@
   transition: transform var(--duration-slow) var(--ease-spring);
 }
 
-.circle {
-  border-radius: 50%;
+.pebble {
+  /* The same silhouette as the Rock Paper Scissors tile. */
+  border-radius: 58% 42% 55% 45% / 52% 56% 44% 48%;
   background: var(--cobalt-500);
 }
 
@@ -42,12 +43,13 @@
   background: var(--flame-500);
 }
 
-.square {
-  border-radius: 4px;
+.leaf {
+  /* The same silhouette as the Four in a Row tile. */
+  border-radius: 4% 40% 4% 18%;
   background: var(--sun-500);
 }
 
-.brand:hover .circle {
+.brand:hover .pebble {
   transform: translateY(-4px);
 }
 
@@ -55,16 +57,212 @@
   transform: translateY(-2px);
 }
 
-.brand:hover .square {
+.brand:hover .leaf {
   transform: rotate(18deg);
 }
 
 .name {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
   font-family: var(--font-display);
   font-size: var(--size-xl);
   font-weight: 800;
   letter-spacing: -0.05em;
   font-variation-settings: 'wdth' 80;
+}
+
+.letter {
+  position: relative;
+  display: inline-block;
+}
+
+/*
+ * Hover animation: a faint sand glow fades in, each letter fills like a bottle with one
+ * of the six category colours, a small burst of colour covers the word, then it all settles back.
+ * Registered properties let the browser animate the fill level.
+ */
+@property --fill {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@keyframes halo {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  12%,
+  86% {
+    opacity: 1;
+  }
+}
+
+/* Every letter runs the same timeline. A negative delay puts the earlier letters ahead of the later ones. */
+@keyframes bottle {
+  0%,
+  20% {
+    --fill: 0%;
+
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+
+  60%,
+  88% {
+    --fill: 100%;
+  }
+
+  100% {
+    --fill: 0%;
+  }
+}
+
+@keyframes burst {
+  0%,
+  58% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  66% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+
+  92%,
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+.letter:nth-child(6n + 1) {
+  --tone: var(--cat-word);
+}
+
+.letter:nth-child(6n + 2) {
+  --tone: var(--cat-brain);
+}
+
+.letter:nth-child(6n + 3) {
+  --tone: var(--cat-quick);
+}
+
+.letter:nth-child(6n + 4) {
+  --tone: var(--cat-world);
+}
+
+.letter:nth-child(6n + 5) {
+  --tone: var(--cat-trivia);
+}
+
+.letter:nth-child(6n + 6) {
+  --tone: var(--cat-bluff);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .name::before,
+  .name::after {
+    position: absolute;
+    z-index: -1;
+    content: '';
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* One faint, wide sand ellipse sits behind the whole word. */
+  .name::before {
+    inset: -0.35em -0.7em;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--sand-200) 24%, transparent) 45%,
+      transparent 100%
+    );
+  }
+
+  /* Small colour dots that cover the letters. They stay inside the box so nothing is cut off. */
+  .name::after {
+    z-index: 1;
+    inset: -0.1em -0.2em;
+    background:
+      radial-gradient(circle 0.09em at 7% 14%, var(--cat-word) 96%, transparent 100%),
+      radial-gradient(circle 0.07em at 15% 17%, var(--cat-bluff) 96%, transparent 100%),
+      radial-gradient(circle 0.11em at 21% 14%, var(--cat-trivia) 96%, transparent 100%),
+      radial-gradient(circle 0.09em at 31% 11%, var(--cat-world) 96%, transparent 100%),
+      radial-gradient(circle 0.11em at 37% 11%, var(--cat-quick) 96%, transparent 100%),
+      radial-gradient(circle 0.09em at 47% 15%, var(--cat-brain) 96%, transparent 100%),
+      radial-gradient(circle 0.11em at 56% 15%, var(--cat-word) 96%, transparent 100%),
+      radial-gradient(circle 0.11em at 62% 15%, var(--cat-bluff) 96%, transparent 100%),
+      radial-gradient(circle 0.07em at 68% 10%, var(--cat-trivia) 96%, transparent 100%),
+      radial-gradient(circle 0.09em at 78% 16%, var(--cat-world) 96%, transparent 100%),
+      radial-gradient(circle 0.11em at 85% 17%, var(--cat-quick) 96%, transparent 100%),
+      radial-gradient(circle 0.07em at 92% 12%, var(--cat-brain) 96%, transparent 100%),
+      radial-gradient(circle 0.09em at 11% 38%, var(--cat-brain) 96%, transparent 100%),
+      radial-gradient(circle 0.07em at 17% 38%, var(--cat-word) 96%, transparent 100%),
+      radial-gradient(circle 0.07em at 26% 37%, var(--cat-bluff) 96%, transparent 100%),
+      radial-gradient(circle 0.11em at 33% 34%, var(--cat-trivia) 96%, transparent 100%),
+      radial-gradient(circle 0.09em at 42% 37%, var(--cat-world) 96%, transparent 100%),
+      radial-gradient(circle 0.11em at 49% 42%, var(--cat-quick) 96%, transparent 100%),
+      radial-gradient(circle 0.07em at 55% 36%, var(--cat-brain) 96%, transparent 100%),
+      radial-gradient(circle 0.09em at 64% 42%, var(--cat-word) 96%, transparent 100%),
+      radial-gradient(circle 0.07em at 72% 39%, var(--cat-bluff) 96%, transparent 100%),
+      radial-gradient(circle 0.07em at 81% 36%, var(--cat-trivia) 96%, transparent 100%),
+      radial-gradient(circle 0.09em at 87% 34%, var(--cat-world) 96%, transparent 100%),
+      radial-gradient(circle 0.07em at 94% 35%, var(--cat-quick) 96%, transparent 100%),
+      radial-gradient(circle 0.09em at 8% 58%, var(--cat-quick) 96%, transparent 100%),
+      radial-gradient(circle 0.11em at 16% 59%, var(--cat-brain) 96%, transparent 100%),
+      radial-gradient(circle 0.11em at 21% 62%, var(--cat-word) 96%, transparent 100%),
+      radial-gradient(circle 0.09em at 31% 61%, var(--cat-bluff) 96%, transparent 100%),
+      radial-gradient(circle 0.07em at 37% 61%, var(--cat-trivia) 96%, transparent 100%),
+      radial-gradient(circle 0.11em at 44% 65%, var(--cat-world) 96%, transparent 100%),
+      radial-gradient(circle 0.07em at 53% 65%, var(--cat-quick) 96%, transparent 100%),
+      radial-gradient(circle 0.11em at 60% 66%, var(--cat-brain) 96%, transparent 100%),
+      radial-gradient(circle 0.07em at 70% 59%, var(--cat-word) 96%, transparent 100%),
+      radial-gradient(circle 0.11em at 76% 60%, var(--cat-bluff) 96%, transparent 100%),
+      radial-gradient(circle 0.07em at 84% 60%, var(--cat-trivia) 96%, transparent 100%),
+      radial-gradient(circle 0.11em at 91% 60%, var(--cat-world) 96%, transparent 100%),
+      radial-gradient(circle 0.09em at 9% 87%, var(--cat-world) 96%, transparent 100%),
+      radial-gradient(circle 0.11em at 18% 83%, var(--cat-quick) 96%, transparent 100%),
+      radial-gradient(circle 0.09em at 26% 87%, var(--cat-brain) 96%, transparent 100%),
+      radial-gradient(circle 0.07em at 32% 83%, var(--cat-word) 96%, transparent 100%),
+      radial-gradient(circle 0.07em at 42% 84%, var(--cat-bluff) 96%, transparent 100%),
+      radial-gradient(circle 0.11em at 48% 87%, var(--cat-trivia) 96%, transparent 100%),
+      radial-gradient(circle 0.09em at 56% 90%, var(--cat-world) 96%, transparent 100%),
+      radial-gradient(circle 0.07em at 65% 85%, var(--cat-quick) 96%, transparent 100%),
+      radial-gradient(circle 0.09em at 71% 86%, var(--cat-brain) 96%, transparent 100%),
+      radial-gradient(circle 0.09em at 79% 88%, var(--cat-word) 96%, transparent 100%),
+      radial-gradient(circle 0.09em at 88% 89%, var(--cat-bluff) 96%, transparent 100%),
+      radial-gradient(circle 0.11em at 94% 83%, var(--cat-trivia) 96%, transparent 100%);
+  }
+
+  .brand:is(:hover, :focus-visible) .name::after {
+    animation: burst 6s ease-out;
+  }
+
+  .brand:is(:hover, :focus-visible) .letter {
+    color: transparent;
+    background-image:
+      linear-gradient(var(--color-text), var(--color-text)),
+      linear-gradient(var(--tone), var(--tone));
+    background-repeat: no-repeat;
+    background-position: top, bottom;
+    background-size:
+      100% calc(100% - var(--fill)),
+      100% 100%;
+    background-clip: text;
+    animation: bottle 6s linear calc((var(--position) - 5) * 0.18s);
+  }
+
+  .brand:is(:hover, :focus-visible) .name::before {
+    animation: halo 6s ease-in-out;
+  }
 }
 
 .link {

@@ -9,6 +9,7 @@ import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
+import { focusOnMount } from '@/libraries/utilities/focus';
 import layout from '@/styles/layout.module.scss';
 
 import ItemArt from './components/item-art';
@@ -203,7 +204,7 @@ function SealedBids({ difficulty, onFinish }: GameProps) {
 
       <div className={layout.actionSlot}>
         {result && (
-          <Button autoFocus icon="next" iconAfter onClick={next}>
+          <Button icon="next" iconAfter onClick={next} ref={focusOnMount}>
             {last ? t('race.seeResult') : t('race.next')}
           </Button>
         )}

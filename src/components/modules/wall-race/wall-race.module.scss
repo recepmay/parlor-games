@@ -1,6 +1,6 @@
 .board {
   display: block;
-  width: min(100%, 30rem);
+  width: min(100%, 30rem, 58vh);
   margin-inline: auto;
   aspect-ratio: 1;
   touch-action: manipulation;

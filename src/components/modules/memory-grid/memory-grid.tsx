@@ -12,6 +12,7 @@ import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
 import { useLater } from '@/libraries/hooks/use-later';
+import { focusOnMount } from '@/libraries/utilities/focus';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -248,7 +249,7 @@ function MemoryGrid({ onFinish }: GameProps) {
           </Button>
         )}
         {phase === 'between' && !lastLevel && (
-          <Button autoFocus icon="next" iconAfter onClick={nextLevel}>
+          <Button icon="next" iconAfter onClick={nextLevel} ref={focusOnMount}>
             {t('play.memoryGrid.nextLevel')}
           </Button>
         )}

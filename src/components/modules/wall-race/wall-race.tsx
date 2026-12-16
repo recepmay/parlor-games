@@ -37,7 +37,7 @@ const FINISH_DELAY_MS = 1100;
 /** A fatter, invisible target around a wall slot so it is easy to hit with a finger. */
 function wallHitArea(wall: Wall) {
   const rect = wallRect(wall);
-  const margin = 2.5;
+  const margin = 3;
   return wall.direction === 'horizontal'
     ? { ...rect, height: GAP + margin * 2, y: rect.y - margin }
     : { ...rect, width: GAP + margin * 2, x: rect.x - margin };

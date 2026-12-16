@@ -10,6 +10,7 @@ import StatusLine from '@/components/atoms/status-line/status-line';
 import Button from '@/components/molecules/button/button';
 import StartGate from '@/components/molecules/start-gate/start-gate';
 import { useT } from '@/libraries/contexts/i18n-context';
+import { focusOnMount } from '@/libraries/utilities/focus';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -187,12 +188,12 @@ function MoleHole({ difficulty, onFinish }: GameProps) {
       <div className={layout.actionSlot}>
         {phase === 'over' && (
           <Button
-            autoFocus
             icon="next"
             iconAfter
             onClick={() =>
               onFinish({ outcome, summary: t('race.summary', { cpu: score.cpu, you: score.you }) })
             }
+            ref={focusOnMount}
           >
             {t('race.seeResult')}
           </Button>

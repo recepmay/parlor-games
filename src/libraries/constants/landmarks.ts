@@ -907,7 +907,7 @@ export const LANDMARKS: readonly Landmark[] = [
     wikipediaTitle: 'Sydney_Harbour_Bridge',
   },
   {
-    hint: "The tallest freestanding structure in a southern-hemisphere country",
+    hint: 'The tallest freestanding structure in a southern-hemisphere country',
     lat: -36.8485,
     level: 'hard',
     lng: 174.7633,

@@ -188,7 +188,7 @@ function Tracker({
   return (
     <div className={classNames(styles.row, styles[tone])}>
       <span className={styles.rowLabel}>{label}</span>
-      <ol className={styles.pips} role="list">
+      <ol className={styles.pips}>
         {Array.from({ length: slots }, (_, index) => {
           const result = kicks[index];
           const text =

@@ -221,36 +221,40 @@ function OwlRun({ difficulty, onFinish }: GameProps) {
   return (
     <div className={layout.stack}>
       <StartGate isWaiting={stage === 'ready'} label={t('play.owlRun.start')} onStart={start}>
-        <div
-          aria-label={t('play.owlRun.fieldLabel', { phase: phaseText })}
-          className={classNames(styles.field, styles[view.owl])}
-          role="img"
-        >
-          <Lane frozen={view.youFrozen} label={t('common.you')} progress={view.you} tone="you" />
-          <Lane frozen={view.cpuFrozen} label={t('common.cpu')} progress={view.cpu} tone="cpu" />
-          <div aria-hidden="true" className={styles.finish} />
-          <Owl phase={view.owl} />
+        <div className={layout.stack}>
+          <div
+            aria-label={t('play.owlRun.fieldLabel', { phase: phaseText })}
+            className={classNames(styles.field, styles[view.owl])}
+            role="img"
+          >
+            <Lane frozen={view.youFrozen} label={t('common.you')} progress={view.you} tone="you" />
+            <Lane frozen={view.cpuFrozen} label={t('common.cpu')} progress={view.cpu} tone="cpu" />
+            <div aria-hidden="true" className={styles.finish} />
+            <Owl phase={view.owl} />
+          </div>
+
+          <p
+            aria-live="assertive"
+            className={classNames(styles.phase, PHASE_CLASS_NAMES[view.owl])}
+          >
+            {stage === 'running' ? phaseText : ''}
+          </p>
+          <StatusLine tone={status.tone}>{status.text}</StatusLine>
+
+          {/* The hold button is always in the layout, so the start button covers the whole play area. */}
+          <button
+            className={classNames(styles.run, view.youRunning && styles.running)}
+            disabled={stage === 'over'}
+            onContextMenu={(event) => event.preventDefault()}
+            onPointerCancel={() => setHolding(false)}
+            onPointerDown={down}
+            onPointerUp={() => setHolding(false)}
+            type="button"
+          >
+            {t('play.owlRun.hold')}
+          </button>
         </div>
       </StartGate>
-
-      <p aria-live="assertive" className={classNames(styles.phase, PHASE_CLASS_NAMES[view.owl])}>
-        {stage === 'running' ? phaseText : ''}
-      </p>
-      <StatusLine tone={status.tone}>{status.text}</StatusLine>
-
-      {stage !== 'ready' && (
-        <button
-          className={classNames(styles.run, view.youRunning && styles.running)}
-          disabled={stage === 'over'}
-          onContextMenu={(event) => event.preventDefault()}
-          onPointerCancel={() => setHolding(false)}
-          onPointerDown={down}
-          onPointerUp={() => setHolding(false)}
-          type="button"
-        >
-          {t('play.owlRun.hold')}
-        </button>
-      )}
     </div>
   );
 }

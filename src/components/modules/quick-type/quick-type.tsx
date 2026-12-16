@@ -129,7 +129,8 @@ function QuickType({ difficulty, onFinish }: GameProps) {
         onStart={begin}
       >
         <div className={classNames(styles.sheet, stage === 'ready' && styles.hidden)}>
-          <p aria-label={phrase} className={styles.phrase}>
+          <p className={styles.phrase}>
+            <span className="visuallyHidden">{phrase}</span>
             {[...phrase].map((character, position) => (
               <span
                 aria-hidden="true"

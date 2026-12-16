@@ -144,7 +144,7 @@ function TicTacToe({ difficulty, mode, onFinish }: GameProps) {
         you={{ active: humanTurn && turn === 'X', label: `${names.X} (X)`, score: scores.X }}
       />
 
-      <div aria-label={t('play.ticTacToe.boardLabel')} className={styles.board} role="grid">
+      <div aria-label={t('play.ticTacToe.boardLabel')} className={styles.board} role="group">
         {board.map((cell, index) => {
           const row = Math.floor(index / 3) + 1;
           const col = (index % 3) + 1;
@@ -157,7 +157,6 @@ function TicTacToe({ difficulty, mode, onFinish }: GameProps) {
               disabled={!humanTurn || cell !== null}
               key={index}
               onClick={() => play(index, turn)}
-              role="gridcell"
               type="button"
             >
               {cell === 'X' && <XMark />}

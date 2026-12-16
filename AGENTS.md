@@ -18,9 +18,10 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Project conventions
 
-Follow the rules in `instructions/` (file structure, naming, TypeScript, components, styling, code quality, accessibility). This is a single Next.js app, so the monorepo, Storybook, Chromatic, Playwright, CMS and TanStack Query parts do not apply. Differences from the instructions:
+Follow the rules in `instructions/` (design system, file structure, naming, TypeScript, components, styling, code quality, tech stack, Next.js, accessibility). They describe this single Next.js app as it is. Notable project choices:
 
-- Tests run on Vitest with `vitest-axe` instead of Jest with `jest-axe`.
+- Tests run on Vitest with `vitest-axe`. Component tests start with `// @vitest-environment jsdom`.
 - Components read translations through `useT()` from `@/libraries/contexts/i18n-context`.
-- Game modules in `src/components/modules/<game>/` share the `GameProps` contract from `@/types/game`.
+- Game modules in `src/components/modules/<game>/` share the `GameProps` contract from `@/types/game` and the `GAME_PROPS_STUB` test data.
 - Short names allowed: `t`, `x`, `y`, `id`, `to`, `as`, `el`, `_`, `ui`.
+- The site is a static export deployed to GitHub Pages, so there are no API routes, middleware or server actions.

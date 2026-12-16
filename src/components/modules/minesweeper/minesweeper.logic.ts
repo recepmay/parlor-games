@@ -19,7 +19,7 @@ export interface FieldSetup {
 
 export const SETUPS: Record<Difficulty, FieldSetup> = {
   easy: { columns: 8, mines: 8, rows: 8 },
-  hard: { columns: 14, mines: 36, rows: 12 },
+  hard: { columns: 12, mines: 30, rows: 12 },
   medium: { columns: 10, mines: 16, rows: 10 },
 };
 

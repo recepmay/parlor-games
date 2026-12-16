@@ -14,6 +14,9 @@ export interface ButtonCommonProps {
   size?: Size;
   variant?: Variant;
 }
+export interface ButtonProps
+  extends ButtonCommonProps, Omit<ComponentPropsWithRef<'button'>, 'children'> {}
+
 type Size = 'lg' | 'md' | 'sm';
 
 type Variant = 'accent' | 'ghost' | 'primary' | 'secondary';
@@ -57,7 +60,7 @@ function Button({
   type = 'button',
   variant,
   ...rest
-}: ButtonCommonProps & Omit<ComponentPropsWithRef<'button'>, 'children'>) {
+}: ButtonProps) {
   return (
     <button
       className={getButtonClassName({ children, className, fullWidth, size, variant })}

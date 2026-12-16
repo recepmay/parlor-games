@@ -8,6 +8,11 @@ import {
   getButtonClassName,
 } from '@/components/molecules/button/button';
 
+export interface ButtonLinkProps
+  extends ButtonCommonProps, Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'children' | 'href'> {
+  href: string;
+}
+
 function ButtonLink({
   children,
   className,
@@ -18,7 +23,7 @@ function ButtonLink({
   size,
   variant,
   ...rest
-}: ButtonCommonProps & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & { href: string }) {
+}: ButtonLinkProps) {
   return (
     <Link
       className={getButtonClassName({ children, className, fullWidth, size, variant })}

@@ -58,7 +58,7 @@ function GameCatalog() {
           {t('home.count', { count: visible.length })}
         </p>
       </div>
-      <ul className={styles.grid} role="list">
+      <ul className={styles.grid}>
         {visible.map((game) => (
           <li key={game.slug}>
             <CatalogTile game={game} />

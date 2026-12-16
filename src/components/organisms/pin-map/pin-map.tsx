@@ -203,8 +203,8 @@ function PinMap({ fitPoints, labels, markers, onPlace, resetKey }: PinMapProps) 
 
   return (
     <div className={styles.wrapper}>
-      {/* The map is a custom pointer surface, so it carries the keyboard handling itself. */}
-      {}
+      {/* The map is a custom pointer surface, so it carries the keyboard handling itself: arrow keys pan, + and - zoom, Enter drops the pin. */}
+      {/* eslint-disable jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex */}
       <div
         aria-label={`${labels.map} ${labels.hint}`}
         className={styles.frame}
@@ -212,6 +212,7 @@ function PinMap({ fitPoints, labels, markers, onPlace, resetKey }: PinMapProps) 
         role="application"
         tabIndex={0}
       >
+        {/* eslint-enable jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex */}
         <svg
           aria-hidden="true"
           className={classNames(styles.map, onPlace && styles.placing)}

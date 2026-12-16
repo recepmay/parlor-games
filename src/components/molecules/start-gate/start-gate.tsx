@@ -5,6 +5,7 @@ import classNames from 'classnames';
 import type { IconName } from '@/components/atoms/icon/icon';
 
 import Button from '@/components/molecules/button/button';
+import { focusOnMount } from '@/libraries/utilities/focus';
 
 import styles from './start-gate.module.scss';
 
@@ -35,7 +36,7 @@ function StartGate({
       </div>
       {isWaiting && (
         <div className={styles.overlay}>
-          <Button autoFocus icon={startIcon} onClick={onStart} size="lg" variant="accent">
+          <Button icon={startIcon} onClick={onStart} ref={focusOnMount} size="lg" variant="accent">
             {label}
           </Button>
         </div>

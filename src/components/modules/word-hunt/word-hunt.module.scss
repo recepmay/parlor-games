@@ -1,7 +1,7 @@
 .grid {
   display: grid;
   gap: 2px;
-  width: min(100%, 30rem);
+  width: min(100%, 30rem, 58vh);
   margin-inline: auto;
   padding: var(--space-2);
   border-radius: var(--radius-lg);
@@ -78,6 +78,7 @@
 
 .wordYou {
   background: var(--color-you);
+  color: var(--on-brand);
 }
 
 .wordCpu {

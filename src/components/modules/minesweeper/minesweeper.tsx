@@ -73,7 +73,7 @@ function Minesweeper({ difficulty, onFinish }: GameProps) {
       <div
         aria-label={t('play.minesweeper.boardLabel')}
         className={styles.board}
-        role="grid"
+        role="group"
         style={{ '--columns': setup.columns } as React.CSSProperties}
       >
         {field.map((cells, row) =>

@@ -5,6 +5,7 @@ import '@fontsource-variable/bricolage-grotesque/wdth.css';
 import '@fontsource-variable/instrument-sans';
 
 import { DEFAULT_LOCALE } from '@/libraries/constants/dictionaries';
+import { GAMES } from '@/libraries/constants/games';
 import { I18nProvider } from '@/libraries/contexts/i18n-context';
 import { getTranslator } from '@/libraries/getters/get-translator';
 import '@/styles/app.scss';
@@ -13,7 +14,10 @@ const { t } = getTranslator();
 
 export const metadata: Metadata = {
   description: t('site.metaDescription'),
-  title: { default: t('site.metaTitle'), template: `%s · ${t('site.name')}` },
+  title: {
+    default: t('site.metaTitle', { count: GAMES.length }),
+    template: `%s · ${t('site.name')}`,
+  },
 };
 
 export const viewport: Viewport = {

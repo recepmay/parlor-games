@@ -157,7 +157,7 @@ function SinkTheFleet({ difficulty, onFinish }: GameProps) {
           aria-label={t('play.sinkTheFleet.yourWaters')}
           className={styles.grid}
           onPointerLeave={() => setHover(null)}
-          role="grid"
+          role="group"
         >
           {Array.from({ length: SIZE * SIZE }, (_, index) => {
             const inPreview = preview?.includes(index);
@@ -177,7 +177,6 @@ function SinkTheFleet({ difficulty, onFinish }: GameProps) {
                 onClick={() => placeShip(index)}
                 onFocus={() => setHover(index)}
                 onPointerEnter={() => setHover(index)}
-                role="gridcell"
                 type="button"
               />
             );
@@ -242,7 +241,7 @@ function SinkTheFleet({ difficulty, onFinish }: GameProps) {
           <Heading as="h3" className={styles.boardTitle} size="sm">
             {t('play.sinkTheFleet.enemyWaters')}
           </Heading>
-          <div className={styles.grid} role="grid">
+          <div className={styles.grid} role="group">
             {Array.from({ length: SIZE * SIZE }, (_, index) => {
               const shot = myShots[index];
               return (
@@ -268,7 +267,6 @@ function SinkTheFleet({ difficulty, onFinish }: GameProps) {
                   disabled={phase !== 'battle' || turn !== 'you' || shot !== null}
                   key={index}
                   onClick={() => shoot(index)}
-                  role="gridcell"
                   type="button"
                 />
               );

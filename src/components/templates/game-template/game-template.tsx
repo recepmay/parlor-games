@@ -1,7 +1,7 @@
 'use client';
 
 import classNames from 'classnames';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useId, useRef, useState } from 'react';
 
 import Badge from '@/components/atoms/badge/badge';
 import Heading from '@/components/atoms/heading/heading';
@@ -39,6 +39,7 @@ function GameTemplate({ slug }: GameTemplateProps) {
   const [result, setResult] = useState<GameResult | null>(null);
   const [infoTarget, setInfoTarget] = useState<HTMLElement | null>(null);
   const finished = useRef(false);
+  const stageHeadingId = useId();
 
   const restart = useCallback(() => {
     finished.current = false;
@@ -75,55 +76,62 @@ function GameTemplate({ slug }: GameTemplateProps) {
 
   return (
     <div className={styles.root}>
-      <ButtonLink className={styles.back} href="/#games" icon="back" size="sm" variant="ghost">
-        {t('game.back')}
-      </ButtonLink>
-
-      <header className={styles.header}>
+      <div className={styles.topRow}>
+        <ButtonLink className={styles.back} href="/#games" icon="back" size="sm" variant="ghost">
+          {t('game.back')}
+        </ButtonLink>
         <Badge category={meta.category}>{t(`categories.${meta.category}`)}</Badge>
-        <Heading as="h1" size="xl">
-          {t(`games.${slug}.title`)}
-        </Heading>
-        <Text size="lg" tone="muted">
-          {t(`games.${slug}.tagline`)}
-        </Text>
-        {aka && (
-          <Text size="sm" tone="faint">
-            {aka} · {t('game.originalName')}
-          </Text>
-        )}
-      </header>
+      </div>
 
-      <div className={styles.toolbar}>
-        {meta.modes.length > 1 && (
-          <SegmentedControl
-            label={t('game.mode')}
-            onChange={changeAndRestart(setMode)}
-            options={meta.modes.map((value) => ({ label: t(`modes.${value}`), value }))}
-            value={mode}
-          />
-        )}
-        {meta.hasDifficulty && mode === 'cpu' && (
-          <SegmentedControl
-            label={t('game.difficulty')}
-            onChange={changeAndRestart(setDifficulty)}
-            options={DIFFICULTIES.map((value) => ({ label: t(`difficulty.${value}`), value }))}
-            value={difficulty}
-          />
-        )}
-        <Button icon="restart" onClick={restart} size="sm" variant="secondary">
-          {t('game.restart')}
-        </Button>
-        {record.win + record.lose + record.draw > 0 && (
-          <Text as="span" className={styles.record} size="sm" tone="muted">
-            {t('game.record', { draws: record.draw, losses: record.lose, wins: record.win })}
+      <div className={styles.intro}>
+        <header className={styles.header}>
+          <Heading as="h1" size="xl">
+            {t(`games.${slug}.title`)}
+          </Heading>
+          <Text size="lg" tone="muted">
+            {t(`games.${slug}.tagline`)}
           </Text>
-        )}
+          {aka && (
+            <Text size="sm" tone="faint">
+              {aka} · {t('game.originalName')}
+            </Text>
+          )}
+        </header>
+
+        <div className={styles.toolbar}>
+          {meta.modes.length > 1 && (
+            <SegmentedControl
+              label={t('game.mode')}
+              onChange={changeAndRestart(setMode)}
+              options={meta.modes.map((value) => ({ label: t(`modes.${value}`), value }))}
+              value={mode}
+            />
+          )}
+          {meta.hasDifficulty && mode === 'cpu' && (
+            <SegmentedControl
+              label={t('game.difficulty')}
+              onChange={changeAndRestart(setDifficulty)}
+              options={DIFFICULTIES.map((value) => ({ label: t(`difficulty.${value}`), value }))}
+              value={difficulty}
+            />
+          )}
+          <Button icon="restart" onClick={restart} size="sm" variant="secondary">
+            {t('game.restart')}
+          </Button>
+          {record.win + record.lose + record.draw > 0 && (
+            <Text as="span" className={styles.record} size="sm" tone="muted">
+              {t('game.record', { draws: record.draw, losses: record.lose, wins: record.win })}
+            </Text>
+          )}
+        </div>
       </div>
 
       <StatusPanelContext value={infoTarget}>
         <div className={classNames(styles.playfield, meta.wide && styles.wideField)}>
-          <section aria-label={t('game.stageLabel')} className={styles.stage}>
+          <section aria-labelledby={stageHeadingId} className={styles.stage}>
+            <h2 className="visuallyHidden" id={stageHeadingId}>
+              {t('game.stageLabel')}
+            </h2>
             <GameLoader
               difficulty={difficulty}
               key={runId}

@@ -4,12 +4,12 @@ import type { NextConfig } from 'next';
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 const nextConfig: NextConfig = {
-  reactStrictMode: true,
+  basePath,
+  images: { unoptimized: true },
   // GitHub Pages serves static files only, so the app is exported to ./out.
   output: 'export',
-  basePath,
+  reactStrictMode: true,
   trailingSlash: true,
-  images: { unoptimized: true },
 };
 
 export default nextConfig;
