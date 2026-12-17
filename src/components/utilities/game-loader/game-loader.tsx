@@ -5,9 +5,11 @@ import type { ComponentType } from 'react';
 import dynamic from 'next/dynamic';
 
 import type { GameSlug } from '@/libraries/constants/games';
-import type { GameProps } from '@/types/game';
+import type { LevelGameSlug } from '@/libraries/constants/level-games';
+import type { GameProps, Level, LevelGameProps } from '@/types/game';
 
 import GameSkeleton from '@/components/atoms/game-skeleton/game-skeleton';
+import { hasFiveLevels, toDifficulty } from '@/libraries/constants/level-games';
 
 /**
  * Each game is its own client-only chunk: games use randomness and timers on
@@ -15,8 +17,16 @@ import GameSkeleton from '@/components/atoms/game-skeleton/game-skeleton';
  * Next.js reads the options of `dynamic()` at build time, so each call has to spell
  * them out as an inline object literal rather than share a constant.
  */
-const registry: Record<GameSlug, ComponentType<GameProps>> = {
+const registry: Record<Exclude<GameSlug, LevelGameSlug>, ComponentType<GameProps>> = {
+  'air-hockey': dynamic(() => import('@/components/modules/air-hockey/air-hockey'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
   ballpark: dynamic(() => import('@/components/modules/ballpark/ballpark'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  battleship: dynamic(() => import('@/components/modules/battleship/battleship'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
@@ -24,11 +34,11 @@ const registry: Record<GameSlug, ComponentType<GameProps>> = {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
-  bullseye: dynamic(() => import('@/components/modules/bullseye/bullseye'), {
+  'brick-breaker': dynamic(() => import('@/components/modules/brick-breaker/brick-breaker'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
-  capitals: dynamic(() => import('@/components/modules/capitals/capitals'), {
+  bullseye: dynamic(() => import('@/components/modules/bullseye/bullseye'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
@@ -36,7 +46,38 @@ const registry: Record<GameSlug, ComponentType<GameProps>> = {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
+  'catch-it': dynamic(() => import('@/components/modules/catch-it/catch-it'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  categories: dynamic(() => import('@/components/modules/categories/categories'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  checkers: dynamic(() => import('@/components/modules/checkers/checkers'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
   'clean-cut': dynamic(() => import('@/components/modules/clean-cut/clean-cut'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'color-flood': dynamic(() => import('@/components/modules/color-flood/color-flood'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'color-memory-blitz': dynamic(
+    () => import('@/components/modules/color-memory-blitz/color-memory-blitz'),
+    {
+      loading: () => <GameSkeleton />,
+      ssr: false,
+    }
+  ),
+  'color-switch': dynamic(() => import('@/components/modules/color-switch/color-switch'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'cross-the-road': dynamic(() => import('@/components/modules/cross-the-road/cross-the-road'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
@@ -44,11 +85,31 @@ const registry: Record<GameSlug, ComponentType<GameProps>> = {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
-  'emoji-cinema': dynamic(() => import('@/components/modules/emoji-cinema/emoji-cinema'), {
+  'dino-runner': dynamic(() => import('@/components/modules/dino-runner/dino-runner'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
-  'fill-the-word': dynamic(() => import('@/components/modules/fill-the-word/fill-the-word'), {
+  'dots-and-boxes': dynamic(() => import('@/components/modules/dots-and-boxes/dots-and-boxes'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'endless-jumper': dynamic(() => import('@/components/modules/endless-jumper/endless-jumper'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'falling-colors': dynamic(() => import('@/components/modules/falling-colors/falling-colors'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'fastest-finger': dynamic(() => import('@/components/modules/fastest-finger/fastest-finger'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'fifteen-puzzle': dynamic(() => import('@/components/modules/fifteen-puzzle/fifteen-puzzle'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'five-in-a-row': dynamic(() => import('@/components/modules/five-in-a-row/five-in-a-row'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
@@ -56,7 +117,7 @@ const registry: Record<GameSlug, ComponentType<GameProps>> = {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
-  'flag-quiz': dynamic(() => import('@/components/modules/flag-quiz/flag-quiz'), {
+  'flappy-bird': dynamic(() => import('@/components/modules/flappy-bird/flappy-bird'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
@@ -68,11 +129,29 @@ const registry: Record<GameSlug, ComponentType<GameProps>> = {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
-  hangman: dynamic(() => import('@/components/modules/hangman/hangman'), {
+  'guess-the-number': dynamic(
+    () => import('@/components/modules/guess-the-number/guess-the-number'),
+    {
+      loading: () => <GameSkeleton />,
+      ssr: false,
+    }
+  ),
+  'helicopter-escape': dynamic(
+    () => import('@/components/modules/helicopter-escape/helicopter-escape'),
+    {
+      loading: () => <GameSkeleton />,
+      ssr: false,
+    }
+  ),
+  'high-card': dynamic(() => import('@/components/modules/high-card/high-card'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
-  'high-card': dynamic(() => import('@/components/modules/high-card/high-card'), {
+  'higher-or-lower': dynamic(() => import('@/components/modules/higher-or-lower/higher-or-lower'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'hot-potato': dynamic(() => import('@/components/modules/hot-potato/hot-potato'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
@@ -80,7 +159,11 @@ const registry: Record<GameSlug, ComponentType<GameProps>> = {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
-  'landmark-pin': dynamic(() => import('@/components/modules/landmark-pin/landmark-pin'), {
+  jigsaw: dynamic(() => import('@/components/modules/jigsaw/jigsaw'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'lights-out': dynamic(() => import('@/components/modules/lights-out/lights-out'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
@@ -88,11 +171,31 @@ const registry: Record<GameSlug, ComponentType<GameProps>> = {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
-  'map-hunt': dynamic(() => import('@/components/modules/map-hunt/map-hunt'), {
+  mancala: dynamic(() => import('@/components/modules/mancala/mancala'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  mastermind: dynamic(() => import('@/components/modules/mastermind/mastermind'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'math-duel': dynamic(() => import('@/components/modules/math-duel/math-duel'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'maze-escape': dynamic(() => import('@/components/modules/maze-escape/maze-escape'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'maze-race': dynamic(() => import('@/components/modules/maze-race/maze-race'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
   'memory-grid': dynamic(() => import('@/components/modules/memory-grid/memory-grid'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'memory-match': dynamic(() => import('@/components/modules/memory-match/memory-match'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
@@ -104,7 +207,38 @@ const registry: Record<GameSlug, ComponentType<GameProps>> = {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
+  nim: dynamic(() => import('@/components/modules/nim/nim'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  nonogram: dynamic(() => import('@/components/modules/nonogram/nonogram'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'number-detective': dynamic(
+    () => import('@/components/modules/number-detective/number-detective'),
+    {
+      loading: () => <GameSkeleton />,
+      ssr: false,
+    }
+  ),
+  'odd-one-out': dynamic(() => import('@/components/modules/odd-one-out/odd-one-out'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'one-move-ahead': dynamic(() => import('@/components/modules/one-move-ahead/one-move-ahead'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
   'owl-run': dynamic(() => import('@/components/modules/owl-run/owl-run'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'pac-man': dynamic(() => import('@/components/modules/pac-man/pac-man'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'paper-soccer': dynamic(() => import('@/components/modules/paper-soccer/paper-soccer'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
@@ -112,11 +246,31 @@ const registry: Record<GameSlug, ComponentType<GameProps>> = {
     () => import('@/components/modules/penalty-shootout/penalty-shootout'),
     { loading: () => <GameSkeleton />, ssr: false }
   ),
+  'piano-tiles': dynamic(() => import('@/components/modules/piano-tiles/piano-tiles'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
   'plate-code': dynamic(() => import('@/components/modules/plate-code/plate-code'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
+  pong: dynamic(() => import('@/components/modules/pong/pong'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'quick-draw': dynamic(() => import('@/components/modules/quick-draw/quick-draw'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
   'quick-type': dynamic(() => import('@/components/modules/quick-type/quick-type'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'reaction-test': dynamic(() => import('@/components/modules/reaction-test/reaction-test'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  reversi: dynamic(() => import('@/components/modules/reversi/reversi'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
@@ -128,11 +282,15 @@ const registry: Record<GameSlug, ComponentType<GameProps>> = {
     () => import('@/components/modules/rock-paper-scissors/rock-paper-scissors'),
     { loading: () => <GameSkeleton />, ssr: false }
   ),
-  scramble: dynamic(() => import('@/components/modules/scramble/scramble'), {
+  'sealed-bids': dynamic(() => import('@/components/modules/sealed-bids/sealed-bids'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
-  'sealed-bids': dynamic(() => import('@/components/modules/sealed-bids/sealed-bids'), {
+  'shape-shifter': dynamic(() => import('@/components/modules/shape-shifter/shape-shifter'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'simon-says': dynamic(() => import('@/components/modules/simon-says/simon-says'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
@@ -144,6 +302,40 @@ const registry: Record<GameSlug, ComponentType<GameProps>> = {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
+  'space-invaders': dynamic(() => import('@/components/modules/space-invaders/space-invaders'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'spot-it': dynamic(() => import('@/components/modules/spot-it/spot-it'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'spot-the-difference': dynamic(
+    () => import('@/components/modules/spot-the-difference/spot-the-difference'),
+    {
+      loading: () => <GameSkeleton />,
+      ssr: false,
+    }
+  ),
+  sudoku: dynamic(() => import('@/components/modules/sudoku/sudoku'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  tangram: dynamic(() => import('@/components/modules/tangram/tangram'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'target-hunter': dynamic(() => import('@/components/modules/target-hunter/target-hunter'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'territory-capture': dynamic(
+    () => import('@/components/modules/territory-capture/territory-capture'),
+    {
+      loading: () => <GameSkeleton />,
+      ssr: false,
+    }
+  ),
   'tic-tac-toe': dynamic(() => import('@/components/modules/tic-tac-toe/tic-tac-toe'), {
     loading: () => <GameSkeleton />,
     ssr: false,
@@ -156,11 +348,27 @@ const registry: Record<GameSlug, ComponentType<GameProps>> = {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
+  'traffic-jam': dynamic(() => import('@/components/modules/traffic-jam/traffic-jam'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'vanishing-maze': dynamic(() => import('@/components/modules/vanishing-maze/vanishing-maze'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
   'wall-race': dynamic(() => import('@/components/modules/wall-race/wall-race'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
   'which-is-more': dynamic(() => import('@/components/modules/which-is-more/which-is-more'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'wire-cutter': dynamic(() => import('@/components/modules/wire-cutter/wire-cutter'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'word-chain': dynamic(() => import('@/components/modules/word-chain/word-chain'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
@@ -170,13 +378,62 @@ const registry: Record<GameSlug, ComponentType<GameProps>> = {
   }),
 };
 
-export interface GameLoaderProps extends GameProps {
+/** The games with five levels, see `level-games.ts`. */
+const levelRegistry: Record<LevelGameSlug, ComponentType<LevelGameProps>> = {
+  capitals: dynamic(() => import('@/components/modules/capitals/capitals'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'emoji-cinema': dynamic(() => import('@/components/modules/emoji-cinema/emoji-cinema'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'fill-the-word': dynamic(() => import('@/components/modules/fill-the-word/fill-the-word'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'flag-quiz': dynamic(() => import('@/components/modules/flag-quiz/flag-quiz'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  hangman: dynamic(() => import('@/components/modules/hangman/hangman'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'landmark-pin': dynamic(() => import('@/components/modules/landmark-pin/landmark-pin'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'map-hunt': dynamic(() => import('@/components/modules/map-hunt/map-hunt'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  scramble: dynamic(() => import('@/components/modules/scramble/scramble'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'trivia-quiz': dynamic(() => import('@/components/modules/trivia-quiz/trivia-quiz'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'true-or-false': dynamic(() => import('@/components/modules/true-or-false/true-or-false'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+};
+
+export interface GameLoaderProps extends Omit<GameProps, 'difficulty'> {
+  difficulty: Level;
   slug: GameSlug;
 }
 
-function GameLoader({ slug, ...props }: GameLoaderProps) {
+function GameLoader({ difficulty, slug, ...props }: GameLoaderProps) {
+  if (hasFiveLevels(slug)) {
+    const LevelGame = levelRegistry[slug];
+    return <LevelGame difficulty={difficulty} {...props} />;
+  }
   const Game = registry[slug];
-  return <Game {...props} />;
+  return <Game difficulty={toDifficulty(difficulty)} {...props} />;
 }
 
 GameLoader.displayName = 'GameLoader';

@@ -1,0 +1,87 @@
+.field {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  cursor: crosshair;
+  background: var(--color-surface-sunken);
+  box-shadow: inset 0 0 0 2px var(--color-control-border);
+
+  /* Taps are for hitting targets, so double-tap zoom must not get in the way. */
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.target {
+  --ring: var(--cobalt-500);
+
+  position: absolute;
+  top: calc(var(--top) * 1%);
+  left: calc(var(--left) * 1%);
+  width: calc(var(--size) * 1%);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: radial-gradient(
+    circle,
+    var(--color-bg) 0 18%,
+    var(--ring) 19% 42%,
+    var(--color-bg) 43% 58%,
+    var(--ring) 59% 100%
+  );
+  box-shadow: 0 0 0 2px var(--color-bg);
+  transform: translate(-50%, -50%);
+
+  &:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 3px;
+  }
+}
+
+.large {
+  --ring: var(--cobalt-500);
+}
+
+.medium {
+  --ring: var(--sun-500);
+}
+
+.small {
+  --ring: var(--rose-500);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .target {
+    animation:
+      pop 120ms ease-out,
+      fade var(--lifetime) linear forwards;
+  }
+
+  .frozen .target {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+
+  to {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes fade {
+  0%,
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.35;
+  }
+}

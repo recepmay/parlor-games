@@ -14,10 +14,11 @@ import ResultPanel from '@/components/molecules/result-panel/result-panel';
 import GameRules from '@/components/organisms/game-rules/game-rules';
 import GameLoader from '@/components/utilities/game-loader/game-loader';
 import { type GameSlug, getGame } from '@/libraries/constants/games';
+import { hasFiveLevels } from '@/libraries/constants/level-games';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { StatusPanelContext } from '@/libraries/contexts/status-panel-context';
 import { useRecord } from '@/libraries/hooks/use-record';
-import { DIFFICULTIES, type Difficulty, type GameResult, type PlayMode } from '@/types/game';
+import { DIFFICULTIES, type GameResult, type Level, LEVELS, type PlayMode } from '@/types/game';
 
 import styles from './game-template.module.scss';
 
@@ -33,8 +34,9 @@ function GameTemplate({ slug }: GameTemplateProps) {
   const { list, maybe, t } = useT();
   const meta = getGame(slug);
   const { add, record } = useRecord(slug);
-  const [difficulty, setDifficulty] = useState<Difficulty>('medium');
-  const [mode, setMode] = useState<PlayMode>('cpu');
+  const [difficulty, setDifficulty] = useState<Level>('medium');
+  // A game starts in the first mode it lists, which is `cpu` for every game that has a CPU opponent.
+  const [mode, setMode] = useState<PlayMode>(meta?.modes[0] ?? 'cpu');
   const [runId, setRunId] = useState(0);
   const [result, setResult] = useState<GameResult | null>(null);
   const [infoTarget, setInfoTarget] = useState<HTMLElement | null>(null);
@@ -52,7 +54,7 @@ function GameTemplate({ slug }: GameTemplateProps) {
       if (finished.current) return;
       finished.current = true;
       setResult(next);
-      if (mode === 'cpu') add(next.outcome);
+      if (mode !== 'local') add(next.outcome);
     },
     [add, mode]
   );
@@ -107,11 +109,14 @@ function GameTemplate({ slug }: GameTemplateProps) {
               value={mode}
             />
           )}
-          {meta.hasDifficulty && mode === 'cpu' && (
+          {meta.hasDifficulty && (mode !== 'local' || meta.difficultyInLocal) && (
             <SegmentedControl
               label={t('game.difficulty')}
               onChange={changeAndRestart(setDifficulty)}
-              options={DIFFICULTIES.map((value) => ({ label: t(`difficulty.${value}`), value }))}
+              options={(hasFiveLevels(slug) ? LEVELS : DIFFICULTIES).map((value) => ({
+                label: t(`difficulty.${value}`),
+                value,
+              }))}
               value={difficulty}
             />
           )}

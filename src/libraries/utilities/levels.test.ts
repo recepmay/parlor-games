@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { type Leveled, sampleForLevel, wordsForLevel } from './levels';
+import {
+  type Leveled,
+  levelsByDistance,
+  sampleForLevel,
+  wordsForLevel,
+  wordsForTier,
+} from './levels';
 
 const item = (id: number, level: Leveled['level']) => ({ id, level });
 
@@ -50,5 +56,58 @@ describe('wordsForLevel', () => {
 
   it('falls back to every word when a band is empty', () => {
     expect(wordsForLevel(['cat', 'dog'], 'hard', 5, 7)).toEqual(['cat', 'dog']);
+  });
+});
+
+describe('the five levels', () => {
+  const WORDS = [
+    'at',
+    'cat',
+    'tree',
+    'house',
+    'garden',
+    'mountain',
+    'elephants',
+    'chrysanthemum',
+    'strawberry',
+    'ox',
+  ];
+
+  it('lists the other levels from the nearest to the furthest', () => {
+    expect(levelsByDistance('veryEasy')).toEqual([
+      'veryEasy',
+      'easy',
+      'medium',
+      'hard',
+      'veryHard',
+    ]);
+    expect(levelsByDistance('hard')[1]).toBe('medium');
+    expect(new Set(levelsByDistance('medium')).size).toBe(5);
+  });
+
+  it('cuts words by length so that very easy is shortest and very hard is longest', () => {
+    const lengthOf = (level: Parameters<typeof wordsForTier>[1]) =>
+      wordsForTier(WORDS, level).map((word) => word.length);
+    expect(Math.max(...lengthOf('veryEasy'))).toBeLessThanOrEqual(Math.min(...lengthOf('easy')));
+    expect(Math.max(...lengthOf('easy'))).toBeLessThanOrEqual(Math.min(...lengthOf('medium')));
+    expect(Math.max(...lengthOf('medium'))).toBeLessThanOrEqual(Math.min(...lengthOf('hard')));
+    expect(Math.max(...lengthOf('hard'))).toBeLessThanOrEqual(Math.min(...lengthOf('veryHard')));
+  });
+
+  it('gives every level some words and all of the words together', () => {
+    const levels = ['veryEasy', 'easy', 'medium', 'hard', 'veryHard'] as const;
+    const all = levels.flatMap((level) => wordsForTier(WORDS, level));
+    levels.forEach((level) => expect(wordsForTier(WORDS, level).length).toBeGreaterThan(0));
+    expect([...all].sort()).toEqual([...WORDS].sort());
+  });
+
+  it('draws from the nearest level when the chosen one has too few entries', () => {
+    const items = [
+      { id: 1, level: 'veryEasy' },
+      { id: 2, level: 'easy' },
+      { id: 3, level: 'hard' },
+    ];
+    const picked = sampleForLevel(items, 2, 'veryEasy');
+    expect(picked.map((item) => item.id).sort()).toEqual([1, 2]);
   });
 });

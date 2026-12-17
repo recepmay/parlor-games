@@ -1,4 +1,4 @@
-import type { Difficulty } from '@/types/game';
+import type { Level } from '@/types/game';
 
 /**
  * "Race" rules, shared by every first-to-answer game:
@@ -91,8 +91,10 @@ function resolve(state: RaceState, winner: RoundWinner): RaceState {
   };
 }
 
-export const RACE_PROFILES: Record<Difficulty, RaceProfile> = {
+export const RACE_PROFILES: Record<Level, RaceProfile> = {
   easy: { accuracy: 0.6, maxMs: 13000, minMs: 7000 },
   hard: { accuracy: 0.93, maxMs: 6000, minMs: 2500 },
   medium: { accuracy: 0.8, maxMs: 9000, minMs: 4500 },
+  veryEasy: { accuracy: 0.45, maxMs: 16000, minMs: 9000 },
+  veryHard: { accuracy: 0.97, maxMs: 4000, minMs: 1800 },
 };

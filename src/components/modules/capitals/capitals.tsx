@@ -2,20 +2,20 @@
 
 import { useMemo } from 'react';
 
-import type { GameProps } from '@/types/game';
+import type { LevelGameProps } from '@/types/game';
 
 import Heading from '@/components/atoms/heading/heading';
 import ChoiceRace, { type ChoiceQuestion } from '@/components/organisms/choice-race/choice-race';
-import { countriesFor } from '@/libraries/constants/countries';
+import { countriesOfLevel } from '@/libraries/constants/countries';
 import { useT } from '@/libraries/contexts/i18n-context';
 
 import { buildQuestions, ROUND_COUNT } from './capitals.logic';
 
-function Capitals({ difficulty, onFinish }: GameProps) {
+function Capitals({ difficulty, onFinish }: LevelGameProps) {
   const { t } = useT();
   const questions = useMemo<ChoiceQuestion[]>(
     () =>
-      buildQuestions(ROUND_COUNT, countriesFor(difficulty)).map(
+      buildQuestions(ROUND_COUNT, countriesOfLevel(difficulty)).map(
         ({ country, direction, options }) => ({
           correctId: country.code,
           id: country.code,

@@ -35,8 +35,16 @@
 
 .cpu {
   --tone-soft: var(--color-cpu-soft);
-  --tone-ink: var(--flame-300);
+  --tone-ink: var(--crimson-300);
   --tone: var(--color-cpu);
+
+  flex-direction: row-reverse;
+}
+
+.neutral {
+  --tone-soft: var(--color-surface-sunken);
+  --tone-ink: var(--color-text);
+  --tone: var(--color-border-strong);
 
   flex-direction: row-reverse;
 }

@@ -84,7 +84,7 @@ function SnakeRun({ difficulty, onFinish }: GameProps) {
   return (
     <div className={layout.stack}>
       <ScoreBoard
-        cpu={{ label: t('play.snakeRun.goal'), score: level.apples }}
+        cpu={{ label: t('play.snakeRun.goal'), neutral: true, score: level.apples }}
         middle={t('play.snakeRun.title')}
         you={{ label: t('play.snakeRun.apples'), score: state.eaten }}
       />

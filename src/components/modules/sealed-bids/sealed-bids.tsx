@@ -110,7 +110,7 @@ function SealedBids({ difficulty, onFinish }: GameProps) {
               value: lot.value,
               you: result.youBid,
             });
-    return { text, tone: delta >= 0 ? ('you' as const) : ('danger' as const) };
+    return { text, tone: delta >= 0 ? ('you' as const) : ('cpu' as const) };
   })();
 
   return (

@@ -134,8 +134,8 @@ function FiveLetters({ difficulty, onFinish }: GameProps) {
   );
 
   const keyStates = useMemo(() => keyboardStates(rows), [rows]);
-  const tone: 'danger' | 'neutral' | 'success' =
-    ended === 'win' ? 'success' : ended === 'lose' ? 'danger' : 'neutral';
+  const tone: 'cpu' | 'neutral' | 'you' =
+    ended === 'win' ? 'you' : ended === 'lose' ? 'cpu' : 'neutral';
 
   const message = (() => {
     if (ended === 'win') return { text: t('play.fiveLetters.youSolved'), tone };

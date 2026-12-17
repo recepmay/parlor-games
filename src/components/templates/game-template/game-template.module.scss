@@ -3,7 +3,7 @@
 
 .root {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
 .topRow {
@@ -17,16 +17,16 @@
   margin-left: calc(var(--space-3) * -1);
 }
 
-/* Title and controls share a row on wide screens, so the board starts higher up the page. */
+/* Title on top, controls on their own row: the controls never compete with the title for width. */
 .intro {
   display: grid;
-  gap: var(--space-3) var(--space-5);
+  gap: var(--space-4) var(--space-5);
 }
 
 .header {
   display: grid;
   justify-items: start;
-  gap: var(--space-2);
+  gap: var(--space-3);
 }
 
 .toolbar {
@@ -95,17 +95,6 @@
   min-height: 22rem;
 }
 
-@include media-query-from($breakpoint-large) {
-  .intro {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-  }
-
-  .header h1 {
-    white-space: nowrap;
-  }
-}
-
 @include media-query-below($breakpoint-large) {
   .playfield {
     grid-template-columns: minmax(0, 1fr);
@@ -117,8 +106,8 @@
   }
 
   .info {
-    min-height: 4.5rem;
-    padding: var(--space-3) var(--space-4);
+    min-height: 3rem;
+    padding: var(--space-2) var(--space-4);
   }
 
   .infoTitle {
@@ -128,7 +117,7 @@
 
 @include media-query-below($breakpoint-extraSmall) {
   .root {
-    gap: var(--space-3);
+    gap: var(--space-4);
   }
 
   .header h1 {

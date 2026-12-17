@@ -5,6 +5,8 @@ import { feature } from 'topojson-client';
 import statesAtlas from 'us-atlas/states-albers-10m.json';
 import atlas from 'world-atlas/countries-110m.json';
 
+import type { Level } from '@/types/game';
+
 import { COUNTRIES, type Region } from '@/libraries/constants/countries';
 import provinces from '@/libraries/constants/turkey-provinces.json';
 
@@ -25,7 +27,7 @@ export interface MapData {
 export interface MapRegion {
   id: string;
   /** How well known the region is. Sets of countries leave this out and use the country tiers. */
-  level?: 'easy' | 'hard' | 'medium';
+  level?: Level;
   name: string;
   path: string;
   /** Targets can be asked about and clicked; the rest is drawn for context only. */
@@ -133,18 +135,18 @@ function buildWorldSet(id: Exclude<MapSetId, 'turkey' | 'usa'>): MapData {
 }
 
 /** The fifty states by how familiar they are: the other entries in the atlas (DC, territories) are left out. */
-const STATE_LEVELS: Record<string, 'easy' | 'hard' | 'medium'> = {
+const STATE_LEVELS: Record<string, Level> = {
   Alabama: 'medium',
-  Alaska: 'easy',
+  Alaska: 'veryEasy',
   Arizona: 'easy',
   Arkansas: 'hard',
-  California: 'easy',
+  California: 'veryEasy',
   Colorado: 'easy',
-  Connecticut: 'hard',
-  Delaware: 'hard',
-  Florida: 'easy',
+  Connecticut: 'veryHard',
+  Delaware: 'veryHard',
+  Florida: 'veryEasy',
   Georgia: 'easy',
-  Hawaii: 'easy',
+  Hawaii: 'veryEasy',
   Idaho: 'medium',
   Illinois: 'easy',
   Indiana: 'medium',
@@ -153,32 +155,32 @@ const STATE_LEVELS: Record<string, 'easy' | 'hard' | 'medium'> = {
   Kentucky: 'medium',
   Louisiana: 'easy',
   Maine: 'medium',
-  Maryland: 'hard',
+  Maryland: 'veryHard',
   Massachusetts: 'easy',
   Michigan: 'easy',
   Minnesota: 'medium',
-  Mississippi: 'medium',
+  Mississippi: 'hard',
   Missouri: 'medium',
   Montana: 'medium',
-  Nebraska: 'medium',
+  Nebraska: 'hard',
   Nevada: 'easy',
-  'New Hampshire': 'hard',
+  'New Hampshire': 'veryHard',
   'New Jersey': 'hard',
   'New Mexico': 'medium',
-  'New York': 'easy',
+  'New York': 'veryEasy',
   'North Carolina': 'medium',
   'North Dakota': 'hard',
   Ohio: 'easy',
-  Oklahoma: 'medium',
+  Oklahoma: 'hard',
   Oregon: 'easy',
   Pennsylvania: 'easy',
-  'Rhode Island': 'hard',
+  'Rhode Island': 'veryHard',
   'South Carolina': 'medium',
   'South Dakota': 'hard',
   Tennessee: 'medium',
-  Texas: 'easy',
+  Texas: 'veryEasy',
   Utah: 'easy',
-  Vermont: 'hard',
+  Vermont: 'veryHard',
   Virginia: 'medium',
   Washington: 'easy',
   'West Virginia': 'hard',

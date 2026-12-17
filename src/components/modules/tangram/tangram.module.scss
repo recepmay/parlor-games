@@ -1,0 +1,96 @@
+.board {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  touch-action: none;
+  user-select: none;
+}
+
+.silhouette {
+  fill: var(--color-text);
+  stroke: var(--color-text);
+  stroke-linejoin: round;
+  stroke-width: 0.12;
+}
+
+.silhouetteGroup {
+  opacity: 0.8;
+}
+
+.seam {
+  fill: none;
+  stroke: var(--color-surface);
+  stroke-dasharray: 0.25 0.2;
+  stroke-width: 0.06;
+}
+
+.trayLine {
+  stroke: var(--color-control-border);
+  stroke-dasharray: 0.4 0.3;
+  stroke-width: 0.06;
+}
+
+.piece {
+  stroke: rgb(0 0 0 / 55%);
+  stroke-linejoin: round;
+  stroke-width: 0.08;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+.piece:focus-visible {
+  outline: none;
+  stroke: var(--color-focus);
+  stroke-width: 0.22;
+}
+
+.selected {
+  stroke: var(--color-focus);
+  stroke-width: 0.18;
+}
+
+.placed {
+  stroke: rgb(0 0 0 / 25%);
+  cursor: default;
+  pointer-events: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+}
+
+.piece0 {
+  fill: #2f64e6;
+}
+
+.piece1 {
+  fill: #e5384f;
+}
+
+.piece2 {
+  fill: #1f9d55;
+}
+
+.piece3 {
+  fill: #f4c430;
+}
+
+.piece4 {
+  fill: #7a4ef0;
+}
+
+.piece5 {
+  fill: #ff7a1a;
+}
+
+.piece6 {
+  fill: #12a9b8;
+}

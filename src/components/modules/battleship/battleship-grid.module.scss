@@ -1,0 +1,76 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 2px;
+  width: min(100%, 26rem, 52vh);
+  margin-inline: auto;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--cobalt-100);
+}
+
+.small {
+  width: min(70%, 18rem);
+}
+
+.cell {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: var(--cobalt-500);
+  cursor: default;
+}
+
+.pressable {
+  cursor: pointer;
+
+  &:hover {
+    background: var(--cobalt-300);
+  }
+}
+
+.ship {
+  background: var(--ink-500);
+}
+
+.miss::after {
+  content: '';
+  position: absolute;
+  inset: 35%;
+  border-radius: 50%;
+  background: var(--color-text);
+}
+
+.hit {
+  background: var(--color-danger);
+}
+
+.hit::after,
+.sunk::after {
+  content: '';
+  position: absolute;
+  inset: 25%;
+  border-radius: 50%;
+  background: var(--color-text);
+  clip-path: polygon(
+    10% 0,
+    50% 40%,
+    90% 0,
+    100% 10%,
+    60% 50%,
+    100% 90%,
+    90% 100%,
+    50% 60%,
+    10% 100%,
+    0 90%,
+    40% 50%,
+    0 10%
+  );
+}
+
+.sunk {
+  background: var(--red-600);
+}

@@ -1,4 +1,4 @@
-import type { Difficulty } from '@/types/game';
+import type { Difficulty, Level } from '@/types/game';
 
 import { sample } from './random';
 
@@ -7,11 +7,17 @@ export interface Leveled {
   level?: string;
 }
 
-const NEIGHBOURS: Record<Difficulty, readonly Difficulty[]> = {
-  easy: ['medium', 'hard'],
-  hard: ['medium', 'easy'],
-  medium: ['easy', 'hard'],
+/** The levels to top up from when a level has too few entries, nearest first. */
+const NEIGHBOURS: Record<Level, readonly Level[]> = {
+  easy: ['medium', 'veryEasy', 'hard', 'veryHard'],
+  hard: ['medium', 'veryHard', 'easy', 'veryEasy'],
+  medium: ['easy', 'hard', 'veryEasy', 'veryHard'],
+  veryEasy: ['easy', 'medium', 'hard', 'veryHard'],
+  veryHard: ['hard', 'medium', 'easy', 'veryEasy'],
 };
+
+/** A level first, then the others from nearest to furthest. Games draw from them in this order. */
+export const levelsByDistance = (level: Level): readonly Level[] => [level, ...NEIGHBOURS[level]];
 
 /**
  * Picks `count` items for a difficulty: its own level first, topped up from the nearest levels
@@ -20,7 +26,7 @@ const NEIGHBOURS: Record<Difficulty, readonly Difficulty[]> = {
 export function sampleForLevel<T extends Leveled>(
   items: readonly T[],
   count: number,
-  difficulty: Difficulty
+  difficulty: Level
 ): T[] {
   const picked = sample(
     items.filter((item) => item.level === difficulty),
@@ -56,4 +62,30 @@ export function wordsForLevel(
         : word.length > mediumMax
   );
   return band.length > 0 ? band : [...words];
+}
+
+const LEVEL_POSITION: Record<Level, number> = {
+  easy: 1,
+  hard: 3,
+  medium: 2,
+  veryEasy: 0,
+  veryHard: 4,
+};
+const LEVEL_COUNT = 5;
+
+/**
+ * Words for one of five levels: the list is sorted by length and cut into five equal slices, so
+ * very easy gets the shortest words and very hard the longest, however long the list is.
+ * Ties keep their order in the list, so every level always has words to draw from.
+ */
+export function wordsForTier(words: readonly string[], level: Level): string[] {
+  if (words.length < LEVEL_COUNT) return [...words];
+  const sorted = words
+    .map((word, index) => ({ index, word }))
+    .sort((first, second) => first.word.length - second.word.length || first.index - second.index)
+    .map((entry) => entry.word);
+  const sliceSize = sorted.length / LEVEL_COUNT;
+  const start = Math.floor(LEVEL_POSITION[level] * sliceSize);
+  const end = Math.floor((LEVEL_POSITION[level] + 1) * sliceSize);
+  return sorted.slice(start, end);
 }

@@ -1,0 +1,240 @@
+{
+  "groups": [
+    {
+      "id": "fruits",
+      "items": [
+        "apple",
+        "banana",
+        "cherry",
+        "grape",
+        "lemon",
+        "mango",
+        "peach",
+        "pear",
+        "plum",
+        "kiwi",
+        "melon",
+        "strawberry"
+      ],
+      "name": "fruits",
+      "neighbour": "vegetables"
+    },
+    {
+      "id": "vegetables",
+      "items": [
+        "carrot",
+        "potato",
+        "onion",
+        "cabbage",
+        "broccoli",
+        "spinach",
+        "cucumber",
+        "lettuce",
+        "pumpkin",
+        "radish",
+        "celery",
+        "garlic"
+      ],
+      "name": "vegetables",
+      "neighbour": "fruits"
+    },
+    {
+      "id": "mammals",
+      "items": [
+        "dog",
+        "cat",
+        "horse",
+        "cow",
+        "sheep",
+        "lion",
+        "tiger",
+        "bear",
+        "rabbit",
+        "elephant",
+        "monkey",
+        "giraffe"
+      ],
+      "name": "mammals",
+      "neighbour": "birds"
+    },
+    {
+      "id": "birds",
+      "items": [
+        "eagle",
+        "parrot",
+        "owl",
+        "sparrow",
+        "penguin",
+        "ostrich",
+        "pigeon",
+        "swan",
+        "duck",
+        "crow",
+        "robin",
+        "falcon"
+      ],
+      "name": "birds",
+      "neighbour": "mammals"
+    },
+    {
+      "id": "fish",
+      "items": ["salmon", "trout", "tuna", "shark", "cod", "herring", "eel", "carp", "sardine"],
+      "name": "fish",
+      "neighbour": "mammals"
+    },
+    {
+      "id": "vehicles",
+      "items": [
+        "car",
+        "bus",
+        "train",
+        "bicycle",
+        "truck",
+        "plane",
+        "boat",
+        "motorcycle",
+        "tram",
+        "scooter",
+        "taxi",
+        "helicopter"
+      ],
+      "name": "vehicles"
+    },
+    {
+      "id": "instruments",
+      "items": [
+        "piano",
+        "guitar",
+        "violin",
+        "drum",
+        "flute",
+        "trumpet",
+        "harp",
+        "cello",
+        "saxophone",
+        "clarinet"
+      ],
+      "name": "musical instruments"
+    },
+    {
+      "id": "colours",
+      "items": [
+        "red",
+        "blue",
+        "green",
+        "yellow",
+        "purple",
+        "pink",
+        "brown",
+        "black",
+        "white",
+        "grey"
+      ],
+      "name": "colours"
+    },
+    {
+      "id": "body",
+      "items": [
+        "arm",
+        "leg",
+        "head",
+        "hand",
+        "foot",
+        "nose",
+        "eye",
+        "ear",
+        "knee",
+        "elbow",
+        "finger",
+        "shoulder"
+      ],
+      "name": "parts of the body"
+    },
+    {
+      "id": "clothes",
+      "items": [
+        "shirt",
+        "jacket",
+        "trousers",
+        "dress",
+        "skirt",
+        "sock",
+        "hat",
+        "coat",
+        "scarf",
+        "glove",
+        "sweater"
+      ],
+      "name": "clothes"
+    },
+    {
+      "id": "furniture",
+      "items": [
+        "chair",
+        "table",
+        "sofa",
+        "bed",
+        "desk",
+        "shelf",
+        "wardrobe",
+        "stool",
+        "bench",
+        "cupboard"
+      ],
+      "name": "furniture"
+    },
+    {
+      "id": "tools",
+      "items": [
+        "hammer",
+        "screwdriver",
+        "saw",
+        "drill",
+        "wrench",
+        "pliers",
+        "axe",
+        "chisel",
+        "spanner"
+      ],
+      "name": "tools",
+      "neighbour": "kitchen"
+    },
+    {
+      "id": "kitchen",
+      "items": [
+        "spoon",
+        "fork",
+        "knife",
+        "plate",
+        "bowl",
+        "cup",
+        "pan",
+        "kettle",
+        "whisk",
+        "ladle"
+      ],
+      "name": "things in a kitchen",
+      "neighbour": "tools"
+    },
+    {
+      "id": "planets",
+      "items": ["mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune"],
+      "name": "planets"
+    },
+    {
+      "id": "weather",
+      "items": ["rain", "snow", "wind", "fog", "storm", "hail", "thunder", "sunshine"],
+      "name": "kinds of weather"
+    },
+    {
+      "id": "sports",
+      "items": ["football", "tennis", "golf", "rugby", "hockey", "cricket", "boxing", "swimming"],
+      "name": "sports"
+    },
+    {
+      "id": "metals",
+      "items": ["iron", "copper", "gold", "silver", "tin", "zinc", "lead"],
+      "name": "metals"
+    }
+  ]
+}

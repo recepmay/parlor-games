@@ -1,0 +1,32 @@
+.pads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: space-around;
+}
+
+.pad {
+  display: grid;
+  grid-template-areas:
+    '. north .'
+    'west south east';
+  grid-template-columns: repeat(3, minmax(3.5rem, 1fr));
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.north {
+  grid-area: north;
+}
+
+.west {
+  grid-area: west;
+}
+
+.south {
+  grid-area: south;
+}
+
+.east {
+  grid-area: east;
+}

@@ -1,0 +1,74 @@
+.pad {
+  display: grid;
+  min-height: 14rem;
+  padding: var(--space-5);
+  border: 3px solid var(--color-control-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+  place-content: center;
+  gap: var(--space-2);
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.85;
+  }
+}
+
+.padText {
+  font-size: var(--size-2xl);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.padHint {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+.waiting {
+  border-color: var(--color-danger-edge);
+  background: var(--color-danger-soft);
+}
+
+.signal {
+  border-color: var(--color-success-edge);
+  background: var(--color-success-soft);
+}
+
+.shown,
+.finished {
+  border-color: var(--color-info);
+}
+
+.history {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historyItem {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--size-sm);
+}
+
+.early {
+  border-color: var(--color-danger-edge);
+}
+
+.historyRound {
+  color: var(--color-text-muted);
+  font-weight: 700;
+}

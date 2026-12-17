@@ -66,7 +66,7 @@ function Minesweeper({ difficulty, onFinish }: GameProps) {
   return (
     <div className={layout.stack}>
       <ScoreBoard
-        cpu={{ label: t('play.minesweeper.mines'), score: setup.mines }}
+        cpu={{ label: t('play.minesweeper.mines'), neutral: true, score: setup.mines }}
         middle={t('play.minesweeper.flagsLeft', { count: flagsLeft(field, setup) })}
         you={{ label: t('common.you'), score: field.flat().filter((cell) => cell.revealed).length }}
       />

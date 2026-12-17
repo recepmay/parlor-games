@@ -148,8 +148,8 @@ function RingPush({ difficulty, onFinish }: GameProps) {
 
   const status = (() => {
     if (stage === 'aiming') return { text: t('play.ringPush.yourShot'), tone: 'you' as const };
-    if (lastFall === 'cpu') return { text: t('play.ringPush.cpuFell'), tone: 'success' as const };
-    if (lastFall === 'you') return { text: t('play.ringPush.youFell'), tone: 'danger' as const };
+    if (lastFall === 'cpu') return { text: t('play.ringPush.cpuFell'), tone: 'you' as const };
+    if (lastFall === 'you') return { text: t('play.ringPush.youFell'), tone: 'cpu' as const };
     if (lastFall === 'both') return { text: t('play.ringPush.bothFell'), tone: 'neutral' as const };
     return { text: t('play.ringPush.sliding'), tone: 'neutral' as const };
   })();

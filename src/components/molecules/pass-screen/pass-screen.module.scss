@@ -1,0 +1,30 @@
+.root {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  padding: var(--space-8) var(--space-5);
+  border: 2px solid var(--player-color);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  background: var(--color-surface-sunken);
+
+  &[data-tone='you'] {
+    --player-color: var(--color-you);
+  }
+
+  &[data-tone='cpu'] {
+    --player-color: var(--color-cpu);
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: var(--size-xl);
+  font-weight: 800;
+  color: var(--player-color);
+}
+
+.description {
+  max-width: 28rem;
+  margin: 0;
+}

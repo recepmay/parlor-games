@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useReducer } from 'react';
 
-import type { Difficulty } from '@/types/game';
+import type { Level } from '@/types/game';
 
 import { initialRaceState, RACE_PROFILES, raceReducer } from '@/libraries/utilities/race';
 import { chance, randomBetween } from '@/libraries/utilities/random';
@@ -12,7 +12,7 @@ export type Race = ReturnType<typeof useRace>;
 interface UseRaceOptions {
   /** Multiplies the CPU's thinking time (long words take longer to type). */
   cpuDelayScale?: number;
-  difficulty: Difficulty;
+  difficulty: Level;
   /** false for typed answers, where a wrong guess should not end your round. */
   lockoutOnWrong?: boolean;
   roundMs: number;

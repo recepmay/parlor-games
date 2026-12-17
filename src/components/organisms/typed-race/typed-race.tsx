@@ -3,7 +3,7 @@
 import classNames from 'classnames';
 import { type FormEvent, type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react';
 
-import type { Difficulty, GameResult } from '@/types/game';
+import type { GameResult, Level } from '@/types/game';
 
 import LetterSlots from '@/components/atoms/letter-slots/letter-slots';
 import Button from '@/components/molecules/button/button';
@@ -28,7 +28,7 @@ export interface TypedItem {
 export interface TypedRaceProps {
   /** Long answers take the CPU longer to type. */
   cpuDelayScale?: number;
-  difficulty: Difficulty;
+  difficulty: Level;
   items: readonly TypedItem[];
   onFinish: (result: GameResult) => void;
   /** One more letter appears this often, but never the last hidden one. */

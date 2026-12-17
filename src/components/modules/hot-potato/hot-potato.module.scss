@@ -1,0 +1,65 @@
+.stage {
+  display: grid;
+  gap: var(--space-3);
+  place-items: center;
+  padding: var(--space-6) var(--space-4);
+  border: 3px solid var(--color-control-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-sunken);
+  text-align: center;
+}
+
+.holderFirst {
+  border-color: var(--color-you);
+}
+
+.holderSecond {
+  border-color: var(--color-cpu);
+}
+
+.potato {
+  font-size: var(--size-4xl);
+  line-height: 1;
+}
+
+.holder {
+  font-weight: 700;
+}
+
+/* The potato pulses faster as the fuse burns down. Reduced motion keeps it still. */
+.ticking .potato {
+  animation: tick var(--tick-seconds, 1s) ease-in-out infinite;
+}
+
+.boom {
+  border-color: var(--color-danger-edge);
+  background: var(--color-danger-soft);
+}
+
+.passButtons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.passFirst,
+.passSecond {
+  min-height: 4rem;
+}
+
+@keyframes tick {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticking .potato {
+    animation: none;
+  }
+}

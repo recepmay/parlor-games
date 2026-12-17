@@ -1,0 +1,119 @@
+.clock {
+  margin: 0;
+  font-size: var(--size-xl);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  text-align: center;
+}
+
+.clockLow {
+  color: var(--color-danger);
+}
+
+.clues {
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.cluesTitle {
+  margin: 0 0 var(--space-2);
+  font-size: var(--size-md);
+}
+
+.clueList {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+}
+
+.wires {
+  display: grid;
+  grid-template-columns: repeat(var(--wire-count), minmax(0, 1fr));
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.wire {
+  display: grid;
+  place-items: end center;
+  min-height: 9rem;
+  padding: var(--space-2);
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.wire:disabled {
+  cursor: default;
+}
+
+.wire:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.wireNumber {
+  min-width: var(--size-lg);
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-weight: 800;
+}
+
+/* A cut wire is hollow and dashed, so it does not only change colour. */
+.cut {
+  border-style: dashed;
+  background: var(--color-surface-sunken) !important;
+  opacity: 0.5;
+}
+
+.red {
+  background-color: #e5384f;
+}
+
+.blue {
+  background-color: #2f64e6;
+}
+
+.green {
+  background-color: #1f9d55;
+}
+
+.yellow {
+  background-color: #f4c430;
+}
+
+.white {
+  background-color: #fff;
+}
+
+.black {
+  background-color: #222;
+}
+
+.striped {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 0.6rem,
+    rgb(255 255 255 / 70%) 0.6rem,
+    rgb(255 255 255 / 70%) 1.1rem
+  );
+}
+
+.white.striped {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 0.6rem,
+    rgb(0 0 0 / 35%) 0.6rem,
+    rgb(0 0 0 / 35%) 1.1rem
+  );
+}

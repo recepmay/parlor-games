@@ -15,6 +15,8 @@ export interface ScoreSide {
   /** Highlights the side whose turn it is. */
   active?: boolean;
   label: string;
+  /** For a figure that is not an opponent (a goal, a mine count): neutral colours instead of red. */
+  neutral?: boolean;
   score: number | string;
 }
 
@@ -23,12 +25,12 @@ function ScoreBoard({ cpu, middle, you }: ScoreBoardProps) {
     <div className={styles.root}>
       <Side side={you} tone="you" />
       {middle && <div className={styles.middle}>{middle}</div>}
-      <Side side={cpu} tone="cpu" />
+      <Side side={cpu} tone={cpu.neutral ? 'neutral' : 'cpu'} />
     </div>
   );
 }
 
-function Side({ side, tone }: { side: ScoreSide; tone: 'cpu' | 'you' }) {
+function Side({ side, tone }: { side: ScoreSide; tone: 'cpu' | 'neutral' | 'you' }) {
   return (
     <div
       aria-current={side.active ? 'true' : undefined}

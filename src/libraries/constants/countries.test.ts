@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { COUNTRIES, countriesFor, tierOf } from './countries';
+import { COUNTRIES, countriesFor, countriesOfLevel, tierOf } from './countries';
 
 describe('country data', () => {
   it('covers every UN member state plus Kosovo, with unique codes and names', () => {
@@ -20,17 +20,37 @@ describe('country data', () => {
     sizes.forEach((value) => expect(value).toBeGreaterThanOrEqual(40));
   });
 
+  it('splits countries into five tiers, each big enough for a round and together every country once', () => {
+    const levels = ['veryEasy', 'easy', 'medium', 'hard', 'veryHard'] as const;
+    const sizes = levels.map((level) => countriesOfLevel(level).length);
+    expect(sizes.reduce((sum, value) => sum + value, 0)).toBe(195);
+    sizes.forEach((value) => expect(value).toBeGreaterThanOrEqual(12));
+  });
+
+  it('keeps the three-level view as the two outer tiers folded into easy and hard', () => {
+    expect(countriesFor('easy')).toHaveLength(
+      countriesOfLevel('veryEasy').length + countriesOfLevel('easy').length
+    );
+    expect(countriesFor('hard')).toHaveLength(
+      countriesOfLevel('hard').length + countriesOfLevel('veryHard').length
+    );
+  });
+
   it.each([
-    ['ES', 'easy'],
-    ['JP', 'easy'],
-    ['US', 'easy'],
+    ['ES', 'veryEasy'],
+    ['JP', 'veryEasy'],
+    ['US', 'veryEasy'],
+    ['PT', 'easy'],
+    ['TH', 'easy'],
     ['SK', 'medium'],
     ['XK', 'medium'],
     ['PE', 'medium'],
     ['CO', 'medium'],
     ['BZ', 'medium'],
-    ['VU', 'hard'],
+    ['VU', 'veryHard'],
+    ['TV', 'veryHard'],
     ['FJ', 'hard'],
+    ['TD', 'hard'],
     ['NE', 'hard'],
     ['PG', 'hard'],
     ['SR', 'hard'],

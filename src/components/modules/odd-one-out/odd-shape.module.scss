@@ -1,0 +1,40 @@
+.root {
+  width: 4rem;
+  height: 4rem;
+}
+
+/* The odd one out on hard is only a little smaller, so the shapes share one frame. */
+.small {
+  width: 3.1rem;
+  height: 3.1rem;
+}
+
+.shape {
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.blue {
+  fill: var(--cobalt-500);
+  stroke: var(--cobalt-600);
+}
+
+.green {
+  fill: var(--mint-500);
+  stroke: var(--mint-600);
+}
+
+.orange {
+  fill: var(--flame-500);
+  stroke: var(--flame-600);
+}
+
+.purple {
+  fill: var(--grape-500);
+  stroke: var(--grape-600);
+}
+
+.red {
+  fill: var(--crimson-500);
+  stroke: var(--crimson-600);
+}

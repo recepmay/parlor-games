@@ -1,0 +1,76 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+  width: min(100%, 32rem, 62vh);
+  margin-inline: auto;
+  padding: var(--space-2);
+  border-radius: calc(var(--radius-sm) + var(--space-2));
+  background: var(--mint-600);
+  box-shadow: 0 6px 0 0 var(--mint-100);
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--mint-500);
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.playable {
+  cursor: pointer;
+}
+
+.playable:hover {
+  background: var(--mint-300);
+}
+
+.last {
+  box-shadow: inset 0 0 0 3px var(--sun-500);
+}
+
+.disc {
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  animation: place 260ms var(--ease-spring);
+}
+
+.black {
+  background: #14112b;
+  box-shadow: inset 0 -3px 0 #000;
+}
+
+.white {
+  background: #fff;
+  box-shadow: inset 0 -3px 0 #c9c6e6;
+}
+
+.hint {
+  position: absolute;
+  width: 26%;
+  height: 26%;
+  border-radius: 50%;
+  background: #14112b;
+  opacity: 0.45;
+}
+
+@keyframes place {
+  from {
+    transform: scale(0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disc {
+    animation: none;
+  }
+}

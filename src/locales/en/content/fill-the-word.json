@@ -13,7 +13,7 @@
     {
       "clue": "You use it to unlock a door",
       "answer": "key",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "clue": "The planet we live on",
@@ -95,7 +95,7 @@
     {
       "clue": "The star at the centre of our solar system",
       "answer": "sun",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "clue": "A caterpillar becomes this",
@@ -110,7 +110,7 @@
     {
       "clue": "A flying mammal that is active at night",
       "answer": "bat",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "clue": "A tool with two blades for cutting paper",
@@ -172,7 +172,7 @@
       "clue": "What you wear on your head to keep the sun off",
       "answer": "hat",
       "aliases": ["cap"],
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "clue": "The capital city of France",
@@ -213,7 +213,7 @@
     {
       "clue": "You sleep on it at night",
       "answer": "bed",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "clue": "The opposite of hot",
@@ -228,7 +228,7 @@
     {
       "clue": "A farm animal that says moo",
       "answer": "cow",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "clue": "A baby cow",
@@ -249,12 +249,12 @@
     {
       "clue": "A tall plant with a trunk and leaves",
       "answer": "tree",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "clue": "Water that falls from clouds",
       "answer": "rain",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "clue": "The capital of Italy",
@@ -318,7 +318,7 @@
     {
       "clue": "A bird that hoots at night",
       "answer": "owl",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "clue": "A sweet red fruit with seeds on the outside",
@@ -333,7 +333,7 @@
     {
       "clue": "The animal that says meow",
       "answer": "cat",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "clue": "A round yellow fruit with sour juice",
@@ -349,7 +349,7 @@
     {
       "clue": "The number after nine",
       "answer": "ten",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "clue": "You use it to dry yourself after a shower",
@@ -601,7 +601,7 @@
     {
       "clue": "A group of many islands",
       "answer": "archipelago",
-      "level": "hard"
+      "level": "veryHard"
     },
     {
       "clue": "A long piece of music for a full orchestra",
@@ -617,7 +617,7 @@
       "clue": "The picture writing of ancient Egypt",
       "answer": "hieroglyphs",
       "aliases": ["hieroglyph", "hieroglyphics"],
-      "level": "hard"
+      "level": "veryHard"
     },
     {
       "clue": "A period of isolation to stop a disease spreading",
@@ -637,12 +637,12 @@
     {
       "clue": "Able to use both hands equally well",
       "answer": "ambidextrous",
-      "level": "hard"
+      "level": "veryHard"
     },
     {
       "clue": "A person who draws maps",
       "answer": "cartographer",
-      "level": "hard"
+      "level": "veryHard"
     },
     {
       "clue": "A decorative hanging light with many bulbs or crystals",
@@ -652,7 +652,7 @@
     {
       "clue": "A tube you turn to see changing coloured patterns",
       "answer": "kaleidoscope",
-      "level": "hard"
+      "level": "veryHard"
     },
     {
       "clue": "A device that ticks to keep musical time",
@@ -738,7 +738,7 @@
     {
       "clue": "The study of ancient human history through digging",
       "answer": "archaeology",
-      "level": "hard"
+      "level": "veryHard"
     },
     {
       "clue": "An animal that eats only plants",
@@ -788,7 +788,7 @@
     {
       "clue": "A fruit full of juicy red seeds",
       "answer": "pomegranate",
-      "level": "hard"
+      "level": "veryHard"
     },
     {
       "clue": "A prickly green vegetable whose heart is eaten",
@@ -838,7 +838,7 @@
     {
       "clue": "The science of weather",
       "answer": "meteorology",
-      "level": "hard"
+      "level": "veryHard"
     },
     {
       "clue": "A word that means the same as another word",
@@ -865,6 +865,301 @@
       "answer": "antipode",
       "aliases": ["antipodes"],
       "level": "hard"
+    },
+    {
+      "clue": "A pet that barks and wags its tail",
+      "answer": "dog",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "A hen lays one",
+      "answer": "egg",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "You drink tea from it",
+      "answer": "cup",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "A big vehicle that carries many passengers on the road",
+      "answer": "bus",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "The colour of a ripe tomato",
+      "answer": "red",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "You write with it",
+      "answer": "pen",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "An insect that makes honey",
+      "answer": "bee",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "It swims and lives in water",
+      "answer": "fish",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "It shines in the night sky and goes round the Earth",
+      "answer": "moon",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "You read it",
+      "answer": "book",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "A white drink from cows",
+      "answer": "milk",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "You wear one on each foot",
+      "answer": "shoe",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "You open it to enter a room",
+      "answer": "door",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "A round toy you kick or throw",
+      "answer": "ball",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "It has feathers and wings",
+      "answer": "bird",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "Glass in a wall that lets in light",
+      "answer": "window",
+      "level": "easy"
+    },
+    {
+      "clue": "It carries a road over a river",
+      "answer": "bridge",
+      "level": "easy"
+    },
+    {
+      "clue": "You rest your head on it in bed",
+      "answer": "pillow",
+      "level": "easy"
+    },
+    {
+      "clue": "A stringed instrument you strum",
+      "answer": "guitar",
+      "level": "easy"
+    },
+    {
+      "clue": "The person who works in a classroom and helps you learn",
+      "answer": "teacher",
+      "level": "easy"
+    },
+    {
+      "clue": "A place where people buy and sell food from stalls",
+      "answer": "market",
+      "level": "easy"
+    },
+    {
+      "clue": "The warmest season",
+      "answer": "summer",
+      "level": "easy"
+    },
+    {
+      "clue": "The person you see when you are ill",
+      "answer": "doctor",
+      "level": "easy"
+    },
+    {
+      "clue": "A large area full of trees",
+      "answer": "forest",
+      "level": "easy"
+    },
+    {
+      "clue": "A sailor who steals treasure at sea",
+      "answer": "pirate",
+      "level": "easy"
+    },
+    {
+      "clue": "A farm vehicle with big back wheels",
+      "answer": "tractor",
+      "level": "easy"
+    },
+    {
+      "clue": "A game where two teams kick a ball into a goal",
+      "answer": "football",
+      "level": "easy"
+    },
+    {
+      "clue": "A shop that sells bread and cakes",
+      "answer": "bakery",
+      "level": "easy"
+    },
+    {
+      "clue": "It carries astronauts into space",
+      "answer": "rocket",
+      "level": "easy"
+    },
+    {
+      "clue": "A tool that measures temperature",
+      "answer": "thermometer",
+      "level": "medium"
+    },
+    {
+      "clue": "All the letters of a language in order",
+      "answer": "alphabet",
+      "level": "medium"
+    },
+    {
+      "clue": "A person who solves crimes by finding clues",
+      "answer": "detective",
+      "level": "medium"
+    },
+    {
+      "clue": "A violent tropical storm with strong winds",
+      "answer": "hurricane",
+      "level": "medium"
+    },
+    {
+      "clue": "A system in which people vote for their leaders",
+      "answer": "democracy",
+      "level": "hard"
+    },
+    {
+      "clue": "All the living things and their environment working together",
+      "answer": "ecosystem",
+      "level": "hard"
+    },
+    {
+      "clue": "A picture taken with a camera",
+      "answer": "photograph",
+      "level": "hard"
+    },
+    {
+      "clue": "A phrase saying something is something else, such as life is a journey",
+      "answer": "metaphor",
+      "level": "hard"
+    },
+    {
+      "clue": "A three-dimensional work of art carved or moulded from material",
+      "answer": "sculpture",
+      "level": "hard"
+    },
+    {
+      "clue": "A person who prepares and sells medicines",
+      "answer": "pharmacist",
+      "level": "hard"
+    },
+    {
+      "clue": "The imaginary line around the middle of the Earth",
+      "answer": "equator",
+      "level": "hard"
+    },
+    {
+      "clue": "The seasonal journey of animals to a new place",
+      "answer": "migration",
+      "level": "hard"
+    },
+    {
+      "clue": "An old book or document written by hand",
+      "answer": "manuscript",
+      "level": "hard"
+    },
+    {
+      "clue": "Able to speak two languages",
+      "answer": "bilingual",
+      "level": "hard"
+    },
+    {
+      "clue": "Lasting for only a very short time",
+      "answer": "ephemeral",
+      "level": "veryHard"
+    },
+    {
+      "clue": "Found everywhere at once",
+      "answer": "ubiquitous",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A happy discovery made by chance",
+      "answer": "serendipity",
+      "level": "veryHard"
+    },
+    {
+      "clue": "Idealistic in an unrealistic way",
+      "answer": "quixotic",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A harsh mixture of loud sounds",
+      "answer": "cacophony",
+      "level": "veryHard"
+    },
+    {
+      "clue": "Like a maze, complicated and twisting",
+      "answer": "labyrinthine",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A word that sounds like the noise it names, like buzz",
+      "answer": "onomatopoeia",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A state of balance",
+      "answer": "equilibrium",
+      "level": "veryHard"
+    },
+    {
+      "clue": "Saying very little",
+      "answer": "taciturn",
+      "level": "veryHard"
+    },
+    {
+      "clue": "Sweet and smooth to hear",
+      "answer": "mellifluous",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A manuscript written over an earlier text that was scraped off",
+      "answer": "palimpsest",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A figure of speech in which a part stands for the whole",
+      "answer": "synecdoche",
+      "level": "veryHard"
+    },
+    {
+      "clue": "To make something unclear on purpose",
+      "answer": "obfuscate",
+      "level": "veryHard"
+    },
+    {
+      "clue": "Having a sharp ability to notice and understand things",
+      "answer": "perspicacious",
+      "level": "veryHard"
+    },
+    {
+      "clue": "Using very long words",
+      "answer": "sesquipedalian",
+      "level": "veryHard"
+    },
+    {
+      "clue": "The highest point or perfect example of something",
+      "answer": "apotheosis",
+      "level": "veryHard"
     }
   ]
 }

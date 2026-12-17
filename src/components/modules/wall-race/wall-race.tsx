@@ -102,8 +102,8 @@ function WallRace({ difficulty, onFinish }: GameProps) {
   };
 
   const status = (() => {
-    if (champion === 'you') return { text: t('play.wallRace.youWon'), tone: 'success' as const };
-    if (champion === 'cpu') return { text: t('play.wallRace.cpuWon'), tone: 'danger' as const };
+    if (champion === 'you') return { text: t('play.wallRace.youWon'), tone: 'you' as const };
+    if (champion === 'cpu') return { text: t('play.wallRace.cpuWon'), tone: 'cpu' as const };
     if (state.turn === 'cpu') return { text: t('play.wallRace.cpuTurn'), tone: 'cpu' as const };
     return tool === 'wall'
       ? { text: t('play.wallRace.pickWall'), tone: 'you' as const }

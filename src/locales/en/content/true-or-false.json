@@ -1,0 +1,712 @@
+{
+  "statements": [
+    {
+      "difficulty": "easy",
+      "explanation": "At normal pressure, pure water freezes at 0 degrees Celsius.",
+      "isTrue": true,
+      "statement": "Water freezes at 0 °C."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "It is the star at the centre of our solar system.",
+      "isTrue": true,
+      "statement": "The Sun is a star."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Penguins use their wings as flippers and are expert swimmers.",
+      "isTrue": true,
+      "statement": "Penguins are birds that cannot fly."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Bats are the only mammals that can truly fly.",
+      "isTrue": true,
+      "statement": "Bats are mammals."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Bees turn the nectar of flowers into honey.",
+      "isTrue": true,
+      "statement": "Honey is made by bees."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Three sides and three corners is what makes a triangle.",
+      "isTrue": true,
+      "statement": "A triangle has three sides."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "One orbit takes about 365 days.",
+      "isTrue": true,
+      "statement": "The Earth takes about a year to go around the Sun."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Sharks are fish, with skeletons made of cartilage instead of bone.",
+      "isTrue": true,
+      "statement": "Sharks are fish."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "The usual count is Africa, Antarctica, Asia, Australia, Europe, North America and South America.",
+      "isTrue": true,
+      "statement": "There are seven continents."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Octopus means eight feet in Greek.",
+      "isTrue": true,
+      "statement": "An octopus has eight arms."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Whales are mammals. They breathe air and feed their young with milk.",
+      "isTrue": false,
+      "statement": "Whales are fish."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Spiders are arachnids with eight legs. Insects have six.",
+      "isTrue": false,
+      "statement": "A spider is an insect."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "The Sun rises in the east and sets in the west.",
+      "isTrue": false,
+      "statement": "The Sun rises in the west."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Cows are mammals and give birth to live calves.",
+      "isTrue": false,
+      "statement": "Cows lay eggs."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Light is far faster, which is why you see lightning before you hear thunder.",
+      "isTrue": false,
+      "statement": "Sound travels faster than light."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "A year has twelve months.",
+      "isTrue": false,
+      "statement": "A year has ten months."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Gold is a solid. The metal that is liquid at room temperature is mercury.",
+      "isTrue": false,
+      "statement": "Gold is a liquid at room temperature."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "The humps store fat. Camels drink a lot of water when they can.",
+      "isTrue": false,
+      "statement": "Camels store water in their humps."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Venus has a thick atmosphere that traps heat, so it is hotter even though it is farther from the Sun.",
+      "isTrue": true,
+      "statement": "Venus is hotter than Mercury."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Babies have about 300 bones. Many fuse together, leaving 206 in an adult.",
+      "isTrue": true,
+      "statement": "Adults have fewer bones than babies."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Two pump blood through the gills and one pumps it around the body.",
+      "isTrue": true,
+      "statement": "An octopus has three hearts."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "It covers much of northern South America.",
+      "isTrue": true,
+      "statement": "The Amazon is the largest rainforest in the world."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Botanists count a fruit that grows from one flower and has soft flesh and seeds as a berry, and bananas qualify.",
+      "isTrue": true,
+      "statement": "Bananas are berries, botanically speaking."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "The Sun is about 150 million kilometres away.",
+      "isTrue": true,
+      "statement": "Light from the Sun takes about eight minutes to reach Earth."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Its summit is about 8,849 metres above sea level.",
+      "isTrue": true,
+      "statement": "Mount Everest is the highest mountain above sea level."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Murder is the traditional name for a group of crows.",
+      "isTrue": true,
+      "statement": "A group of crows is called a murder."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "This is a myth. Brain scans show activity all over the brain.",
+      "isTrue": false,
+      "statement": "Humans use only ten percent of their brains."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "It is long but narrow, and nobody can see it from the Moon without help.",
+      "isTrue": false,
+      "statement": "The Great Wall of China can be seen from the Moon with the naked eye."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Goldfish can remember things for months.",
+      "isTrue": false,
+      "statement": "Goldfish have a three-second memory."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Tall buildings and towers are struck many times a year.",
+      "isTrue": false,
+      "statement": "Lightning never strikes the same place twice."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "The capital is Canberra.",
+      "isTrue": false,
+      "statement": "Sydney is the capital of Australia."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Kilimanjaro is in Tanzania, close to the Kenyan border.",
+      "isTrue": false,
+      "statement": "Mount Kilimanjaro is in Kenya."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "He was about average height. He was often drawn small, and French and English inches differ.",
+      "isTrue": false,
+      "statement": "Napoleon was unusually short for a man of his time."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "The capital is Ankara. Istanbul is the largest city.",
+      "isTrue": false,
+      "statement": "The capital city of Turkey is Istanbul."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Venus turns once in about 243 Earth days but goes around the Sun in about 225.",
+      "isTrue": true,
+      "statement": "A day on Venus is longer than its year."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Sound needs a medium such as air or water to travel through.",
+      "isTrue": true,
+      "statement": "Sound cannot travel through a vacuum."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "The Anglo-Zanzibar War of 1896 is said to have lasted between 38 and 45 minutes.",
+      "isTrue": true,
+      "statement": "The shortest war in history lasted less than an hour."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "It stretches from Kaliningrad in the west to Kamchatka in the east.",
+      "isTrue": true,
+      "statement": "Russia spans eleven time zones."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Teaching at Oxford began around 1096. Tenochtitlan, the Aztec capital, was founded in 1325.",
+      "isTrue": true,
+      "statement": "Oxford University is older than the Aztec Empire."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Wombats are the only animals known to produce cube-shaped droppings.",
+      "isTrue": true,
+      "statement": "Wombat droppings are shaped like cubes."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "They contain potassium, and a tiny fraction of natural potassium is radioactive.",
+      "isTrue": true,
+      "statement": "Bananas are slightly radioactive."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Estimates are about 10 to the power of 120 games, against about 10 to the power of 80 atoms.",
+      "isTrue": true,
+      "statement": "There are more possible games of chess than atoms in the observable universe."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "The tongue map is a myth. Every part of the tongue can detect every taste.",
+      "isTrue": false,
+      "statement": "The tongue has separate zones for sweet, sour, salty and bitter."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "There is no evidence of this. The idea came from 19th-century costume designs.",
+      "isTrue": false,
+      "statement": "Vikings wore horned helmets in battle."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Bulls cannot see red as a bright colour. They react to the movement of the cape.",
+      "isTrue": false,
+      "statement": "Bulls charge because they are angered by the colour red."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "He was excellent at mathematics from a young age.",
+      "isTrue": false,
+      "statement": "Albert Einstein failed mathematics at school."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "They lie low with their necks flat on the ground, which can look like a buried head from far away.",
+      "isTrue": false,
+      "statement": "Ostriches bury their heads in the sand."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Antarctica is the largest desert. A desert is defined by how little rain it gets, not by heat.",
+      "isTrue": false,
+      "statement": "The Sahara is the largest desert on Earth."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "All bats can see, and many also use sound to find their way.",
+      "isTrue": false,
+      "statement": "Bats are blind."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Mauna Kea in Hawaii is taller from its base on the sea floor, though its summit is lower above sea level.",
+      "isTrue": false,
+      "statement": "Mount Everest is the tallest mountain when measured from base to peak."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "Fish take oxygen from the water with their gills.",
+      "isTrue": false,
+      "statement": "Fish breathe air through their noses."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "The Earth turns towards the east, so the Sun appears to rise there.",
+      "isTrue": true,
+      "statement": "The Sun rises in the east."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "A week has seven days.",
+      "isTrue": false,
+      "statement": "A week has eight days."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "Cats are warm-blooded and feed their kittens milk.",
+      "isTrue": true,
+      "statement": "Cats are mammals."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "Snow is made of frozen water crystals and is cold.",
+      "isTrue": false,
+      "statement": "Snow is hot."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "Bi means two, as in bicycle.",
+      "isTrue": true,
+      "statement": "A bicycle has two wheels."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "Penguins use their wings as flippers for swimming.",
+      "isTrue": false,
+      "statement": "Penguins can fly."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "One trip around the Sun takes a year.",
+      "isTrue": true,
+      "statement": "The Earth goes around the Sun."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "Apples grow on trees.",
+      "isTrue": false,
+      "statement": "Apples grow underground."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "Water turns into ice when it gets cold enough.",
+      "isTrue": true,
+      "statement": "Ice is frozen water."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "Spiders have eight legs and are arachnids, not insects.",
+      "isTrue": false,
+      "statement": "Spiders are insects."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "Ears pick up sound waves and send signals to the brain.",
+      "isTrue": true,
+      "statement": "You use your ears to hear."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "The Moon is a rocky body that orbits the Earth and reflects sunlight.",
+      "isTrue": false,
+      "statement": "The Moon is a star."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "Bees defend their hive with a sting.",
+      "isTrue": true,
+      "statement": "Bees can sting."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "Dogs are mammals and give birth to live puppies.",
+      "isTrue": false,
+      "statement": "Dogs lay eggs."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "A baby has more, but many bones fuse as we grow.",
+      "isTrue": true,
+      "statement": "Humans have 206 bones as adults."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "It is long but far too narrow to see from that distance.",
+      "isTrue": false,
+      "statement": "The Great Wall of China is visible from the Moon with the naked eye."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "A lightning bolt heats the air to about 30,000 degrees Celsius.",
+      "isTrue": true,
+      "statement": "Lightning is hotter than the surface of the Sun."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Edible honey has been found in ancient Egyptian tombs.",
+      "isTrue": true,
+      "statement": "Honey never really spoils."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Australia is a continent of its own, in Oceania.",
+      "isTrue": false,
+      "statement": "Australia is part of Asia."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Shoals and schools describe fish that swim together.",
+      "isTrue": true,
+      "statement": "A group of fish is called a school."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "The Pacific is the largest ocean. The Arctic is the smallest.",
+      "isTrue": false,
+      "statement": "The Pacific is the smallest ocean."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Sound moves about four times faster in water.",
+      "isTrue": true,
+      "statement": "Sound travels faster in water than in air."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Botanically a tomato is a fruit, because it grows from a flower and holds seeds.",
+      "isTrue": false,
+      "statement": "Tomatoes are officially vegetables in botany."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "It is the largest rainforest in the world.",
+      "isTrue": true,
+      "statement": "The Amazon is a rainforest in South America."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Gold is far denser than aluminium.",
+      "isTrue": false,
+      "statement": "Gold is lighter than aluminium."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Two serve the gills and one serves the body.",
+      "isTrue": true,
+      "statement": "Octopuses have three hearts."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Mercury is closest. Venus is second.",
+      "isTrue": false,
+      "statement": "Venus is the closest planet to the Sun."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Venus spins backwards, and a day there lasts longer than its year.",
+      "isTrue": true,
+      "statement": "Venus rotates in the opposite direction to most planets."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "He was about average height for his time. The myth comes from different units of measure.",
+      "isTrue": false,
+      "statement": "Napoleon Bonaparte was unusually short."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "The shape stops the droppings from rolling away, which helps mark territory.",
+      "isTrue": true,
+      "statement": "Wombat droppings are cube shaped."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Antarctica is the largest desert. The Sahara is the largest hot desert.",
+      "isTrue": false,
+      "statement": "The Sahara is the largest desert in the world."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Mercury rotates so slowly that one solar day lasts about 176 Earth days.",
+      "isTrue": true,
+      "statement": "A day on Mercury lasts longer than its year."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Goldfish can remember things for months.",
+      "isTrue": false,
+      "statement": "Goldfish only have a three second memory."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Every part of the tongue can sense all basic tastes.",
+      "isTrue": true,
+      "statement": "The tongue has no separate map of taste zones."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "It is so salty that people float easily in it.",
+      "isTrue": true,
+      "statement": "The Dead Sea is a salt lake."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Most diamonds form from carbon deep in the Earth, long before land plants existed.",
+      "isTrue": false,
+      "statement": "Diamonds are made from coal."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Sharks are about 450 million years old. Trees appeared roughly 350 million years ago.",
+      "isTrue": true,
+      "statement": "Sharks have existed for longer than trees."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "France gave it to the United States in 1886.",
+      "isTrue": false,
+      "statement": "The Statue of Liberty was a gift from Britain."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "The distance is about 150 million kilometres.",
+      "isTrue": true,
+      "statement": "Light from the Sun takes about eight minutes to reach the Earth."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Venus is hottest due to a thick carbon dioxide atmosphere. Mercury is closer.",
+      "isTrue": false,
+      "statement": "Venus is the hottest planet because it is closest to the Sun."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "The pyramid was built about 2,500 BC. Cleopatra died in 30 BC.",
+      "isTrue": true,
+      "statement": "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Estimates are about three trillion trees against a few hundred billion stars.",
+      "isTrue": true,
+      "statement": "There are more trees on Earth than stars in the Milky Way."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "The figure is about 98 percent.",
+      "isTrue": false,
+      "statement": "Humans share about 50 percent of their DNA with chimpanzees."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Neptune is far from the Sun and moves slowly.",
+      "isTrue": true,
+      "statement": "A year on Neptune lasts about 165 Earth years."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "The Western Roman Empire fell in 476. The Byzantine Empire fell in 1453.",
+      "isTrue": false,
+      "statement": "The Roman Empire fell in 1453."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Both are liquid at about 20 degrees Celsius.",
+      "isTrue": true,
+      "statement": "Mercury and bromine are the only two elements that are liquid at room temperature."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "It lasted 116 years, from 1337 to 1453.",
+      "isTrue": false,
+      "statement": "The Hundred Years' War lasted exactly 100 years."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "The Anglo-Zanzibar War of 1896 lasted about 40 minutes.",
+      "isTrue": true,
+      "statement": "The shortest war in history lasted under an hour."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Mauna Kea in Hawaii is taller from its base on the ocean floor.",
+      "isTrue": false,
+      "statement": "Mount Everest is the tallest mountain from base to peak."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "It has raged for hundreds of years.",
+      "isTrue": true,
+      "statement": "Jupiter's Great Red Spot is a storm."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "C is 100. L is 50.",
+      "isTrue": false,
+      "statement": "The Roman numeral for 50 is C."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Only research staff live there for periods of time.",
+      "isTrue": true,
+      "statement": "Antarctica has no permanent human population."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Norway does, because of its many fjords.",
+      "isTrue": false,
+      "statement": "Spain has the longest coastline in Europe."
+    },
+    {
+      "difficulty": "veryHard",
+      "explanation": "It was signed in 1494.",
+      "isTrue": true,
+      "statement": "The Treaty of Tordesillas divided the newly found world between Spain and Portugal."
+    },
+    {
+      "difficulty": "veryHard",
+      "explanation": "It set rules for the European colonisation of Africa.",
+      "isTrue": false,
+      "statement": "The Berlin Conference of 1884 was held to end the Napoleonic Wars."
+    },
+    {
+      "difficulty": "veryHard",
+      "explanation": "The Shannon number estimates at least 10 to the power of 120 games.",
+      "isTrue": true,
+      "statement": "There are more possible chess games than atoms in the observable universe."
+    },
+    {
+      "difficulty": "veryHard",
+      "explanation": "Its decline took centuries, with several causes.",
+      "isTrue": false,
+      "statement": "The Library of Alexandria was destroyed in a single fire."
+    },
+    {
+      "difficulty": "veryHard",
+      "explanation": "At its height it covered about 24 million square kilometres.",
+      "isTrue": true,
+      "statement": "The Mongol Empire was the largest contiguous land empire in history."
+    },
+    {
+      "difficulty": "veryHard",
+      "explanation": "Clyde Tombaugh discovered Pluto in 1930.",
+      "isTrue": false,
+      "statement": "Pluto was discovered by Edwin Hubble."
+    },
+    {
+      "difficulty": "veryHard",
+      "explanation": "Basque is a language isolate.",
+      "isTrue": true,
+      "statement": "The Basque language is not related to any other living language."
+    },
+    {
+      "difficulty": "veryHard",
+      "explanation": "It links the Mediterranean to the Red Sea.",
+      "isTrue": false,
+      "statement": "The Suez Canal links the Mediterranean to the Persian Gulf."
+    },
+    {
+      "difficulty": "veryHard",
+      "explanation": "It entered interstellar space in 2012.",
+      "isTrue": true,
+      "statement": "The Voyager 1 probe is the most distant human-made object from Earth."
+    },
+    {
+      "difficulty": "veryHard",
+      "explanation": "A neutron star is only about 20 kilometres across, though extremely dense.",
+      "isTrue": false,
+      "statement": "A neutron star is bigger than a normal star."
+    },
+    {
+      "difficulty": "veryHard",
+      "explanation": "Every country that borders it is also landlocked.",
+      "isTrue": true,
+      "statement": "Liechtenstein is a doubly landlocked country."
+    },
+    {
+      "difficulty": "veryHard",
+      "explanation": "It was a trading alliance of north German and Baltic cities.",
+      "isTrue": false,
+      "statement": "The Hanseatic League was a medieval alliance of Italian city states."
+    },
+    {
+      "difficulty": "veryHard",
+      "explanation": "It uses copper-based haemocyanin to carry oxygen.",
+      "isTrue": true,
+      "statement": "Octopus blood is blue."
+    },
+    {
+      "difficulty": "veryHard",
+      "explanation": "Mount Everest is. Fuji is the highest in Japan.",
+      "isTrue": false,
+      "statement": "Mount Fuji is the highest mountain in Asia."
+    }
+  ]
+}

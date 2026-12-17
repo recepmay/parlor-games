@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 
-import type { GameProps } from '@/types/game';
+import type { LevelGameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
@@ -28,7 +28,7 @@ interface Reveal {
   youKm: number;
 }
 
-function LandmarkPin({ difficulty, onFinish }: GameProps) {
+function LandmarkPin({ difficulty, onFinish }: LevelGameProps) {
   const { t } = useT();
   const landmarks = useMemo(() => pickLandmarks(difficulty), [difficulty]);
   const [round, setRound] = useState(0);
@@ -91,10 +91,10 @@ function LandmarkPin({ difficulty, onFinish }: GameProps) {
     }
     const distances = t('play.landmarkPin.distances', { cpu: reveal.cpuKm, you: reveal.youKm });
     if (reveal.winner === 'you') {
-      return { text: `${t('play.landmarkPin.wonRound')} ${distances}`, tone: 'success' as const };
+      return { text: `${t('play.landmarkPin.wonRound')} ${distances}`, tone: 'you' as const };
     }
     if (reveal.winner === 'cpu') {
-      return { text: `${t('play.landmarkPin.lostRound')} ${distances}`, tone: 'danger' as const };
+      return { text: `${t('play.landmarkPin.lostRound')} ${distances}`, tone: 'cpu' as const };
     }
     return { text: `${t('play.landmarkPin.drewRound')} ${distances}`, tone: 'neutral' as const };
   })();

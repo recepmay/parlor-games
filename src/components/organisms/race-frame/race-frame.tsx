@@ -43,7 +43,7 @@ function RaceFrame({ children, onFinish, race, reveal }: RaceFrameProps) {
       return { text: t('race.nobody'), tone: 'neutral' as const };
     }
     if (race.cpuLocked) return { text: t('race.cpuMissed'), tone: 'cpu' as const };
-    if (race.youLocked) return { text: t('race.youMissed'), tone: 'danger' as const };
+    if (race.youLocked) return { text: t('race.youMissed'), tone: 'you' as const };
     return { text: '', tone: 'neutral' as const };
   })();
 

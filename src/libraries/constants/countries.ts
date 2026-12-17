@@ -1,6 +1,8 @@
 import worldCountries from 'world-countries';
 
-import type { Difficulty } from '@/types/game';
+import type { Difficulty, Level } from '@/types/game';
+
+import { toDifficulty } from '@/libraries/constants/level-games';
 
 export interface Country {
   /** km² */
@@ -20,30 +22,43 @@ export interface Country {
 
 export type Region = 'Africa' | 'Americas' | 'Asia' | 'Europe' | 'Oceania';
 
-/** How well known a country is to a general audience. Games map this onto their easy / medium / hard levels. */
-export type Tier = Difficulty;
+/** How well known a country is to a general audience, from the ones everybody can place to the tiny ones. */
+export type Tier = Level;
 
 const REGIONS: readonly string[] = ['Africa', 'Americas', 'Asia', 'Europe', 'Oceania'];
 
 /**
- * Countries nearly everyone can place on a map (easy), and the ones that take real geography
- * knowledge (hard). Every other country is medium: Slovakia, Peru, Colombia, Belize, Kosovo...
+ * Five tiers of how well a country is known. Very easy: the ones nearly everybody can place on a map.
+ * Easy: the rest of the well known countries. Hard: countries that take real geography knowledge.
+ * Very hard: the tiny and remote states. Every other country is medium: Slovakia, Peru, Colombia, Belize, Kosovo...
  * Keyed by ISO 3166-1 alpha-2 so the lists survive a rename in the upstream dataset.
  */
+const VERY_EASY_CODES = new Set('US GB FR DE IT ES CN JP IN BR RU CA AU EG MX'.split(' '));
 const EASY_CODES = new Set(
-  'US GB FR DE IT ES PT NL BE CH AT SE NO DK FI IE GR TR RU UA PL CN JP KR IN TH VN ID AU NZ CA MX BR AR CL EG ZA NG KE MA SA AE IL IR IQ CU'.split(
+  'PT NL BE CH AT SE NO DK FI IE GR TR UA PL KR TH VN ID NZ AR CL ZA NG KE MA SA AE IL IR IQ CU'.split(
     ' '
   )
 );
+const VERY_HARD_CODES = new Set(
+  'TV NR KI MH FM PW WS TO SB ST KM SC KN LC VC GD DM AG VU LI SM AD MC MV BN TL'.split(' ')
+);
 const HARD_CODES = new Set(
   (
-    'VU FJ NE PG SR TV NR KI MH FM PW WS TO SB CF TD GW GQ ST CV KM SC DJ ER SS BI LS SZ BF TG BJ SL LR GM GN MR GA CG MW ' +
-    'BT BN TL MV TJ TM KG BH LI SM AD MC MD MK KN LC VC GD DM AG BB GY ML'
+    'FJ NE PG SR CF TD GW GQ CV DJ ER SS BI LS SZ BF TG BJ SL LR GM GN MR GA CG MW ' +
+    'BT TJ TM KG BH MD MK BB GY ML'
   ).split(' ')
 );
 
 const tierOfCode = (code: string): Tier =>
-  EASY_CODES.has(code) ? 'easy' : HARD_CODES.has(code) ? 'hard' : 'medium';
+  VERY_EASY_CODES.has(code)
+    ? 'veryEasy'
+    : EASY_CODES.has(code)
+      ? 'easy'
+      : VERY_HARD_CODES.has(code)
+        ? 'veryHard'
+        : HARD_CODES.has(code)
+          ? 'hard'
+          : 'medium';
 
 /**
  * Countries the games can use: every UN member state, plus Kosovo (widely recognised and popular in quizzes).
@@ -75,8 +90,12 @@ export const COUNTRIES: readonly Country[] = worldCountries
 export const countriesIn = (region: Region): Country[] =>
   COUNTRIES.filter((country) => country.region === region);
 
-/** The countries a level draws its questions from: easy = the famous ones, hard = the obscure ones. */
+/** The countries a three-level game draws from: easy = the famous ones, hard = the obscure ones. */
 export const countriesFor = (level: Difficulty): Country[] =>
+  COUNTRIES.filter((country) => toDifficulty(country.tier) === level);
+
+/** The countries of one of the five tiers, for the games with five levels. */
+export const countriesOfLevel = (level: Level): Country[] =>
   COUNTRIES.filter((country) => country.tier === level);
 
 export const tierOf = (code: string): Tier | undefined =>

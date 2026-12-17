@@ -104,8 +104,8 @@ function Catapult({ difficulty, onFinish }: GameProps) {
   const status = (() => {
     if (loser)
       return loser === 'cpu'
-        ? { text: t('play.catapult.launchedCpu'), tone: 'success' as const }
-        : { text: t('play.catapult.launchedYou'), tone: 'danger' as const };
+        ? { text: t('play.catapult.launchedCpu'), tone: 'you' as const }
+        : { text: t('play.catapult.launchedYou'), tone: 'cpu' as const };
     if (lastWinner === 'you') return { text: t('play.catapult.youPull'), tone: 'you' as const };
     if (lastWinner === 'cpu') return { text: t('play.catapult.cpuPulls'), tone: 'cpu' as const };
     if (lastWinner === 'none')

@@ -32,7 +32,11 @@ describe('map geometry', () => {
       expect.arrayContaining(['Texas', 'Alaska', 'Hawaii', 'Rhode Island'])
     );
     (['easy', 'medium', 'hard'] as const).forEach((level) =>
-      expect(states.filter((state) => state.level === level).length).toBeGreaterThanOrEqual(10)
+      expect(states.filter((state) => state.level === level).length).toBeGreaterThanOrEqual(8)
+    );
+    // The two outer levels are small on purpose: they hold the best known and the most obscure states.
+    (['veryEasy', 'veryHard'] as const).forEach((level) =>
+      expect(states.filter((state) => state.level === level).length).toBeGreaterThanOrEqual(5)
     );
   });
 

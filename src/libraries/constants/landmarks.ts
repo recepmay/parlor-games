@@ -1,8 +1,10 @@
+import type { Level } from '@/types/game';
+
 export interface Landmark {
   /** Shown when the picture cannot be loaded. Never contains the landmark's name. */
   hint: string;
   lat: number;
-  level: 'easy' | 'hard' | 'medium';
+  level: Level;
   lng: number;
   name: string;
   /** English Wikipedia article title; the picture comes from that article. */
@@ -13,7 +15,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A wrought-iron lattice tower',
     lat: 48.8584,
-    level: 'easy',
+    level: 'veryEasy',
     lng: 2.2945,
     name: 'Eiffel Tower',
     wikipediaTitle: 'Eiffel_Tower',
@@ -21,7 +23,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A copper statue on an island in a harbour',
     lat: 40.6892,
-    level: 'easy',
+    level: 'veryEasy',
     lng: -74.0445,
     name: 'Statue of Liberty',
     wikipediaTitle: 'Statue_of_Liberty',
@@ -29,7 +31,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A clock tower beside a river',
     lat: 51.5007,
-    level: 'easy',
+    level: 'veryEasy',
     lng: -0.1246,
     name: 'Big Ben',
     wikipediaTitle: 'Big_Ben',
@@ -37,7 +39,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'An ancient oval arena',
     lat: 41.8902,
-    level: 'easy',
+    level: 'veryEasy',
     lng: 12.4922,
     name: 'Colosseum',
     wikipediaTitle: 'Colosseum',
@@ -45,7 +47,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'Ancient tombs at the edge of the desert',
     lat: 29.9792,
-    level: 'easy',
+    level: 'veryEasy',
     lng: 31.1342,
     name: 'Pyramids of Giza',
     wikipediaTitle: 'Giza_pyramid_complex',
@@ -53,7 +55,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A white marble mausoleum',
     lat: 27.1751,
-    level: 'easy',
+    level: 'veryEasy',
     lng: 78.0421,
     name: 'Taj Mahal',
     wikipediaTitle: 'Taj_Mahal',
@@ -61,7 +63,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'An opera house with sail-shaped shells',
     lat: -33.8568,
-    level: 'easy',
+    level: 'veryEasy',
     lng: 151.2153,
     name: 'Sydney Opera House',
     wikipediaTitle: 'Sydney_Opera_House',
@@ -69,7 +71,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A huge statue with open arms on a mountain',
     lat: -22.9519,
-    level: 'easy',
+    level: 'veryEasy',
     lng: -43.2105,
     name: 'Christ the Redeemer',
     wikipediaTitle: 'Christ_the_Redeemer_(statue)',
@@ -77,7 +79,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A bell tower that leans',
     lat: 43.723,
-    level: 'easy',
+    level: 'veryEasy',
     lng: 10.3966,
     name: 'Leaning Tower of Pisa',
     wikipediaTitle: 'Leaning_Tower_of_Pisa',
@@ -85,7 +87,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A wall that follows mountain ridges',
     lat: 40.3592,
-    level: 'easy',
+    level: 'veryEasy',
     lng: 116.0204,
     name: 'Great Wall of China',
     wikipediaTitle: 'Great_Wall_of_China',
@@ -93,7 +95,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A red suspension bridge by a bay',
     lat: 37.8199,
-    level: 'easy',
+    level: 'veryEasy',
     lng: -122.4783,
     name: 'Golden Gate Bridge',
     wikipediaTitle: 'Golden_Gate_Bridge',
@@ -101,7 +103,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'The tallest building in the world',
     lat: 25.1972,
-    level: 'easy',
+    level: 'veryEasy',
     lng: 55.2744,
     name: 'Burj Khalifa',
     wikipediaTitle: 'Burj_Khalifa',
@@ -109,7 +111,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'An Inca citadel high in the Andes',
     lat: -13.1631,
-    level: 'medium',
+    level: 'easy',
     lng: -72.545,
     name: 'Machu Picchu',
     wikipediaTitle: 'Machu_Picchu',
@@ -117,7 +119,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A temple carved into rose-red rock',
     lat: 30.3285,
-    level: 'medium',
+    level: 'easy',
     lng: 35.4444,
     name: 'Petra',
     wikipediaTitle: 'Petra',
@@ -125,7 +127,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A hilltop citadel with a ruined temple',
     lat: 37.9715,
-    level: 'medium',
+    level: 'easy',
     lng: 23.7257,
     name: 'Acropolis of Athens',
     wikipediaTitle: 'Acropolis_of_Athens',
@@ -133,7 +135,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A neoclassical gate topped by a chariot',
     lat: 52.5163,
-    level: 'medium',
+    level: 'easy',
     lng: 13.3777,
     name: 'Brandenburg Gate',
     wikipediaTitle: 'Brandenburg_Gate',
@@ -141,7 +143,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'An unfinished basilica with tall spires',
     lat: 41.4036,
-    level: 'medium',
+    level: 'easy',
     lng: 2.1744,
     name: 'Sagrada Família',
     wikipediaTitle: 'Sagrada_Família',
@@ -149,7 +151,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A vast temple complex surrounded by a moat',
     lat: 13.4125,
-    level: 'medium',
+    level: 'easy',
     lng: 103.867,
     name: 'Angkor Wat',
     wikipediaTitle: 'Angkor_Wat',
@@ -157,7 +159,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A ring of standing stones on a plain',
     lat: 51.1789,
-    level: 'medium',
+    level: 'veryEasy',
     lng: -1.8262,
     name: 'Stonehenge',
     wikipediaTitle: 'Stonehenge',
@@ -173,7 +175,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A great domed church turned mosque',
     lat: 41.0086,
-    level: 'medium',
+    level: 'easy',
     lng: 28.9802,
     name: 'Hagia Sophia',
     wikipediaTitle: 'Hagia_Sophia',
@@ -285,7 +287,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A palace stacked on a hill above a high plateau city',
     lat: 29.6578,
-    level: 'hard',
+    level: 'veryHard',
     lng: 91.1175,
     name: 'Potala Palace',
     wikipediaTitle: 'Potala_Palace',
@@ -309,7 +311,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A rock fortress with lion-paw stairs',
     lat: 7.957,
-    level: 'hard',
+    level: 'veryHard',
     lng: 80.7603,
     name: 'Sigiriya',
     wikipediaTitle: 'Sigiriya',
@@ -317,7 +319,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A huge mosque built out over the sea',
     lat: 33.6086,
-    level: 'hard',
+    level: 'veryHard',
     lng: -7.6325,
     name: 'Hassan II Mosque',
     wikipediaTitle: 'Hassan_II_Mosque',
@@ -485,7 +487,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A rebuilt Ottoman stone arch bridge over a green river',
     lat: 43.3372,
-    level: 'hard',
+    level: 'veryHard',
     lng: 17.815,
     name: 'Stari Most',
     wikipediaTitle: 'Stari_Most',
@@ -533,7 +535,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A colourful romantic palace on a misty hilltop',
     lat: 38.7876,
-    level: 'hard',
+    level: 'veryHard',
     lng: -9.3906,
     name: 'Pena Palace',
     wikipediaTitle: 'Pena_Palace',
@@ -565,7 +567,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'Monasteries perched on top of tall rock pillars',
     lat: 39.7217,
-    level: 'hard',
+    level: 'veryHard',
     lng: 21.6306,
     name: 'Meteora',
     wikipediaTitle: 'Meteora',
@@ -621,7 +623,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A temple complex with a forest of giant columns',
     lat: 25.7188,
-    level: 'hard',
+    level: 'veryHard',
     lng: 32.6573,
     name: 'Karnak',
     wikipediaTitle: 'Karnak',
@@ -629,7 +631,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'Churches carved downward out of solid rock',
     lat: 12.0319,
-    level: 'hard',
+    level: 'veryHard',
     lng: 39.0473,
     name: 'Lalibela',
     wikipediaTitle: 'Lalibela',
@@ -637,7 +639,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A fortified mud-brick village on a caravan route',
     lat: 31.0472,
-    level: 'hard',
+    level: 'veryHard',
     lng: -7.1319,
     name: 'Aït Benhaddou',
     wikipediaTitle: 'Aït_Benhaddou',
@@ -645,7 +647,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'The largest mud-brick building in the world',
     lat: 13.9057,
-    level: 'hard',
+    level: 'veryHard',
     lng: -4.5555,
     name: 'Great Mosque of Djenné',
     wikipediaTitle: 'Great_Mosque_of_Djenné',
@@ -653,7 +655,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'Ruins of a huge dry-stone city',
     lat: -20.2674,
-    level: 'hard',
+    level: 'veryHard',
     lng: 30.9338,
     name: 'Great Zimbabwe',
     wikipediaTitle: 'Great_Zimbabwe',
@@ -701,7 +703,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A square framed by three tiled madrasas on the Silk Road',
     lat: 39.6548,
-    level: 'hard',
+    level: 'veryHard',
     lng: 66.9758,
     name: 'Registan',
     wikipediaTitle: 'Registan',
@@ -749,7 +751,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A gleaming golden stupa on a hill above a former capital',
     lat: 16.7983,
-    level: 'hard',
+    level: 'veryHard',
     lng: 96.1495,
     name: 'Shwedagon Pagoda',
     wikipediaTitle: 'Shwedagon_Pagoda',
@@ -765,7 +767,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A temple with a tall spire covered in porcelain, on a river bank',
     lat: 13.7437,
-    level: 'medium',
+    level: 'veryHard',
     lng: 100.4889,
     name: 'Wat Arun',
     wikipediaTitle: 'Wat_Arun',
@@ -805,7 +807,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A vast palace complex with yellow roofs behind a huge square',
     lat: 39.9163,
-    level: 'medium',
+    level: 'easy',
     lng: 116.3972,
     name: 'Forbidden City',
     wikipediaTitle: 'Forbidden_City',
@@ -853,7 +855,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A red gate that seems to float in the sea at high tide',
     lat: 34.296,
-    level: 'hard',
+    level: 'veryHard',
     lng: 132.3198,
     name: 'Itsukushima Shrine',
     wikipediaTitle: 'Itsukushima_Shrine',
@@ -869,7 +871,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'The main royal palace of a dynasty, below a mountain backdrop',
     lat: 37.5796,
-    level: 'hard',
+    level: 'veryHard',
     lng: 126.977,
     name: 'Gyeongbokgung',
     wikipediaTitle: 'Gyeongbokgung',
@@ -925,7 +927,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'An Art Deco skyscraper with a spire, once the tallest in the world',
     lat: 40.7484,
-    level: 'easy',
+    level: 'veryEasy',
     lng: -73.9857,
     name: 'Empire State Building',
     wikipediaTitle: 'Empire_State_Building',
@@ -1013,7 +1015,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A tall, grooved rock column rising above pine forest',
     lat: 44.5902,
-    level: 'hard',
+    level: 'veryHard',
     lng: -104.7146,
     name: 'Devils Tower',
     wikipediaTitle: 'Devils_Tower',
@@ -1037,7 +1039,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'A domed capitol building resembling one in Washington, on a Caribbean island',
     lat: 23.1352,
-    level: 'hard',
+    level: 'veryHard',
     lng: -82.3598,
     name: 'El Capitolio (Havana)',
     wikipediaTitle: 'El_Capitolio',
@@ -1045,7 +1047,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: 'Giant lock gates lifting ships between two oceans',
     lat: 8.996,
-    level: 'hard',
+    level: 'veryHard',
     lng: -79.59,
     name: 'Miraflores Locks',
     wikipediaTitle: 'Miraflores_Locks',
@@ -1077,7 +1079,7 @@ export const LANDMARKS: readonly Landmark[] = [
   {
     hint: "The world's largest salt flat, a giant mirror after rain",
     lat: -20.1338,
-    level: 'hard',
+    level: 'veryHard',
     lng: -67.4891,
     name: 'Salar de Uyuni',
     wikipediaTitle: 'Salar_de_Uyuni',

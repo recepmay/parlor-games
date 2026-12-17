@@ -3,7 +3,7 @@
 import classNames from 'classnames';
 import { type ReactNode, useState } from 'react';
 
-import type { Difficulty, GameResult } from '@/types/game';
+import type { GameResult, Level } from '@/types/game';
 
 import OptionButton, { type OptionState } from '@/components/atoms/option-button/option-button';
 import RaceFrame from '@/components/organisms/race-frame/race-frame';
@@ -27,7 +27,7 @@ export interface ChoiceQuestion {
 }
 
 export interface ChoiceRaceProps {
-  difficulty: Difficulty;
+  difficulty: Level;
   onFinish: (result: GameResult) => void;
   questions: readonly ChoiceQuestion[];
   roundMs?: number;

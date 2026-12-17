@@ -1,0 +1,127 @@
+.scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--player-colour);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+}
+
+.scoreName {
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  font-weight: 700;
+}
+
+.scoreValue {
+  font-size: var(--size-lg);
+  font-weight: 800;
+}
+
+/* One colour for each player, from the palette. Their names and keys are also written out. */
+.player0 {
+  --player-colour: var(--cobalt-500);
+}
+
+.player1 {
+  --player-colour: var(--crimson-500);
+}
+
+.player2 {
+  --player-colour: var(--mint-500);
+}
+
+.player3 {
+  --player-colour: var(--sun-500);
+}
+
+.panel {
+  margin: 0;
+  padding: var(--space-5) var(--space-4);
+  border: 3px solid var(--color-control-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+  font-size: var(--size-2xl);
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.waiting {
+  border-color: var(--color-danger-edge);
+  background: var(--color-danger-soft);
+}
+
+.signal {
+  border-color: var(--color-success-edge);
+  background: var(--color-success-soft);
+}
+
+.over {
+  border-color: var(--color-info);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+
+  @media (width >= 40rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    &[data-count='3'] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+.button {
+  display: grid;
+  min-height: 6.5rem;
+  padding: var(--space-4);
+  border: 4px solid var(--player-colour);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  place-content: center;
+  gap: var(--space-1);
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.buttonName {
+  font-size: var(--size-lg);
+  font-weight: 800;
+}
+
+.buttonKey {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+.lockedOut {
+  border-style: dashed;
+  background: var(--color-danger-soft);
+  opacity: 0.8;
+}
+
+.winner {
+  background: var(--color-success-soft);
+  box-shadow: 0 0 0 4px var(--color-success-edge);
+}

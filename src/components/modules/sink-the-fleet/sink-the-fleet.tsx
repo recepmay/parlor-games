@@ -87,7 +87,7 @@ function SinkTheFleet({ difficulty, onFinish }: GameProps) {
     const result = fire(enemyShips, myShots, index);
     setMyShots(result.shots);
     if (allSunk(enemyShips, result.shots)) {
-      setMessage({ text: t('play.sinkTheFleet.youSankAll'), tone: 'success' });
+      setMessage({ text: t('play.sinkTheFleet.youSankAll'), tone: 'you' });
       finish(true);
       return;
     }
@@ -124,7 +124,7 @@ function SinkTheFleet({ difficulty, onFinish }: GameProps) {
         }));
       }
       if (allSunk(myShips, result.shots)) {
-        setMessage({ text: t('play.sinkTheFleet.cpuSankAll'), tone: 'danger' });
+        setMessage({ text: t('play.sinkTheFleet.cpuSankAll'), tone: 'cpu' });
         finish(false);
         return;
       }

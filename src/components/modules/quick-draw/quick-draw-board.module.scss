@@ -1,0 +1,58 @@
+.root {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.colours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.swatch {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 3px solid var(--color-surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--color-control-border);
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+.selected {
+  box-shadow: 0 0 0 4px var(--color-focus);
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+
+  /* Capped so that the tools, the paper and the guess box fit one desktop screen. */
+  max-width: 36rem;
+  margin-inline: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--color-control-border);
+  cursor: crosshair;
+
+  /* The finger draws on the canvas, so the page must not scroll or zoom under it. */
+  touch-action: none;
+  user-select: none;
+}
+
+.locked {
+  cursor: default;
+  opacity: 0.9;
+}

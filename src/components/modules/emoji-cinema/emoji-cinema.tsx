@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 
-import type { GameProps } from '@/types/game';
+import type { LevelGameProps } from '@/types/game';
 
 import TypedRace, { type TypedItem } from '@/components/organisms/typed-race/typed-race';
 import { useContent, useT } from '@/libraries/contexts/i18n-context';
@@ -12,7 +12,7 @@ import styles from './emoji-cinema.module.scss';
 
 const ROUNDS = 6;
 
-function EmojiCinema({ difficulty, onFinish }: GameProps) {
+function EmojiCinema({ difficulty, onFinish }: LevelGameProps) {
   const { t } = useT();
   const { emojiCinema } = useContent();
   const items = useMemo<TypedItem[]>(

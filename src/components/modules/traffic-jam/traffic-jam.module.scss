@@ -1,0 +1,117 @@
+.board {
+  width: min(100%, 26rem, 62vh);
+  margin-inline: auto;
+  padding: var(--space-3);
+  border-radius: calc(var(--radius-md) + var(--space-3));
+  background: var(--color-surface-sunken);
+  box-shadow: inset 0 0 0 2px var(--color-control-border);
+}
+
+.field {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  background-image:
+    linear-gradient(to right, var(--color-control-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-control-border) 1px, transparent 1px);
+  background-size: calc(100% / var(--size)) calc(100% / var(--size));
+}
+
+/* The gap in the wall where the target car drives out. */
+.exit {
+  position: absolute;
+  top: calc(2 * 100% / var(--size));
+  right: calc(-1 * var(--space-3));
+  width: var(--space-3);
+  height: calc(100% / var(--size));
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  background: var(--color-success);
+}
+
+.vehicle {
+  position: absolute;
+  top: calc(var(--row) * 100% / var(--size));
+  left: calc(var(--column) * 100% / var(--size));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0;
+  border: 3px solid var(--color-surface-sunken);
+  border-radius: var(--radius-md);
+  color: var(--ink-900);
+  font-size: var(--size-lg);
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    top var(--duration-fast),
+    left var(--duration-fast),
+    box-shadow var(--duration-fast);
+}
+
+.horizontal {
+  width: calc(var(--length) * 100% / var(--size));
+  height: calc(100% / var(--size));
+}
+
+.vertical {
+  width: calc(100% / var(--size));
+  height: calc(var(--length) * 100% / var(--size));
+}
+
+.target {
+  background: var(--red-500);
+  color: #fff;
+}
+
+.color0 {
+  background: var(--cobalt-300);
+}
+
+.color1 {
+  background: var(--mint-300);
+}
+
+.color2 {
+  background: var(--sun-300);
+}
+
+.color3 {
+  background: var(--grape-300);
+}
+
+.color4 {
+  background: var(--flame-300);
+}
+
+.color5 {
+  background: var(--rose-300);
+}
+
+.selected {
+  z-index: 1;
+  box-shadow:
+    0 0 0 3px var(--color-you),
+    0 4px 10px rgb(0 0 0 / 25%);
+}
+
+.vehicle:disabled {
+  cursor: default;
+}
+
+.controls {
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.hinted {
+  outline: 3px dashed var(--color-you);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vehicle {
+    transition: none;
+  }
+}

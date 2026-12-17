@@ -3,11 +3,11 @@
 import * as Flags from 'country-flag-icons/react/3x2';
 import { useMemo } from 'react';
 
-import type { GameProps } from '@/types/game';
+import type { LevelGameProps } from '@/types/game';
 
 import Heading from '@/components/atoms/heading/heading';
 import ChoiceRace, { type ChoiceQuestion } from '@/components/organisms/choice-race/choice-race';
-import { countriesFor, type Country } from '@/libraries/constants/countries';
+import { countriesOfLevel, type Country } from '@/libraries/constants/countries';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { buildOptions } from '@/libraries/utilities/choices';
 import { sample } from '@/libraries/utilities/random';
@@ -23,11 +23,11 @@ function FlagPicture({ country }: { country: Country }) {
   return Flag ? <Flag aria-hidden className={styles.flag} /> : null;
 }
 
-function FlagQuiz({ difficulty, onFinish }: GameProps) {
+function FlagQuiz({ difficulty, onFinish }: LevelGameProps) {
   const { t } = useT();
   const questions = useMemo<ChoiceQuestion[]>(() => {
     // Questions and wrong answers both come from the level's tier, so "hard" is a field of unfamiliar flags, not one odd flag among famous ones.
-    const pool = countriesFor(difficulty).filter((country) => flags[country.code]);
+    const pool = countriesOfLevel(difficulty).filter((country) => flags[country.code]);
     return sample(pool, ROUNDS).map((country) => ({
       correctId: country.code,
       id: country.code,

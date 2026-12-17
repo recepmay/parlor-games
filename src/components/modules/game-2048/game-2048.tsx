@@ -79,7 +79,7 @@ function Game2048({ difficulty, onFinish }: GameProps) {
   return (
     <div className={layout.stack}>
       <ScoreBoard
-        cpu={{ label: t('play.game2048.target'), score: target }}
+        cpu={{ label: t('play.game2048.target'), neutral: true, score: target }}
         middle={t('play.game2048.best', { tile: highestTile(board) })}
         you={{ label: t('common.you'), score }}
       />

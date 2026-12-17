@@ -1,0 +1,2316 @@
+{
+  "questions": [
+    {
+      "answer": "Mars",
+      "category": "science",
+      "difficulty": "easy",
+      "explanation": "Iron oxide, a kind of rust, on the surface gives Mars its red colour.",
+      "question": "Which planet is known as the Red Planet?",
+      "wrong": ["Venus", "Jupiter", "Mercury"]
+    },
+    {
+      "answer": "Carbon dioxide",
+      "category": "science",
+      "difficulty": "easy",
+      "explanation": "Plants use sunlight to turn carbon dioxide and water into sugar, and release oxygen.",
+      "question": "Which gas do plants take in from the air to make food?",
+      "wrong": ["Oxygen", "Nitrogen", "Helium"]
+    },
+    {
+      "answer": "Eight",
+      "category": "science",
+      "difficulty": "easy",
+      "explanation": "Spiders are arachnids and have eight legs. Insects have six.",
+      "question": "How many legs does a spider have?",
+      "wrong": ["Six", "Ten", "Four"]
+    },
+    {
+      "answer": "100 °C",
+      "category": "science",
+      "difficulty": "easy",
+      "explanation": "Water boils at 100 degrees Celsius at normal sea-level pressure.",
+      "question": "At sea level, at what temperature does water boil?",
+      "wrong": ["90 °C", "120 °C", "80 °C"]
+    },
+    {
+      "answer": "Gravity",
+      "category": "science",
+      "difficulty": "easy",
+      "explanation": "The Sun's gravity pulls on every planet and bends its path into an orbit.",
+      "question": "Which force keeps the planets in orbit around the Sun?",
+      "wrong": ["Magnetism", "Friction", "Static electricity"]
+    },
+    {
+      "answer": "Au",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "Au comes from the Latin word for gold, aurum. Ag is silver.",
+      "question": "What is the chemical symbol for gold?",
+      "wrong": ["Ag", "Gd", "Go"]
+    },
+    {
+      "answer": "Pancreas",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "The pancreas makes insulin, which helps the body use sugar from food.",
+      "question": "Which organ of the body makes insulin?",
+      "wrong": ["Liver", "Kidney", "Stomach"]
+    },
+    {
+      "answer": "Diamond",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "Diamond is at the top of the Mohs hardness scale, with a score of 10.",
+      "question": "What is the hardest natural substance?",
+      "wrong": ["Quartz", "Topaz", "Granite"]
+    },
+    {
+      "answer": "Red blood cells",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "Red blood cells contain haemoglobin, which binds to oxygen.",
+      "question": "Which blood cells carry oxygen around the body?",
+      "wrong": ["White blood cells", "Platelets", "Plasma"]
+    },
+    {
+      "answer": "300,000 km per second",
+      "category": "science",
+      "difficulty": "hard",
+      "explanation": "Light travels at about 299,792 kilometres per second.",
+      "question": "What is the approximate speed of light in a vacuum?",
+      "wrong": ["30,000 km per second", "3,000,000 km per second", "150,000 km per second"]
+    },
+    {
+      "answer": "Hydrogen",
+      "category": "science",
+      "difficulty": "hard",
+      "explanation": "Hydrogen has one proton, so its atomic number is 1.",
+      "question": "Which element has the atomic number 1?",
+      "wrong": ["Helium", "Lithium", "Oxygen"]
+    },
+    {
+      "answer": "Nitrogen",
+      "category": "science",
+      "difficulty": "hard",
+      "explanation": "Air is about 78 percent nitrogen and 21 percent oxygen.",
+      "question": "Which gas makes up most of the air in Earth's atmosphere?",
+      "wrong": ["Oxygen", "Argon", "Carbon dioxide"]
+    },
+    {
+      "answer": "Paris",
+      "category": "geography",
+      "difficulty": "easy",
+      "explanation": "Paris has been the capital of France for centuries.",
+      "question": "What is the capital city of France?",
+      "wrong": ["Berlin", "Madrid", "Rome"]
+    },
+    {
+      "answer": "Pacific Ocean",
+      "category": "geography",
+      "difficulty": "easy",
+      "explanation": "The Pacific covers about a third of the Earth's surface.",
+      "question": "Which is the largest ocean on Earth?",
+      "wrong": ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean"]
+    },
+    {
+      "answer": "Africa",
+      "category": "geography",
+      "difficulty": "easy",
+      "explanation": "Egypt is in the north-east of Africa.",
+      "question": "On which continent is Egypt?",
+      "wrong": ["Asia", "Europe", "South America"]
+    },
+    {
+      "answer": "South America",
+      "category": "geography",
+      "difficulty": "easy",
+      "explanation": "Brazil is the largest country in South America.",
+      "question": "On which continent is Brazil?",
+      "wrong": ["North America", "Africa", "Europe"]
+    },
+    {
+      "answer": "Canberra",
+      "category": "geography",
+      "difficulty": "medium",
+      "explanation": "Canberra was built as a capital, partly to settle the rivalry between Sydney and Melbourne.",
+      "question": "What is the capital city of Australia?",
+      "wrong": ["Sydney", "Melbourne", "Perth"]
+    },
+    {
+      "answer": "Nile",
+      "category": "geography",
+      "difficulty": "medium",
+      "explanation": "The Nile is about 6,650 kilometres long and flows north to the Mediterranean.",
+      "question": "Which river is traditionally named as the longest in Africa?",
+      "wrong": ["Congo", "Niger", "Zambezi"]
+    },
+    {
+      "answer": "Sahara",
+      "category": "geography",
+      "difficulty": "medium",
+      "explanation": "The Sahara stretches across much of northern Africa.",
+      "question": "Which is the largest hot desert in the world?",
+      "wrong": ["Gobi", "Kalahari", "Arabian"]
+    },
+    {
+      "answer": "China",
+      "category": "geography",
+      "difficulty": "medium",
+      "explanation": "The summit is on the border of Nepal and the Tibet region of China.",
+      "question": "Mount Everest lies on the border between Nepal and which country?",
+      "wrong": ["India", "Bhutan", "Pakistan"]
+    },
+    {
+      "answer": "Ottawa",
+      "category": "geography",
+      "difficulty": "medium",
+      "explanation": "Ottawa is in Ontario, on the border with Quebec.",
+      "question": "What is the capital city of Canada?",
+      "wrong": ["Toronto", "Montreal", "Vancouver"]
+    },
+    {
+      "answer": "Vatican City",
+      "category": "geography",
+      "difficulty": "hard",
+      "explanation": "Vatican City covers about 0.44 square kilometres inside Rome.",
+      "question": "Which is the smallest country in the world by area?",
+      "wrong": ["Monaco", "San Marino", "Liechtenstein"]
+    },
+    {
+      "answer": "Bolivia",
+      "category": "geography",
+      "difficulty": "hard",
+      "explanation": "Lake Titicaca is high in the Andes, shared by Peru and Bolivia.",
+      "question": "Lake Titicaca lies on the border of Peru and which other country?",
+      "wrong": ["Chile", "Ecuador", "Argentina"]
+    },
+    {
+      "answer": "Strait of Gibraltar",
+      "category": "geography",
+      "difficulty": "hard",
+      "explanation": "The Strait of Gibraltar links the Atlantic Ocean to the Mediterranean Sea.",
+      "question": "Which strait separates Spain from Morocco?",
+      "wrong": ["Bosphorus", "Strait of Hormuz", "Strait of Malacca"]
+    },
+    {
+      "answer": "Black Sea",
+      "category": "geography",
+      "difficulty": "hard",
+      "explanation": "The Danube ends in a delta in Romania and Ukraine, on the Black Sea.",
+      "question": "The Danube river flows into which sea?",
+      "wrong": ["Baltic Sea", "Caspian Sea", "North Sea"]
+    },
+    {
+      "answer": "George Washington",
+      "category": "history",
+      "difficulty": "easy",
+      "explanation": "Washington took office in 1789 and served two terms.",
+      "question": "Who was the first President of the United States?",
+      "wrong": ["Thomas Jefferson", "Abraham Lincoln", "John Adams"]
+    },
+    {
+      "answer": "Egypt",
+      "category": "history",
+      "difficulty": "easy",
+      "explanation": "The Great Pyramid of Giza was built over 4,500 years ago.",
+      "question": "The pyramids of Giza are in which country?",
+      "wrong": ["Mexico", "Greece", "Iraq"]
+    },
+    {
+      "answer": "Titanic",
+      "category": "history",
+      "difficulty": "easy",
+      "explanation": "The Titanic sank in the North Atlantic on 15 April 1912.",
+      "question": "Which ship sank in 1912 after hitting an iceberg on its first voyage?",
+      "wrong": ["Lusitania", "Britannic", "Mayflower"]
+    },
+    {
+      "answer": "1945",
+      "category": "history",
+      "difficulty": "medium",
+      "explanation": "The war ended in 1945, in Europe in May and in Asia in September.",
+      "question": "In which year did the Second World War end?",
+      "wrong": ["1943", "1947", "1939"]
+    },
+    {
+      "answer": "Inca",
+      "category": "history",
+      "difficulty": "medium",
+      "explanation": "The Inca built Machu Picchu in the Andes in the 15th century.",
+      "question": "Which civilisation built Machu Picchu?",
+      "wrong": ["Aztec", "Maya", "Olmec"]
+    },
+    {
+      "answer": "Neil Armstrong",
+      "category": "history",
+      "difficulty": "medium",
+      "explanation": "Armstrong stepped onto the Moon on 20 July 1969, during Apollo 11.",
+      "question": "Who was the first person to walk on the Moon?",
+      "wrong": ["Buzz Aldrin", "Yuri Gagarin", "John Glenn"]
+    },
+    {
+      "answer": "1989",
+      "category": "history",
+      "difficulty": "medium",
+      "explanation": "The Wall was opened on 9 November 1989.",
+      "question": "In which year did the Berlin Wall fall?",
+      "wrong": ["1979", "1991", "1985"]
+    },
+    {
+      "answer": "1789",
+      "category": "history",
+      "difficulty": "medium",
+      "explanation": "The Storming of the Bastille, in July 1789, is the usual starting point.",
+      "question": "In which year did the French Revolution begin?",
+      "wrong": ["1776", "1799", "1804"]
+    },
+    {
+      "answer": "Treaty of Versailles",
+      "category": "history",
+      "difficulty": "hard",
+      "explanation": "It was signed in the Palace of Versailles, near Paris.",
+      "question": "Which treaty of 1919 formally ended the First World War with Germany?",
+      "wrong": ["Treaty of Paris", "Treaty of Utrecht", "Treaty of Vienna"]
+    },
+    {
+      "answer": "Augustus",
+      "category": "history",
+      "difficulty": "hard",
+      "explanation": "Augustus, Caesar's great-nephew and heir, became emperor in 27 BC.",
+      "question": "Who was the first Emperor of Rome?",
+      "wrong": ["Julius Caesar", "Nero", "Trajan"]
+    },
+    {
+      "answer": "1215",
+      "category": "history",
+      "difficulty": "hard",
+      "explanation": "The charter limited the power of the king and was sealed in June 1215.",
+      "question": "In which year was the Magna Carta sealed by King John of England?",
+      "wrong": ["1066", "1315", "1415"]
+    },
+    {
+      "answer": "Ming",
+      "category": "history",
+      "difficulty": "hard",
+      "explanation": "Most of the visible wall dates from the Ming dynasty, 1368 to 1644.",
+      "question": "Which dynasty built most of the Great Wall that survives today?",
+      "wrong": ["Han", "Tang", "Qing"]
+    },
+    {
+      "answer": "Leonardo da Vinci",
+      "category": "culture",
+      "difficulty": "easy",
+      "explanation": "Leonardo painted it in the early 1500s. It hangs in the Louvre.",
+      "question": "Who painted the Mona Lisa?",
+      "wrong": ["Michelangelo", "Raphael", "Vincent van Gogh"]
+    },
+    {
+      "answer": "Six",
+      "category": "culture",
+      "difficulty": "easy",
+      "explanation": "A standard guitar is tuned E, A, D, G, B, E.",
+      "question": "How many strings does a standard guitar have?",
+      "wrong": ["Four", "Five", "Eight"]
+    },
+    {
+      "answer": "Green",
+      "category": "culture",
+      "difficulty": "easy",
+      "explanation": "Blue and yellow are primary colours. Together they make green.",
+      "question": "Which colour do you get by mixing blue and yellow paint?",
+      "wrong": ["Purple", "Orange", "Brown"]
+    },
+    {
+      "answer": "Hedwig",
+      "category": "culture",
+      "difficulty": "easy",
+      "explanation": "Hedwig is a snowy owl. Crookshanks is Hermione's cat.",
+      "question": "In the Harry Potter books, what is the name of Harry's owl?",
+      "wrong": ["Errol", "Pigwidgeon", "Crookshanks"]
+    },
+    {
+      "answer": "William Shakespeare",
+      "category": "culture",
+      "difficulty": "medium",
+      "explanation": "Shakespeare wrote it in the 1590s.",
+      "question": "Who wrote the play Romeo and Juliet?",
+      "wrong": ["Charles Dickens", "Jane Austen", "Christopher Marlowe"]
+    },
+    {
+      "answer": "Ludwig van Beethoven",
+      "category": "culture",
+      "difficulty": "medium",
+      "explanation": "Beethoven's Fifth Symphony was first performed in 1808.",
+      "question": "Which composer wrote the Fifth Symphony that opens with four famous notes?",
+      "wrong": ["Wolfgang Amadeus Mozart", "Johann Sebastian Bach", "Joseph Haydn"]
+    },
+    {
+      "answer": "Vincent van Gogh",
+      "category": "culture",
+      "difficulty": "medium",
+      "explanation": "Van Gogh did this in 1888, in Arles in southern France.",
+      "question": "Which painter is famous for cutting off part of his own ear?",
+      "wrong": ["Claude Monet", "Pablo Picasso", "Salvador Dalí"]
+    },
+    {
+      "answer": "Paris",
+      "category": "culture",
+      "difficulty": "medium",
+      "explanation": "The Louvre was a royal palace before it became a museum.",
+      "question": "In which city is the Louvre museum?",
+      "wrong": ["Rome", "London", "Madrid"]
+    },
+    {
+      "answer": "Steven Spielberg",
+      "category": "culture",
+      "difficulty": "hard",
+      "explanation": "Jaws is often called the first summer blockbuster.",
+      "question": "Who directed the 1975 film Jaws?",
+      "wrong": ["George Lucas", "Ridley Scott", "Martin Scorsese"]
+    },
+    {
+      "answer": "Moby-Dick",
+      "category": "culture",
+      "difficulty": "hard",
+      "explanation": "Herman Melville published Moby-Dick in 1851.",
+      "question": "Which novel begins with the line \"Call me Ishmael\"?",
+      "wrong": ["Treasure Island", "Robinson Crusoe", "The Old Man and the Sea"]
+    },
+    {
+      "answer": "Salvador Dalí",
+      "category": "culture",
+      "difficulty": "hard",
+      "explanation": "Dalí, a Spanish surrealist, painted it in 1931.",
+      "question": "Which artist painted The Persistence of Memory, with its melting clocks?",
+      "wrong": ["René Magritte", "Joan Miró", "Max Ernst"]
+    },
+    {
+      "answer": "The Nutcracker",
+      "category": "culture",
+      "difficulty": "hard",
+      "explanation": "Tchaikovsky wrote The Nutcracker, which premiered in 1892.",
+      "question": "Which ballet includes the Dance of the Sugar Plum Fairy?",
+      "wrong": ["Swan Lake", "Giselle", "The Sleeping Beauty"]
+    },
+    {
+      "answer": "Eleven",
+      "category": "sport",
+      "difficulty": "easy",
+      "explanation": "Each team fields eleven players, including the goalkeeper.",
+      "question": "How many players are on the pitch for one football (soccer) team?",
+      "wrong": ["Nine", "Ten", "Twelve"]
+    },
+    {
+      "answer": "Rugby",
+      "category": "sport",
+      "difficulty": "easy",
+      "explanation": "A try is scored by grounding the ball over the opponents' line.",
+      "question": "In which sport do you score a try?",
+      "wrong": ["Cricket", "Tennis", "Golf"]
+    },
+    {
+      "answer": "Five",
+      "category": "sport",
+      "difficulty": "easy",
+      "explanation": "The five rings stand for the five inhabited continents of the time.",
+      "question": "How many rings are on the Olympic flag?",
+      "wrong": ["Four", "Six", "Seven"]
+    },
+    {
+      "answer": "Wimbledon",
+      "category": "sport",
+      "difficulty": "easy",
+      "explanation": "Wimbledon is the oldest tennis tournament and is still played on grass.",
+      "question": "At which tournament is tennis played on grass in London each summer?",
+      "wrong": ["Roland Garros", "US Open", "Australian Open"]
+    },
+    {
+      "answer": "Six",
+      "category": "sport",
+      "difficulty": "medium",
+      "explanation": "A touchdown is six points. A field goal is three.",
+      "question": "In American football, how many points is a touchdown worth before the extra point?",
+      "wrong": ["Seven", "Three", "Five"]
+    },
+    {
+      "answer": "Brazil",
+      "category": "sport",
+      "difficulty": "medium",
+      "explanation": "The Games were in Rio de Janeiro.",
+      "question": "Which country hosted the 2016 Summer Olympics?",
+      "wrong": ["China", "United Kingdom", "Japan"]
+    },
+    {
+      "answer": "Birdie",
+      "category": "sport",
+      "difficulty": "medium",
+      "explanation": "Two under par is an eagle, and one over par is a bogey.",
+      "question": "In golf, what is a score of one stroke under par called?",
+      "wrong": ["Eagle", "Bogey", "Albatross"]
+    },
+    {
+      "answer": "42 km",
+      "category": "sport",
+      "difficulty": "medium",
+      "explanation": "A marathon is 42.195 kilometres, or 26.2 miles.",
+      "question": "About how long is a marathon?",
+      "wrong": ["21 km", "30 km", "50 km"]
+    },
+    {
+      "answer": "Brazil",
+      "category": "sport",
+      "difficulty": "hard",
+      "explanation": "Brazil has won the men's World Cup five times.",
+      "question": "Which country has won the most men's football World Cups?",
+      "wrong": ["Germany", "Italy", "Argentina"]
+    },
+    {
+      "answer": "Michael Phelps",
+      "category": "sport",
+      "difficulty": "hard",
+      "explanation": "The swimmer Michael Phelps won 23 Olympic gold medals.",
+      "question": "Who has won the most Olympic gold medals of all time?",
+      "wrong": ["Usain Bolt", "Carl Lewis", "Mark Spitz"]
+    },
+    {
+      "answer": "Love",
+      "category": "sport",
+      "difficulty": "hard",
+      "explanation": "Love may come from the French word for egg, l'œuf, which looks like a zero.",
+      "question": "In tennis, what is a score of zero called?",
+      "wrong": ["Nil", "Duck", "Blank"]
+    },
+    {
+      "answer": "Athens",
+      "category": "sport",
+      "difficulty": "hard",
+      "explanation": "The Games returned to Greece, where the ancient Olympics began.",
+      "question": "In which city were the first modern Olympic Games held in 1896?",
+      "wrong": ["Paris", "London", "Rome"]
+    },
+    {
+      "answer": "Cinderella",
+      "category": "culture",
+      "difficulty": "veryEasy",
+      "explanation": "The prince searched the kingdom for the foot that fit.",
+      "question": "Which fairy tale character left a glass slipper at a ball?",
+      "wrong": ["Snow White", "Sleeping Beauty", "Rapunzel"]
+    },
+    {
+      "answer": "Green",
+      "category": "culture",
+      "difficulty": "veryEasy",
+      "explanation": "Blue and yellow are both primary colours.",
+      "question": "Which colour do you get by mixing blue and yellow?",
+      "wrong": ["Purple", "Orange", "Brown"]
+    },
+    {
+      "answer": "Hogwarts",
+      "category": "culture",
+      "difficulty": "veryEasy",
+      "explanation": "Harry first travels to Hogwarts on a train from King's Cross.",
+      "question": "What is the name of the famous wizard school in the Harry Potter books?",
+      "wrong": ["Beauxbatons", "Durmstrang", "Ilvermorny"]
+    },
+    {
+      "answer": "Frozen",
+      "category": "culture",
+      "difficulty": "veryEasy",
+      "explanation": "Olaf loves warm hugs.",
+      "question": "Which animated film features a snowman called Olaf?",
+      "wrong": ["Moana", "Tangled", "Brave"]
+    },
+    {
+      "answer": "A pianist",
+      "category": "culture",
+      "difficulty": "veryEasy",
+      "explanation": "A pianist plays the piano.",
+      "question": "What do you call a person who plays the piano?",
+      "wrong": ["A violinist", "A drummer", "A conductor"]
+    },
+    {
+      "answer": "Santa Claus",
+      "category": "culture",
+      "difficulty": "veryEasy",
+      "explanation": "Santa delivers presents on Christmas Eve.",
+      "question": "Which character says Ho ho ho at Christmas?",
+      "wrong": ["The Grinch", "Scrooge", "Jack Frost"]
+    },
+    {
+      "answer": "Vincent van Gogh",
+      "category": "culture",
+      "difficulty": "easy",
+      "explanation": "Van Gogh painted it in 1889.",
+      "question": "Which artist painted The Starry Night?",
+      "wrong": ["Claude Monet", "Pablo Picasso", "Salvador Dali"]
+    },
+    {
+      "answer": "The piano",
+      "category": "culture",
+      "difficulty": "easy",
+      "explanation": "A piano has 88 keys.",
+      "question": "Which musical instrument has black and white keys?",
+      "wrong": ["The harp", "The flute", "The trumpet"]
+    },
+    {
+      "answer": "Sherlock Holmes",
+      "category": "culture",
+      "difficulty": "easy",
+      "explanation": "Holmes was created by Arthur Conan Doyle.",
+      "question": "Which famous detective lives at 221B Baker Street?",
+      "wrong": ["Hercule Poirot", "Miss Marple", "Inspector Morse"]
+    },
+    {
+      "answer": "Ludwig van Beethoven",
+      "category": "culture",
+      "difficulty": "easy",
+      "explanation": "Beethoven wrote it around 1801.",
+      "question": "Who composed the Moonlight Sonata?",
+      "wrong": ["Wolfgang Amadeus Mozart", "Johann Sebastian Bach", "Frederic Chopin"]
+    },
+    {
+      "answer": "Woody",
+      "category": "culture",
+      "difficulty": "easy",
+      "explanation": "Woody is voiced by Tom Hanks.",
+      "question": "What is the name of the toy cowboy in Toy Story?",
+      "wrong": ["Buzz", "Rex", "Hamm"]
+    },
+    {
+      "answer": "Jane Austen",
+      "category": "culture",
+      "difficulty": "medium",
+      "explanation": "It was published in 1813.",
+      "question": "Who wrote the novel Pride and Prejudice?",
+      "wrong": ["Charlotte Bronte", "George Eliot", "Mary Shelley"]
+    },
+    {
+      "answer": "Pablo Picasso",
+      "category": "culture",
+      "difficulty": "medium",
+      "explanation": "Picasso painted it in 1937 about the bombing of a Basque town.",
+      "question": "Which Spanish painter is famous for Guernica?",
+      "wrong": ["Salvador Dali", "Joan Miro", "Francisco Goya"]
+    },
+    {
+      "answer": "Antonio Vivaldi",
+      "category": "culture",
+      "difficulty": "medium",
+      "explanation": "Vivaldi was a Venetian violinist and priest.",
+      "question": "Which composer wrote The Four Seasons?",
+      "wrong": ["Johann Sebastian Bach", "George Frideric Handel", "Claudio Monteverdi"]
+    },
+    {
+      "answer": "The Odyssey",
+      "category": "culture",
+      "difficulty": "medium",
+      "explanation": "It is attributed to Homer.",
+      "question": "Which Greek epic poem tells of the long journey home of Odysseus?",
+      "wrong": ["The Iliad", "The Aeneid", "Metamorphoses"]
+    },
+    {
+      "answer": "George Orwell",
+      "category": "culture",
+      "difficulty": "medium",
+      "explanation": "It was published in 1949.",
+      "question": "Who wrote the novel 1984?",
+      "wrong": ["Aldous Huxley", "Ray Bradbury", "H. G. Wells"]
+    },
+    {
+      "answer": "J. R. R. Tolkien",
+      "category": "culture",
+      "difficulty": "hard",
+      "explanation": "Gandalf appears in The Hobbit and The Lord of the Rings.",
+      "question": "Which author created the character Gandalf?",
+      "wrong": ["C. S. Lewis", "Ursula K. Le Guin", "Terry Pratchett"]
+    },
+    {
+      "answer": "Rembrandt",
+      "category": "culture",
+      "difficulty": "hard",
+      "explanation": "Rembrandt completed it in 1642.",
+      "question": "Which Dutch painter is known for The Night Watch?",
+      "wrong": ["Johannes Vermeer", "Frans Hals", "Piet Mondrian"]
+    },
+    {
+      "answer": "Wolfgang Amadeus Mozart",
+      "category": "culture",
+      "difficulty": "hard",
+      "explanation": "It premiered in Vienna in 1791.",
+      "question": "Which composer wrote the opera The Magic Flute?",
+      "wrong": ["Giuseppe Verdi", "Richard Wagner", "Giacomo Puccini"]
+    },
+    {
+      "answer": "Gabriel Garcia Marquez",
+      "category": "culture",
+      "difficulty": "hard",
+      "explanation": "It is a landmark of magical realism.",
+      "question": "Who wrote One Hundred Years of Solitude?",
+      "wrong": ["Jorge Luis Borges", "Pablo Neruda", "Mario Vargas Llosa"]
+    },
+    {
+      "answer": "Hayao Miyazaki",
+      "category": "culture",
+      "difficulty": "hard",
+      "explanation": "It won an Oscar for best animated feature in 2003.",
+      "question": "Which Japanese filmmaker directed Spirited Away?",
+      "wrong": ["Akira Kurosawa", "Isao Takahata", "Makoto Shinkai"]
+    },
+    {
+      "answer": "Frank Gehry",
+      "category": "culture",
+      "difficulty": "hard",
+      "explanation": "It opened in 1997 and is covered in titanium.",
+      "question": "Which architect designed the Guggenheim Museum in Bilbao?",
+      "wrong": ["Zaha Hadid", "Renzo Piano", "Norman Foster"]
+    },
+    {
+      "answer": "Igor Stravinsky",
+      "category": "culture",
+      "difficulty": "veryHard",
+      "explanation": "Its 1913 premiere caused a famous uproar.",
+      "question": "Which Russian composer wrote The Rite of Spring?",
+      "wrong": ["Sergei Rachmaninoff", "Pyotr Tchaikovsky", "Dmitri Shostakovich"]
+    },
+    {
+      "answer": "Hieronymus Bosch",
+      "category": "culture",
+      "difficulty": "veryHard",
+      "explanation": "Bosch painted it between about 1490 and 1510.",
+      "question": "Who painted The Garden of Earthly Delights?",
+      "wrong": ["Pieter Bruegel", "Jan van Eyck", "Albrecht Durer"]
+    },
+    {
+      "answer": "Chinua Achebe",
+      "category": "culture",
+      "difficulty": "veryHard",
+      "explanation": "It was published in 1958.",
+      "question": "Which Nigerian author wrote Things Fall Apart?",
+      "wrong": ["Wole Soyinka", "Chimamanda Ngozi Adichie", "Ben Okri"]
+    },
+    {
+      "answer": "Sophocles",
+      "category": "culture",
+      "difficulty": "veryHard",
+      "explanation": "Sophocles wrote it around 429 BC.",
+      "question": "Which ancient Greek playwright wrote Oedipus Rex?",
+      "wrong": ["Euripides", "Aeschylus", "Aristophanes"]
+    },
+    {
+      "answer": "Dante Alighieri",
+      "category": "culture",
+      "difficulty": "veryHard",
+      "explanation": "Dante finished it shortly before he died in 1321.",
+      "question": "Who wrote the epic poem The Divine Comedy?",
+      "wrong": ["Petrarch", "Giovanni Boccaccio", "Virgil"]
+    },
+    {
+      "answer": "Frida Kahlo",
+      "category": "culture",
+      "difficulty": "veryHard",
+      "explanation": "Kahlo painted about 55 self-portraits.",
+      "question": "Which Mexican artist is known for her self-portraits and a famous unibrow?",
+      "wrong": ["Diego Rivera", "Remedios Varo", "Tamara de Lempicka"]
+    },
+    {
+      "answer": "Akira Kurosawa",
+      "category": "culture",
+      "difficulty": "veryHard",
+      "explanation": "It was released in 1954.",
+      "question": "Who directed the film Seven Samurai?",
+      "wrong": ["Yasujiro Ozu", "Kenji Mizoguchi", "Hayao Miyazaki"]
+    },
+    {
+      "answer": "Eleven",
+      "category": "sport",
+      "difficulty": "veryEasy",
+      "explanation": "Each side has ten outfield players and a goalkeeper.",
+      "question": "How many players are on the pitch for one team in a football match?",
+      "wrong": ["Nine", "Ten", "Twelve"]
+    },
+    {
+      "answer": "Badminton",
+      "category": "sport",
+      "difficulty": "veryEasy",
+      "explanation": "A shuttlecock has feathers or plastic skirt.",
+      "question": "In which sport do you hit a shuttlecock over a net?",
+      "wrong": ["Tennis", "Squash", "Table tennis"]
+    },
+    {
+      "answer": "Tennis",
+      "category": "sport",
+      "difficulty": "veryEasy",
+      "explanation": "Wimbledon is played on grass courts.",
+      "question": "Which sport is played at Wimbledon?",
+      "wrong": ["Golf", "Cricket", "Rugby"]
+    },
+    {
+      "answer": "Basketball",
+      "category": "sport",
+      "difficulty": "veryEasy",
+      "explanation": "A basket is 3.05 metres above the floor.",
+      "question": "What is the name of the sport where you score by putting a ball through a hoop?",
+      "wrong": ["Volleyball", "Handball", "Netball"]
+    },
+    {
+      "answer": "Rugby",
+      "category": "sport",
+      "difficulty": "veryEasy",
+      "explanation": "A try is worth five points in rugby union.",
+      "question": "In which sport might you score a try?",
+      "wrong": ["Football", "Hockey", "Baseball"]
+    },
+    {
+      "answer": "Flippers",
+      "category": "sport",
+      "difficulty": "veryEasy",
+      "explanation": "Swim fins increase the push of each kick.",
+      "question": "What do you wear on your feet to swim fast?",
+      "wrong": ["Skates", "Boots", "Sandals"]
+    },
+    {
+      "answer": "Brazil",
+      "category": "sport",
+      "difficulty": "easy",
+      "explanation": "Brazil has won five times.",
+      "question": "Which country has won the most FIFA World Cups?",
+      "wrong": ["Germany", "Italy", "Argentina"]
+    },
+    {
+      "answer": "Six",
+      "category": "sport",
+      "difficulty": "easy",
+      "explanation": "A conversion can add one or two more.",
+      "question": "How many points is a touchdown worth in American football?",
+      "wrong": ["Three", "Seven", "Five"]
+    },
+    {
+      "answer": "Ice hockey",
+      "category": "sport",
+      "difficulty": "easy",
+      "explanation": "A puck is a hard rubber disc.",
+      "question": "In which sport do players use a puck?",
+      "wrong": ["Field hockey", "Curling", "Lacrosse"]
+    },
+    {
+      "answer": "42.195 kilometres",
+      "category": "sport",
+      "difficulty": "easy",
+      "explanation": "The distance was fixed at the 1908 London Olympics.",
+      "question": "How long is a marathon?",
+      "wrong": ["21 kilometres", "50 kilometres", "35 kilometres"]
+    },
+    {
+      "answer": "Rio de Janeiro",
+      "category": "sport",
+      "difficulty": "easy",
+      "explanation": "It was the first Games held in South America.",
+      "question": "Which city hosted the 2016 Summer Olympics?",
+      "wrong": ["London", "Beijing", "Tokyo"]
+    },
+    {
+      "answer": "300",
+      "category": "sport",
+      "difficulty": "easy",
+      "explanation": "Twelve strikes in a row give a perfect game.",
+      "question": "What is the highest score possible in a single game of ten-pin bowling?",
+      "wrong": ["200", "250", "400"]
+    },
+    {
+      "answer": "Golf",
+      "category": "sport",
+      "difficulty": "easy",
+      "explanation": "A birdie is one stroke under par.",
+      "question": "Which sport uses the terms birdie and eagle?",
+      "wrong": ["Tennis", "Cricket", "Baseball"]
+    },
+    {
+      "answer": "England",
+      "category": "sport",
+      "difficulty": "medium",
+      "explanation": "Cricket began in south-east England.",
+      "question": "Which country invented the sport of cricket?",
+      "wrong": ["Australia", "India", "South Africa"]
+    },
+    {
+      "answer": "Ice hockey",
+      "category": "sport",
+      "difficulty": "medium",
+      "explanation": "It is the oldest trophy in North American professional sport.",
+      "question": "In which sport is the Stanley Cup awarded?",
+      "wrong": ["Basketball", "Baseball", "Football"]
+    },
+    {
+      "answer": "Novak Djokovic",
+      "category": "sport",
+      "difficulty": "medium",
+      "explanation": "Djokovic reached 24 at the 2023 US Open.",
+      "question": "Who was the first man to win 24 Grand Slam singles titles?",
+      "wrong": ["Rafael Nadal", "Roger Federer", "Pete Sampras"]
+    },
+    {
+      "answer": "Five",
+      "category": "sport",
+      "difficulty": "medium",
+      "explanation": "Each team has five players on court.",
+      "question": "How many players are in a basketball team on court at once?",
+      "wrong": ["Six", "Seven", "Four"]
+    },
+    {
+      "answer": "Usain Bolt",
+      "category": "sport",
+      "difficulty": "medium",
+      "explanation": "Bolt set it in Berlin in 2009.",
+      "question": "Which athlete is known for holding the 100 metres world record of 9.58 seconds?",
+      "wrong": ["Carl Lewis", "Justin Gatlin", "Yohan Blake"]
+    },
+    {
+      "answer": "Yellow",
+      "category": "sport",
+      "difficulty": "medium",
+      "explanation": "The yellow jersey is the maillot jaune.",
+      "question": "What colour jersey does the leader of the Tour de France wear?",
+      "wrong": ["Green", "Red", "White"]
+    },
+    {
+      "answer": "Greece",
+      "category": "sport",
+      "difficulty": "hard",
+      "explanation": "They were held in Athens.",
+      "question": "Which country hosted the first modern Olympic Games in 1896?",
+      "wrong": ["France", "Italy", "Britain"]
+    },
+    {
+      "answer": "The bishop",
+      "category": "sport",
+      "difficulty": "hard",
+      "explanation": "A bishop stays on its own colour of square.",
+      "question": "In chess, which piece can only move diagonally?",
+      "wrong": ["The rook", "The knight", "The pawn"]
+    },
+    {
+      "answer": "Fifteen",
+      "category": "sport",
+      "difficulty": "hard",
+      "explanation": "Rugby league has thirteen.",
+      "question": "How many players are in a rugby union team?",
+      "wrong": ["Eleven", "Thirteen", "Seventeen"]
+    },
+    {
+      "answer": "Lewis Hamilton",
+      "category": "sport",
+      "difficulty": "hard",
+      "explanation": "Both have won seven.",
+      "question": "Which Formula One driver has won the most world championships alongside Michael Schumacher?",
+      "wrong": ["Ayrton Senna", "Sebastian Vettel", "Alain Prost"]
+    },
+    {
+      "answer": "The French Open",
+      "category": "sport",
+      "difficulty": "hard",
+      "explanation": "It is held at Roland Garros.",
+      "question": "Which tennis tournament is played on clay in Paris?",
+      "wrong": ["Wimbledon", "The US Open", "The Australian Open"]
+    },
+    {
+      "answer": "45",
+      "category": "sport",
+      "difficulty": "hard",
+      "explanation": "The hoop is much bigger than the ball.",
+      "question": "What is the diameter of a basketball hoop in centimetres?",
+      "wrong": ["35", "55", "60"]
+    },
+    {
+      "answer": "Uruguay",
+      "category": "sport",
+      "difficulty": "veryHard",
+      "explanation": "Uruguay also hosted it.",
+      "question": "Which country won the first FIFA World Cup in 1930?",
+      "wrong": ["Brazil", "Argentina", "Italy"]
+    },
+    {
+      "answer": "Golf",
+      "category": "sport",
+      "difficulty": "veryHard",
+      "explanation": "It is played between teams from Europe and the United States.",
+      "question": "In which sport is the Ryder Cup contested?",
+      "wrong": ["Tennis", "Sailing", "Cricket"]
+    },
+    {
+      "answer": "Jesse Owens",
+      "category": "sport",
+      "difficulty": "veryHard",
+      "explanation": "He won the 100m, 200m, long jump and relay.",
+      "question": "Which athlete won four gold medals at the 1936 Berlin Olympics?",
+      "wrong": ["Carl Lewis", "Eric Liddell", "Emil Zatopek"]
+    },
+    {
+      "answer": "147",
+      "category": "sport",
+      "difficulty": "veryHard",
+      "explanation": "It needs fifteen reds with blacks, then all the colours.",
+      "question": "What is the maximum break in snooker?",
+      "wrong": ["155", "140", "180"]
+    },
+    {
+      "answer": "Miguel Indurain",
+      "category": "sport",
+      "difficulty": "veryHard",
+      "explanation": "Indurain was from Spain.",
+      "question": "Which cyclist won the Tour de France five times in a row from 1991 to 1995?",
+      "wrong": ["Greg LeMond", "Bernard Hinault", "Eddy Merckx"]
+    },
+    {
+      "answer": "Abebe Bikila",
+      "category": "sport",
+      "difficulty": "veryHard",
+      "explanation": "He later won again in Tokyo in 1964.",
+      "question": "Which Ethiopian runner won Olympic marathon gold barefoot in 1960?",
+      "wrong": ["Haile Gebrselassie", "Kenenisa Bekele", "Mo Farah"]
+    },
+    {
+      "answer": "1900",
+      "category": "sport",
+      "difficulty": "veryHard",
+      "explanation": "Women took part in Paris in 1900.",
+      "question": "In which year were women first allowed to compete in the modern Olympic Games?",
+      "wrong": ["1896", "1920", "1948"]
+    },
+    {
+      "answer": "A keyboard",
+      "category": "technology",
+      "difficulty": "veryEasy",
+      "explanation": "Most keyboards follow the QWERTY layout.",
+      "question": "What do you use to type words on a computer?",
+      "wrong": ["A mouse", "A monitor", "A speaker"]
+    },
+    {
+      "answer": "A browser",
+      "category": "technology",
+      "difficulty": "veryEasy",
+      "explanation": "Chrome, Firefox and Safari are browsers.",
+      "question": "What do you call a program that lets you browse the internet?",
+      "wrong": ["A printer", "A router", "A scanner"]
+    },
+    {
+      "answer": "Electricity",
+      "category": "technology",
+      "difficulty": "veryEasy",
+      "explanation": "A charger sends power into the battery.",
+      "question": "What do you need to charge a phone?",
+      "wrong": ["Water", "Wind", "Light bulbs"]
+    },
+    {
+      "answer": "Email addresses",
+      "category": "technology",
+      "difficulty": "veryEasy",
+      "explanation": "It separates the user name from the website.",
+      "question": "What does the @ sign appear in?",
+      "wrong": ["Phone numbers", "Postcodes", "Passwords"]
+    },
+    {
+      "answer": "Apple",
+      "category": "technology",
+      "difficulty": "veryEasy",
+      "explanation": "The first iPhone came out in 2007.",
+      "question": "Which company makes the iPhone?",
+      "wrong": ["Samsung", "Nokia", "Sony"]
+    },
+    {
+      "answer": "The pointer",
+      "category": "technology",
+      "difficulty": "veryEasy",
+      "explanation": "The pointer follows the mouse.",
+      "question": "What do you click to move around the screen with a mouse?",
+      "wrong": ["The cursor key", "The scroll bar", "The tab"]
+    },
+    {
+      "answer": "Carry out tasks",
+      "category": "technology",
+      "difficulty": "veryEasy",
+      "explanation": "Robots can be programmed for many jobs.",
+      "question": "What is the main thing a robot is built to do?",
+      "wrong": ["Grow plants", "Sing songs", "Tell stories"]
+    },
+    {
+      "answer": "Connect to the internet wirelessly",
+      "category": "technology",
+      "difficulty": "easy",
+      "explanation": "Wi-Fi uses radio waves.",
+      "question": "What does Wi-Fi let a device do?",
+      "wrong": ["Print photos", "Charge faster", "Record video"]
+    },
+    {
+      "answer": "Universal Serial Bus",
+      "category": "technology",
+      "difficulty": "easy",
+      "explanation": "It standardised connecting devices to computers.",
+      "question": "What does USB stand for?",
+      "wrong": ["United Systems Base", "Ultra Speed Board", "Unit Storage Box"]
+    },
+    {
+      "answer": "Android",
+      "category": "technology",
+      "difficulty": "easy",
+      "explanation": "Android is based on Linux.",
+      "question": "What is the name of Google's phone operating system?",
+      "wrong": ["iOS", "Windows", "Symbian"]
+    },
+    {
+      "answer": "Personal computer",
+      "category": "technology",
+      "difficulty": "easy",
+      "explanation": "The IBM PC arrived in 1981.",
+      "question": "What do the letters PC stand for?",
+      "wrong": ["Public connection", "Power circuit", "Printed code"]
+    },
+    {
+      "answer": "An icon",
+      "category": "technology",
+      "difficulty": "easy",
+      "explanation": "Icons make it easy to find and open apps.",
+      "question": "What is the name for a small picture that stands for a program on a screen?",
+      "wrong": ["A cursor", "A pixel", "A cookie"]
+    },
+    {
+      "answer": "An electrical signal",
+      "category": "technology",
+      "difficulty": "easy",
+      "explanation": "Each pixel measures how much light hits it.",
+      "question": "What does a camera sensor turn light into?",
+      "wrong": ["Sound", "Heat", "Wind"]
+    },
+    {
+      "answer": "HyperText Markup Language",
+      "category": "technology",
+      "difficulty": "medium",
+      "explanation": "HTML describes the structure of a web page.",
+      "question": "What does HTML stand for?",
+      "wrong": [
+        "High Tech Machine Language",
+        "Home Tool Markup Language",
+        "Hyperlink and Text Management Language"
+      ]
+    },
+    {
+      "answer": "Tim Berners-Lee",
+      "category": "technology",
+      "difficulty": "medium",
+      "explanation": "He proposed it in 1989 at CERN.",
+      "question": "Who is credited with inventing the World Wide Web?",
+      "wrong": ["Bill Gates", "Steve Jobs", "Vint Cerf"]
+    },
+    {
+      "answer": "The DynaTAC",
+      "category": "technology",
+      "difficulty": "medium",
+      "explanation": "It weighed about 800 grams.",
+      "question": "What is the name of the first widely used mobile phone from 1983 made by Motorola?",
+      "wrong": ["The StarTAC", "The Razr", "The Brick"]
+    },
+    {
+      "answer": "Global Positioning System",
+      "category": "technology",
+      "difficulty": "medium",
+      "explanation": "GPS uses signals from satellites.",
+      "question": "What does GPS stand for?",
+      "wrong": ["General Position Signal", "Ground Path Software", "Global Phone Service"]
+    },
+    {
+      "answer": "Python",
+      "category": "technology",
+      "difficulty": "medium",
+      "explanation": "It was named after Monty Python, not the snake.",
+      "question": "Which programming language is named after a type of snake?",
+      "wrong": ["Cobra", "Viper", "Ruby"]
+    },
+    {
+      "answer": "Artificial intelligence",
+      "category": "technology",
+      "difficulty": "medium",
+      "explanation": "AI systems learn patterns from data.",
+      "question": "What does AI stand for?",
+      "wrong": ["Automatic internet", "Advanced input", "Applied interface"]
+    },
+    {
+      "answer": "Eight",
+      "category": "technology",
+      "difficulty": "hard",
+      "explanation": "A byte can store 256 different values.",
+      "question": "How many bits are in a byte?",
+      "wrong": ["Four", "Sixteen", "Ten"]
+    },
+    {
+      "answer": "The Morris worm",
+      "category": "technology",
+      "difficulty": "hard",
+      "explanation": "It slowed down a large part of the internet of the time.",
+      "question": "Which 1988 program was one of the first worms to spread across the early internet?",
+      "wrong": ["ILOVEYOU", "Melissa", "Stuxnet"]
+    },
+    {
+      "answer": "Central processing unit",
+      "category": "technology",
+      "difficulty": "hard",
+      "explanation": "The CPU carries out the instructions of programs.",
+      "question": "What does CPU stand for?",
+      "wrong": ["Computer power utility", "Control program unit", "Core processing user"]
+    },
+    {
+      "answer": "Linus Torvalds",
+      "category": "technology",
+      "difficulty": "hard",
+      "explanation": "Torvalds was a student in Helsinki at the time.",
+      "question": "Who started the Linux kernel in 1991?",
+      "wrong": ["Richard Stallman", "Dennis Ritchie", "Ken Thompson"]
+    },
+    {
+      "answer": "Blockchain",
+      "category": "technology",
+      "difficulty": "hard",
+      "explanation": "A blockchain is a shared, append-only ledger.",
+      "question": "What is the name of the technology behind Bitcoin?",
+      "wrong": ["Cloud computing", "Bluetooth", "Fibre optics"]
+    },
+    {
+      "answer": "Random access memory",
+      "category": "technology",
+      "difficulty": "hard",
+      "explanation": "RAM holds data that programs are using right now.",
+      "question": "In computing, what does RAM stand for?",
+      "wrong": ["Read and move", "Rapid auto mode", "Remote area module"]
+    },
+    {
+      "answer": "ENIAC",
+      "category": "technology",
+      "difficulty": "veryHard",
+      "explanation": "ENIAC filled a large room.",
+      "question": "Which computer, finished in 1945, was one of the first programmable general-purpose electronic computers?",
+      "wrong": ["Colossus", "UNIVAC", "Z3"]
+    },
+    {
+      "answer": "Ada Lovelace",
+      "category": "technology",
+      "difficulty": "veryHard",
+      "explanation": "Her notes included an algorithm for the machine.",
+      "question": "Who is considered the first computer programmer for her notes on the Analytical Engine?",
+      "wrong": ["Grace Hopper", "Hedy Lamarr", "Margaret Hamilton"]
+    },
+    {
+      "answer": "Transmission Control Protocol",
+      "category": "technology",
+      "difficulty": "veryHard",
+      "explanation": "TCP makes sure data arrives complete and in order.",
+      "question": "What does TCP stand for in internet protocols?",
+      "wrong": ["Transfer Core Process", "Terminal Control Port", "Text Compression Protocol"]
+    },
+    {
+      "answer": "Merge sort",
+      "category": "technology",
+      "difficulty": "veryHard",
+      "explanation": "Merge sort has a time of n log n.",
+      "question": "Which sorting algorithm repeatedly splits a list in half and merges the halves?",
+      "wrong": ["Bubble sort", "Insertion sort", "Selection sort"]
+    },
+    {
+      "answer": "Public-key cryptography",
+      "category": "technology",
+      "difficulty": "veryHard",
+      "explanation": "RSA is the best known example.",
+      "question": "What is the name of the cryptographic method that uses a public and a private key?",
+      "wrong": ["Symmetric encryption", "Hashing", "Steganography"]
+    },
+    {
+      "answer": "Intel",
+      "category": "technology",
+      "difficulty": "veryHard",
+      "explanation": "The 4004 had 2,300 transistors.",
+      "question": "Which company released the first commercial microprocessor, the 4004, in 1971?",
+      "wrong": ["IBM", "Motorola", "Texas Instruments"]
+    },
+    {
+      "answer": "A kibibyte",
+      "category": "technology",
+      "difficulty": "veryHard",
+      "explanation": "Kibi is the binary prefix for 1,024.",
+      "question": "What is the formal name of 1,024 bytes?",
+      "wrong": ["A megabyte", "A kilobit", "A gigabyte"]
+    },
+    {
+      "answer": "Paris",
+      "category": "geography",
+      "difficulty": "veryEasy",
+      "explanation": "Paris has been the French capital for centuries.",
+      "question": "What is the capital of France?",
+      "wrong": ["Lyon", "Marseille", "Nice"]
+    },
+    {
+      "answer": "The Pacific Ocean",
+      "category": "geography",
+      "difficulty": "veryEasy",
+      "explanation": "The Pacific is bigger than all the land on Earth put together.",
+      "question": "Which is the biggest ocean?",
+      "wrong": ["The Atlantic Ocean", "The Indian Ocean", "The Arctic Ocean"]
+    },
+    {
+      "answer": "France",
+      "category": "geography",
+      "difficulty": "veryEasy",
+      "explanation": "The tower stands in Paris and opened in 1889.",
+      "question": "In which country would you find the Eiffel Tower?",
+      "wrong": ["Italy", "Spain", "Belgium"]
+    },
+    {
+      "answer": "Italy",
+      "category": "geography",
+      "difficulty": "veryEasy",
+      "explanation": "The Italian peninsula looks like a boot kicking Sicily.",
+      "question": "Which country is shaped like a boot?",
+      "wrong": ["Spain", "Greece", "Portugal"]
+    },
+    {
+      "answer": "Seven",
+      "category": "geography",
+      "difficulty": "veryEasy",
+      "explanation": "The seven are Africa, Antarctica, Asia, Australia, Europe, North America and South America.",
+      "question": "How many continents are there?",
+      "wrong": ["Five", "Six", "Eight"]
+    },
+    {
+      "answer": "Australia",
+      "category": "geography",
+      "difficulty": "veryEasy",
+      "explanation": "Kangaroos are found only in Australia and New Guinea.",
+      "question": "Which country is known for the kangaroo?",
+      "wrong": ["New Zealand", "South Africa", "Brazil"]
+    },
+    {
+      "answer": "London",
+      "category": "geography",
+      "difficulty": "veryEasy",
+      "explanation": "London sits on the River Thames.",
+      "question": "What is the capital of the United Kingdom?",
+      "wrong": ["Manchester", "Edinburgh", "Dublin"]
+    },
+    {
+      "answer": "The Nile",
+      "category": "geography",
+      "difficulty": "easy",
+      "explanation": "The Nile is about 6,650 kilometres long, though the Amazon is a close rival.",
+      "question": "What is the longest river in the world, by most measurements?",
+      "wrong": ["The Amazon", "The Yangtze", "The Mississippi"]
+    },
+    {
+      "answer": "Tokyo",
+      "category": "geography",
+      "difficulty": "easy",
+      "explanation": "Tokyo became the capital in 1868.",
+      "question": "What is the capital of Japan?",
+      "wrong": ["Kyoto", "Osaka", "Nagoya"]
+    },
+    {
+      "answer": "Russia",
+      "category": "geography",
+      "difficulty": "easy",
+      "explanation": "Russia covers more than 17 million square kilometres.",
+      "question": "Which is the largest country in the world by area?",
+      "wrong": ["Canada", "China", "The United States"]
+    },
+    {
+      "answer": "The Sahara",
+      "category": "geography",
+      "difficulty": "easy",
+      "explanation": "The Sahara covers much of North Africa.",
+      "question": "Which desert is the largest hot desert in the world?",
+      "wrong": ["The Gobi", "The Kalahari", "The Arabian"]
+    },
+    {
+      "answer": "Ottawa",
+      "category": "geography",
+      "difficulty": "easy",
+      "explanation": "Ottawa was chosen as the capital in 1857.",
+      "question": "What is the capital of Canada?",
+      "wrong": ["Toronto", "Vancouver", "Montreal"]
+    },
+    {
+      "answer": "Mount Everest",
+      "category": "geography",
+      "difficulty": "easy",
+      "explanation": "Everest is 8,849 metres high.",
+      "question": "Which mountain is the highest above sea level?",
+      "wrong": ["K2", "Kilimanjaro", "Mont Blanc"]
+    },
+    {
+      "answer": "Canberra",
+      "category": "geography",
+      "difficulty": "medium",
+      "explanation": "Canberra was built as a compromise between Sydney and Melbourne.",
+      "question": "What is the capital of Australia?",
+      "wrong": ["Sydney", "Melbourne", "Perth"]
+    },
+    {
+      "answer": "India",
+      "category": "geography",
+      "difficulty": "medium",
+      "explanation": "India overtook China in 2023.",
+      "question": "Which country has the most people?",
+      "wrong": ["China", "The United States", "Indonesia"]
+    },
+    {
+      "answer": "The Mediterranean Sea",
+      "category": "geography",
+      "difficulty": "medium",
+      "explanation": "The Mediterranean runs from Gibraltar to the Middle East.",
+      "question": "Which sea separates Europe from Africa in the west?",
+      "wrong": ["The Black Sea", "The Red Sea", "The Baltic Sea"]
+    },
+    {
+      "answer": "Ankara",
+      "category": "geography",
+      "difficulty": "medium",
+      "explanation": "Ankara became the capital in 1923.",
+      "question": "What is the capital of Turkey?",
+      "wrong": ["Istanbul", "Izmir", "Antalya"]
+    },
+    {
+      "answer": "The Tigris",
+      "category": "geography",
+      "difficulty": "medium",
+      "explanation": "The Tigris and Euphrates define ancient Mesopotamia.",
+      "question": "Which river flows through Baghdad?",
+      "wrong": ["The Euphrates", "The Jordan", "The Nile"]
+    },
+    {
+      "answer": "Vatican City",
+      "category": "geography",
+      "difficulty": "medium",
+      "explanation": "Vatican City is about 0.44 square kilometres.",
+      "question": "What is the smallest country in the world?",
+      "wrong": ["Monaco", "San Marino", "Liechtenstein"]
+    },
+    {
+      "answer": "The Bering Strait",
+      "category": "geography",
+      "difficulty": "medium",
+      "explanation": "At its narrowest it is about 85 kilometres wide.",
+      "question": "Which strait separates Asia from North America?",
+      "wrong": ["The Strait of Gibraltar", "The Davis Strait", "The Malacca Strait"]
+    },
+    {
+      "answer": "Wellington",
+      "category": "geography",
+      "difficulty": "hard",
+      "explanation": "Wellington is the southernmost capital city in the world.",
+      "question": "What is the capital of New Zealand?",
+      "wrong": ["Auckland", "Christchurch", "Hamilton"]
+    },
+    {
+      "answer": "Nigeria",
+      "category": "geography",
+      "difficulty": "hard",
+      "explanation": "Nigeria has more than 200 million people.",
+      "question": "Which African country has the largest population?",
+      "wrong": ["Ethiopia", "Egypt", "South Africa"]
+    },
+    {
+      "answer": "The Andes",
+      "category": "geography",
+      "difficulty": "hard",
+      "explanation": "The Andes stretch about 7,000 kilometres along South America.",
+      "question": "What is the longest mountain range on land?",
+      "wrong": ["The Himalayas", "The Rockies", "The Alps"]
+    },
+    {
+      "answer": "Sweden",
+      "category": "geography",
+      "difficulty": "hard",
+      "explanation": "Sweden has more than 260,000 islands, most of them tiny.",
+      "question": "Which country has the most islands in the world?",
+      "wrong": ["Indonesia", "Canada", "Norway"]
+    },
+    {
+      "answer": "Russia",
+      "category": "geography",
+      "difficulty": "hard",
+      "explanation": "Baikal is the deepest lake in the world.",
+      "question": "Lake Baikal is in which country?",
+      "wrong": ["Kazakhstan", "Mongolia", "China"]
+    },
+    {
+      "answer": "Bern",
+      "category": "geography",
+      "difficulty": "hard",
+      "explanation": "Bern is often forgotten in favour of Zurich or Geneva.",
+      "question": "What is the capital of Switzerland?",
+      "wrong": ["Zurich", "Geneva", "Basel"]
+    },
+    {
+      "answer": "Turkey",
+      "category": "geography",
+      "difficulty": "hard",
+      "explanation": "Istanbul lies on both sides of the Bosphorus.",
+      "question": "Which country is both in Europe and Asia and has its largest city split between them?",
+      "wrong": ["Russia", "Kazakhstan", "Georgia"]
+    },
+    {
+      "answer": "Ouagadougou",
+      "category": "geography",
+      "difficulty": "veryHard",
+      "explanation": "Ouagadougou is known for its film festival.",
+      "question": "What is the capital of Burkina Faso?",
+      "wrong": ["Bamako", "Niamey", "Accra"]
+    },
+    {
+      "answer": "Iran",
+      "category": "geography",
+      "difficulty": "veryHard",
+      "explanation": "Iran has coasts on both.",
+      "question": "Which is the only country that borders both the Caspian Sea and the Persian Gulf?",
+      "wrong": ["Iraq", "Turkmenistan", "Azerbaijan"]
+    },
+    {
+      "answer": "Thimphu",
+      "category": "geography",
+      "difficulty": "veryHard",
+      "explanation": "Thimphu has no traffic lights.",
+      "question": "What is the capital of Bhutan?",
+      "wrong": ["Paro", "Kathmandu", "Dhaka"]
+    },
+    {
+      "answer": "Uzbekistan and Liechtenstein",
+      "category": "geography",
+      "difficulty": "veryHard",
+      "explanation": "Both are surrounded only by other landlocked countries.",
+      "question": "Which two countries are the only double-landlocked ones?",
+      "wrong": ["Austria and Slovakia", "Chad and Niger", "Bolivia and Paraguay"]
+    },
+    {
+      "answer": "Kilimanjaro",
+      "category": "geography",
+      "difficulty": "veryHard",
+      "explanation": "Kilimanjaro rises 5,895 metres in Tanzania.",
+      "question": "What is the highest mountain in Africa?",
+      "wrong": ["Mount Kenya", "Mount Stanley", "Toubkal"]
+    },
+    {
+      "answer": "The Bosphorus",
+      "category": "geography",
+      "difficulty": "veryHard",
+      "explanation": "The Dardanelles connects Marmara to the Aegean.",
+      "question": "Which strait connects the Black Sea to the Sea of Marmara?",
+      "wrong": ["The Dardanelles", "The Kerch Strait", "The Hormuz Strait"]
+    },
+    {
+      "answer": "Astana",
+      "category": "geography",
+      "difficulty": "veryHard",
+      "explanation": "The capital has been renamed several times, most recently back to Astana in 2022.",
+      "question": "What is the capital of Kazakhstan?",
+      "wrong": ["Almaty", "Tashkent", "Bishkek"]
+    },
+    {
+      "answer": "The Equator",
+      "category": "geography",
+      "difficulty": "veryHard",
+      "explanation": "The Equator crosses both countries.",
+      "question": "Which line of latitude passes through Brazil and Indonesia?",
+      "wrong": ["The Tropic of Cancer", "The Tropic of Capricorn", "The Prime Meridian"]
+    },
+    {
+      "answer": "The Egyptians",
+      "category": "history",
+      "difficulty": "veryEasy",
+      "explanation": "The Great Pyramid was built about 4,500 years ago.",
+      "question": "Which ancient people built the pyramids at Giza?",
+      "wrong": ["The Romans", "The Greeks", "The Aztecs"]
+    },
+    {
+      "answer": "The Titanic",
+      "category": "history",
+      "difficulty": "veryEasy",
+      "explanation": "The Titanic sank on her first voyage.",
+      "question": "Which ship sank in 1912 after hitting an iceberg?",
+      "wrong": ["The Lusitania", "The Mayflower", "The Bismarck"]
+    },
+    {
+      "answer": "Queen Victoria",
+      "category": "history",
+      "difficulty": "veryEasy",
+      "explanation": "Victoria reigned from 1837 to 1901.",
+      "question": "Who was the famous queen who ruled Britain for 63 years in the 1800s?",
+      "wrong": ["Queen Elizabeth I", "Queen Anne", "Queen Mary"]
+    },
+    {
+      "answer": "The 20th century",
+      "category": "history",
+      "difficulty": "veryEasy",
+      "explanation": "Apollo 11 landed in 1969.",
+      "question": "In which century did people first land on the Moon?",
+      "wrong": ["The 19th century", "The 21st century", "The 18th century"]
+    },
+    {
+      "answer": "The Berlin Wall",
+      "category": "history",
+      "difficulty": "veryEasy",
+      "explanation": "It had divided Berlin for 28 years.",
+      "question": "Which wall fell in 1989 and divided a German city?",
+      "wrong": ["The Great Wall", "Hadrian's Wall", "The Wailing Wall"]
+    },
+    {
+      "answer": "Christopher Columbus",
+      "category": "history",
+      "difficulty": "veryEasy",
+      "explanation": "Columbus reached the Caribbean on 12 October 1492.",
+      "question": "Who sailed across the Atlantic in 1492 for Spain?",
+      "wrong": ["Marco Polo", "Vasco da Gama", "Ferdinand Magellan"]
+    },
+    {
+      "answer": "The Roman Empire",
+      "category": "history",
+      "difficulty": "easy",
+      "explanation": "At its peak it surrounded the Mediterranean.",
+      "question": "Which empire was ruled from Rome?",
+      "wrong": ["The Ottoman Empire", "The Persian Empire", "The Mongol Empire"]
+    },
+    {
+      "answer": "Adolf Hitler",
+      "category": "history",
+      "difficulty": "easy",
+      "explanation": "Hitler led Germany from 1933 to 1945.",
+      "question": "Who was the leader of Nazi Germany in the Second World War?",
+      "wrong": ["Otto von Bismarck", "Kaiser Wilhelm II", "Erwin Rommel"]
+    },
+    {
+      "answer": "The American Civil War",
+      "category": "history",
+      "difficulty": "easy",
+      "explanation": "It lasted from 1861 to 1865.",
+      "question": "Which war was fought between the North and South of the United States?",
+      "wrong": ["The War of Independence", "The Vietnam War", "The Mexican-American War"]
+    },
+    {
+      "answer": "The Inca",
+      "category": "history",
+      "difficulty": "easy",
+      "explanation": "Machu Picchu sits high in the Andes of Peru.",
+      "question": "Which ancient civilization built Machu Picchu?",
+      "wrong": ["The Aztec", "The Maya", "The Olmec"]
+    },
+    {
+      "answer": "1914",
+      "category": "history",
+      "difficulty": "easy",
+      "explanation": "It began in July 1914 and ended in November 1918.",
+      "question": "In which year did the First World War begin?",
+      "wrong": ["1918", "1939", "1905"]
+    },
+    {
+      "answer": "Constantinople",
+      "category": "history",
+      "difficulty": "medium",
+      "explanation": "It is now called Istanbul.",
+      "question": "Which city was the capital of the Byzantine Empire?",
+      "wrong": ["Athens", "Alexandria", "Antioch"]
+    },
+    {
+      "answer": "Qin Shi Huang",
+      "category": "history",
+      "difficulty": "medium",
+      "explanation": "He founded the Qin dynasty in 221 BC.",
+      "question": "Who was the first emperor of unified China?",
+      "wrong": ["Kublai Khan", "Sun Yat-sen", "Emperor Wu"]
+    },
+    {
+      "answer": "Joseph Stalin",
+      "category": "history",
+      "difficulty": "medium",
+      "explanation": "Stalin led the USSR from the 1920s until 1953.",
+      "question": "Who led the Soviet Union during most of the Second World War?",
+      "wrong": ["Vladimir Lenin", "Leon Trotsky", "Nikita Khrushchev"]
+    },
+    {
+      "answer": "Alexander the Great",
+      "category": "history",
+      "difficulty": "medium",
+      "explanation": "Alexander died aged 32.",
+      "question": "Which conqueror's empire stretched from Greece to India in the 4th century BC?",
+      "wrong": ["Julius Caesar", "Genghis Khan", "Cyrus the Great"]
+    },
+    {
+      "answer": "The Treaty of Versailles",
+      "category": "history",
+      "difficulty": "medium",
+      "explanation": "It was signed in 1919.",
+      "question": "Which treaty ended the First World War with Germany?",
+      "wrong": ["The Treaty of Paris", "The Treaty of Vienna", "The Treaty of Tordesillas"]
+    },
+    {
+      "answer": "Tutankhamun",
+      "category": "history",
+      "difficulty": "hard",
+      "explanation": "Howard Carter found it in the Valley of the Kings.",
+      "question": "Which pharaoh's tomb was found almost intact in 1922?",
+      "wrong": ["Ramesses II", "Khufu", "Akhenaten"]
+    },
+    {
+      "answer": "Augustus",
+      "category": "history",
+      "difficulty": "hard",
+      "explanation": "Augustus ruled from 27 BC.",
+      "question": "Who was the first Roman emperor?",
+      "wrong": ["Julius Caesar", "Nero", "Constantine"]
+    },
+    {
+      "answer": "1453",
+      "category": "history",
+      "difficulty": "hard",
+      "explanation": "Mehmed II took the city on 29 May 1453.",
+      "question": "In which year did the Ottoman Empire capture Constantinople?",
+      "wrong": ["1204", "1389", "1517"]
+    },
+    {
+      "answer": "Kublai Khan",
+      "category": "history",
+      "difficulty": "hard",
+      "explanation": "Kublai was Genghis Khan's grandson.",
+      "question": "Which Mongol leader founded the Yuan dynasty in China?",
+      "wrong": ["Genghis Khan", "Ogedei Khan", "Timur"]
+    },
+    {
+      "answer": "The Mayflower",
+      "category": "history",
+      "difficulty": "hard",
+      "explanation": "The ship carried 102 passengers.",
+      "question": "What was the name of the ship on which the Pilgrims sailed to America in 1620?",
+      "wrong": ["The Santa Maria", "The Endeavour", "The Discovery"]
+    },
+    {
+      "answer": "The Battle of Hastings",
+      "category": "history",
+      "difficulty": "hard",
+      "explanation": "William of Normandy defeated King Harold.",
+      "question": "Which battle in 1066 led to the Norman conquest of England?",
+      "wrong": ["The Battle of Agincourt", "The Battle of Bosworth", "The Battle of Crecy"]
+    },
+    {
+      "answer": "The Peace of Westphalia",
+      "category": "history",
+      "difficulty": "veryHard",
+      "explanation": "It is often seen as the start of the modern system of nation states.",
+      "question": "Which treaty of 1648 ended the Thirty Years' War?",
+      "wrong": ["The Treaty of Utrecht", "The Peace of Augsburg", "The Treaty of Nystad"]
+    },
+    {
+      "answer": "Moctezuma II",
+      "category": "history",
+      "difficulty": "veryHard",
+      "explanation": "Cuauhtemoc succeeded him and was the last Aztec emperor.",
+      "question": "Who ruled the Aztec Empire when the Spanish arrived in 1519?",
+      "wrong": ["Atahualpa", "Cuauhtemoc", "Pachacuti"]
+    },
+    {
+      "answer": "Hannibal",
+      "category": "history",
+      "difficulty": "veryHard",
+      "explanation": "He invaded Italy in 218 BC.",
+      "question": "Which Carthaginian general crossed the Alps with elephants?",
+      "wrong": ["Hasdrubal", "Scipio", "Hamilcar"]
+    },
+    {
+      "answer": "1215",
+      "category": "history",
+      "difficulty": "veryHard",
+      "explanation": "King John sealed it at Runnymede.",
+      "question": "In which year was the Magna Carta sealed?",
+      "wrong": ["1066", "1415", "1348"]
+    },
+    {
+      "answer": "The Ptolemaic dynasty",
+      "category": "history",
+      "difficulty": "veryHard",
+      "explanation": "Ptolemy I was one of Alexander's generals.",
+      "question": "Which dynasty ruled Egypt after Alexander the Great, ending with Cleopatra?",
+      "wrong": ["The Seleucid dynasty", "The Fatimid dynasty", "The Mamluk dynasty"]
+    },
+    {
+      "answer": "Martin Luther",
+      "category": "history",
+      "difficulty": "veryHard",
+      "explanation": "It started the Protestant Reformation.",
+      "question": "Who wrote the 95 Theses in 1517?",
+      "wrong": ["John Calvin", "Erasmus", "Thomas More"]
+    },
+    {
+      "answer": "Waterloo",
+      "category": "history",
+      "difficulty": "veryHard",
+      "explanation": "Wellington and Blucher defeated him in Belgium.",
+      "question": "Which battle of 1815 ended Napoleon's rule?",
+      "wrong": ["Austerlitz", "Trafalgar", "Leipzig"]
+    },
+    {
+      "answer": "Sputnik 1",
+      "category": "history",
+      "difficulty": "veryHard",
+      "explanation": "It began the space age.",
+      "question": "What was the name of the Soviet satellite launched in 1957?",
+      "wrong": ["Vostok 1", "Luna 2", "Mir"]
+    },
+    {
+      "answer": "Carbon dioxide",
+      "category": "science",
+      "difficulty": "veryEasy",
+      "explanation": "Plants use carbon dioxide, water and sunlight to make sugar in photosynthesis.",
+      "question": "What do plants take in from the air to make food?",
+      "wrong": ["Oxygen", "Nitrogen", "Helium"]
+    },
+    {
+      "answer": "Hydrogen and oxygen",
+      "category": "science",
+      "difficulty": "veryEasy",
+      "explanation": "A water molecule has two hydrogen atoms and one oxygen atom.",
+      "question": "What is water made of?",
+      "wrong": ["Carbon and oxygen", "Hydrogen and nitrogen", "Oxygen and helium"]
+    },
+    {
+      "answer": "The Sun",
+      "category": "science",
+      "difficulty": "veryEasy",
+      "explanation": "The Sun holds more than 99 percent of the mass of the solar system.",
+      "question": "Which star is at the centre of our solar system?",
+      "wrong": ["Sirius", "The North Star", "Proxima Centauri"]
+    },
+    {
+      "answer": "Ice",
+      "category": "science",
+      "difficulty": "veryEasy",
+      "explanation": "Water freezes into ice at 0 degrees Celsius.",
+      "question": "What do we call water when it freezes?",
+      "wrong": ["Steam", "Fog", "Vapour"]
+    },
+    {
+      "answer": "The heart",
+      "category": "science",
+      "difficulty": "veryEasy",
+      "explanation": "The heart beats about 100,000 times a day.",
+      "question": "Which organ pumps blood around your body?",
+      "wrong": ["The lungs", "The liver", "The kidney"]
+    },
+    {
+      "answer": "Oxygen",
+      "category": "science",
+      "difficulty": "veryEasy",
+      "explanation": "Our cells use oxygen to release energy from food.",
+      "question": "Which gas do humans need to breathe in to stay alive?",
+      "wrong": ["Carbon dioxide", "Hydrogen", "Argon"]
+    },
+    {
+      "answer": "Gravity",
+      "category": "science",
+      "difficulty": "veryEasy",
+      "explanation": "Gravity pulls objects towards the centre of the Earth.",
+      "question": "What force pulls things down towards the ground?",
+      "wrong": ["Magnetism", "Friction", "Static"]
+    },
+    {
+      "answer": "Eight",
+      "category": "science",
+      "difficulty": "easy",
+      "explanation": "Pluto was reclassified as a dwarf planet in 2006, leaving eight planets.",
+      "question": "How many planets are in our solar system?",
+      "wrong": ["Seven", "Nine", "Ten"]
+    },
+    {
+      "answer": "Mercury",
+      "category": "science",
+      "difficulty": "easy",
+      "explanation": "Mercury orbits the Sun in just 88 Earth days.",
+      "question": "What is the closest planet to the Sun?",
+      "wrong": ["Venus", "Mars", "Earth"]
+    },
+    {
+      "answer": "100 degrees",
+      "category": "science",
+      "difficulty": "easy",
+      "explanation": "Water boils at 100 degrees Celsius at normal air pressure.",
+      "question": "What is the boiling point of water at sea level in Celsius?",
+      "wrong": ["90 degrees", "120 degrees", "80 degrees"]
+    },
+    {
+      "answer": "A mammal",
+      "category": "science",
+      "difficulty": "easy",
+      "explanation": "Dolphins breathe air, are warm-blooded and feed their young milk.",
+      "question": "What type of animal is a dolphin?",
+      "wrong": ["A fish", "A reptile", "An amphibian"]
+    },
+    {
+      "answer": "Saturn",
+      "category": "science",
+      "difficulty": "easy",
+      "explanation": "Saturn's rings are made mostly of ice and rock.",
+      "question": "Which planet has the most famous rings?",
+      "wrong": ["Mars", "Venus", "Mercury"]
+    },
+    {
+      "answer": "Na",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "Na comes from the Latin word natrium.",
+      "question": "What is the chemical symbol for sodium?",
+      "wrong": ["So", "Sd", "S"]
+    },
+    {
+      "answer": "The nucleus",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "The nucleus stores the genetic information of the cell.",
+      "question": "Which part of the cell contains its DNA?",
+      "wrong": ["The membrane", "The ribosome", "The vacuole"]
+    },
+    {
+      "answer": "300,000 km per second",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "Light travels about 300,000 kilometres every second.",
+      "question": "What is the speed of light, roughly?",
+      "wrong": ["30,000 km per second", "3,000 km per second", "3 million km per second"]
+    },
+    {
+      "answer": "Vitamin D",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "Sunlight lets the skin make vitamin D, which keeps bones strong.",
+      "question": "Which vitamin do we make when sunlight hits our skin?",
+      "wrong": ["Vitamin C", "Vitamin A", "Vitamin B12"]
+    },
+    {
+      "answer": "Nitrogen",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "Nitrogen makes up about 78 percent of the air.",
+      "question": "What is the most abundant gas in Earth's atmosphere?",
+      "wrong": ["Oxygen", "Carbon dioxide", "Argon"]
+    },
+    {
+      "answer": "The mitochondrion",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "Mitochondria release energy from food as ATP.",
+      "question": "What is the powerhouse of the cell?",
+      "wrong": ["The nucleus", "The chloroplast", "The Golgi body"]
+    },
+    {
+      "answer": "The ohm",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "The ohm is named after the German physicist Georg Ohm.",
+      "question": "What is the unit of electrical resistance?",
+      "wrong": ["The volt", "The watt", "The ampere"]
+    },
+    {
+      "answer": "Jupiter",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "Jupiter spins once in about ten hours.",
+      "question": "Which planet has the shortest day?",
+      "wrong": ["Mercury", "Earth", "Neptune"]
+    },
+    {
+      "answer": "6",
+      "category": "science",
+      "difficulty": "hard",
+      "explanation": "Carbon has six protons. Twelve is its most common atomic mass.",
+      "question": "What is the atomic number of carbon?",
+      "wrong": ["12", "8", "14"]
+    },
+    {
+      "answer": "The electron",
+      "category": "science",
+      "difficulty": "hard",
+      "explanation": "Electrons carry a charge of minus one.",
+      "question": "Which particle carries a negative electric charge?",
+      "wrong": ["The proton", "The neutron", "The photon"]
+    },
+    {
+      "answer": "7",
+      "category": "science",
+      "difficulty": "hard",
+      "explanation": "A pH of 7 is neutral, neither acidic nor basic.",
+      "question": "What is the pH of pure water at room temperature?",
+      "wrong": ["1", "10", "14"]
+    },
+    {
+      "answer": "Mycology",
+      "category": "science",
+      "difficulty": "hard",
+      "explanation": "Mycology comes from the Greek word mykes, meaning mushroom.",
+      "question": "What is the study of fungi called?",
+      "wrong": ["Virology", "Entomology", "Ornithology"]
+    },
+    {
+      "answer": "Friction",
+      "category": "science",
+      "difficulty": "hard",
+      "explanation": "Friction turns movement into heat.",
+      "question": "What is the name of the force that opposes motion between two surfaces?",
+      "wrong": ["Inertia", "Tension", "Buoyancy"]
+    },
+    {
+      "answer": "Hydrogen",
+      "category": "science",
+      "difficulty": "hard",
+      "explanation": "Hydrogen makes up about three quarters of all normal matter.",
+      "question": "What is the most common element in the universe?",
+      "wrong": ["Helium", "Oxygen", "Carbon"]
+    },
+    {
+      "answer": "Isaac Newton",
+      "category": "science",
+      "difficulty": "hard",
+      "explanation": "Newton published the laws in 1687 in his Principia.",
+      "question": "Which scientist proposed the three laws of motion?",
+      "wrong": ["Albert Einstein", "Galileo Galilei", "Johannes Kepler"]
+    },
+    {
+      "answer": "The maximum mass of a stable white dwarf",
+      "category": "science",
+      "difficulty": "veryHard",
+      "explanation": "Above about 1.4 solar masses a white dwarf collapses.",
+      "question": "What is the Chandrasekhar limit?",
+      "wrong": [
+        "The speed limit of light in water",
+        "The maximum size of a black hole",
+        "The coldest possible temperature"
+      ]
+    },
+    {
+      "answer": "Helicase",
+      "category": "science",
+      "difficulty": "veryHard",
+      "explanation": "Helicase separates the two strands of the double helix.",
+      "question": "Which enzyme unzips DNA during replication?",
+      "wrong": ["Ligase", "Polymerase", "Amylase"]
+    },
+    {
+      "answer": "The event horizon",
+      "category": "science",
+      "difficulty": "veryHard",
+      "explanation": "Past the event horizon even light cannot get out.",
+      "question": "What is the name of the boundary around a black hole beyond which nothing can escape?",
+      "wrong": ["The photon sphere", "The singularity", "The accretion disc"]
+    },
+    {
+      "answer": "The tesla",
+      "category": "science",
+      "difficulty": "veryHard",
+      "explanation": "One tesla is one weber per square metre.",
+      "question": "What is the SI unit of magnetic flux density?",
+      "wrong": ["The weber", "The henry", "The gauss"]
+    },
+    {
+      "answer": "Xenon",
+      "category": "science",
+      "difficulty": "veryHard",
+      "explanation": "Xenon is used in some car headlamps and in ion engines.",
+      "question": "Which noble gas has the symbol Xe?",
+      "wrong": ["Neon", "Krypton", "Argon"]
+    },
+    {
+      "answer": "Knowing position and momentum precisely at once",
+      "category": "science",
+      "difficulty": "veryHard",
+      "explanation": "It is a basic limit of quantum mechanics, not of our instruments.",
+      "question": "What does Heisenberg's uncertainty principle limit?",
+      "wrong": ["Measuring temperature", "The speed of sound", "Counting atoms"]
+    },
+    {
+      "answer": "Gravitational lensing",
+      "category": "science",
+      "difficulty": "veryHard",
+      "explanation": "General relativity predicts that gravity bends the path of light.",
+      "question": "What is the name of the effect by which light bends around massive objects?",
+      "wrong": ["The Doppler effect", "Refraction", "The Coriolis effect"]
+    },
+    {
+      "answer": "The ribosome",
+      "category": "science",
+      "difficulty": "veryHard",
+      "explanation": "Ribosomes read messenger RNA to build proteins.",
+      "question": "Which organelle makes proteins from RNA instructions?",
+      "wrong": ["The lysosome", "The nucleolus", "The centriole"]
+    },
+    {
+      "answer": "The lion",
+      "category": "nature",
+      "difficulty": "veryEasy",
+      "explanation": "Lions actually live in grassland, not jungle.",
+      "question": "Which animal is known as the king of the jungle?",
+      "wrong": ["The tiger", "The elephant", "The gorilla"]
+    },
+    {
+      "answer": "Green",
+      "category": "nature",
+      "difficulty": "veryEasy",
+      "explanation": "Leaves are green because of chlorophyll.",
+      "question": "What colour are most leaves?",
+      "wrong": ["Blue", "Purple", "Brown"]
+    },
+    {
+      "answer": "The elephant",
+      "category": "nature",
+      "difficulty": "veryEasy",
+      "explanation": "African elephants can weigh more than six tonnes.",
+      "question": "Which is the largest animal on land?",
+      "wrong": ["The giraffe", "The hippo", "The rhino"]
+    },
+    {
+      "answer": "Honey",
+      "category": "nature",
+      "difficulty": "veryEasy",
+      "explanation": "Bees turn nectar into honey and store it in the hive.",
+      "question": "What do bees make?",
+      "wrong": ["Milk", "Silk", "Wax paper"]
+    },
+    {
+      "answer": "An amphibian",
+      "category": "nature",
+      "difficulty": "veryEasy",
+      "explanation": "Frogs begin life in water as tadpoles.",
+      "question": "What kind of animal is a frog?",
+      "wrong": ["A reptile", "A mammal", "A fish"]
+    },
+    {
+      "answer": "The penguin",
+      "category": "nature",
+      "difficulty": "veryEasy",
+      "explanation": "Penguins swim instead of flying.",
+      "question": "Which bird is famous for not being able to fly and living in Antarctica?",
+      "wrong": ["The ostrich", "The kiwi", "The emu"]
+    },
+    {
+      "answer": "Butterflies",
+      "category": "nature",
+      "difficulty": "veryEasy",
+      "explanation": "A caterpillar changes inside a chrysalis.",
+      "question": "What do caterpillars turn into?",
+      "wrong": ["Bees", "Beetles", "Spiders"]
+    },
+    {
+      "answer": "Autumn",
+      "category": "nature",
+      "difficulty": "veryEasy",
+      "explanation": "In autumn leaves change colour and fall.",
+      "question": "Which season comes after summer?",
+      "wrong": ["Winter", "Spring", "Monsoon"]
+    },
+    {
+      "answer": "The giraffe",
+      "category": "nature",
+      "difficulty": "easy",
+      "explanation": "A giraffe can be more than five metres tall.",
+      "question": "What is the tallest animal in the world?",
+      "wrong": ["The elephant", "The ostrich", "The camel"]
+    },
+    {
+      "answer": "A joey",
+      "category": "nature",
+      "difficulty": "easy",
+      "explanation": "A joey lives in its mother's pouch for months.",
+      "question": "What is a baby kangaroo called?",
+      "wrong": ["A cub", "A pup", "A calf"]
+    },
+    {
+      "answer": "The cheetah",
+      "category": "nature",
+      "difficulty": "easy",
+      "explanation": "A cheetah can reach about 100 kilometres per hour.",
+      "question": "Which animal is the fastest on land?",
+      "wrong": ["The lion", "The horse", "The greyhound"]
+    },
+    {
+      "answer": "The blue whale",
+      "category": "nature",
+      "difficulty": "easy",
+      "explanation": "The blue whale is the largest animal that has ever lived.",
+      "question": "What is the largest mammal in the world?",
+      "wrong": ["The elephant", "The sperm whale", "The hippo"]
+    },
+    {
+      "answer": "The bee",
+      "category": "nature",
+      "difficulty": "easy",
+      "explanation": "A hive can hold tens of thousands of bees.",
+      "question": "Which insect lives in a colony with a queen and makes a hive?",
+      "wrong": ["The ladybird", "The cricket", "The moth"]
+    },
+    {
+      "answer": "Bamboo",
+      "category": "nature",
+      "difficulty": "easy",
+      "explanation": "A panda eats up to 12 kilograms of bamboo a day.",
+      "question": "What do pandas mainly eat?",
+      "wrong": ["Fish", "Berries", "Grass"]
+    },
+    {
+      "answer": "A pride",
+      "category": "nature",
+      "difficulty": "medium",
+      "explanation": "A pride has related females, their cubs and a few males.",
+      "question": "What is a group of lions called?",
+      "wrong": ["A pack", "A herd", "A flock"]
+    },
+    {
+      "answer": "The oak",
+      "category": "nature",
+      "difficulty": "medium",
+      "explanation": "Acorns are the nuts of the oak tree.",
+      "question": "Which tree produces acorns?",
+      "wrong": ["The pine", "The birch", "The maple"]
+    },
+    {
+      "answer": "The chameleon",
+      "category": "nature",
+      "difficulty": "medium",
+      "explanation": "Chameleons change colour with special skin cells.",
+      "question": "Which animal can change colour to blend in with its surroundings?",
+      "wrong": ["The iguana", "The gecko", "The toad"]
+    },
+    {
+      "answer": "The ostrich",
+      "category": "nature",
+      "difficulty": "medium",
+      "explanation": "An ostrich can be 2.7 metres tall.",
+      "question": "What is the largest bird in the world?",
+      "wrong": ["The emu", "The albatross", "The condor"]
+    },
+    {
+      "answer": "Three",
+      "category": "nature",
+      "difficulty": "medium",
+      "explanation": "Two pump blood through the gills and one pumps it round the body.",
+      "question": "How many hearts does an octopus have?",
+      "wrong": ["One", "Two", "Eight"]
+    },
+    {
+      "answer": "Metamorphosis",
+      "category": "nature",
+      "difficulty": "medium",
+      "explanation": "Metamorphosis means change of form.",
+      "question": "What is the process by which a caterpillar turns into a butterfly called?",
+      "wrong": ["Migration", "Hibernation", "Germination"]
+    },
+    {
+      "answer": "The Mariana Trench",
+      "category": "nature",
+      "difficulty": "medium",
+      "explanation": "The Challenger Deep in the Mariana Trench is nearly 11 kilometres deep.",
+      "question": "Which is the deepest ocean trench?",
+      "wrong": ["The Java Trench", "The Puerto Rico Trench", "The Kuril Trench"]
+    },
+    {
+      "answer": "The bat",
+      "category": "nature",
+      "difficulty": "hard",
+      "explanation": "Other gliding mammals only glide.",
+      "question": "What is the only mammal capable of true flight?",
+      "wrong": ["The flying squirrel", "The sugar glider", "The colugo"]
+    },
+    {
+      "answer": "A murder",
+      "category": "nature",
+      "difficulty": "hard",
+      "explanation": "The strange name is a very old one.",
+      "question": "What is a group of crows called?",
+      "wrong": ["A parliament", "A flock", "A colony"]
+    },
+    {
+      "answer": "The Amazon",
+      "category": "nature",
+      "difficulty": "hard",
+      "explanation": "The Amazon covers about 5.5 million square kilometres.",
+      "question": "Which rainforest is the largest in the world?",
+      "wrong": ["The Congo", "The Daintree", "The Sundarbans"]
+    },
+    {
+      "answer": "Oxygen",
+      "category": "nature",
+      "difficulty": "hard",
+      "explanation": "Oxygen is a by-product of photosynthesis.",
+      "question": "What gas do trees release during photosynthesis?",
+      "wrong": ["Methane", "Carbon dioxide", "Nitrogen"]
+    },
+    {
+      "answer": "The elephant",
+      "category": "nature",
+      "difficulty": "hard",
+      "explanation": "An elephant carries its calf for about 22 months.",
+      "question": "Which animal has the longest pregnancy?",
+      "wrong": ["The blue whale", "The giraffe", "The rhino"]
+    },
+    {
+      "answer": "The Great Barrier Reef",
+      "category": "nature",
+      "difficulty": "hard",
+      "explanation": "It stretches for about 2,300 kilometres off Australia.",
+      "question": "What is the name of the largest coral reef system?",
+      "wrong": ["The Belize Barrier Reef", "The Red Sea Reef", "The Andros Reef"]
+    },
+    {
+      "answer": "Apis",
+      "category": "nature",
+      "difficulty": "veryHard",
+      "explanation": "Apis mellifera is the western honey bee.",
+      "question": "What is the scientific name of the humble honey bee genus?",
+      "wrong": ["Bombus", "Vespa", "Formica"]
+    },
+    {
+      "answer": "Antarctica",
+      "category": "nature",
+      "difficulty": "veryHard",
+      "explanation": "Ants live on every other continent.",
+      "question": "Which is the only continent with no native ants?",
+      "wrong": ["Australia", "Europe", "South America"]
+    },
+    {
+      "answer": "The Volga",
+      "category": "nature",
+      "difficulty": "veryHard",
+      "explanation": "The Volga is about 3,500 kilometres long.",
+      "question": "What is the name of the longest river in Europe?",
+      "wrong": ["The Danube", "The Rhine", "The Dnieper"]
+    },
+    {
+      "answer": "The coast redwood",
+      "category": "nature",
+      "difficulty": "veryHard",
+      "explanation": "The tallest known redwood is over 115 metres.",
+      "question": "What type of tree is the tallest in the world?",
+      "wrong": ["The giant sequoia", "The Douglas fir", "The eucalyptus"]
+    },
+    {
+      "answer": "The Tasmanian devil",
+      "category": "nature",
+      "difficulty": "veryHard",
+      "explanation": "The Tasmanian devil has one of the strongest bites of any mammal for its size.",
+      "question": "What is a marsupial found only in Tasmania known for its loud screech?",
+      "wrong": ["The quokka", "The numbat", "The wombat"]
+    },
+    {
+      "answer": "The salmon",
+      "category": "nature",
+      "difficulty": "veryHard",
+      "explanation": "Salmon leap up waterfalls to return to where they were born.",
+      "question": "Which fish can climb waterfalls to reach its spawning grounds?",
+      "wrong": ["The trout", "The carp", "The eel"]
+    },
+    {
+      "answer": "The emperor penguin",
+      "category": "nature",
+      "difficulty": "veryHard",
+      "explanation": "Emperor penguins can be over a metre tall.",
+      "question": "What is the largest species of penguin?",
+      "wrong": ["The king penguin", "The Adelie penguin", "The gentoo penguin"]
+    }
+  ]
+}

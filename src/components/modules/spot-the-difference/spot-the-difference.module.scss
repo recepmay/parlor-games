@@ -1,0 +1,235 @@
+.pictures {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+@media (width >= 40rem) {
+  .pictures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pictures:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  margin-inline: auto;
+  border: 2px solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  cursor: crosshair;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.clock {
+  margin: 0;
+  font-size: var(--size-xl);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  text-align: center;
+}
+
+.clockLow {
+  color: var(--color-danger);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+}
+
+.found {
+  fill: none;
+  stroke: var(--color-success);
+  stroke-dasharray: 3 1.5;
+  stroke-width: 1.6;
+}
+
+.hint {
+  fill: none;
+  stroke: var(--color-warning);
+  stroke-width: 1.6;
+}
+
+.miss line {
+  stroke: var(--color-danger);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.cursor circle,
+.cursor line {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.2;
+}
+
+.colour0 {
+  fill: #e5384f;
+  stroke: rgb(0 0 0 / 35%);
+  stroke-width: 0.6;
+}
+
+.ring0 {
+  fill: none;
+  stroke: #e5384f;
+  stroke-width: 2.6;
+}
+
+.stopStart0 {
+  stop-color: #ffd9de;
+}
+
+.stopEnd0 {
+  stop-color: #ffd9de;
+}
+
+.colour1 {
+  fill: #2f64e6;
+  stroke: rgb(0 0 0 / 35%);
+  stroke-width: 0.6;
+}
+
+.ring1 {
+  fill: none;
+  stroke: #2f64e6;
+  stroke-width: 2.6;
+}
+
+.stopStart1 {
+  stop-color: #d7e3ff;
+}
+
+.stopEnd1 {
+  stop-color: #d7e3ff;
+}
+
+.colour2 {
+  fill: #1f9d55;
+  stroke: rgb(0 0 0 / 35%);
+  stroke-width: 0.6;
+}
+
+.ring2 {
+  fill: none;
+  stroke: #1f9d55;
+  stroke-width: 2.6;
+}
+
+.stopStart2 {
+  stop-color: #d3f2df;
+}
+
+.stopEnd2 {
+  stop-color: #d3f2df;
+}
+
+.colour3 {
+  fill: #f4c430;
+  stroke: rgb(0 0 0 / 35%);
+  stroke-width: 0.6;
+}
+
+.ring3 {
+  fill: none;
+  stroke: #f4c430;
+  stroke-width: 2.6;
+}
+
+.stopStart3 {
+  stop-color: #fff0b8;
+}
+
+.stopEnd3 {
+  stop-color: #fff0b8;
+}
+
+.colour4 {
+  fill: #8e44ad;
+  stroke: rgb(0 0 0 / 35%);
+  stroke-width: 0.6;
+}
+
+.ring4 {
+  fill: none;
+  stroke: #8e44ad;
+  stroke-width: 2.6;
+}
+
+.stopStart4 {
+  stop-color: #e8d5f3;
+}
+
+.stopEnd4 {
+  stop-color: #e8d5f3;
+}
+
+.colour5 {
+  fill: #ff7a1a;
+  stroke: rgb(0 0 0 / 35%);
+  stroke-width: 0.6;
+}
+
+.ring5 {
+  fill: none;
+  stroke: #ff7a1a;
+  stroke-width: 2.6;
+}
+
+.stopStart5 {
+  stop-color: #ffe0c4;
+}
+
+.stopEnd5 {
+  stop-color: #ffe0c4;
+}
+
+.colour6 {
+  fill: #12a9b8;
+  stroke: rgb(0 0 0 / 35%);
+  stroke-width: 0.6;
+}
+
+.ring6 {
+  fill: none;
+  stroke: #12a9b8;
+  stroke-width: 2.6;
+}
+
+.stopStart6 {
+  stop-color: #cdeef2;
+}
+
+.stopEnd6 {
+  stop-color: #cdeef2;
+}
+
+.colour7 {
+  fill: #222;
+  stroke: rgb(0 0 0 / 35%);
+  stroke-width: 0.6;
+}
+
+.ring7 {
+  fill: none;
+  stroke: #222;
+  stroke-width: 2.6;
+}
+
+.stopStart7 {
+  stop-color: #d9d9d9;
+}
+
+.stopEnd7 {
+  stop-color: #d9d9d9;
+}

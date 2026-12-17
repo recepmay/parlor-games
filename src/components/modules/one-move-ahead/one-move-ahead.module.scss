@@ -1,0 +1,51 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--board-cells), minmax(0, 1fr));
+  gap: var(--space-1);
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 2rem;
+  border: 2px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+  color: var(--color-surface);
+  font-weight: 800;
+  cursor: default;
+  touch-action: manipulation;
+}
+
+/* A used cell is filled in and crossed, so it is not only a different colour. */
+.used {
+  border-style: dashed;
+  background: var(--color-surface);
+  opacity: 0.45;
+}
+
+.target {
+  border-color: var(--color-focus);
+  background: var(--color-info-soft);
+  cursor: pointer;
+}
+
+.firstToken,
+.secondToken {
+  border-style: solid;
+  opacity: 1;
+}
+
+.firstToken {
+  border-color: var(--color-you);
+  background: var(--color-you);
+}
+
+.secondToken {
+  border-color: var(--color-cpu);
+  background: var(--color-cpu);
+}

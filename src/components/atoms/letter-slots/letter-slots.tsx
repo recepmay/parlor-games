@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+
 import classNames from 'classnames';
 
 import styles from './letter-slots.module.scss';
@@ -21,8 +23,16 @@ function LetterSlots({ answer, label, revealed, showAll }: LetterSlotsProps) {
     else (words[words.length - 1] as { char: string; index: number }[]).push({ char, index });
   });
 
+  // One tile size for the whole title, set by its longest word, so words stay visually consistent.
+  const longestWord = Math.max(...words.map((word) => word.length), 1);
+
   return (
-    <div aria-label={label} className={styles.root} role="img">
+    <div
+      aria-label={label}
+      className={styles.root}
+      role="img"
+      style={{ '--letters': longestWord } as CSSProperties}
+    >
       {words.map((word, wordIndex) => (
         <span className={styles.word} key={wordIndex}>
           {word.map(({ char, index }) => {

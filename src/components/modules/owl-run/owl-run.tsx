@@ -75,7 +75,7 @@ function OwlRun({ difficulty, onFinish }: GameProps) {
   });
   const [message, setMessage] = useState<null | {
     key: 'caught' | 'cpuCaught' | 'go' | 'lost' | 'won';
-    tone: 'cpu' | 'danger' | 'neutral' | 'success';
+    tone: 'cpu' | 'danger' | 'neutral' | 'you';
   }>(null);
 
   // Mutable simulation state: updated every frame without re-rendering.
@@ -121,7 +121,7 @@ function OwlRun({ difficulty, onFinish }: GameProps) {
   const finish = useCallback(
     (won: boolean) => {
       setStage('over');
-      setMessage({ key: won ? 'won' : 'lost', tone: won ? 'success' : 'danger' });
+      setMessage({ key: won ? 'won' : 'lost', tone: won ? 'you' : 'cpu' });
       later(() => onFinish({ outcome: won ? 'win' : 'lose' }), 1300);
     },
     [later, onFinish]

@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 
-import type { GameProps } from '@/types/game';
+import type { LevelGameProps } from '@/types/game';
 
 import Heading from '@/components/atoms/heading/heading';
 import TypedRace, { type TypedItem } from '@/components/organisms/typed-race/typed-race';
@@ -13,7 +13,7 @@ import styles from './fill-the-word.module.scss';
 
 const ROUNDS = 8;
 
-function FillTheWord({ difficulty, onFinish }: GameProps) {
+function FillTheWord({ difficulty, onFinish }: LevelGameProps) {
   const { t } = useT();
   const { fillTheWord } = useContent();
   const items = useMemo<TypedItem[]>(

@@ -120,14 +120,12 @@ function TowerStack({ difficulty, onFinish }: GameProps) {
 
   const status = (() => {
     if (stage === 'ready') return { text: t('play.towerStack.ready'), tone: 'neutral' as const };
-    if (towers.you.collapsed)
-      return { text: t('play.towerStack.youFell'), tone: 'danger' as const };
-    if (towers.cpu.collapsed)
-      return { text: t('play.towerStack.cpuFell'), tone: 'success' as const };
+    if (towers.you.collapsed) return { text: t('play.towerStack.youFell'), tone: 'cpu' as const };
+    if (towers.cpu.collapsed) return { text: t('play.towerStack.cpuFell'), tone: 'you' as const };
     if (youFloors >= FLOORS_TO_WIN)
-      return { text: t('play.towerStack.youTop'), tone: 'success' as const };
+      return { text: t('play.towerStack.youTop'), tone: 'you' as const };
     if (cpuFloors >= FLOORS_TO_WIN)
-      return { text: t('play.towerStack.cpuTop'), tone: 'danger' as const };
+      return { text: t('play.towerStack.cpuTop'), tone: 'cpu' as const };
     return { text: t('play.towerStack.playing'), tone: 'neutral' as const };
   })();
 

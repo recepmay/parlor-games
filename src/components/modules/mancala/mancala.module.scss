@@ -1,0 +1,77 @@
+.board {
+  display: grid;
+  grid-template-areas:
+    'left top right'
+    'left bottom right';
+  grid-template-columns: minmax(2.5rem, 1fr) minmax(0, 6fr) minmax(2.5rem, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--sun-600);
+  box-shadow: 0 6px 0 0 var(--sun-100);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-2);
+
+  &:nth-of-type(1) {
+    grid-area: top;
+  }
+
+  &:nth-of-type(2) {
+    grid-area: bottom;
+  }
+}
+
+.leftStore {
+  grid-area: left;
+  display: grid;
+}
+
+.rightStore {
+  grid-area: right;
+  display: grid;
+}
+
+.pit,
+.store {
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--color-text);
+  color: var(--color-text);
+  font-size: var(--size-lg);
+  font-weight: 700;
+}
+
+.pit {
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--color-surface-sunken);
+  cursor: default;
+
+  &:disabled {
+    opacity: 0.85;
+  }
+}
+
+.store {
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+}
+
+.first {
+  border-color: var(--color-you);
+}
+
+.second {
+  border-color: var(--color-cpu);
+}
+
+.playable {
+  background: var(--color-bg);
+  box-shadow: 0 0 0 3px var(--color-focus);
+  cursor: pointer;
+}

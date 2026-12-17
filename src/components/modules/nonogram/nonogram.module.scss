@@ -1,0 +1,85 @@
+.board {
+  --cell: min(2.5rem, calc((min(100vw - 8rem, 30rem, 62vh)) / var(--size)));
+
+  display: grid;
+  grid-template-columns: auto repeat(var(--size), var(--cell));
+  gap: 2px;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.clue {
+  display: flex;
+  gap: 2px;
+  font-size: clamp(0.65rem, 2.6vw, 0.9rem);
+  font-weight: 750;
+  line-height: 1.1;
+  color: var(--color-text);
+}
+
+.columnClue {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: var(--space-1);
+}
+
+.rowClue {
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: var(--space-2);
+}
+
+.satisfied {
+  color: var(--color-text-faint);
+  opacity: 0.55;
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  font-size: clamp(0.9rem, 4vw, 1.4rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-text-muted);
+  background: var(--color-surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  cursor: pointer;
+}
+
+.cell:hover:not(:disabled) {
+  background: var(--color-you-soft);
+}
+
+.filled {
+  background: var(--color-you);
+  box-shadow: inset 0 -3px 0 var(--color-you-edge);
+}
+
+.filled:hover:not(:disabled) {
+  background: var(--cobalt-300);
+}
+
+.marked {
+  background: var(--color-surface-sunken);
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+/* On bigger grids a heavier line every five cells makes counting easier. */
+.blockRight {
+  margin-right: 4px;
+}
+
+.blockBottom {
+  margin-bottom: 4px;
+}

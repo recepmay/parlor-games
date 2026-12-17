@@ -1,0 +1,131 @@
+.modes {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--size-md);
+}
+
+.modeButton {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.modeButton[aria-pressed='true'] {
+  border-color: var(--color-focus);
+  background: var(--color-info-soft);
+}
+
+.modeButton:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.modeName {
+  font-weight: 800;
+}
+
+.modeRules {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+.counter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+}
+
+.scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.score {
+  display: grid;
+  flex: 1 1 8rem;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.activeScore {
+  border-color: var(--color-focus);
+  background: var(--color-info-soft);
+}
+
+.scoreName {
+  font-weight: 800;
+}
+
+.scoreValue {
+  font-size: var(--size-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreDetail {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+.clock {
+  margin: 0;
+  font-size: var(--size-lg);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  text-align: center;
+}
+
+.clockLow {
+  color: var(--color-danger);
+}
+
+.table {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+}
+
+.row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 40rem;
+}
+
+.seat {
+  min-width: 0;
+}
+
+/* A card on its own row (the middle card) would otherwise shrink to nothing inside the centred grid. */
+.table > .seat {
+  width: 100%;
+  max-width: 18rem;
+}

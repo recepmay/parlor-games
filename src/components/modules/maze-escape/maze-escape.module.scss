@@ -1,0 +1,97 @@
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.maze {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  touch-action: none;
+  user-select: none;
+}
+
+.fog {
+  fill: var(--color-bg);
+}
+
+.remembered {
+  fill: var(--color-surface-sunken);
+}
+
+.lit {
+  fill: var(--color-surface);
+}
+
+.wall,
+.border {
+  stroke: var(--color-text);
+  stroke-linecap: round;
+  stroke-width: 0.1;
+}
+
+.border {
+  fill: none;
+  stroke-width: 0.12;
+}
+
+.exit {
+  fill: var(--color-success);
+  stroke: var(--color-success-edge);
+  stroke-width: 0.06;
+}
+
+.door {
+  fill: var(--color-warning);
+  stroke: var(--color-text);
+  stroke-width: 0.06;
+}
+
+.key {
+  fill: var(--color-info-soft);
+  stroke: var(--color-text);
+  stroke-width: 0.06;
+}
+
+.markLabel {
+  dominant-baseline: central;
+  fill: var(--color-text);
+  font-size: 0.4px;
+  font-weight: 800;
+  pointer-events: none;
+  text-anchor: middle;
+}
+
+.gem {
+  fill: var(--color-you);
+  stroke: var(--color-text);
+  stroke-width: 0.05;
+}
+
+.player {
+  fill: var(--color-cpu);
+  stroke: var(--color-surface);
+  stroke-width: 0.07;
+}
+
+.pauseCover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--size-xl);
+  font-weight: 800;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+}

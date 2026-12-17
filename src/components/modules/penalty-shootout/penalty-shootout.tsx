@@ -111,7 +111,7 @@ function PenaltyShootout({ difficulty, onFinish }: GameProps) {
     if (winnerSide)
       return {
         text: youWon ? t('play.penaltyShootout.youWin') : t('play.penaltyShootout.cpuWins'),
-        tone: youWon ? ('success' as const) : ('danger' as const),
+        tone: youWon ? ('you' as const) : ('cpu' as const),
       };
     return last.goal
       ? { text: t('play.penaltyShootout.goal'), tone: 'success' as const }

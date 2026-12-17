@@ -11,7 +11,7 @@ export interface GameRulesProps {
 /** The "how to play" list. A native <details> keeps it keyboard accessible with no JS. */
 function GameRules({ heading, note, rules }: GameRulesProps) {
   return (
-    <details className={styles.root} open>
+    <details className={styles.root}>
       <summary className={styles.summary}>
         <Heading as="h2" size="sm">
           {heading}

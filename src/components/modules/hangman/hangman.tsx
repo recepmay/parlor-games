@@ -3,7 +3,7 @@
 import classNames from 'classnames';
 import { useEffect, useMemo, useState } from 'react';
 
-import type { GameProps } from '@/types/game';
+import type { LevelGameProps } from '@/types/game';
 
 import Keycap from '@/components/atoms/keycap/keycap';
 import LetterSlots from '@/components/atoms/letter-slots/letter-slots';
@@ -11,7 +11,7 @@ import StatusLine from '@/components/atoms/status-line/status-line';
 import { useContent, useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
-import { wordsForLevel } from '@/libraries/utilities/levels';
+import { wordsForTier } from '@/libraries/utilities/levels';
 import { pick } from '@/libraries/utilities/random';
 import layout from '@/styles/layout.module.scss';
 
@@ -30,14 +30,14 @@ import styles from './hangman.module.scss';
 
 const ROWS = ['abcdefghi', 'jklmnopqr', 'stuvwxyz'];
 
-function Hangman({ difficulty, onFinish }: GameProps) {
+function Hangman({ difficulty, onFinish }: LevelGameProps) {
   const { t } = useT();
   const { hangman } = useContent();
   const later = useLater();
   const round = useMemo(() => {
     const category = pick(hangman.categories);
-    // Short words are easy, long ones hard; a category with nothing in the band offers all its words.
-    return { category, word: pick(wordsForLevel(category.words, difficulty, 6, 8)) };
+    // Shorter words are easier and longer ones harder: the category's words are cut into five slices by length.
+    return { category, word: pick(wordsForTier(category.words, difficulty)) };
   }, [hangman, difficulty]);
   const [state, setState] = useState<HangmanState>({ guessed: [], word: round.word });
 

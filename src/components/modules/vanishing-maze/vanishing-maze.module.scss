@@ -1,0 +1,57 @@
+.maze {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  touch-action: none;
+  user-select: none;
+}
+
+.border {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 0.12;
+}
+
+.wallShown,
+.wallFaint,
+.wallHidden {
+  stroke: var(--color-text);
+  stroke-linecap: round;
+  stroke-width: 0.1;
+}
+
+.wallFaint {
+  opacity: 0.16;
+}
+
+.wallHidden {
+  opacity: 0;
+}
+
+.trail {
+  fill: none;
+  stroke: var(--color-you);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-opacity: 0.45;
+  stroke-width: 0.16;
+}
+
+.finish {
+  fill: var(--color-success);
+  stroke: var(--color-success-edge);
+  stroke-width: 0.06;
+}
+
+.start {
+  fill: var(--color-text-muted);
+}
+
+.player {
+  fill: var(--color-you);
+  stroke: var(--color-surface);
+  stroke-width: 0.06;
+}

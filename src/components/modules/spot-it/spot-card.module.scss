@@ -1,0 +1,126 @@
+/* A card is a white playing card, in every theme, so that the symbol colours always read well. */
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 18rem;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border: 3px solid #e3dccb;
+  border-radius: 50%;
+  background: #fffdf7;
+  box-shadow: 0 3px 0 rgb(0 0 0 / 18%);
+}
+
+.small {
+  max-width: 11rem;
+}
+
+.hidden {
+  background: repeating-linear-gradient(
+    45deg,
+    #e3dccb,
+    #e3dccb 0.5rem,
+    #fffdf7 0.5rem,
+    #fffdf7 1rem
+  );
+}
+
+.symbol {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--symbol-size);
+  min-width: 1.75rem;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  touch-action: manipulation;
+}
+
+button.symbol {
+  cursor: pointer;
+}
+
+button.symbol:hover {
+  background: rgb(0 0 0 / 6%);
+}
+
+button.symbol:focus-visible {
+  outline: 3px solid #1b1b1b;
+  outline-offset: 1px;
+}
+
+.still {
+  pointer-events: none;
+}
+
+.icon {
+  width: 88%;
+  height: 88%;
+  stroke-width: 2.4;
+}
+
+.correct {
+  background: rgb(31 157 85 / 28%);
+  box-shadow: 0 0 0 3px #1f9d55;
+}
+
+.wrong {
+  background: rgb(214 40 57 / 25%);
+  box-shadow: 0 0 0 3px #d62839;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .correct {
+    animation: pop 0.4s ease-out;
+  }
+}
+
+@keyframes pop {
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+}
+
+.colour0 {
+  color: #d62839;
+}
+
+.colour1 {
+  color: #2f64e6;
+}
+
+.colour2 {
+  color: #1f9d55;
+}
+
+.colour3 {
+  color: #e08a00;
+}
+
+.colour4 {
+  color: #7a4ef0;
+}
+
+.colour5 {
+  color: #d6338a;
+}
+
+.colour6 {
+  color: #0f8fa0;
+}
+
+.colour7 {
+  color: #5c4033;
+}
+
+.colour8 {
+  color: #3a3a3a;
+}
+
+.colour9 {
+  color: #8a9a00;
+}

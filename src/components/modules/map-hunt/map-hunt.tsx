@@ -3,14 +3,14 @@
 import classNames from 'classnames';
 import { type KeyboardEvent, useMemo, useState } from 'react';
 
-import type { Difficulty, GameProps, GameResult } from '@/types/game';
+import type { GameResult, Level, LevelGameProps } from '@/types/game';
 
 import Button from '@/components/molecules/button/button';
 import RaceFrame from '@/components/organisms/race-frame/race-frame';
 import { tierOf } from '@/libraries/constants/countries';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useRace } from '@/libraries/hooks/use-race';
-import { sample } from '@/libraries/utilities/random';
+import { sampleForLevel } from '@/libraries/utilities/levels';
 import layout from '@/styles/layout.module.scss';
 
 import { getMapData, MAP_SET_IDS, type MapRegion, type MapSetId, targetsOf } from './map-hunt.geo';
@@ -20,12 +20,12 @@ const ROUNDS = 10;
 const ROUND_MS = 25000;
 
 interface MapRoundProps {
-  difficulty: Difficulty;
+  difficulty: Level;
   onFinish: (result: GameResult) => void;
   setId: MapSetId;
 }
 
-function MapHunt({ difficulty, onFinish }: GameProps) {
+function MapHunt({ difficulty, onFinish }: LevelGameProps) {
   const { t } = useT();
   const [setId, setSetId] = useState<MapSetId | null>(null);
 
@@ -54,11 +54,13 @@ function MapRound({ difficulty, onFinish, setId }: MapRoundProps) {
   const data = useMemo(() => getMapData(setId), [setId]);
   const asked = useMemo(() => {
     const targets = targetsOf(data);
-    // Easy asks for famous countries, hard for obscure ones. A small set may not have enough of one tier, so it falls back to everything.
-    const ofLevel = targets.filter(
-      (mapRegion) => (mapRegion.level ?? tierOf(mapRegion.id)) === difficulty
-    );
-    return sample(ofLevel.length >= ROUNDS ? ofLevel : targets, ROUNDS);
+    // Very easy asks for the best known regions, very hard for the most obscure ones. A small set
+    // may not have enough of one level, so the nearest levels fill in.
+    const leveled = targets.map((mapRegion) => ({
+      level: mapRegion.level ?? tierOf(mapRegion.id),
+      mapRegion,
+    }));
+    return sampleForLevel(leveled, ROUNDS, difficulty).map((entry) => entry.mapRegion);
   }, [data, difficulty]);
   const race = useRace({ difficulty, roundMs: ROUND_MS, rounds: ROUNDS });
   const [picked, setPicked] = useState<null | { id: string; round: number }>(null);

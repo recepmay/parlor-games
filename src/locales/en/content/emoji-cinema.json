@@ -5,14 +5,14 @@
       "title": "The Lion King",
       "aliases": ["lion king"],
       "kind": "film",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "emoji": "🚢🧊💔",
       "title": "Titanic",
       "aliases": [],
       "kind": "film",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "emoji": "🦈🌊😱",
@@ -26,35 +26,35 @@
       "title": "Frozen",
       "aliases": [],
       "kind": "film",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "emoji": "🐠🔍🌊",
       "title": "Finding Nemo",
       "aliases": ["nemo"],
       "kind": "film",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "emoji": "🤠🚀🧸",
       "title": "Toy Story",
       "aliases": [],
       "kind": "film",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "emoji": "⚡👓🧙‍♂️",
       "title": "Harry Potter",
       "aliases": [],
       "kind": "film",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "emoji": "🕷️🧑🏙️",
       "title": "Spider-Man",
       "aliases": ["spiderman", "spider man"],
       "kind": "film",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "emoji": "💊🕶️💻",
@@ -75,7 +75,7 @@
       "title": "Jurassic Park",
       "aliases": ["jurassic world"],
       "kind": "film",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "emoji": "⭐⚔️🚀",
@@ -145,7 +145,7 @@
       "title": "Kung Fu Panda",
       "aliases": [],
       "kind": "film",
-      "level": "medium"
+      "level": "veryEasy"
     },
     {
       "emoji": "🏴‍☠️🌊⚓",
@@ -194,7 +194,7 @@
       "title": "Aladdin",
       "aliases": [],
       "kind": "film",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "emoji": "🐘✈️🎪",
@@ -250,7 +250,7 @@
       "title": "Winnie the Pooh",
       "aliases": ["pooh"],
       "kind": "film",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "emoji": "🧜‍♀️🦀🌊",
@@ -278,7 +278,7 @@
       "title": "Batman",
       "aliases": [],
       "kind": "film",
-      "level": "easy"
+      "level": "veryEasy"
     },
     {
       "emoji": "🐉🧑‍🦰🛡️",
@@ -495,7 +495,7 @@
       "title": "The Martian",
       "aliases": ["martian"],
       "kind": "film",
-      "level": "medium"
+      "level": "veryHard"
     },
     {
       "emoji": "💀🎸🌼",
@@ -810,21 +810,21 @@
       "title": "Pulp Fiction",
       "aliases": [],
       "kind": "film",
-      "level": "hard"
+      "level": "veryHard"
     },
     {
       "emoji": "🐷🛁👻🐉",
       "title": "Spirited Away",
       "aliases": [],
       "kind": "film",
-      "level": "hard"
+      "level": "veryHard"
     },
     {
       "emoji": "🌳🐱☔",
       "title": "My Neighbour Totoro",
       "aliases": ["my neighbor totoro", "totoro"],
       "kind": "film",
-      "level": "hard"
+      "level": "veryHard"
     },
     {
       "emoji": "🐺🏹🌲",
@@ -845,7 +845,7 @@
       "title": "Blade Runner",
       "aliases": [],
       "kind": "film",
-      "level": "hard"
+      "level": "veryHard"
     },
     {
       "emoji": "🚀🔴🐒",
@@ -1084,6 +1084,132 @@
       "aliases": [],
       "kind": "show",
       "level": "hard"
+    },
+    {
+      "emoji": "🧟🧠",
+      "title": "Zombieland",
+      "aliases": [],
+      "kind": "film",
+      "level": "easy"
+    },
+    {
+      "emoji": "🐒🏙️🏢",
+      "title": "King Kong",
+      "aliases": [],
+      "kind": "film",
+      "level": "medium"
+    },
+    {
+      "emoji": "🦸🔨⚡",
+      "title": "Thor",
+      "aliases": [],
+      "kind": "film",
+      "level": "medium"
+    },
+    {
+      "emoji": "🎩🐇🔮",
+      "title": "The Prestige",
+      "aliases": ["prestige"],
+      "kind": "film",
+      "level": "medium"
+    },
+    {
+      "emoji": "🕳️🐇🫖",
+      "title": "Alice in Wonderland",
+      "aliases": [],
+      "kind": "film",
+      "level": "hard"
+    },
+    {
+      "emoji": "🧬🦖🧪",
+      "title": "Jurassic World",
+      "aliases": [],
+      "kind": "film",
+      "level": "hard"
+    },
+    {
+      "emoji": "🥷🐢🍕",
+      "title": "Teenage Mutant Ninja Turtles",
+      "aliases": [],
+      "kind": "film",
+      "level": "hard"
+    },
+    {
+      "emoji": "🐀🎻🧀",
+      "title": "The Pied Piper",
+      "aliases": [],
+      "kind": "film",
+      "level": "hard"
+    },
+    {
+      "emoji": "⚖️🎻🌹",
+      "title": "Amadeus",
+      "aliases": [],
+      "kind": "film",
+      "level": "hard"
+    },
+    {
+      "emoji": "🧛🧛‍♀️🏰",
+      "title": "Hotel Transylvania",
+      "aliases": [],
+      "kind": "film",
+      "level": "hard"
+    },
+    {
+      "emoji": "🌑🧙🔮",
+      "title": "Stardust",
+      "aliases": [],
+      "kind": "film",
+      "level": "veryHard"
+    },
+    {
+      "emoji": "🎻🏚️🦹",
+      "title": "The Phantom of the Opera",
+      "aliases": ["phantom of the opera"],
+      "kind": "film",
+      "level": "veryHard"
+    },
+    {
+      "emoji": "🏰🦋🚪",
+      "title": "Pan's Labyrinth",
+      "aliases": ["pans labyrinth"],
+      "kind": "film",
+      "level": "veryHard"
+    },
+    {
+      "emoji": "🕵️🎻🔎",
+      "title": "Sherlock Holmes",
+      "aliases": [],
+      "kind": "film",
+      "level": "veryHard"
+    },
+    {
+      "emoji": "💎🔪🚂",
+      "title": "Knives Out",
+      "aliases": [],
+      "kind": "film",
+      "level": "veryHard"
+    },
+    {
+      "emoji": "🥋🌸🗡️",
+      "title": "Kill Bill",
+      "aliases": [],
+      "kind": "film",
+      "level": "veryHard"
+    },
+    {
+      "emoji": "🍜🚴🏙️",
+      "title": "Tampopo",
+      "aliases": [],
+      "kind": "film",
+      "level": "veryHard"
+    },
+    {
+      "emoji": "🌬️🍃🪂🧚",
+      "title": "Nausicaa",
+      "aliases": ["nausicaa of the valley of the wind"],
+      "kind": "film",
+      "level": "veryHard"
     }
   ]
 }

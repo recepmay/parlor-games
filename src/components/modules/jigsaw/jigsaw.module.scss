@@ -1,0 +1,64 @@
+.area {
+  position: relative;
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  touch-action: none;
+  user-select: none;
+}
+
+/* The faint picture shows where the pieces go. */
+.frame {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  border: 2px dashed var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background-size: 100% 100%;
+  opacity: 0.28;
+}
+
+.piece {
+  position: absolute;
+  padding: 0;
+  border: 1px solid rgb(0 0 0 / 55%);
+  border-radius: 2px;
+  background-color: var(--color-surface);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 35%);
+  cursor: grab;
+  touch-action: none;
+}
+
+.piece:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.placed {
+  border-color: rgb(0 0 0 / 12%);
+  box-shadow: none;
+  cursor: default;
+}
+
+.dragging {
+  cursor: grabbing;
+  box-shadow: 0 6px 12px rgb(0 0 0 / 45%);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: center;
+}
+
+.source {
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 2px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background-size: 100% 100%;
+}
