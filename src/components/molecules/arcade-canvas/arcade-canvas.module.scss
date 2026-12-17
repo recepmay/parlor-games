@@ -5,14 +5,17 @@
 }
 
 .gate {
-  /* A tall field is narrowed so that its whole height fits the screen. Wide and square fields keep their width. */
-  width: min(100%, 34rem, calc(58vh * min(1, var(--aspect, 1))));
-  border-radius: var(--radius-lg);
+  /*
+   * Wide fields use the room they are given. The height never passes 66% of the screen, so a tall
+   * field stays a moderate frame instead of a long strip.
+   */
+  width: min(100%, 60rem, calc(66dvh * var(--aspect, 1)));
+  border-radius: 0;
 }
 
 .field {
   position: relative;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   aspect-ratio: var(--aspect);
 }
 
@@ -20,7 +23,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   background: var(--color-surface-sunken);
   box-shadow: inset 0 0 0 2px var(--color-control-border);
 
@@ -36,7 +39,7 @@
   gap: var(--space-4);
   place-content: center;
   justify-items: center;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   background: color-mix(in srgb, var(--color-bg) 70%, transparent);
 }
 

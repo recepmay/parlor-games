@@ -33,6 +33,7 @@
 }
 
 .stone {
+  animation: arrive 200ms var(--ease-spring, ease-out);
   width: 82%;
   height: 82%;
   border-radius: 50%;
@@ -54,4 +55,18 @@
 .winning {
   background: var(--color-success);
   box-shadow: inset 0 0 0 3px var(--color-text);
+}
+
+@keyframes arrive {
+  from {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stone {
+    animation: none;
+    transition: none;
+  }
 }

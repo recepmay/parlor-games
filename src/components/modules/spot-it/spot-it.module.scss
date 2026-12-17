@@ -106,26 +106,20 @@
 }
 
 .table {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-4);
-  justify-items: center;
+  align-items: center;
+  justify-content: center;
 }
 
+/* The player cards sit in the same row as the middle card, and wrap under it on narrow screens. */
 .row {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: var(--space-3);
-  width: 100%;
-  max-width: 40rem;
+  display: contents;
 }
 
 .seat {
+  flex: 1 1 13rem;
   min-width: 0;
-}
-
-/* A card on its own row (the middle card) would otherwise shrink to nothing inside the centred grid. */
-.table > .seat {
-  width: 100%;
-  max-width: 18rem;
+  max-width: 20rem;
 }

@@ -1,17 +1,38 @@
 .board {
+  --gap: var(--space-2);
+
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-2);
+  gap: var(--gap);
   width: min(100%, 26rem);
   margin-inline: auto;
-  padding: var(--space-2);
+  padding: var(--gap);
   border-radius: var(--radius-lg);
   background: var(--color-surface-sunken);
   touch-action: none;
 }
 
+/* The empty squares the tiles slide over. */
+.slot {
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  background: var(--ink-100);
+}
+
+/* Tiles sit on top of the squares and slide by changing their row and column. */
+.tiles {
+  position: absolute;
+  inset: var(--gap);
+  pointer-events: none;
+}
+
 .tile {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: grid;
+  width: calc((100% - 3 * var(--gap)) / 4);
   aspect-ratio: 1;
   place-items: center;
   border-radius: var(--radius-md);
@@ -21,6 +42,54 @@
   font-weight: 800;
   color: var(--ink-950);
   font-variant-numeric: tabular-nums;
+  transform: translate(
+    calc(var(--column) * (100% + var(--gap))),
+    calc(var(--row) * (100% + var(--gap)))
+  );
+  transition:
+    transform 140ms ease-out,
+    background-color var(--duration-base, 250ms) ease;
+}
+
+/* A tile that merged into another: it arrives, then disappears under its partner. */
+.leaving {
+  opacity: 0;
+  transition:
+    transform 140ms ease-out,
+    opacity 0s 140ms;
+}
+
+.merged {
+  animation: merge 200ms 100ms ease-out;
+}
+
+.fresh {
+  animation: appear 160ms 120ms ease-out backwards;
+}
+
+@keyframes merge {
+  50% {
+    scale: 1.15;
+  }
+}
+
+@keyframes appear {
+  from {
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .leaving {
+    transition: none;
+  }
+
+  .merged,
+  .fresh {
+    animation: none;
+  }
 }
 
 .tile[data-value='2'] {

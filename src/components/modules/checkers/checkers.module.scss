@@ -5,7 +5,7 @@
   margin-inline: auto;
   overflow: hidden;
   border: 4px solid var(--sun-600);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   box-shadow: 0 6px 0 0 var(--sun-100);
 }
 
@@ -46,6 +46,7 @@
 }
 
 .piece {
+  transition: background-color var(--duration-base, 250ms) ease;
   display: grid;
   place-items: center;
   width: 76%;
@@ -68,4 +69,25 @@
   height: 50%;
   border: 3px solid var(--sun-300);
   border-radius: 50%;
+}
+
+/* A square is a little wider than the piece on it, so the distance is scaled to the piece's own size. */
+.slides {
+  animation: slide 260ms ease-out;
+}
+
+@keyframes slide {
+  from {
+    transform: translate(
+      calc(var(--from-column) * 100% / 0.76),
+      calc(var(--from-row) * 100% / 0.76)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece {
+    animation: none;
+    transition: none;
+  }
 }

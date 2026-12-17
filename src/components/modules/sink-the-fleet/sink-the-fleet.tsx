@@ -205,7 +205,7 @@ function SinkTheFleet({ difficulty, onFinish }: GameProps) {
             disabled={nextLength !== undefined}
             icon="play"
             onClick={startBattle}
-            variant="accent"
+            variant="start"
           >
             {t('play.sinkTheFleet.start')}
           </Button>

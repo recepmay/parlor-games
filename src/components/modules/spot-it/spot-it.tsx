@@ -200,7 +200,7 @@ function SpotIt({ difficulty, mode, onFinish }: GameProps) {
           {t('play.spotIt.setupHint', { symbols: symbolsOn(difficulty) })}
         </p>
         <div className={styles.actions}>
-          <Button onClick={start} ref={focusOnMount} variant="accent">
+          <Button onClick={start} ref={focusOnMount} variant="start">
             {t('play.spotIt.start')}
           </Button>
           {soundButton}
@@ -345,11 +345,11 @@ function SpotIt({ difficulty, mode, onFinish }: GameProps) {
           disabled={isOver}
           icon={isPaused ? 'play' : undefined}
           onClick={() => setIsPaused((paused) => !paused)}
-          variant="secondary"
+          variant="pause"
         >
           {isPaused ? t('play.spotIt.resume') : t('play.spotIt.pause')}
         </Button>
-        <Button icon="restart" onClick={start} variant="ghost">
+        <Button icon="restart" onClick={start} variant="restart">
           {t('play.spotIt.restart')}
         </Button>
         {soundButton}

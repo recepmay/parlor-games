@@ -378,16 +378,18 @@ function Battleship({ onFinish }: GameProps) {
         </>
       )}
 
-      {firedThisTurn && !finished && (
-        <Button
-          icon="next"
-          iconAfter
-          onClick={() => setHandOver({ player: game.turn, purpose: 'battle' })}
-          variant="accent"
-        >
-          {t('play.battleship.endTurn')}
-        </Button>
-      )}
+      <div className={layout.actionSlot}>
+        {firedThisTurn && !finished && (
+          <Button
+            icon="next"
+            iconAfter
+            onClick={() => setHandOver({ player: game.turn, purpose: 'battle' })}
+            variant="accent"
+          >
+            {t('play.battleship.endTurn')}
+          </Button>
+        )}
+      </div>
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
     </div>
   );

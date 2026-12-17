@@ -1,6 +1,7 @@
 'use client';
 
 import classNames from 'classnames';
+import Link from 'next/link';
 import { useCallback, useId, useRef, useState } from 'react';
 
 import Badge from '@/components/atoms/badge/badge';
@@ -9,13 +10,14 @@ import SegmentedControl from '@/components/atoms/segmented-control/segmented-con
 import Text from '@/components/atoms/text/text';
 import ButtonLink from '@/components/molecules/button-link/button-link';
 import Button from '@/components/molecules/button/button';
-import OutcomeBanner from '@/components/molecules/outcome-banner/outcome-banner';
+import OutcomeToast from '@/components/molecules/outcome-toast/outcome-toast';
 import ResultPanel from '@/components/molecules/result-panel/result-panel';
 import GameRules from '@/components/organisms/game-rules/game-rules';
 import GameLoader from '@/components/utilities/game-loader/game-loader';
 import { type GameSlug, getGame } from '@/libraries/constants/games';
 import { hasFiveLevels } from '@/libraries/constants/level-games';
 import { useT } from '@/libraries/contexts/i18n-context';
+import { SettingsPanelContext } from '@/libraries/contexts/settings-panel-context';
 import { StatusPanelContext } from '@/libraries/contexts/status-panel-context';
 import { useRecord } from '@/libraries/hooks/use-record';
 import { DIFFICULTIES, type GameResult, type Level, LEVELS, type PlayMode } from '@/types/game';
@@ -40,6 +42,7 @@ function GameTemplate({ slug }: GameTemplateProps) {
   const [runId, setRunId] = useState(0);
   const [result, setResult] = useState<GameResult | null>(null);
   const [infoTarget, setInfoTarget] = useState<HTMLElement | null>(null);
+  const [settingsTarget, setSettingsTarget] = useState<HTMLElement | null>(null);
   const finished = useRef(false);
   const stageHeadingId = useId();
 
@@ -76,111 +79,169 @@ function GameTemplate({ slug }: GameTemplateProps) {
       restart();
     };
 
-  return (
-    <div className={styles.root}>
-      <div className={styles.topRow}>
-        <ButtonLink className={styles.back} href="/#games" icon="back" size="sm" variant="ghost">
-          {t('game.back')}
-        </ButtonLink>
-        <Badge category={meta.category}>{t(`categories.${meta.category}`)}</Badge>
-      </div>
+  // Opens the catalog with this category's filter already selected.
+  const categoryBadge = (
+    <Link className={styles.categoryLink} href={`/?category=${meta.category}#games`}>
+      <Badge category={meta.category}>{t(`categories.${meta.category}`)}</Badge>
+    </Link>
+  );
 
-      <div className={styles.intro}>
-        <header className={styles.header}>
-          <Heading as="h1" size="xl">
-            {t(`games.${slug}.title`)}
-          </Heading>
-          <Text size="lg" tone="muted">
-            {t(`games.${slug}.tagline`)}
-          </Text>
-          {aka && (
-            <Text size="sm" tone="faint">
-              {aka} · {t('game.originalName')}
-            </Text>
-          )}
-        </header>
+  const restartButton = (
+    <Button fullWidth icon="restart" onClick={restart} variant="restart">
+      {t('game.restart')}
+    </Button>
+  );
 
-        <div className={styles.toolbar}>
-          {meta.modes.length > 1 && (
-            <SegmentedControl
-              label={t('game.mode')}
-              onChange={changeAndRestart(setMode)}
-              options={meta.modes.map((value) => ({ label: t(`modes.${value}`), value }))}
-              value={mode}
-            />
-          )}
-          {meta.hasDifficulty && (mode !== 'local' || meta.difficultyInLocal) && (
-            <SegmentedControl
-              label={t('game.difficulty')}
-              onChange={changeAndRestart(setDifficulty)}
-              options={(hasFiveLevels(slug) ? LEVELS : DIFFICULTIES).map((value) => ({
-                label: t(`difficulty.${value}`),
-                value,
-              }))}
-              value={difficulty}
-            />
-          )}
-          <Button icon="restart" onClick={restart} size="sm" variant="secondary">
-            {t('game.restart')}
-          </Button>
-          {record.win + record.lose + record.draw > 0 && (
-            <Text as="span" className={styles.record} size="sm" tone="muted">
-              {t('game.record', { draws: record.draw, losses: record.lose, wins: record.win })}
-            </Text>
-          )}
+  const stats = (
+    <div className={styles.stats}>
+      <span className={styles.fieldLabel}>{t('game.stats')}</span>
+      <dl className={styles.statList}>
+        <div className={classNames(styles.stat, styles.statWon)}>
+          <dt>{t('game.statWon')}</dt>
+          <dd>{record.win}</dd>
         </div>
-      </div>
-
-      <StatusPanelContext value={infoTarget}>
-        <div className={classNames(styles.playfield, meta.wide && styles.wideField)}>
-          <section aria-labelledby={stageHeadingId} className={styles.stage}>
-            <h2 className="visuallyHidden" id={stageHeadingId}>
-              {t('game.stageLabel')}
-            </h2>
-            <GameLoader
-              difficulty={difficulty}
-              key={runId}
-              mode={mode}
-              onFinish={handleFinish}
-              slug={slug}
-            />
-          </section>
-          <div className={styles.side}>
-            <aside aria-label={t('game.infoLabel')} className={styles.info}>
-              <p className={styles.infoTitle}>{t('game.infoLabel')}</p>
-              <div className={styles.infoTarget} ref={setInfoTarget} />
-              <p className={styles.infoHint}>{t('game.infoEmpty')}</p>
-            </aside>
-            {result && result.outcome !== 'draw' && (
-              <OutcomeBanner
-                key={runId}
-                subtitle={mode === 'local' ? result.summary : result.headline}
-                // Two players share a screen, so someone always won: celebrate with the winner's headline.
-                title={mode === 'local' ? headline : t(`result.banner.${result.outcome}`)}
-                tone={result.outcome}
-              />
-            )}
-          </div>
+        <div className={classNames(styles.stat, styles.statLost)}>
+          <dt>{t('game.statLost')}</dt>
+          <dd>{record.lose}</dd>
         </div>
-      </StatusPanelContext>
+        <div className={classNames(styles.stat, styles.statDrawn)}>
+          <dt>{t('game.statDrawn')}</dt>
+          <dd>{record.draw}</dd>
+        </div>
+      </dl>
+    </div>
+  );
 
-      {result && (
-        <ResultPanel
-          backLabel={t('game.backToGames')}
-          headline={headline}
-          onPlayAgain={restart}
-          outcome={result.outcome}
-          playAgainLabel={t('game.playAgain')}
-          summary={result.summary}
+  const backRow = (
+    <div className={styles.topRow}>
+      <ButtonLink className={styles.back} href="/#games" icon="back" size="sm" variant="ghost">
+        {t('game.back')}
+      </ButtonLink>
+    </div>
+  );
+
+  const header = (
+    <header className={styles.header}>
+      <Heading as="h1" size="xl">
+        {t(`games.${slug}.title`)}
+      </Heading>
+      <Text size="lg" tone="muted">
+        {t(`games.${slug}.tagline`)}
+      </Text>
+      {aka && (
+        <Text size="sm" tone="faint">
+          {aka} · {t('game.originalName')}
+        </Text>
+      )}
+    </header>
+  );
+
+  const toolbar = (
+    <div className={styles.toolbar}>
+      <div className={styles.field}>
+        <span className={styles.fieldLabel}>{t('game.category')}</span>
+        {categoryBadge}
+      </div>
+      {meta.modes.length > 1 && (
+        <SegmentedControl
+          label={t('game.mode')}
+          onChange={changeAndRestart(setMode)}
+          options={meta.modes.map((value) => ({ label: t(`modes.${value}`), value }))}
+          value={mode}
         />
       )}
-
-      <GameRules
-        heading={t('game.howToPlay')}
-        note={t(`games.${slug}.note`)}
-        rules={list(`games.${slug}.rules`)}
-      />
+      {meta.hasDifficulty && (mode !== 'local' || meta.difficultyInLocal) && (
+        <SegmentedControl
+          label={t('game.difficulty')}
+          onChange={changeAndRestart(setDifficulty)}
+          options={(hasFiveLevels(slug) ? LEVELS : DIFFICULTIES).map((value) => ({
+            label: t(`difficulty.${value}`),
+            value,
+          }))}
+          value={difficulty}
+        />
+      )}
     </div>
+  );
+
+  const stage = (
+    <section aria-labelledby={stageHeadingId} className={styles.stage}>
+      <h2 className="visuallyHidden" id={stageHeadingId}>
+        {t('game.stageLabel')}
+      </h2>
+      <GameLoader
+        difficulty={difficulty}
+        key={runId}
+        mode={mode}
+        onFinish={handleFinish}
+        slug={slug}
+      />
+    </section>
+  );
+
+  const infoPanel = (
+    <aside
+      aria-label={t('game.infoLabel')}
+      // The result panel takes the info panel's place once the match is over.
+      className={classNames(styles.info, result && styles.infoDone)}
+    >
+      <p className={styles.infoTitle}>{t('game.infoLabel')}</p>
+      <div className={styles.infoTarget} ref={setInfoTarget} />
+      <p className={styles.infoHint}>{t('game.infoEmpty')}</p>
+    </aside>
+  );
+
+  const resultPanel = result && (
+    <ResultPanel
+      backLabel={t('game.backToGames')}
+      headline={headline}
+      onPlayAgain={restart}
+      outcome={result.outcome}
+      playAgainLabel={t('game.playAgain')}
+      summary={result.summary}
+    />
+  );
+
+  const rules = (
+    <GameRules
+      heading={t('game.howToPlay')}
+      note={t(`games.${slug}.note`)}
+      rules={list(`games.${slug}.rules`)}
+    />
+  );
+
+  // Two columns: the title, settings and round info on the left, the whole right side for the game.
+  // On narrow screens the columns stack in reading order: settings, game, result, rules.
+  return (
+    <StatusPanelContext value={infoTarget}>
+      <SettingsPanelContext value={settingsTarget}>
+        <div className={styles.split}>
+          <div className={styles.splitControls}>
+            {backRow}
+            {header}
+            {toolbar}
+            {/* The game's own settings (maze size, category, ...) are moved in here. */}
+            <div className={styles.gameSettings} ref={setSettingsTarget} />
+            {restartButton}
+            {stats}
+            {infoPanel}
+          </div>
+          <div className={styles.splitStage}>{stage}</div>
+          <div className={styles.splitAfter}>
+            {resultPanel}
+            {rules}
+          </div>
+        </div>
+      </SettingsPanelContext>
+      {result && result.outcome !== 'draw' && (
+        <OutcomeToast
+          key={runId}
+          subtitle={mode === 'local' ? result.summary : result.headline}
+          title={mode === 'local' ? headline : t(`result.banner.${result.outcome}`)}
+          tone={result.outcome}
+        />
+      )}
+    </StatusPanelContext>
   );
 }
 

@@ -8,7 +8,7 @@
 .maze {
   display: block;
   width: 100%;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   background: var(--color-bg);
   touch-action: none;
   user-select: none;
@@ -83,7 +83,7 @@
   display: grid;
   place-items: center;
   margin: 0;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   background: var(--color-surface);
   font-size: var(--size-xl);
   font-weight: 800;

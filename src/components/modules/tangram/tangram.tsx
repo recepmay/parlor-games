@@ -324,19 +324,20 @@ function Tangram({ difficulty, onFinish }: GameProps) {
         >
           {t('play.tangram.hint')}
         </Button>
-        {isSolvedNow && !isLastTarget ? (
-          <Button
-            onClick={() => {
-              setGame((current) => nextTarget(current));
-              setSelected(null);
-              setMessage('none');
-            }}
-            variant="accent"
-          >
-            {t('play.tangram.nextTarget')}
-          </Button>
-        ) : null}
-        <Button icon="restart" onClick={restart} variant="ghost">
+        {/* Always in the row, hidden until the puzzle is solved, so the other buttons do not shift. */}
+        <Button
+          className={isSolvedNow && !isLastTarget ? undefined : layout.hintHidden}
+          onClick={() => {
+            setGame((current) => nextTarget(current));
+            setSelected(null);
+            setMessage('none');
+          }}
+          variant="accent"
+        >
+          {t('play.tangram.nextTarget')}
+        </Button>
+
+        <Button icon="restart" onClick={restart} variant="restart">
           {t('play.tangram.restart')}
         </Button>
       </div>

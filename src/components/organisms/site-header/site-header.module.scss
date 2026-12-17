@@ -11,6 +11,18 @@
   margin-inline: auto;
 }
 
+.wide {
+  width: min(100% - 2rem, var(--content-width));
+}
+
+.game {
+  width: min(100% - 2rem, var(--game-width));
+}
+
+.arena {
+  width: min(100% - 2rem, var(--arena-width));
+}
+
 .brand {
   display: inline-flex;
   align-items: center;

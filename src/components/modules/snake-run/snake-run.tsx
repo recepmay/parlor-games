@@ -15,7 +15,8 @@ import { useWindowKey } from '@/libraries/hooks/use-window-key';
 import layout from '@/styles/layout.module.scss';
 
 import {
-  GRID_SIZE,
+  GRID_COLUMNS,
+  GRID_ROWS,
   type Heading,
   LEVELS,
   newGame,
@@ -76,13 +77,16 @@ function SnakeRun({ difficulty, onFinish }: GameProps) {
     }
   }, running);
 
-  const cells = Array.from({ length: GRID_SIZE * GRID_SIZE }, (_, index) => ({
-    x: index % GRID_SIZE,
-    y: Math.floor(index / GRID_SIZE),
+  const cells = Array.from({ length: GRID_COLUMNS * GRID_ROWS }, (_, index) => ({
+    x: index % GRID_COLUMNS,
+    y: Math.floor(index / GRID_COLUMNS),
   }));
 
   return (
-    <div className={layout.stack}>
+    <div
+      className={layout.stack}
+      style={{ '--grid-columns': GRID_COLUMNS, '--grid-rows': GRID_ROWS } as React.CSSProperties}
+    >
       <ScoreBoard
         cpu={{ label: t('play.snakeRun.goal'), neutral: true, score: level.apples }}
         middle={t('play.snakeRun.title')}
@@ -94,12 +98,7 @@ function SnakeRun({ difficulty, onFinish }: GameProps) {
         label={t('play.snakeRun.start')}
         onStart={() => setPhase('running')}
       >
-        <div
-          aria-label={t('play.snakeRun.boardLabel')}
-          className={styles.board}
-          role="img"
-          style={{ '--grid-size': GRID_SIZE } as React.CSSProperties}
-        >
+        <div aria-label={t('play.snakeRun.boardLabel')} className={styles.board} role="img">
           {cells.map((cell) => (
             <span
               className={classNames(

@@ -1,6 +1,8 @@
 .wide,
 .game,
 .arena {
+  /* Takes the space left over, so the footer always rests at the bottom of the screen. */
+  flex: 1 0 auto;
   margin-inline: auto;
   padding-block: var(--space-5) 0;
 }

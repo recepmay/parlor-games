@@ -213,18 +213,20 @@ function ColorMemoryBlitz({ difficulty, onFinish }: GameProps) {
 
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
 
-      {(game.phase === 'cleared' || game.phase === 'failed') && (
-        <Button
-          icon="next"
-          onClick={() => setGame(nextLevel(game))}
-          ref={focusOnMount}
-          variant="accent"
-        >
-          {game.phase === 'cleared'
-            ? t('play.colorMemoryBlitz.nextLevel')
-            : t('play.colorMemoryBlitz.tryAgain')}
-        </Button>
-      )}
+      <div className={layout.actionSlot}>
+        {(game.phase === 'cleared' || game.phase === 'failed') && (
+          <Button
+            icon="next"
+            onClick={() => setGame(nextLevel(game))}
+            ref={focusOnMount}
+            variant="accent"
+          >
+            {game.phase === 'cleared'
+              ? t('play.colorMemoryBlitz.nextLevel')
+              : t('play.colorMemoryBlitz.tryAgain')}
+          </Button>
+        )}
+      </div>
     </div>
   );
 }

@@ -1,17 +1,23 @@
 import type { CSSProperties } from 'react';
 
+import classNames from 'classnames';
 import Link from 'next/link';
 
 import { getTranslator } from '@/libraries/getters/get-translator';
 
 import styles from './site-header.module.scss';
 
-function SiteHeader() {
+/** Matches the width of the page content, so the header and footer line up with the columns below. */
+export interface SiteHeaderProps {
+  width?: 'arena' | 'game' | 'wide';
+}
+
+function SiteHeader({ width = 'wide' }: SiteHeaderProps) {
   const { t } = getTranslator();
   const letters = Array.from(t('site.name'));
   return (
     <header className={styles.root}>
-      <div className={styles.inner}>
+      <div className={classNames(styles.inner, styles[width])}>
         <Link aria-label={t('site.homeLabel')} className={styles.brand} href="/">
           <span aria-hidden="true" className={styles.mark}>
             <i className={styles.pebble} />

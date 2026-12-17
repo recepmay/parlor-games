@@ -1,10 +1,15 @@
 .root {
   position: relative;
+}
+
+/* Zero specificity: a game's own `gate` class always decides the corners, whichever stylesheet loads last. */
+:where(.root) {
   border-radius: var(--radius-lg);
 }
 
 .content {
   display: grid;
+  border-radius: inherit;
 }
 
 .content[inert] {

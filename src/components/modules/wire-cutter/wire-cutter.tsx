@@ -200,15 +200,17 @@ function WireCutter({ difficulty, onFinish }: GameProps) {
 
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
 
-      {hasEnded && !isOver ? (
-        <Button
-          onClick={() => setGame((current) => nextPuzzle(current))}
-          ref={focusOnMount}
-          variant="accent"
-        >
-          {isLastPuzzle ? t('play.wireCutter.seeResult') : t('play.wireCutter.nextBomb')}
-        </Button>
-      ) : null}
+      <div className={layout.actionSlot}>
+        {hasEnded && !isOver ? (
+          <Button
+            onClick={() => setGame((current) => nextPuzzle(current))}
+            ref={focusOnMount}
+            variant="accent"
+          >
+            {isLastPuzzle ? t('play.wireCutter.seeResult') : t('play.wireCutter.nextBomb')}
+          </Button>
+        ) : null}
+      </div>
       <p className={layout.hint}>
         {t('play.wireCutter.goal', { needed: PUZZLES_TO_WIN, total: PUZZLES_PER_GAME })}
       </p>

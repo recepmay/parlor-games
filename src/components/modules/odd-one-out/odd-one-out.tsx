@@ -221,22 +221,24 @@ function OddOneOut({ difficulty, onFinish }: GameProps) {
         )}
       </div>
 
-      {game.lastAnswer && <p className={styles.explanation}>{explain(question)}</p>}
-
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
+      {/* The explanation joins the round info beside the game, so the game itself never changes size. */}
+      {game.lastAnswer && <StatusLine>{explain(question)}</StatusLine>}
 
-      {game.phase === 'answered' && (
-        <Button
-          icon="next"
-          onClick={() => setGame(advance(game))}
-          ref={focusOnMount}
-          variant="accent"
-        >
-          {game.questionIndex === game.questions.length - 1
-            ? t('play.oddOneOut.seeResult')
-            : t('play.oddOneOut.next')}
-        </Button>
-      )}
+      <div className={layout.actionSlot}>
+        {game.phase === 'answered' && (
+          <Button
+            icon="next"
+            onClick={() => setGame(advance(game))}
+            ref={focusOnMount}
+            variant="accent"
+          >
+            {game.questionIndex === game.questions.length - 1
+              ? t('play.oddOneOut.seeResult')
+              : t('play.oddOneOut.next')}
+          </Button>
+        )}
+      </div>
     </div>
   );
 }

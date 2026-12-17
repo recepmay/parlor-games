@@ -18,4 +18,27 @@ describe('GameTemplate', () => {
 
     expect(await axe(container)).toHaveNoViolations();
   });
+
+  it('has no accessibility violations in the two-column layout', async () => {
+    const { container } = render(
+      <I18nProvider>
+        <GameTemplate slug="rock-paper-scissors" />
+      </I18nProvider>
+    );
+
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('keeps the title, settings and round info together with the game beside them', () => {
+    const { getByLabelText, getByRole } = render(
+      <I18nProvider>
+        <GameTemplate slug="rock-paper-scissors" />
+      </I18nProvider>
+    );
+
+    expect(getByRole('heading', { level: 1 })).toBeInTheDocument();
+    expect(getByRole('radiogroup', { name: 'Difficulty' })).toBeInTheDocument();
+    expect(getByLabelText('Round info')).toBeInTheDocument();
+    expect(getByRole('region', { name: 'Game board' })).toBeInTheDocument();
+  });
 });

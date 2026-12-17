@@ -205,16 +205,18 @@ function QuickDraw({ difficulty, onFinish }: GameProps) {
         </p>
       )}
 
-      {game.phase === 'roundOver' && (
-        <Button
-          icon="next"
-          onClick={() => setGame((current) => nextRound(current))}
-          ref={focusOnMount}
-          variant="accent"
-        >
-          {isLastRound ? t('play.quickDraw.seeResult') : t('play.quickDraw.nextRound')}
-        </Button>
-      )}
+      <div className={layout.actionSlot}>
+        {game.phase === 'roundOver' && (
+          <Button
+            icon="next"
+            onClick={() => setGame((current) => nextRound(current))}
+            ref={focusOnMount}
+            variant="accent"
+          >
+            {isLastRound ? t('play.quickDraw.seeResult') : t('play.quickDraw.nextRound')}
+          </Button>
+        )}
+      </div>
     </div>
   );
 }

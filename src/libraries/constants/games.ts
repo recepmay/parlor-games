@@ -15,8 +15,6 @@ export interface GameMeta {
   modes: readonly PlayMode[];
   shape: TileShape;
   slug: GameSlug;
-  /** Draws the game on a wider stage, for games whose board benefits from the room. */
-  wide?: boolean;
 }
 
 /** Silhouettes for the catalog tiles. Purely presentational. */
@@ -152,7 +150,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpu,
     shape: 'leaf',
     slug: 'catapult',
-    wide: true,
   },
   {
     category: 'world',
@@ -161,7 +158,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpu,
     shape: 'squircle',
     slug: 'map-hunt',
-    wide: true,
   },
   {
     category: 'word',
@@ -178,7 +174,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpu,
     shape: 'tab',
     slug: 'owl-run',
-    wide: true,
   },
   {
     category: 'brain',
@@ -211,7 +206,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpu,
     shape: 'leaf',
     slug: 'dead-stop',
-    wide: true,
   },
   {
     category: 'brain',
@@ -220,7 +214,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpu,
     shape: 'pill',
     slug: 'clean-cut',
-    wide: true,
   },
   {
     category: 'trivia',
@@ -237,7 +230,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpu,
     shape: 'tab',
     slug: 'mole-hole',
-    wide: true,
   },
   {
     category: 'bluff',
@@ -262,7 +254,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpu,
     shape: 'arch',
     slug: 'penalty-shootout',
-    wide: true,
   },
   {
     category: 'brain',
@@ -319,7 +310,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpu,
     shape: 'arch',
     slug: 'memory-grid',
-    wide: true,
   },
   {
     category: 'word',
@@ -344,7 +334,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpuOrLocal,
     shape: 'leaf',
     slug: 'four-in-a-row',
-    wide: true,
   },
   {
     category: 'world',
@@ -377,7 +366,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpu,
     shape: 'circle',
     slug: 'bullseye',
-    wide: true,
   },
   {
     category: 'word',
@@ -394,7 +382,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpu,
     shape: 'squircle',
     slug: 'wall-race',
-    wide: true,
   },
   {
     category: 'quick',
@@ -403,7 +390,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpu,
     shape: 'tab',
     slug: 'tower-stack',
-    wide: true,
   },
   {
     category: 'quick',
@@ -412,7 +398,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpu,
     shape: 'pebble',
     slug: 'ring-push',
-    wide: true,
   },
   {
     category: 'world',
@@ -421,7 +406,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpu,
     shape: 'squircle',
     slug: 'landmark-pin',
-    wide: true,
   },
   {
     category: 'brain',
@@ -470,7 +454,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpuOrLocal,
     shape: 'tab',
     slug: 'pong',
-    wide: true,
   },
   {
     category: 'quick',
@@ -479,7 +462,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpu,
     shape: 'leaf',
     slug: 'brick-breaker',
-    wide: true,
   },
   {
     category: 'brain',
@@ -576,7 +558,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpu,
     shape: 'squircle',
     slug: 'dino-runner',
-    wide: true,
   },
   {
     category: 'quick',
@@ -617,7 +598,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpu,
     shape: 'pebble',
     slug: 'helicopter-escape',
-    wide: true,
   },
   {
     category: 'quick',
@@ -634,7 +614,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: vsCpu,
     shape: 'squircle',
     slug: 'target-hunter',
-    wide: true,
   },
   {
     category: 'brain',
@@ -691,7 +670,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: localOnly,
     shape: 'pill',
     slug: 'paper-soccer',
-    wide: true,
   },
   {
     category: 'quick',
@@ -708,7 +686,6 @@ export const GAMES: readonly GameMeta[] = [
     modes: localOnly,
     shape: 'arch',
     slug: 'maze-race',
-    wide: true,
   },
   {
     category: 'brain',

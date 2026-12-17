@@ -55,6 +55,11 @@
   text-align: center;
 }
 
+.hintHidden {
+  /* Keeps the hint's space, so showing it later does not push the page down. */
+  visibility: hidden;
+}
+
 .shake {
   animation: shake 360ms var(--ease-out);
 }

@@ -86,7 +86,7 @@ function ArcadeCanvas({
           {paused && (
             <div className={styles.paused}>
               <p className={styles.pausedLabel}>{t('play.arcade.paused')}</p>
-              <Button icon="play" onClick={onResume} ref={focusOnMount} size="lg" variant="accent">
+              <Button icon="play" onClick={onResume} ref={focusOnMount} size="lg" variant="start">
                 {t('play.arcade.resume')}
               </Button>
             </div>
@@ -100,7 +100,7 @@ function ArcadeCanvas({
             icon={paused ? 'play' : 'pause'}
             onClick={paused ? onResume : onPause}
             size="sm"
-            variant="secondary"
+            variant="pause"
           >
             {paused ? t('play.arcade.resume') : t('play.arcade.pause')}
           </Button>

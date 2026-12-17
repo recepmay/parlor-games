@@ -5,6 +5,7 @@ import { type CSSProperties, useEffect, useMemo, useState } from 'react';
 
 import type { GameProps, GameResult } from '@/types/game';
 
+import GameSettings from '@/components/atoms/game-settings/game-settings';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import SegmentedControl from '@/components/atoms/segmented-control/segmented-control';
 import StatusLine from '@/components/atoms/status-line/status-line';
@@ -110,15 +111,17 @@ function OneMoveAhead({ difficulty, mode, onFinish }: GameProps) {
 
   return (
     <div className={layout.stack}>
-      <SegmentedControl
-        label={t('play.oneMoveAhead.sizeLabel')}
-        onChange={changeSize}
-        options={SIZES.map((size) => ({
-          label: t('play.oneMoveAhead.sizeOption', { cells: BOARD_CELLS[size] }),
-          value: size,
-        }))}
-        value={boardSize}
-      />
+      <GameSettings>
+        <SegmentedControl
+          label={t('play.oneMoveAhead.sizeLabel')}
+          onChange={changeSize}
+          options={SIZES.map((size) => ({
+            label: t('play.oneMoveAhead.sizeOption', { cells: BOARD_CELLS[size] }),
+            value: size,
+          }))}
+          value={boardSize}
+        />
+      </GameSettings>
       <ScoreBoard
         cpu={{
           active: isPlaying && game.current === 2,

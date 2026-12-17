@@ -18,6 +18,9 @@ interface Option<T extends string> {
   value: T;
 }
 
+/** Past this many options the choices share equal columns, so long names wrap instead of the track. */
+const MAX_OPTIONS_IN_ONE_ROW = 3;
+
 /** A single-choice radio group rendered as a pill track. Arrow keys move the selection. */
 function SegmentedControl<T extends string>({
   disabled,
@@ -27,6 +30,7 @@ function SegmentedControl<T extends string>({
   value,
 }: SegmentedControlProps<T>) {
   const labelId = useId();
+  const isCrowded = options.length > MAX_OPTIONS_IN_ONE_ROW;
 
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const step =
@@ -46,7 +50,11 @@ function SegmentedControl<T extends string>({
       <span className={styles.label} id={labelId}>
         {label}
       </span>
-      <div aria-labelledby={labelId} className={styles.track} role="radiogroup">
+      <div
+        aria-labelledby={labelId}
+        className={classNames(styles.track, isCrowded && styles.crowded)}
+        role="radiogroup"
+      >
         {options.map((option, index) => {
           const selected = option.value === value;
           return (

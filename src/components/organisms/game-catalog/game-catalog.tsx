@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 
 import Chip from '@/components/atoms/chip/chip';
 import GameTile from '@/components/molecules/game-tile/game-tile';
 import { CATEGORIES, type Category, type GameMeta, GAMES } from '@/libraries/constants/games';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useRecord } from '@/libraries/hooks/use-record';
+import { orderForCatalog } from '@/libraries/utilities/catalog-order';
 
 import styles from './game-catalog.module.scss';
 
@@ -30,8 +31,21 @@ function CatalogTile({ game }: { game: GameMeta }) {
 
 function GameCatalog() {
   const { t } = useT();
-  const [filter, setFilter] = useState<Filter>('all');
-  const visible = filter === 'all' ? GAMES : GAMES.filter((game) => game.category === filter);
+  const [chosenFilter, setFilter] = useState<Filter | null>(null);
+
+  // The game page's category tag links here as `/?category=<name>#games`. Until the visitor picks a
+  // filter themselves, that category is the one shown.
+  const requestedCategory = useSyncExternalStore(
+    subscribeToNothing,
+    readRequestedCategory,
+    () => null
+  );
+  const filter: Filter = chosenFilter ?? requestedCategory ?? 'all';
+
+  // Shown together: the best-known games first, with the colours scattered so none cluster.
+  const orderedGames = useMemo(() => orderForCatalog(GAMES), []);
+  const visible =
+    filter === 'all' ? orderedGames : GAMES.filter((game) => game.category === filter);
 
   return (
     <section aria-labelledby="catalog-heading" className={styles.root} id="games">
@@ -67,6 +81,16 @@ function GameCatalog() {
       </ul>
     </section>
   );
+}
+
+function readRequestedCategory(): Category | null {
+  const requested = new URLSearchParams(window.location.search).get('category');
+  return CATEGORIES.find((candidate) => candidate === requested) ?? null;
+}
+
+// The address bar does not change while the page is open, so there is nothing to listen to.
+function subscribeToNothing() {
+  return () => undefined;
 }
 
 GameCatalog.displayName = 'GameCatalog';

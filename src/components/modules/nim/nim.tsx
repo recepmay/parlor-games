@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 
 import type { GameProps, GameResult } from '@/types/game';
 
+import GameSettings from '@/components/atoms/game-settings/game-settings';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import SegmentedControl from '@/components/atoms/segmented-control/segmented-control';
 import StatusLine from '@/components/atoms/status-line/status-line';
@@ -88,66 +89,70 @@ function Nim({ onFinish }: GameProps) {
   if (!game) {
     return (
       <div className={layout.stack}>
-        <SegmentedControl
-          label={t('play.nim.rulesLabel')}
-          onChange={setRules}
-          options={[
-            { label: t('play.nim.normal'), value: 'normal' },
-            { label: t('play.nim.misere'), value: 'misere' },
-          ]}
-          value={rules}
-        />
+        <GameSettings>
+          <SegmentedControl
+            label={t('play.nim.rulesLabel')}
+            onChange={setRules}
+            options={[
+              { label: t('play.nim.normal'), value: 'normal' },
+              { label: t('play.nim.misere'), value: 'misere' },
+            ]}
+            value={rules}
+          />
+        </GameSettings>
         <p className={layout.hint}>
           {rules === 'normal' ? t('play.nim.normalHint') : t('play.nim.misereHint')}
         </p>
-        <SegmentedControl
-          label={t('play.nim.pilesLabel')}
-          onChange={setPreset}
-          options={presetOptions}
-          value={preset}
-        />
-        {preset === 'custom' && (
-          <div className={styles.custom}>
-            {customPiles.map((size, index) => (
-              <label className={styles.field} key={index}>
-                <span>{t('play.nim.pileSize', { pile: index + 1 })}</span>
-                <input
-                  className={styles.input}
-                  max={MAX_PILE_SIZE}
-                  min={MIN_PILE_SIZE}
-                  onChange={(event) =>
-                    setCustomPiles(
-                      customPiles.map((existing, position) =>
-                        position === index ? clampPileSize(event.target.valueAsNumber) : existing
+        <GameSettings>
+          <SegmentedControl
+            label={t('play.nim.pilesLabel')}
+            onChange={setPreset}
+            options={presetOptions}
+            value={preset}
+          />
+          {preset === 'custom' && (
+            <div className={styles.custom}>
+              {customPiles.map((size, index) => (
+                <label className={styles.field} key={index}>
+                  <span>{t('play.nim.pileSize', { pile: index + 1 })}</span>
+                  <input
+                    className={styles.input}
+                    max={MAX_PILE_SIZE}
+                    min={MIN_PILE_SIZE}
+                    onChange={(event) =>
+                      setCustomPiles(
+                        customPiles.map((existing, position) =>
+                          position === index ? clampPileSize(event.target.valueAsNumber) : existing
+                        )
                       )
-                    )
-                  }
-                  type="number"
-                  value={size}
-                />
-              </label>
-            ))}
-            <div className={styles.customActions}>
-              <Button
-                disabled={customPiles.length >= MAX_PILES}
-                onClick={() => setCustomPiles([...customPiles, MIN_PILE_SIZE + 2])}
-                size="sm"
-                variant="secondary"
-              >
-                {t('play.nim.addPile')}
-              </Button>
-              <Button
-                disabled={customPiles.length <= MIN_PILES}
-                onClick={() => setCustomPiles(customPiles.slice(0, -1))}
-                size="sm"
-                variant="secondary"
-              >
-                {t('play.nim.removePile')}
-              </Button>
+                    }
+                    type="number"
+                    value={size}
+                  />
+                </label>
+              ))}
+              <div className={styles.customActions}>
+                <Button
+                  disabled={customPiles.length >= MAX_PILES}
+                  onClick={() => setCustomPiles([...customPiles, MIN_PILE_SIZE + 2])}
+                  size="sm"
+                  variant="secondary"
+                >
+                  {t('play.nim.addPile')}
+                </Button>
+                <Button
+                  disabled={customPiles.length <= MIN_PILES}
+                  onClick={() => setCustomPiles(customPiles.slice(0, -1))}
+                  size="sm"
+                  variant="secondary"
+                >
+                  {t('play.nim.removePile')}
+                </Button>
+              </div>
             </div>
-          </div>
-        )}
-        <Button icon="play" onClick={begin} variant="accent">
+          )}
+        </GameSettings>
+        <Button icon="play" onClick={begin} variant="start">
           {t('play.nim.start')}
         </Button>
       </div>

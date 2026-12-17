@@ -1,16 +1,17 @@
 .gate {
-  width: min(100%, 30rem);
+  /* As wide as the play area allows, but never taller than the screen. */
+  width: min(100%, 60rem, calc(66dvh * var(--grid-columns, 20) / var(--grid-rows, 13)));
   margin-inline: auto;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
 }
 
 .board {
   display: grid;
-  grid-template-columns: repeat(var(--grid-size, 14), 1fr);
+  grid-template-columns: repeat(var(--grid-columns, 20), 1fr);
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: var(--grid-columns, 20) / var(--grid-rows, 13);
   overflow: hidden;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   background: var(--color-surface-sunken);
 }
 

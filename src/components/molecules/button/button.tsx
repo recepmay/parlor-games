@@ -19,7 +19,7 @@ export interface ButtonProps
 
 type Size = 'lg' | 'md' | 'sm';
 
-type Variant = 'accent' | 'ghost' | 'primary' | 'secondary';
+type Variant = 'accent' | 'ghost' | 'pause' | 'primary' | 'restart' | 'secondary' | 'start';
 
 export function ButtonContent({
   children,

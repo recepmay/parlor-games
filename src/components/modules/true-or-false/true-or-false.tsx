@@ -27,7 +27,6 @@ import {
   STATEMENTS_PER_ROUND,
   WIN_THRESHOLD,
 } from './true-or-false.logic';
-import styles from './true-or-false.module.scss';
 
 function TrueOrFalse({ difficulty, onFinish }: LevelGameProps) {
   const { t } = useT();
@@ -89,7 +88,7 @@ function TrueOrFalse({ difficulty, onFinish }: LevelGameProps) {
           icon="play"
           onClick={() => setGame(createRound(buildRound(statementSet, difficulty)))}
           ref={focusOnMount}
-          variant="accent"
+          variant="start"
         >
           {t('play.trueOrFalse.start')}
         </Button>
@@ -171,25 +170,27 @@ function TrueOrFalse({ difficulty, onFinish }: LevelGameProps) {
               {t('play.trueOrFalse.false')}
             </OptionButton>
           </div>
-
-          {game.lastAnswer && <p className={styles.explanation}>{current.explanation}</p>}
         </>
       )}
 
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
+      {/* The explanation joins the round info beside the game, so the game itself never changes size. */}
+      {game.lastAnswer && current && <StatusLine>{current.explanation}</StatusLine>}
 
-      {game.phase === 'answered' && (
-        <Button
-          icon="next"
-          onClick={() => setGame(advance(game))}
-          ref={focusOnMount}
-          variant="accent"
-        >
-          {game.statementIndex === game.statements.length - 1
-            ? t('play.trueOrFalse.seeResult')
-            : t('play.trueOrFalse.next')}
-        </Button>
-      )}
+      <div className={layout.actionSlot}>
+        {game.phase === 'answered' && (
+          <Button
+            icon="next"
+            onClick={() => setGame(advance(game))}
+            ref={focusOnMount}
+            variant="accent"
+          >
+            {game.statementIndex === game.statements.length - 1
+              ? t('play.trueOrFalse.seeResult')
+              : t('play.trueOrFalse.next')}
+          </Button>
+        )}
+      </div>
     </div>
   );
 }

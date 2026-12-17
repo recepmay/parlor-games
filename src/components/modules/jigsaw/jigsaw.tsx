@@ -232,7 +232,7 @@ function Jigsaw({ difficulty, onFinish }: GameProps) {
         <Button disabled={isFinished} onClick={hint} variant="secondary">
           {t('play.jigsaw.hint')}
         </Button>
-        <Button icon="restart" onClick={restart} variant="ghost">
+        <Button icon="restart" onClick={restart} variant="restart">
           {t('play.jigsaw.restart')}
         </Button>
       </div>

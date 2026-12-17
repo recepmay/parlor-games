@@ -199,7 +199,9 @@ function MoleHole({ difficulty, onFinish }: GameProps) {
           </Button>
         )}
       </div>
-      {phase !== 'over' && <p className={layout.hint}>{t('play.moleHole.keysHint')}</p>}
+      <p className={classNames(layout.hint, !(phase !== 'over') && layout.hintHidden)}>
+        {t('play.moleHole.keysHint')}
+      </p>
     </div>
   );
 }

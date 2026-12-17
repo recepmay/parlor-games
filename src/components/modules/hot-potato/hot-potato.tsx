@@ -146,28 +146,30 @@ function HotPotato({ onFinish }: GameProps) {
 
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
 
-      {match.phase === 'ready' && (
-        <Button
-          icon="play"
-          onClick={() => setMatch((current) => startRound(current, Math.random()))}
-          ref={focusOnMount}
-          size="lg"
-          variant="accent"
-        >
-          {t('play.hotPotato.startRound', { round: match.round })}
-        </Button>
-      )}
+      <div className={layout.actionSlot}>
+        {match.phase === 'ready' && (
+          <Button
+            icon="play"
+            onClick={() => setMatch((current) => startRound(current, Math.random()))}
+            ref={focusOnMount}
+            size="lg"
+            variant="start"
+          >
+            {t('play.hotPotato.startRound', { round: match.round })}
+          </Button>
+        )}
 
-      {match.phase === 'boom' && (
-        <Button
-          icon="next"
-          onClick={() => setMatch((current) => nextRound(current))}
-          ref={focusOnMount}
-          variant="accent"
-        >
-          {match.round >= ROUNDS ? t('play.hotPotato.seeResult') : t('play.hotPotato.nextRound')}
-        </Button>
-      )}
+        {match.phase === 'boom' && (
+          <Button
+            icon="next"
+            onClick={() => setMatch((current) => nextRound(current))}
+            ref={focusOnMount}
+            variant="accent"
+          >
+            {match.round >= ROUNDS ? t('play.hotPotato.seeResult') : t('play.hotPotato.nextRound')}
+          </Button>
+        )}
+      </div>
 
       <div className={styles.passButtons}>
         {PLAYERS.map((player) => (

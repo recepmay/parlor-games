@@ -22,7 +22,7 @@ export interface ResultPanelProps {
   summary?: string;
 }
 
-/** Shown under the stage when a match ends. Takes focus so keyboard and screen-reader users land on it. */
+/** Shown when a match ends. Takes focus (without scrolling the page) so keyboard and screen-reader users land on it. */
 function ResultPanel({
   backLabel,
   headline,
@@ -34,8 +34,7 @@ function ResultPanel({
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    ref.current?.focus({ preventScroll: false });
-    ref.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    ref.current?.focus({ preventScroll: true });
   }, []);
 
   return (
@@ -62,7 +61,7 @@ function ResultPanel({
         )}
       </div>
       <div className={styles.actions}>
-        <Button icon="restart" onClick={onPlayAgain} variant="accent">
+        <Button icon="restart" onClick={onPlayAgain} variant="restart">
           {playAgainLabel}
         </Button>
         <ButtonLink href="/" icon="back" variant="secondary">

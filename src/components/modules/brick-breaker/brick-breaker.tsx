@@ -232,7 +232,7 @@ function BrickBreaker({ difficulty, onFinish }: GameProps) {
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
       {running && !launched && (
         <div className={layout.center}>
-          <Button icon="play" onClick={startPlay} size="sm" variant="secondary">
+          <Button icon="play" onClick={startPlay} size="sm" variant="start">
             {t('play.brickBreaker.launch')}
           </Button>
         </div>

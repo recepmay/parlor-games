@@ -327,13 +327,15 @@ function ShapeShifter({ difficulty, onFinish }: GameProps) {
         </div>
       )}
 
-      {(game.phase === 'solved' || game.phase === 'timeUp') && (
-        <Button icon="next" onClick={goToNext} ref={focusOnMount} variant="accent">
-          {game.puzzleNumber >= PUZZLES_PER_GAME
-            ? t('play.shapeShifter.finish')
-            : t('play.shapeShifter.nextPuzzle')}
-        </Button>
-      )}
+      <div className={layout.actionSlot}>
+        {(game.phase === 'solved' || game.phase === 'timeUp') && (
+          <Button icon="next" onClick={goToNext} ref={focusOnMount} variant="accent">
+            {game.puzzleNumber >= PUZZLES_PER_GAME
+              ? t('play.shapeShifter.finish')
+              : t('play.shapeShifter.nextPuzzle')}
+          </Button>
+        )}
+      </div>
     </div>
   );
 }

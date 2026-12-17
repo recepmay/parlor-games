@@ -4,6 +4,7 @@ import { useCallback, useMemo, useState } from 'react';
 
 import type { GameResult, LevelGameProps } from '@/types/game';
 
+import GameSettings from '@/components/atoms/game-settings/game-settings';
 import OptionButton, { type OptionState } from '@/components/atoms/option-button/option-button';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import SegmentedControl from '@/components/atoms/segmented-control/segmented-control';
@@ -33,7 +34,6 @@ import {
   type TriviaState,
   winnerOf,
 } from './trivia-quiz.logic';
-import styles from './trivia-quiz.module.scss';
 
 function TriviaQuiz({ difficulty, mode, onFinish }: LevelGameProps) {
   const { t } = useT();
@@ -96,12 +96,14 @@ function TriviaQuiz({ difficulty, mode, onFinish }: LevelGameProps) {
     ];
     return (
       <div className={layout.stack}>
-        <SegmentedControl
-          label={t('play.triviaQuiz.categoryLabel')}
-          onChange={setCategory}
-          options={options}
-          value={category}
-        />
+        <GameSettings>
+          <SegmentedControl
+            label={t('play.triviaQuiz.categoryLabel')}
+            onChange={setCategory}
+            options={options}
+            value={category}
+          />
+        </GameSettings>
         <p className={layout.hint}>
           {t('play.triviaQuiz.setupHint', {
             count: QUESTIONS_PER_QUIZ,
@@ -114,7 +116,7 @@ function TriviaQuiz({ difficulty, mode, onFinish }: LevelGameProps) {
             setGame(createTrivia(buildQuiz(questionSet, category, difficulty), playMode))
           }
           ref={focusOnMount}
-          variant="accent"
+          variant="start"
         >
           {t('play.triviaQuiz.start')}
         </Button>
@@ -225,25 +227,27 @@ function TriviaQuiz({ difficulty, mode, onFinish }: LevelGameProps) {
               </OptionButton>
             ))}
           </div>
-
-          {game.lastAnswer && <p className={styles.explanation}>{question.explanation}</p>}
         </>
       )}
 
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
+      {/* The explanation joins the round info beside the game, so the game itself never changes size. */}
+      {game.lastAnswer && question && <StatusLine>{question.explanation}</StatusLine>}
 
-      {game.phase === 'answered' && (
-        <Button
-          icon="next"
-          onClick={() => setGame(advance(game))}
-          ref={focusOnMount}
-          variant="accent"
-        >
-          {game.questionIndex === game.questions.length - 1
-            ? t('play.triviaQuiz.seeResult')
-            : t('play.triviaQuiz.next')}
-        </Button>
-      )}
+      <div className={layout.actionSlot}>
+        {game.phase === 'answered' && (
+          <Button
+            icon="next"
+            onClick={() => setGame(advance(game))}
+            ref={focusOnMount}
+            variant="accent"
+          >
+            {game.questionIndex === game.questions.length - 1
+              ? t('play.triviaQuiz.seeResult')
+              : t('play.triviaQuiz.next')}
+          </Button>
+        )}
+      </div>
     </div>
   );
 }

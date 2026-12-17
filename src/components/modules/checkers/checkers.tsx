@@ -142,6 +142,8 @@ function Checkers({ onFinish }: GameProps) {
           const dark = isDarkSquare(square);
           const isTarget = destinations.has(square);
           const isSelected = selected === square;
+          // The piece that just moved here starts from the square it left and slides across.
+          const cameFrom = game.lastMove?.to === square ? game.lastMove.from : null;
           const detail = isSelected
             ? t('play.checkers.selected')
             : isTarget
@@ -177,8 +179,17 @@ function Checkers({ onFinish }: GameProps) {
                   className={classNames(
                     styles.piece,
                     piece.owner === 1 ? styles.first : styles.second,
-                    piece.kind === 'king' && styles.king
+                    piece.kind === 'king' && styles.king,
+                    cameFrom && styles.slides
                   )}
+                  style={
+                    cameFrom
+                      ? ({
+                          '--from-column': columnOf(cameFrom) - columnOf(square),
+                          '--from-row': rowOf(cameFrom) - rowOf(square),
+                        } as React.CSSProperties)
+                      : undefined
+                  }
                 />
               )}
             </button>

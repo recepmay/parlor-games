@@ -309,21 +309,21 @@ function SpotTheDifference({ difficulty, onFinish }: GameProps) {
         <Button disabled={!isPlaying} onClick={askForHint} variant="secondary">
           {t('play.spotTheDifference.hint', { seconds: HINT_PENALTY_SECONDS })}
         </Button>
-        {game.phase === 'levelWon' ? (
-          <Button
-            onClick={() => {
-              setCursor(null);
-              setLastFound(null);
-              setGame((current) => nextLevel(current, Math.random));
-            }}
-            ref={focusOnMount}
-            variant="accent"
-          >
-            {game.levelNumber >= LEVELS
-              ? t('play.spotTheDifference.seeResult')
-              : t('play.spotTheDifference.nextLevel')}
-          </Button>
-        ) : null}
+        {/* Always in the row, hidden until the level is won, so the other buttons do not shift. */}
+        <Button
+          className={game.phase === 'levelWon' ? undefined : layout.hintHidden}
+          onClick={() => {
+            setCursor(null);
+            setLastFound(null);
+            setGame((current) => nextLevel(current, Math.random));
+          }}
+          ref={focusOnMount}
+          variant="accent"
+        >
+          {game.levelNumber >= LEVELS
+            ? t('play.spotTheDifference.seeResult')
+            : t('play.spotTheDifference.nextLevel')}
+        </Button>
       </div>
       <p className={layout.hint}>{t('play.spotTheDifference.best', { best: bestScore.best })}</p>
     </div>

@@ -1,11 +1,6 @@
 @use '@/styles/mixins/media-query' as *;
 @use '@/styles/variables/breakpoints' as *;
 
-.root {
-  display: grid;
-  gap: var(--space-5);
-}
-
 .topRow {
   display: flex;
   flex-wrap: wrap;
@@ -13,14 +8,17 @@
   gap: var(--space-3);
 }
 
-.back {
-  margin-left: calc(var(--space-3) * -1);
+.categoryLink {
+  border-radius: var(--radius-pill, 999px);
+  text-decoration: none;
 }
 
-/* Title on top, controls on their own row: the controls never compete with the title for width. */
-.intro {
-  display: grid;
-  gap: var(--space-4) var(--space-5);
+.categoryLink:hover {
+  filter: brightness(1.15);
+}
+
+.back {
+  margin-left: calc(var(--space-3) * -1);
 }
 
 .header {
@@ -34,26 +32,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3) var(--space-5);
-}
-
-.record {
-  margin-left: auto;
-}
-
-.playfield {
-  display: grid;
-  grid-template-columns: minmax(0, 46rem) minmax(14rem, 1fr);
-  gap: var(--space-5);
-  align-items: start;
-}
-
-.side {
-  position: sticky;
-  top: var(--space-5);
-}
-
-.wideField {
-  grid-template-columns: minmax(0, 1fr) 15rem;
 }
 
 .info {
@@ -96,15 +74,6 @@
 }
 
 @include media-query-below($breakpoint-large) {
-  .playfield {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .side {
-    position: relative;
-    order: -1;
-  }
-
   .info {
     min-height: 3rem;
     padding: var(--space-2) var(--space-4);
@@ -116,10 +85,6 @@
 }
 
 @include media-query-below($breakpoint-extraSmall) {
-  .root {
-    gap: var(--space-4);
-  }
-
   .header h1 {
     font-size: var(--size-2xl);
   }
@@ -127,5 +92,205 @@
   .stage {
     padding: var(--space-4) var(--space-3);
     border-radius: var(--radius-lg);
+  }
+}
+
+/* The info panel folds away while the result panel arrives in its place. */
+.splitControls .info {
+  max-height: 13rem;
+  overflow-y: auto;
+  transition:
+    max-height var(--duration-base, 250ms) ease,
+    min-height var(--duration-base, 250ms) ease,
+    padding var(--duration-base, 250ms) ease,
+    margin var(--duration-base, 250ms) ease,
+    opacity var(--duration-base, 250ms) ease;
+}
+
+.splitControls .info.infoDone {
+  min-height: 0;
+  max-height: 0;
+  margin-block-end: calc(var(--space-4) * -1);
+  padding-block: 0;
+  overflow: hidden;
+  border-width: 0;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splitControls .info {
+    transition: none;
+  }
+}
+
+/* Split layout: controls on the left, the game on the right. Stacked on narrow screens. */
+.split {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.splitControls,
+.splitAfter {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+}
+
+.splitStage {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.splitControls .toolbar {
+  gap: var(--space-3);
+}
+
+.gameSettings {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.gameSettings:empty {
+  display: none;
+}
+
+.splitControls .info {
+  /* Room for the status and a short explanation, so the panel does not change height from round to round. */
+  min-height: 7.5rem;
+  padding: var(--space-2) var(--space-4);
+}
+
+.splitControls .infoTitle {
+  display: none;
+}
+
+@include media-query-from($breakpoint-large) {
+  .split {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: var(--space-6);
+    align-items: start;
+  }
+
+  .splitControls {
+    gap: var(--space-4);
+  }
+
+  /* A long title would take most of the column, so it is a step smaller here. */
+  .splitControls .header h1 {
+    font-size: var(--size-2xl);
+  }
+
+  /* The game sits at the top of the right column with its side menu beside it. */
+  .splitStage {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-items: start;
+  }
+
+  .splitStage .stage {
+    min-height: 0;
+    padding: var(--space-5);
+  }
+
+  /* Settings stack: each label sits above its full-width control. */
+  .splitControls .toolbar {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  /* Each segmented control is a div: its label goes above its track, and the track fills the column. */
+  .splitControls .toolbar > div {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .splitControls .toolbar > button {
+    justify-self: start;
+  }
+
+  .splitControls .info {
+    min-height: 13rem;
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .splitControls .infoTitle {
+    display: block;
+  }
+}
+
+/* A labelled row in the left column, laid out like the mode and difficulty controls. */
+.field,
+.stats {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.fieldLabel {
+  font-size: var(--size-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.statList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  margin: 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--stat-bg);
+  color: var(--color-record-text);
+  text-align: center;
+}
+
+.stat dt {
+  font-size: var(--size-xs);
+  font-weight: 600;
+  color: inherit;
+  opacity: 0.9;
+}
+
+.stat dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--size-xl);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.statWon {
+  --stat-bg: var(--color-record-won);
+}
+
+.statLost {
+  --stat-bg: var(--color-record-lost);
+}
+
+.statDrawn {
+  --stat-bg: var(--color-record-drawn);
+}
+
+@include media-query-from($breakpoint-large) {
+  /* On wide screens the label sits above, like the segmented controls. */
+  .splitControls .field {
+    display: grid;
+    gap: var(--space-2);
   }
 }

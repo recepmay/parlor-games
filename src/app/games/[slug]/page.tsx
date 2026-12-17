@@ -22,7 +22,7 @@ export default async function GamePage({ params }: GamePageProps) {
   const game = getGame(slug);
   if (!game) notFound();
   return (
-    <PageTemplate width={game.wide ? 'arena' : 'game'}>
+    <PageTemplate width="arena">
       <GameTemplate slug={slug as GameSlug} />
     </PageTemplate>
   );

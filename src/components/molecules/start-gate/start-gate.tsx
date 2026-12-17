@@ -36,7 +36,7 @@ function StartGate({
       </div>
       {isWaiting && (
         <div className={styles.overlay}>
-          <Button icon={startIcon} onClick={onStart} ref={focusOnMount} size="lg" variant="accent">
+          <Button icon={startIcon} onClick={onStart} ref={focusOnMount} size="lg" variant="start">
             {label}
           </Button>
         </div>

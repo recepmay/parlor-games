@@ -5,6 +5,7 @@ import { type CSSProperties, useState } from 'react';
 
 import type { GameProps } from '@/types/game';
 
+import GameSettings from '@/components/atoms/game-settings/game-settings';
 import Icon from '@/components/atoms/icon/icon';
 import SegmentedControl from '@/components/atoms/segmented-control/segmented-control';
 import StatusLine from '@/components/atoms/status-line/status-line';
@@ -144,26 +145,30 @@ function MemoryGrid({ onFinish }: GameProps) {
           <h3 className={layout.promptTitle}>{t('play.memoryGrid.setupTitle')}</h3>
           <p className={layout.hint}>{t('play.memoryGrid.setupHint')}</p>
         </div>
-        <div className={styles.setup}>
-          <SegmentedControl
-            label={t('play.memoryGrid.gridSize')}
-            onChange={(gridSize) => setSetup({ ...setup, gridSize: Number(gridSize) as GridSize })}
-            options={GRID_SIZES.map((gridSize) => ({
-              label: `${gridSize}×${gridSize}`,
-              value: String(gridSize),
-            }))}
-            value={String(setup.gridSize)}
-          />
-          <SegmentedControl
-            label={t('play.memoryGrid.density')}
-            onChange={(density: Density) => setSetup({ ...setup, density })}
-            options={DENSITIES.map((density) => ({
-              label: t(`play.memoryGrid.densities.${density}`),
-              value: density,
-            }))}
-            value={setup.density}
-          />
-        </div>
+        <GameSettings>
+          <div className={styles.setup}>
+            <SegmentedControl
+              label={t('play.memoryGrid.gridSize')}
+              onChange={(gridSize) =>
+                setSetup({ ...setup, gridSize: Number(gridSize) as GridSize })
+              }
+              options={GRID_SIZES.map((gridSize) => ({
+                label: `${gridSize}×${gridSize}`,
+                value: String(gridSize),
+              }))}
+              value={String(setup.gridSize)}
+            />
+            <SegmentedControl
+              label={t('play.memoryGrid.density')}
+              onChange={(density: Density) => setSetup({ ...setup, density })}
+              options={DENSITIES.map((density) => ({
+                label: t(`play.memoryGrid.densities.${density}`),
+                value: density,
+              }))}
+              value={setup.density}
+            />
+          </div>
+        </GameSettings>
         <p className={layout.hint}>
           {t('play.memoryGrid.setupSummary', {
             first: sizes[0] as number,
@@ -172,7 +177,7 @@ function MemoryGrid({ onFinish }: GameProps) {
           })}
         </p>
         <div className={layout.actionSlot}>
-          <Button icon="play" onClick={begin} size="lg" variant="accent">
+          <Button icon="play" onClick={begin} size="lg" variant="start">
             {t('play.memoryGrid.begin')}
           </Button>
         </div>

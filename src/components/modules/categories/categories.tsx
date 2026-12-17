@@ -209,21 +209,23 @@ function Categories({ difficulty, mode, onFinish }: GameProps) {
 
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
 
-      {game.phase === 'answered' && (
-        <Button
-          icon="next"
-          onClick={() => {
-            setRejection(null);
-            setGame(advance(game));
-          }}
-          ref={focusOnMount}
-          variant="accent"
-        >
-          {game.roundIndex === game.rounds.length - 1
-            ? t('play.categories.seeResult')
-            : t('play.categories.next')}
-        </Button>
-      )}
+      <div className={layout.actionSlot}>
+        {game.phase === 'answered' && (
+          <Button
+            icon="next"
+            onClick={() => {
+              setRejection(null);
+              setGame(advance(game));
+            }}
+            ref={focusOnMount}
+            variant="accent"
+          >
+            {game.roundIndex === game.rounds.length - 1
+              ? t('play.categories.seeResult')
+              : t('play.categories.next')}
+          </Button>
+        )}
+      </div>
     </div>
   );
 }

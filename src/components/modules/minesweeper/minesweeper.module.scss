@@ -10,6 +10,7 @@
 }
 
 .cell {
+  transition: background-color var(--duration-fast, 150ms) ease;
   display: grid;
   aspect-ratio: 1;
   place-items: center;

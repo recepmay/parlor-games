@@ -52,3 +52,22 @@
   background: var(--color-action);
   color: var(--color-action-text);
 }
+
+/* Many choices (the five levels): equal columns, labels centred and wrapped onto two lines if needed. */
+.crowded {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.crowded .option {
+  display: grid;
+  place-items: center;
+  padding: 0.5rem 2px;
+  font-size: var(--size-xs);
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+}

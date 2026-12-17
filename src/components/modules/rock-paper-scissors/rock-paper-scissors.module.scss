@@ -19,14 +19,12 @@
   border-radius: var(--radius-lg);
 }
 
-.you {
-  background: var(--color-you-soft);
-  color: var(--cobalt-300);
-}
-
+/* The hands sit in a neutral frame: the blue and red of the score board already say who is who. */
+.you,
 .cpu {
-  background: var(--color-cpu-soft);
-  color: var(--crimson-300);
+  border: 2px solid var(--color-control-border);
+  background: var(--ink-100);
+  color: var(--color-text);
 }
 
 .slotLabel,
@@ -80,16 +78,21 @@
 
 .controlAction {
   display: flex;
-  align-items: flex-start;
-  padding-block-start: var(--space-2);
+  align-items: center;
   justify-content: center;
+
+  /* Floats over the dimmed moves, so the buttons never change place or size. */
+  z-index: 1;
+  animation: fade-in var(--duration-base, 250ms) ease both;
 }
 
-.moveHidden {
-  visibility: hidden;
+/* Between picks the moves stay where they are, faded out, with the next button on top of them. */
+.movesDimmed {
+  opacity: 0.3;
 }
 
 .moves {
+  transition: opacity var(--duration-base, 250ms) ease;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-3);
@@ -125,5 +128,53 @@
   from {
     transform: translateY(-16px) rotate(-8deg) scale(0.8);
     opacity: 0;
+  }
+}
+
+/* The game owns a whole column on wide screens, so the hands and the buttons grow to use it. */
+@media (width >= 72rem) {
+  .arena {
+    gap: var(--space-5);
+  }
+
+  .slot {
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .slotLabel,
+  .slotMove {
+    font-size: var(--size-lg);
+  }
+
+  .slotArt {
+    /* Grows with the screen height, so the whole game still fits without scrolling. */
+    width: min(100%, 16rem, 24dvh);
+  }
+
+  .move {
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-3);
+  }
+
+  .moveArt {
+    width: clamp(4.4rem, 8dvh, 6.5rem);
+    height: clamp(4.4rem, 8dvh, 6.5rem);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moves {
+    transition: none;
+  }
+
+  .controlAction {
+    animation: none;
   }
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import classNames from 'classnames';
 import { useEffect, useRef, useState } from 'react';
 
 import type { GameProps } from '@/types/game';
@@ -155,6 +156,7 @@ function TowerStack({ difficulty, onFinish }: GameProps) {
       />
 
       <StartGate
+        className={styles.gate}
         isWaiting={stage === 'ready'}
         label={t('play.towerStack.start')}
         onStart={() => setStage('playing')}
@@ -199,7 +201,9 @@ function TowerStack({ difficulty, onFinish }: GameProps) {
           </Button>
         )}
       </div>
-      {stage === 'playing' && <p className={layout.hint}>{t('play.towerStack.keyHint')}</p>}
+      <p className={classNames(layout.hint, !(stage === 'playing') && layout.hintHidden)}>
+        {t('play.towerStack.keyHint')}
+      </p>
     </div>
   );
 }

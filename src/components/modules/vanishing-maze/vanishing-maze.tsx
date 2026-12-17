@@ -200,22 +200,24 @@ function VanishingMaze({ difficulty, onFinish }: GameProps) {
 
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
 
-      {isPreview ? (
-        <Button onClick={() => setGame((current) => skipPreview(current))} variant="secondary">
-          {t('play.vanishingMaze.startNow')}
-        </Button>
-      ) : null}
-      {game.phase === 'roundWon' ? (
-        <Button
-          onClick={() => setGame((current) => nextRound(current, Math.random))}
-          ref={focusOnMount}
-          variant="accent"
-        >
-          {game.round >= ROUNDS
-            ? t('play.vanishingMaze.seeResult')
-            : t('play.vanishingMaze.nextMaze')}
-        </Button>
-      ) : null}
+      <div className={layout.actionSlot}>
+        {isPreview ? (
+          <Button onClick={() => setGame((current) => skipPreview(current))} variant="start">
+            {t('play.vanishingMaze.startNow')}
+          </Button>
+        ) : null}
+        {game.phase === 'roundWon' ? (
+          <Button
+            onClick={() => setGame((current) => nextRound(current, Math.random))}
+            ref={focusOnMount}
+            variant="accent"
+          >
+            {game.round >= ROUNDS
+              ? t('play.vanishingMaze.seeResult')
+              : t('play.vanishingMaze.nextMaze')}
+          </Button>
+        ) : null}
+      </div>
 
       <DirectionPad
         disabled={game.phase !== 'playing'}

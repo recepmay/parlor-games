@@ -14,9 +14,9 @@ export interface PageTemplateProps {
 function PageTemplate({ children, width = 'wide' }: PageTemplateProps) {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader width={width} />
       <main className={styles[width]}>{children}</main>
-      <SiteFooter />
+      <SiteFooter width={width} />
     </>
   );
 }

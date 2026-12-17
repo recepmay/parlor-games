@@ -1,7 +1,7 @@
 .gate {
   width: min(100%, 40rem, calc(58vh * 1.6));
   margin-inline: auto;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
 }
 
 .canvas {
@@ -9,7 +9,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 8 / 5;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   background: var(--color-surface-sunken);
   box-shadow: inset 0 0 0 2px var(--color-control-border);
 

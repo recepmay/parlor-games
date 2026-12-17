@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import type { GameProps } from '@/types/game';
 
+import GameSettings from '@/components/atoms/game-settings/game-settings';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import SegmentedControl from '@/components/atoms/segmented-control/segmented-control';
 import StatusLine from '@/components/atoms/status-line/status-line';
@@ -280,18 +281,20 @@ function MazeRace({ onFinish }: GameProps) {
         you={{ label: names[1], neutral: true, score: t('play.mazeRace.keysFirst') }}
       />
       {phase === 'ready' && (
-        <SegmentedControl
-          label={t('play.mazeRace.sizeLabel')}
-          onChange={chooseSize}
-          options={(Object.keys(MAZE_CELLS) as MazeSize[]).map((option) => ({
-            label: t('play.mazeRace.sizeOption', {
-              cells: MAZE_CELLS[option],
-              size: sizeNames[option],
-            }),
-            value: option,
-          }))}
-          value={size}
-        />
+        <GameSettings>
+          <SegmentedControl
+            label={t('play.mazeRace.sizeLabel')}
+            onChange={chooseSize}
+            options={(Object.keys(MAZE_CELLS) as MazeSize[]).map((option) => ({
+              label: t('play.mazeRace.sizeOption', {
+                cells: MAZE_CELLS[option],
+                size: sizeNames[option],
+              }),
+              value: option,
+            }))}
+            value={size}
+          />
+        </GameSettings>
       )}
       <ArcadeCanvas
         canvasRef={canvasRef}

@@ -31,6 +31,20 @@
   --color-accent-edge: var(--flame-600);
   --color-accent-soft: var(--flame-100);
 
+  /* Start, pause and restart buttons keep the same colour in every game and theme. */
+  --color-start: #22c55e;
+  --color-start-edge: #15803d;
+  --color-pause: #2563eb;
+  --color-pause-edge: #1e40af;
+  --color-restart: #facc15;
+  --color-restart-edge: #ca8a04;
+
+  /* The won, lost and drawn tiles: strong colours that stay clear of the start, pause and restart buttons. */
+  --color-record-won: #15803d;
+  --color-record-lost: #be123c;
+  --color-record-drawn: #6d28d9;
+  --color-record-text: #fff;
+
   /* Feedback */
   --color-success: var(--mint-500);
   --color-success-edge: var(--mint-600);

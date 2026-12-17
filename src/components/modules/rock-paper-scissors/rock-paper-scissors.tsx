@@ -134,7 +134,8 @@ function RockPaperScissors({ difficulty, mode, onFinish }: GameProps) {
       <div className={styles.controls}>
         <div
           aria-label={t('play.rockPaperScissors.chooseMove')}
-          className={classNames(styles.moves, !picking && styles.moveHidden)}
+          className={classNames(styles.moves, !picking && styles.movesDimmed)}
+          inert={!picking}
           role="group"
         >
           {MOVES.map((move) => (

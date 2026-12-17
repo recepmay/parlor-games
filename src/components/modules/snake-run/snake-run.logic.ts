@@ -2,7 +2,9 @@ import type { Difficulty } from '@/types/game';
 
 import { randomInt } from '@/libraries/utilities/random';
 
-export const GRID_SIZE = 14;
+/** A landscape board, so it uses the width of the play area. */
+export const GRID_COLUMNS = 20;
+export const GRID_ROWS = 13;
 
 export type Heading = 'down' | 'left' | 'right' | 'up';
 
@@ -50,11 +52,12 @@ const OFFSETS: Record<Heading, Point> = {
 const OPPOSITE: Record<Heading, Heading> = { down: 'up', left: 'right', right: 'left', up: 'down' };
 
 export function newGame(): SnakeState {
-  const middle = Math.floor(GRID_SIZE / 2);
+  const middleColumn = Math.floor(GRID_COLUMNS / 2);
+  const middleRow = Math.floor(GRID_ROWS / 2);
   const snake = [
-    { x: middle, y: middle },
-    { x: middle - 1, y: middle },
-    { x: middle - 2, y: middle },
+    { x: middleColumn, y: middleRow },
+    { x: middleColumn - 1, y: middleRow },
+    { x: middleColumn - 2, y: middleRow },
   ];
   return {
     apple: placeApple(snake),
@@ -69,8 +72,8 @@ export function newGame(): SnakeState {
 
 export function placeApple(snake: readonly Point[], avoid: readonly Point[] = []): Point {
   const free: Point[] = [];
-  for (let row = 0; row < GRID_SIZE; row += 1) {
-    for (let column = 0; column < GRID_SIZE; column += 1) {
+  for (let row = 0; row < GRID_ROWS; row += 1) {
+    for (let column = 0; column < GRID_COLUMNS; column += 1) {
       const point = { x: column, y: row };
       if (![...snake, ...avoid].some((taken) => samePoint(taken, point))) free.push(point);
     }
@@ -92,7 +95,7 @@ export function step(state: SnakeState, heading: Heading, chance = Math.random()
   const growth = state.growth + (ateApple ? 1 : 0) + (ateMouse ? MOUSE_GROWTH : 0);
   // The tail moves out of the way this step unless the snake still has growing to do.
   const body = growth > 0 ? state.snake : state.snake.slice(0, -1);
-  const hitWall = next.x < 0 || next.y < 0 || next.x >= GRID_SIZE || next.y >= GRID_SIZE;
+  const hitWall = next.x < 0 || next.y < 0 || next.x >= GRID_COLUMNS || next.y >= GRID_ROWS;
   if (hitWall || body.some((part) => samePoint(part, next))) {
     return { ...state, heading, status: 'crashed' };
   }

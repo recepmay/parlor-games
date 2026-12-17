@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { GRID_SIZE, newGame, placeApple, type SnakeState, step, turn } from './snake-run.logic';
+import {
+  GRID_COLUMNS,
+  GRID_ROWS,
+  newGame,
+  placeApple,
+  type SnakeState,
+  step,
+  turn,
+} from './snake-run.logic';
 
 describe('snake', () => {
   it('moves one square and keeps its length', () => {
@@ -55,8 +63,8 @@ describe('snake', () => {
     const edge: SnakeState = {
       ...newGame(),
       snake: [
-        { x: GRID_SIZE - 1, y: 3 },
-        { x: GRID_SIZE - 2, y: 3 },
+        { x: GRID_COLUMNS - 1, y: 3 },
+        { x: GRID_COLUMNS - 2, y: 3 },
       ],
     };
 
@@ -78,11 +86,11 @@ describe('snake', () => {
   it('refuses to reverse and always finds a free square for the apple', () => {
     expect(turn('right', 'left', 3)).toBe('right');
     expect(turn('right', 'up', 3)).toBe('up');
-    const snake = Array.from({ length: GRID_SIZE * GRID_SIZE - 1 }, (_, index) => ({
-      x: index % GRID_SIZE,
-      y: Math.floor(index / GRID_SIZE),
+    const snake = Array.from({ length: GRID_COLUMNS * GRID_ROWS - 1 }, (_, index) => ({
+      x: index % GRID_COLUMNS,
+      y: Math.floor(index / GRID_COLUMNS),
     }));
 
-    expect(placeApple(snake)).toEqual({ x: GRID_SIZE - 1, y: GRID_SIZE - 1 });
+    expect(placeApple(snake)).toEqual({ x: GRID_COLUMNS - 1, y: GRID_ROWS - 1 });
   });
 });

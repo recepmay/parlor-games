@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 
 import type { GameProps, GameResult } from '@/types/game';
 
+import GameSettings from '@/components/atoms/game-settings/game-settings';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import SegmentedControl from '@/components/atoms/segmented-control/segmented-control';
 import StatusLine from '@/components/atoms/status-line/status-line';
@@ -67,24 +68,26 @@ function TerritoryCapture({ onFinish }: GameProps) {
   if (!game) {
     return (
       <div className={layout.stack}>
-        <SegmentedControl
-          label={t('play.territory.sizeLabel')}
-          onChange={(value) => setSize(Number(value) as BoardSize)}
-          options={BOARD_SIZES.map((option) => ({
-            label: t('play.territory.sizeOption', { size: option }),
-            value: String(option),
-          }))}
-          value={String(size)}
-        />
-        <SegmentedControl
-          label={t('play.territory.turnsLabel')}
-          onChange={(value) => setTurnsPerPlayer(Number(value))}
-          options={TURNS_PER_PLAYER_OPTIONS.map((option) => ({
-            label: t('play.territory.turnsOption', { turns: option }),
-            value: String(option),
-          }))}
-          value={String(turnsPerPlayer)}
-        />
+        <GameSettings>
+          <SegmentedControl
+            label={t('play.territory.sizeLabel')}
+            onChange={(value) => setSize(Number(value) as BoardSize)}
+            options={BOARD_SIZES.map((option) => ({
+              label: t('play.territory.sizeOption', { size: option }),
+              value: String(option),
+            }))}
+            value={String(size)}
+          />
+          <SegmentedControl
+            label={t('play.territory.turnsLabel')}
+            onChange={(value) => setTurnsPerPlayer(Number(value))}
+            options={TURNS_PER_PLAYER_OPTIONS.map((option) => ({
+              label: t('play.territory.turnsOption', { turns: option }),
+              value: String(option),
+            }))}
+            value={String(turnsPerPlayer)}
+          />
+        </GameSettings>
         <p className={layout.hint}>{t('play.territory.setupHint')}</p>
         <Button
           icon="play"
@@ -92,7 +95,7 @@ function TerritoryCapture({ onFinish }: GameProps) {
             const created = createTerritory(size, turnsPerPlayer);
             if (created.ok) setGame(created.state);
           }}
-          variant="accent"
+          variant="start"
         >
           {t('play.territory.start')}
         </Button>

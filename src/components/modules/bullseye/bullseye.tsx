@@ -1,5 +1,6 @@
 'use client';
 
+import classNames from 'classnames';
 import { useRef, useState } from 'react';
 
 import type { GameProps } from '@/types/game';
@@ -214,7 +215,9 @@ function Bullseye({ difficulty, onFinish }: GameProps) {
           </Button>
         )}
       </div>
-      {aiming && <p className={layout.hint}>{t('play.bullseye.keyHint')}</p>}
+      <p className={classNames(layout.hint, !aiming && layout.hintHidden)}>
+        {t('play.bullseye.keyHint')}
+      </p>
     </div>
   );
 }

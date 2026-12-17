@@ -269,11 +269,11 @@ function MazeEscape({ difficulty, onFinish }: GameProps) {
           disabled={!isPlaying}
           icon={isPaused ? 'play' : undefined}
           onClick={() => setIsPaused((paused) => !paused)}
-          variant="secondary"
+          variant="pause"
         >
           {isPaused ? t('play.mazeEscape.resume') : t('play.mazeEscape.pause')}
         </Button>
-        <Button icon="restart" onClick={restart} variant="ghost">
+        <Button icon="restart" onClick={restart} variant="restart">
           {t('play.mazeEscape.restart')}
         </Button>
       </div>
