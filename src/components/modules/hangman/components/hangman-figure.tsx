@@ -232,40 +232,40 @@ function HangmanFigure({ drawn, label, look, missCount, outcome }: HangmanFigure
       aria-label={label}
       className={classNames(styles.svg, outcome === 'won' && styles.won, isLost && styles.lost)}
       role="img"
-      viewBox="0 0 200 250"
+      viewBox="-42 -22 284 272"
     >
       <ellipse className={styles.shadow} cx="100" cy="228" rx="76" ry="9" />
       <ellipse className={styles.ground} cx="100" cy="222" rx="82" ry="10" />
       <g className={styles.gallows}>
-        <path className={styles.timber} d="M42 220 L42 16 L130 16 M42 58 L84 16" />
-        <path className={styles.rope} d="M130 16 L130 28" />
+        <ellipse className={styles.shadow} cx="-12" cy="227" rx="22" ry="6" />
+        <ellipse className={styles.ground} cx="-12" cy="222" rx="26" ry="8" />
+        <path className={styles.timber} d="M-12 220 L-12 -14 L100 -14 M-12 30 L30 -14" />
+        <path className={styles.rope} d="M100 -14 L100 24" />
       </g>
-      <g className={styles.stage}>
-        <g className={styles.hero}>
-          {drawn.includes('head') && <g className={styles.head}>{hairBehind(look)}</g>}
-          {leg(look, 'left', drawn.includes('leftLeg'))}
-          {leg(look, 'right', drawn.includes('rightLeg'))}
-          {drawn.includes('body') && torso(look)}
-          {arm(look, 'left', drawn.includes('leftArm'))}
-          {arm(look, 'right', drawn.includes('rightArm'))}
-          {drawn.includes('head') && (
-            <g className={styles.head}>
-              {neckwear(look)}
-              <circle className={styles.skin} cx="100" cy="66" fill={look.skinTone} r="23" />
-              {look.age === 'old' && (
-                <path
-                  className={styles.wrinkles}
-                  d="M80 65 L76 63 M80 70 L76 72 M120 65 L124 63 M120 70 L124 72"
-                />
-              )}
-              {hairFront(look)}
-              {headwear(look)}
-              {facialHair(look)}
-              {glasses(look, isLost)}
-              {face(look, outcome, missCount)}
-            </g>
-          )}
-        </g>
+      <g className={styles.hero}>
+        {drawn.includes('head') && <g className={styles.head}>{hairBehind(look)}</g>}
+        {leg(look, 'left', drawn.includes('leftLeg'))}
+        {leg(look, 'right', drawn.includes('rightLeg'))}
+        {drawn.includes('body') && torso(look)}
+        {arm(look, 'left', drawn.includes('leftArm'))}
+        {arm(look, 'right', drawn.includes('rightArm'))}
+        {drawn.includes('head') && (
+          <g className={styles.head}>
+            {neckwear(look)}
+            <circle className={styles.skin} cx="100" cy="66" fill={look.skinTone} r="23" />
+            {look.age === 'old' && (
+              <path
+                className={styles.wrinkles}
+                d="M80 65 L76 63 M80 70 L76 72 M120 65 L124 63 M120 70 L124 72"
+              />
+            )}
+            {hairFront(look)}
+            {headwear(look)}
+            {facialHair(look)}
+            {glasses(look, isLost)}
+            {face(look, outcome, missCount)}
+          </g>
+        )}
       </g>
     </svg>
   );

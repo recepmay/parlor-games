@@ -2,6 +2,7 @@ import type { GameTileProps } from './game-tile';
 
 export const GAME_TILE_STUB: GameTileProps = {
   categoryLabel: 'Brain',
+  description: 'Get three in a row before your opponent does.',
   game: {
     category: 'brain',
     hasDifficulty: true,

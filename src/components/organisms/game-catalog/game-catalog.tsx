@@ -21,6 +21,7 @@ function CatalogTile({ game }: { game: GameMeta }) {
     <GameTile
       aka={maybe(`games.${game.slug}.aka`)}
       categoryLabel={t(`categories.${game.category}`)}
+      description={t(`games.${game.slug}.tagline`)}
       game={game}
       modeLabels={game.modes.map((mode) => t(`modes.${mode}`))}
       recordLabel={played > 0 ? t('home.record', { played, wins: record.win }) : undefined}

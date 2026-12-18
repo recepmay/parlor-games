@@ -1,5 +1,6 @@
 import classNames from 'classnames';
 import Link from 'next/link';
+import { useId } from 'react';
 
 import type { GameMeta } from '@/libraries/constants/games';
 
@@ -11,6 +12,8 @@ export interface GameTileProps {
   /** Optional alternate name (e.g. a localized original), shown smaller under the title. */
   aka?: string;
   categoryLabel: string;
+  /** One short sentence about the game, shown in a tooltip when the icon is hovered. */
+  description: string;
   game: GameMeta;
   modeLabels: string[];
   recordLabel?: string;
@@ -18,14 +21,27 @@ export interface GameTileProps {
 }
 
 /** A catalog tile. Its silhouette comes from `game.shape`, its colour from the category. */
-function GameTile({ aka, categoryLabel, game, modeLabels, recordLabel, title }: GameTileProps) {
+function GameTile({
+  aka,
+  categoryLabel,
+  description,
+  game,
+  modeLabels,
+  recordLabel,
+  title,
+}: GameTileProps) {
+  const descriptionId = useId();
+
   return (
     <Link
+      aria-describedby={descriptionId}
       className={classNames(styles.root, styles[game.shape], styles[game.category])}
       href={`/games/${game.slug}`}
     >
-      <span className={styles.glyph}>
-        <Icon name={game.icon} size={96} strokeWidth={1.5} />
+      <span className={styles.surface}>
+        <span className={styles.glyph}>
+          <Icon name={game.icon} size={96} strokeWidth={1.5} />
+        </span>
       </span>
       <span className={styles.body}>
         <span className={styles.category}>{categoryLabel}</span>
@@ -35,6 +51,10 @@ function GameTile({ aka, categoryLabel, game, modeLabels, recordLabel, title }: 
       <span className={styles.meta}>
         <span>{modeLabels.join(' · ')}</span>
         {recordLabel && <span className={styles.record}>{recordLabel}</span>}
+      </span>
+      <span aria-hidden="true" className={styles.tooltip} id={descriptionId}>
+        <Icon name={game.icon} size={22} strokeWidth={1.75} />
+        <span>{description}</span>
       </span>
     </Link>
   );
