@@ -22,6 +22,10 @@ const registry: Record<Exclude<GameSlug, LevelGameSlug>, ComponentType<GameProps
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
+  arrows: dynamic(() => import('@/components/modules/arrows/arrows'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
   ballpark: dynamic(() => import('@/components/modules/ballpark/ballpark'), {
     loading: () => <GameSkeleton />,
     ssr: false,
@@ -163,6 +167,10 @@ const registry: Record<Exclude<GameSlug, LevelGameSlug>, ComponentType<GameProps
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
+  kings: dynamic(() => import('@/components/modules/kings/kings'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
   'lights-out': dynamic(() => import('@/components/modules/lights-out/lights-out'), {
     loading: () => <GameSkeleton />,
     ssr: false,
@@ -278,6 +286,10 @@ const registry: Record<Exclude<GameSlug, LevelGameSlug>, ComponentType<GameProps
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
+  'ring-sort': dynamic(() => import('@/components/modules/ring-sort/ring-sort'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
   'rock-paper-scissors': dynamic(
     () => import('@/components/modules/rock-paper-scissors/rock-paper-scissors'),
     { loading: () => <GameSkeleton />, ssr: false }
@@ -287,6 +299,10 @@ const registry: Record<Exclude<GameSlug, LevelGameSlug>, ComponentType<GameProps
     ssr: false,
   }),
   'shape-shifter': dynamic(() => import('@/components/modules/shape-shifter/shape-shifter'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  shikaku: dynamic(() => import('@/components/modules/shikaku/shikaku'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),

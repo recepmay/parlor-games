@@ -10,9 +10,9 @@ import ArcadeCanvas from '@/components/molecules/arcade-canvas/arcade-canvas';
 import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useArcadeRun } from '@/libraries/hooks/use-arcade-run';
+import { useCanvasDrawing } from '@/libraries/hooks/use-canvas-drawing';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
-import { prepareContext, readCssColors } from '@/libraries/utilities/canvas';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -62,8 +62,7 @@ const sectionColors = (palette: Palette) => [
 function ColorSwitch({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
   const rules = RULES[difficulty];
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const palette = useRef<null | Palette>(null);
+  const canvas = useCanvasDrawing(COLORS, CANVAS_SCALE);
   const [firstPlay] = useState(() => newPlay(rules));
   const play = useRef<Play>(firstPlay);
   const [score, setScore] = useState(0);
@@ -76,10 +75,9 @@ function ColorSwitch({ difficulty, onFinish }: GameProps) {
   const { phase } = run;
 
   const draw = () => {
-    const context = prepareContext(canvasRef.current, CANVAS_SCALE);
-    palette.current ??= readCssColors(COLORS);
-    if (!context) return;
-    const colors = palette.current;
+    const scene = canvas.prepare();
+    if (!scene) return;
+    const { colors, context } = scene;
     const current = play.current;
     const quarters = sectionColors(colors);
     context.fillStyle = colors.sky;
@@ -151,7 +149,7 @@ function ColorSwitch({ difficulty, onFinish }: GameProps) {
         you={{ label: t('play.colorSwitch.score'), score }}
       />
       <ArcadeCanvas
-        canvasRef={canvasRef}
+        canvasRef={canvas.canvasRef}
         controls={
           phase === 'running' ? (
             <Button icon="up" onClick={jumpNow} size="sm" variant="primary">

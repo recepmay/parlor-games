@@ -15,7 +15,10 @@ export interface BrandQuestion {
 
 /** Distractors share the brand's sector, so the clue is what decides, not the category. */
 export function buildBrandQuestions(difficulty: Difficulty): BrandQuestion[] {
-  return sampleForLevel(BRANDS, ROUND_COUNT, difficulty).map((brand) => {
+  return sampleForLevel(BRANDS, ROUND_COUNT, difficulty, {
+    keyOf: (brand) => brand.name,
+    scope: 'brand-quiz',
+  }).map((brand) => {
     const sameSector = BRANDS.filter(
       (other) => other.sector === brand.sector && other.name !== brand.name
     );

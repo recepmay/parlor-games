@@ -146,28 +146,24 @@ function MemoryGrid({ onFinish }: GameProps) {
           <p className={layout.hint}>{t('play.memoryGrid.setupHint')}</p>
         </div>
         <GameSettings>
-          <div className={styles.setup}>
-            <SegmentedControl
-              label={t('play.memoryGrid.gridSize')}
-              onChange={(gridSize) =>
-                setSetup({ ...setup, gridSize: Number(gridSize) as GridSize })
-              }
-              options={GRID_SIZES.map((gridSize) => ({
-                label: `${gridSize}×${gridSize}`,
-                value: String(gridSize),
-              }))}
-              value={String(setup.gridSize)}
-            />
-            <SegmentedControl
-              label={t('play.memoryGrid.density')}
-              onChange={(density: Density) => setSetup({ ...setup, density })}
-              options={DENSITIES.map((density) => ({
-                label: t(`play.memoryGrid.densities.${density}`),
-                value: density,
-              }))}
-              value={setup.density}
-            />
-          </div>
+          <SegmentedControl
+            label={t('play.memoryGrid.gridSize')}
+            onChange={(gridSize) => setSetup({ ...setup, gridSize: Number(gridSize) as GridSize })}
+            options={GRID_SIZES.map((gridSize) => ({
+              label: `${gridSize}×${gridSize}`,
+              value: String(gridSize),
+            }))}
+            value={String(setup.gridSize)}
+          />
+          <SegmentedControl
+            label={t('play.memoryGrid.density')}
+            onChange={(density: Density) => setSetup({ ...setup, density })}
+            options={DENSITIES.map((density) => ({
+              label: t(`play.memoryGrid.densities.${density}`),
+              value: density,
+            }))}
+            value={setup.density}
+          />
         </GameSettings>
         <p className={layout.hint}>
           {t('play.memoryGrid.setupSummary', {

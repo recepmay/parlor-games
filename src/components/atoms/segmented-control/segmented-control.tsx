@@ -3,33 +3,40 @@
 import classNames from 'classnames';
 import { type KeyboardEvent, useId } from 'react';
 
+import ControlField, { type ControlLayout } from '@/components/atoms/control-field/control-field';
+import Select, { type SelectOption } from '@/components/atoms/select/select';
+
 import styles from './segmented-control.module.scss';
 
 export interface SegmentedControlProps<T extends string> {
   disabled?: boolean;
   label: string;
+  layout?: ControlLayout;
   onChange: (value: T) => void;
-  options: readonly Option<T>[];
-  value: T;
-}
-
-interface Option<T extends string> {
-  label: string;
+  options: readonly SelectOption<T>[];
   value: T;
 }
 
 /** Past this many options the choices share equal columns, so long names wrap instead of the track. */
 const MAX_OPTIONS_IN_ONE_ROW = 3;
 
-/** A single-choice radio group rendered as a pill track. Arrow keys move the selection. */
+/** Past this many options a pill track cannot show every choice legibly, so a dropdown is used. */
+const MAX_OPTIONS_AS_PILLS = 5;
+
+/**
+ * A single-choice radio group rendered as a pill track. Arrow keys move the selection.
+ * With more than five options it renders as a dropdown instead.
+ */
 function SegmentedControl<T extends string>({
   disabled,
   label,
+  layout = 'stacked',
   onChange,
   options,
   value,
 }: SegmentedControlProps<T>) {
   const labelId = useId();
+  const isDropdown = options.length > MAX_OPTIONS_AS_PILLS;
   const isCrowded = options.length > MAX_OPTIONS_IN_ONE_ROW;
 
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -45,14 +52,27 @@ function SegmentedControl<T extends string>({
     if (next) onChange(next.value);
   };
 
+  if (isDropdown) {
+    return (
+      <Select
+        disabled={disabled}
+        label={label}
+        onChange={onChange}
+        options={options}
+        value={value}
+      />
+    );
+  }
+
   return (
-    <div className={styles.root}>
-      <span className={styles.label} id={labelId}>
-        {label}
-      </span>
+    <ControlField label={label} labelId={labelId} layout={layout}>
       <div
         aria-labelledby={labelId}
-        className={classNames(styles.track, isCrowded && styles.crowded)}
+        className={classNames(
+          styles.track,
+          isCrowded && styles.crowded,
+          layout === 'inline' && styles.inline
+        )}
         role="radiogroup"
       >
         {options.map((option, index) => {
@@ -74,7 +94,7 @@ function SegmentedControl<T extends string>({
           );
         })}
       </div>
-    </div>
+    </ControlField>
   );
 }
 

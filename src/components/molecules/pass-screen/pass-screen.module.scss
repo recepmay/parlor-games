@@ -10,10 +10,12 @@
 
   &[data-tone='you'] {
     --player-color: var(--color-you);
+    --player-text: var(--color-you-text);
   }
 
   &[data-tone='cpu'] {
     --player-color: var(--color-cpu);
+    --player-text: var(--color-cpu-text);
   }
 }
 
@@ -21,7 +23,7 @@
   margin: 0;
   font-size: var(--size-xl);
   font-weight: 800;
-  color: var(--player-color);
+  color: var(--player-text);
 }
 
 .description {

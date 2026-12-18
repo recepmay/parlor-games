@@ -9,9 +9,10 @@ import StatusLine from '@/components/atoms/status-line/status-line';
 import ArcadeCanvas from '@/components/molecules/arcade-canvas/arcade-canvas';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useArcadeRun } from '@/libraries/hooks/use-arcade-run';
+import { useCanvasDrawing } from '@/libraries/hooks/use-canvas-drawing';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
-import { pointerToField, prepareContext, readCssColors } from '@/libraries/utilities/canvas';
+import { pointerToField } from '@/libraries/utilities/canvas';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -43,8 +44,7 @@ const COLORS = {
 function PianoTiles({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
   const rules = RULES[difficulty];
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const palette = useRef<null | ReturnType<typeof readCssColors<typeof COLORS>>>(null);
+  const canvas = useCanvasDrawing(COLORS, CANVAS_SCALE);
   const [firstPlay] = useState(() => newPlay());
   const play = useRef<Play>(firstPlay);
   const [score, setScore] = useState(0);
@@ -53,10 +53,9 @@ function PianoTiles({ difficulty, onFinish }: GameProps) {
   const { phase } = run;
 
   const draw = () => {
-    const context = prepareContext(canvasRef.current, CANVAS_SCALE);
-    palette.current ??= readCssColors(COLORS);
-    const colors = palette.current;
-    if (!context) return;
+    const scene = canvas.prepare();
+    if (!scene) return;
+    const { colors, context } = scene;
     const current = play.current;
     context.fillStyle = colors.paper;
     context.fillRect(0, 0, FIELD_WIDTH, FIELD_HEIGHT);
@@ -145,7 +144,7 @@ function PianoTiles({ difficulty, onFinish }: GameProps) {
         you={{ label: t('play.pianoTiles.score'), score }}
       />
       <ArcadeCanvas
-        canvasRef={canvasRef}
+        canvasRef={canvas.canvasRef}
         fieldHeight={FIELD_HEIGHT}
         fieldWidth={FIELD_WIDTH}
         label={t('play.pianoTiles.fieldLabel')}

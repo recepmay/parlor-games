@@ -49,23 +49,32 @@ export const cellIndex = (maze: Pick<Maze, 'columns'>, column: number, row: numb
 export const isOpen = (maze: Maze, cell: number, direction: Direction) =>
   ((maze.openings[cell] ?? 0) & DIRECTIONS[direction].bit) !== 0;
 
+/** The most often a maze growth jumps back to an older cell, which makes more short dead ends. */
+const MAXIMUM_BRANCHING = 0.6;
+
 /**
- * Carves a maze in which there is exactly one route between any two cells, by walking
- * at random and backing up when stuck. `random` returns a number from 0 up to but not including 1.
+ * Carves a maze in which there is exactly one route between any two cells. Each maze picks its own
+ * character: it grows by walking at random, and the more often it jumps back to an older cell
+ * instead of carrying on, the more short branches and dead ends it has, so one maze can be a few
+ * long winding corridors and the next a bushy tangle.
+ * `random` returns a number from 0 up to but not including 1.
  */
 export function generateMaze(columns: number, rows: number, random: () => number): Maze {
   const openings = Array<number>(columns * rows).fill(0);
-  const visited = new Set<number>([0]);
-  const trail = [0];
+  const visited = new Set<number>([Math.floor(random() * columns * rows)]);
+  const trail = [...visited];
   const shape = { columns, rows };
+  const branching = random() * MAXIMUM_BRANCHING;
   while (trail.length > 0) {
-    const cell = trail[trail.length - 1] as number;
+    const trailIndex =
+      random() < branching ? Math.floor(random() * trail.length) : trail.length - 1;
+    const cell = trail[trailIndex] as number;
     const options = DIRECTION_NAMES.flatMap((direction) => {
       const next = neighbourCell(shape, cell, direction);
       return next !== null && !visited.has(next) ? [{ direction, next }] : [];
     });
     if (options.length === 0) {
-      trail.pop();
+      trail.splice(trailIndex, 1);
       continue;
     }
     const choice = options[Math.floor(random() * options.length)] as {

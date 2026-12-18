@@ -145,18 +145,24 @@ describe('walking', () => {
 });
 
 describe('wall visibility after the preview', () => {
-  const wallOf = (state: VanishingState) => {
-    const direction = DIRECTION_NAMES.find(
+  const wallDirectionOf = (state: VanishingState) =>
+    DIRECTION_NAMES.find(
       (candidate) =>
         neighbourCell(state.maze, 0, candidate) !== null && !isOpen(state.maze, 0, candidate)
-    ) as Direction;
-    return { direction, key: wallKey(state.maze, 0, direction) as string };
+    );
+
+  /** A round whose start cell has a wall to bump into: a corner cell is sometimes open both ways. */
+  const playingNextToAWall = (difficulty: 'easy' | 'hard' | 'medium') => {
+    for (let seed = 11; ; seed++) {
+      const state = playing(difficulty, seed);
+      const direction = wallDirectionOf(state);
+      if (direction) return { direction, key: wallKey(state.maze, 0, direction) as string, state };
+    }
   };
 
   it('hides the walls, and shows a bumped one on the easier levels', () => {
     for (const difficulty of ['easy', 'medium'] as const) {
-      const state = playing(difficulty, 11);
-      const { direction, key } = wallOf(state);
+      const { direction, key, state } = playingNextToAWall(difficulty);
 
       expect(isWallShown(state, key)).toBe(false);
       expect(isWallShown(step(state, direction), key)).toBe(true);
@@ -164,8 +170,7 @@ describe('wall visibility after the preview', () => {
   });
 
   it('never shows a wall on the hardest level, even after a bump', () => {
-    const state = playing('hard', 11);
-    const { direction, key } = wallOf(state);
+    const { direction, key, state } = playingNextToAWall('hard');
 
     expect(isWallShown(step(state, direction), key)).toBe(false);
   });

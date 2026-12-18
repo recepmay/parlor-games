@@ -10,10 +10,10 @@ import ArcadeCanvas from '@/components/molecules/arcade-canvas/arcade-canvas';
 import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useArcadeRun } from '@/libraries/hooks/use-arcade-run';
+import { useCanvasDrawing } from '@/libraries/hooks/use-canvas-drawing';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
 import { useReducedMotion } from '@/libraries/hooks/use-reduced-motion';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
-import { prepareContext, readCssColors } from '@/libraries/utilities/canvas';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -50,8 +50,7 @@ function FlappyBird({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
   const rules = RULES[difficulty];
   const reducedMotion = useReducedMotion();
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useRef<null | ReturnType<typeof readCssColors<typeof COLORS>>>(null);
+  const canvas = useCanvasDrawing(COLORS, CANVAS_SCALE);
   const [firstPlay] = useState(() => newPlay());
   const play = useRef<Play>(firstPlay);
   const clock = useRef(0);
@@ -64,10 +63,9 @@ function FlappyBird({ difficulty, onFinish }: GameProps) {
   const { phase } = run;
 
   const draw = () => {
-    const context = prepareContext(canvasRef.current, CANVAS_SCALE);
-    colors.current ??= readCssColors(COLORS);
-    const palette = colors.current;
-    if (!context) return;
+    const scene = canvas.prepare();
+    if (!scene) return;
+    const { colors: palette, context } = scene;
     const { birdY, pipes } = play.current;
     context.fillStyle = palette.sky;
     context.fillRect(0, 0, FIELD_WIDTH, FIELD_HEIGHT);
@@ -176,7 +174,7 @@ function FlappyBird({ difficulty, onFinish }: GameProps) {
         you={{ label: t('play.flappyBird.score'), score }}
       />
       <ArcadeCanvas
-        canvasRef={canvasRef}
+        canvasRef={canvas.canvasRef}
         controls={
           phase === 'running' ? (
             <Button icon="up" onClick={flapNow} size="sm" variant="primary">

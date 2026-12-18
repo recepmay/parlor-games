@@ -18,6 +18,8 @@ import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useBestTime } from '@/libraries/hooks/use-best-time';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
+import { formatClock } from '@/libraries/utilities/clock';
+import { arrowKeySteps } from '@/libraries/utilities/keyboard';
 import { freshSeed, randomFromSeed } from '@/libraries/utilities/seeded-random';
 import layout from '@/styles/layout.module.scss';
 
@@ -39,17 +41,8 @@ import styles from './jigsaw.module.scss';
 
 const ONE_SECOND_MILLISECONDS = 1000;
 const KEY_STEP = 0.25;
-const SECONDS_PER_MINUTE = 60;
 
-const KEY_MOVES: Record<string, { x: number; y: number }> = {
-  ArrowDown: { x: 0, y: KEY_STEP },
-  ArrowLeft: { x: -KEY_STEP, y: 0 },
-  ArrowRight: { x: KEY_STEP, y: 0 },
-  ArrowUp: { x: 0, y: -KEY_STEP },
-};
-
-const clock = (seconds: number): string =>
-  `${Math.floor(seconds / SECONDS_PER_MINUTE)}:${String(seconds % SECONDS_PER_MINUTE).padStart(2, '0')}`;
+const KEY_MOVES = arrowKeySteps(KEY_STEP);
 
 interface Drag {
   id: number;
@@ -83,7 +76,10 @@ function Jigsaw({ difficulty, onFinish }: GameProps) {
         ? {
             headline: t('play.jigsaw.winHeadline'),
             outcome: 'win',
-            summary: t('play.jigsaw.summary', { hints: game.hintsUsed, time: clock(seconds) }),
+            summary: t('play.jigsaw.summary', {
+              hints: game.hintsUsed,
+              time: formatClock(seconds),
+            }),
           }
         : null,
     [game.hintsUsed, isFinished, seconds, t]
@@ -167,7 +163,7 @@ function Jigsaw({ difficulty, onFinish }: GameProps) {
   return (
     <div className={layout.stack}>
       <ScoreBoard
-        cpu={{ label: t('play.jigsaw.time'), neutral: true, score: clock(seconds) }}
+        cpu={{ label: t('play.jigsaw.time'), neutral: true, score: formatClock(seconds) }}
         middle={t('play.jigsaw.placed', { placed, total: game.pieces.length })}
         you={{
           label: t('play.jigsaw.complete'),
@@ -238,7 +234,7 @@ function Jigsaw({ difficulty, onFinish }: GameProps) {
       </div>
       <p className={layout.hint}>
         {t('play.jigsaw.help', {
-          best: bestTime.best === null ? t('play.jigsaw.noBest') : clock(bestTime.best),
+          best: bestTime.best === null ? t('play.jigsaw.noBest') : formatClock(bestTime.best),
         })}
       </p>
     </div>

@@ -1,0 +1,92 @@
+.board {
+  --edge: 3px;
+
+  display: grid;
+  grid-template-columns: repeat(var(--size), minmax(0, 1fr));
+  width: min(100%, 30rem, 62vh);
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 var(--edge) var(--on-bright);
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid rgb(18 14 43 / 25%);
+  color: var(--on-bright);
+  cursor: pointer;
+}
+
+.cell:hover {
+  filter: brightness(1.08);
+}
+
+/* The thick lines are where one region ends and the next begins. */
+.edgeTop {
+  border-top: var(--edge) solid var(--on-bright);
+}
+
+.edgeBottom {
+  border-bottom: var(--edge) solid var(--on-bright);
+}
+
+.edgeLeft {
+  border-left: var(--edge) solid var(--on-bright);
+}
+
+.edgeRight {
+  border-right: var(--edge) solid var(--on-bright);
+}
+
+.note {
+  width: 22%;
+  height: 22%;
+  border-radius: 50%;
+  background: var(--on-bright);
+}
+
+/* A king that breaks a rule is outlined and its crown turns red. */
+.conflict {
+  color: var(--crimson-600);
+  box-shadow: inset 0 0 0 3px var(--crimson-600);
+}
+
+.region0 {
+  background: var(--cobalt-300);
+}
+
+.region1 {
+  background: var(--grape-300);
+}
+
+.region2 {
+  background: var(--mint-300);
+}
+
+.region3 {
+  background: var(--sun-300);
+}
+
+.region4 {
+  background: var(--flame-300);
+}
+
+.region5 {
+  background: var(--rose-300);
+}
+
+.region6 {
+  background: var(--sand-200);
+}
+
+.region7 {
+  background: var(--crimson-300);
+}
+
+.region8 {
+  background: var(--ink-800);
+}

@@ -11,6 +11,7 @@ import StatusLine from '@/components/atoms/status-line/status-line';
 import { useContent, useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
+import { drawFresh } from '@/libraries/utilities/fresh-picks';
 import { wordsForTier } from '@/libraries/utilities/levels';
 import { pick } from '@/libraries/utilities/random';
 import layout from '@/styles/layout.module.scss';
@@ -37,7 +38,12 @@ function Hangman({ difficulty, onFinish }: LevelGameProps) {
   const round = useMemo(() => {
     const category = pick(hangman.categories);
     // Shorter words are easier and longer ones harder: the category's words are cut into five slices by length.
-    return { category, word: pick(wordsForTier(category.words, difficulty)) };
+    const [word] = drawFresh(
+      { keyOf: (candidate) => candidate, scope: `hangman-${category.id}-${difficulty}` },
+      wordsForTier(category.words, difficulty),
+      1
+    );
+    return { category, word: word as string };
   }, [hangman, difficulty]);
   const [state, setState] = useState<HangmanState>({ guessed: [], word: round.word });
 

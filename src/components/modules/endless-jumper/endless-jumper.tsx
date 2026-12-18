@@ -7,18 +7,14 @@ import type { GameProps } from '@/types/game';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import ArcadeCanvas from '@/components/molecules/arcade-canvas/arcade-canvas';
-import Button from '@/components/molecules/button/button';
+import SteeringButtons from '@/components/molecules/steering-buttons/steering-buttons';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useArcadeRun } from '@/libraries/hooks/use-arcade-run';
+import { useCanvasDrawing } from '@/libraries/hooks/use-canvas-drawing';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
 import { useReducedMotion } from '@/libraries/hooks/use-reduced-motion';
-import { useWindowKey } from '@/libraries/hooks/use-window-key';
-import {
-  capturePointer,
-  pointerToField,
-  prepareContext,
-  readCssColors,
-} from '@/libraries/utilities/canvas';
+import { useSidewaysSteering } from '@/libraries/hooks/use-sideways-steering';
+import { capturePointer, pointerToField } from '@/libraries/utilities/canvas';
 import { freshSeed } from '@/libraries/utilities/seeded-random';
 import layout from '@/styles/layout.module.scss';
 
@@ -35,14 +31,6 @@ import {
 } from './endless-jumper.logic';
 
 const CANVAS_SCALE = 3;
-const DIRECTION_BY_KEY: Record<string, Direction> = {
-  a: -1,
-  A: -1,
-  ArrowLeft: -1,
-  ArrowRight: 1,
-  d: 1,
-  D: 1,
-};
 const LEG_STRETCH_PIXELS = 5;
 
 const COLORS = {
@@ -60,11 +48,9 @@ function EndlessJumper({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
   const rules = RULES[difficulty];
   const reducedMotion = useReducedMotion();
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useRef<null | ReturnType<typeof readCssColors<typeof COLORS>>>(null);
+  const canvas = useCanvasDrawing(COLORS, CANVAS_SCALE);
   const [firstPlay] = useState(() => newPlay(freshSeed(), rules));
   const play = useRef<Play>(firstPlay);
-  const keyDirection = useRef<Direction>(0);
   const touchDirection = useRef<Direction>(0);
   const [height, setHeight] = useState(0);
   const run = useArcadeRun({
@@ -75,10 +61,9 @@ function EndlessJumper({ difficulty, onFinish }: GameProps) {
   const { phase } = run;
 
   const draw = () => {
-    const context = prepareContext(canvasRef.current, CANVAS_SCALE);
-    colors.current ??= readCssColors(COLORS);
-    const palette = colors.current;
-    if (!context) return;
+    const scene = canvas.prepare();
+    if (!scene) return;
+    const { colors: palette, context } = scene;
     const current = play.current;
     context.fillStyle = palette.sky;
     context.fillRect(0, 0, FIELD_WIDTH, FIELD_HEIGHT);
@@ -132,24 +117,7 @@ function EndlessJumper({ difficulty, onFinish }: GameProps) {
     draw();
   });
 
-  useWindowKey(
-    'keydown',
-    (event) => {
-      const sideways = DIRECTION_BY_KEY[event.key];
-      if (sideways === undefined) return;
-      event.preventDefault();
-      keyDirection.current = sideways;
-    },
-    { enabled: phase === 'running' }
-  );
-  useWindowKey(
-    'keyup',
-    (event) => {
-      const sideways = DIRECTION_BY_KEY[event.key];
-      if (sideways !== undefined && sideways === keyDirection.current) keyDirection.current = 0;
-    },
-    { enabled: phase === 'running' }
-  );
+  const { direction: keyDirection } = useSidewaysSteering(phase === 'running');
 
   /** Holding the left half of the field goes left, and the right half goes right. */
   const holdSide = (event: React.PointerEvent<HTMLCanvasElement>) => {
@@ -194,38 +162,14 @@ function EndlessJumper({ difficulty, onFinish }: GameProps) {
         you={{ label: t('play.endlessJumper.height'), score: height }}
       />
       <ArcadeCanvas
-        canvasRef={canvasRef}
+        canvasRef={canvas.canvasRef}
         controls={
           phase === 'running' ? (
-            <>
-              <Button
-                icon="back"
-                onPointerCancel={releaseSide}
-                onPointerDown={() => {
-                  touchDirection.current = -1;
-                }}
-                onPointerLeave={releaseSide}
-                onPointerUp={releaseSide}
-                size="sm"
-                variant="secondary"
-              >
-                {t('play.endlessJumper.left')}
-              </Button>
-              <Button
-                icon="next"
-                iconAfter
-                onPointerCancel={releaseSide}
-                onPointerDown={() => {
-                  touchDirection.current = 1;
-                }}
-                onPointerLeave={releaseSide}
-                onPointerUp={releaseSide}
-                size="sm"
-                variant="secondary"
-              >
-                {t('play.endlessJumper.right')}
-              </Button>
-            </>
+            <SteeringButtons
+              onHold={(value) => {
+                touchDirection.current = value;
+              }}
+            />
           ) : undefined
         }
         fieldHeight={FIELD_HEIGHT}

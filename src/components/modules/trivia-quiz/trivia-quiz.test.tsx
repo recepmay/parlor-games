@@ -57,7 +57,9 @@ describe('TriviaQuiz', () => {
 
   it('only asks questions from the chosen category', () => {
     renderGame('solo');
-    fireEvent.click(screen.getByRole('radio', { name: 'Sport' }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Topic' }), {
+      target: { value: 'sport' },
+    });
     press('Start quiz');
 
     for (let index = 0; index < 10; index++) {

@@ -7,8 +7,8 @@ import type { LevelGameProps } from '@/types/game';
 import Heading from '@/components/atoms/heading/heading';
 import TypedRace, { type TypedItem } from '@/components/organisms/typed-race/typed-race';
 import { useContent, useT } from '@/libraries/contexts/i18n-context';
+import { drawFresh } from '@/libraries/utilities/fresh-picks';
 import { wordsForTier } from '@/libraries/utilities/levels';
-import { sample } from '@/libraries/utilities/random';
 
 import { scrambleWord } from './scramble.logic';
 import styles from './scramble.module.scss';
@@ -24,7 +24,11 @@ function Scramble({ difficulty, onFinish }: LevelGameProps) {
       words.filter((word) => /^[a-z]+$/.test(word)),
       difficulty
     );
-    return sample(candidates, ROUNDS).map((word) => {
+    return drawFresh(
+      { keyOf: (word) => word, scope: `scramble-${difficulty}` },
+      candidates,
+      ROUNDS
+    ).map((word) => {
       const scrambled = scrambleWord(word);
       return {
         answer: word,

@@ -1,5 +1,6 @@
 import type { Difficulty } from '@/types/game';
 
+import { shuffle } from '@/libraries/utilities/random';
 import { drawIntegerFromSeed, randomFromSeed } from '@/libraries/utilities/seeded-random';
 
 import {
@@ -108,7 +109,7 @@ export function squareTarget(): Target {
  * this try made a shape that is too wide for the screen.
  */
 export function tryGenerateTarget(random: () => number): null | Target {
-  const kinds = shuffled(PIECE_KINDS, random);
+  const kinds = shuffle(PIECE_KINDS, random);
   const first = orient(
     BASE_SHAPES[kinds[0] as PieceKind],
     Math.floor(random() * ROTATION_STEPS),
@@ -181,15 +182,6 @@ function placementsAgainst(kind: PieceKind, placed: readonly Polygon[]): Polygon
     }
   }
   return found;
-}
-
-function shuffled<T>(items: readonly T[], random: () => number): T[] {
-  const result = [...items];
-  for (let index = result.length - 1; index > 0; index--) {
-    const other = Math.floor(random() * (index + 1));
-    [result[index], result[other]] = [result[other] as T, result[index] as T];
-  }
-  return result;
 }
 
 const spread = (polygons: readonly Polygon[]): number => {

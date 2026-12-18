@@ -108,36 +108,6 @@
   gap: var(--space-3);
 }
 
-.label {
-  font-weight: 650;
-}
-
-.input {
-  width: 9rem;
-  padding: var(--space-3);
-  border: 2px solid var(--ink-400);
-  border-radius: var(--radius-md);
-  background: var(--mist-0);
-  font: inherit;
-  font-family: var(--font-display);
-  font-size: var(--size-xl);
-  font-weight: 750;
-  text-align: center;
-}
-
-.slider {
-  width: min(100%, 18rem);
-  accent-color: var(--color-accent);
-}
-
-.input:disabled {
-  opacity: 0.6;
-}
-
-.invalid {
-  border-color: var(--color-danger);
-}
-
 .error {
   margin: 0;
   color: var(--red-300);

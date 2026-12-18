@@ -1,3 +1,4 @@
+import { type FreshMemory, orderFresh, rememberDealt } from '@/libraries/utilities/fresh-picks';
 import { levelsByDistance } from '@/libraries/utilities/levels';
 import { shuffle } from '@/libraries/utilities/random';
 import { type Player, PLAYERS } from '@/libraries/utilities/two-player';
@@ -70,6 +71,12 @@ export const TRIVIA_CATEGORIES: readonly TriviaCategory[] = [
 
 export const QUESTIONS_PER_QUIZ = 10;
 
+/** Remembers which questions this player has been asked, so a new quiz starts with unseen ones. */
+const FRESH_QUESTIONS: FreshMemory<TriviaQuestion> = {
+  keyOf: (question) => question.question,
+  scope: 'trivia-quiz',
+};
+
 export const SECONDS_BY_DIFFICULTY: Record<Level, number> = {
   easy: 20,
   hard: 10,
@@ -131,9 +138,15 @@ export function buildQuiz(
     (question) => category === 'all' || question.category === category
   );
   const ordered = levelsByDistance(difficulty).flatMap((tier) =>
-    shuffleItems(inCategory.filter((question) => question.difficulty === tier))
+    orderFresh(
+      FRESH_QUESTIONS,
+      inCategory.filter((question) => question.difficulty === tier),
+      shuffleItems
+    )
   );
-  return shuffleItems(ordered.slice(0, count)).map((question) => prepare(question, shuffleItems));
+  const dealt = ordered.slice(0, count);
+  rememberDealt(FRESH_QUESTIONS, dealt);
+  return shuffleItems(dealt).map((question) => prepare(question, shuffleItems));
 }
 
 export function createTrivia(

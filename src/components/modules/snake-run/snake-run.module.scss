@@ -34,13 +34,6 @@
   background: var(--flame-500);
 }
 
-.pad {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2);
-}
-
 /* The bonus mouse: a small grey body with ears, so it reads differently from the apple. */
 .mouse {
   position: relative;

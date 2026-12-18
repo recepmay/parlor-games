@@ -60,7 +60,10 @@ function MapRound({ difficulty, onFinish, setId }: MapRoundProps) {
       level: mapRegion.level ?? tierOf(mapRegion.id),
       mapRegion,
     }));
-    return sampleForLevel(leveled, ROUNDS, difficulty).map((entry) => entry.mapRegion);
+    return sampleForLevel(leveled, ROUNDS, difficulty, {
+      keyOf: (entry) => entry.mapRegion.id,
+      scope: 'map-hunt',
+    }).map((entry) => entry.mapRegion);
   }, [data, difficulty]);
   const race = useRace({ difficulty, roundMs: ROUND_MS, rounds: ROUNDS });
   const [picked, setPicked] = useState<null | { id: string; round: number }>(null);

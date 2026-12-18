@@ -1,6 +1,7 @@
 import type { Difficulty } from '@/types/game';
 
-import { gaussian, randomInt, sample, shuffle } from '@/libraries/utilities/random';
+import { drawFresh } from '@/libraries/utilities/fresh-picks';
+import { gaussian, randomInt, shuffle } from '@/libraries/utilities/random';
 
 import { type Point, type Shape, SHAPE_IDS, type ShapeId, SHAPES } from './clean-cut.shapes';
 
@@ -159,7 +160,11 @@ const AIM_ERROR: Record<Difficulty, number> = { easy: 6, hard: 1, medium: 2.8 };
 
 /** Five different shapes: one "in half", the rest at awkward percentages. */
 export function buildRounds(): Round[] {
-  const shapes = sample(SHAPE_IDS, ROUND_COUNT);
+  const shapes = drawFresh(
+    { keyOf: (shapeId) => shapeId, scope: 'clean-cut' },
+    SHAPE_IDS,
+    ROUND_COUNT
+  );
   const targets = new Set<number>([50]);
   while (targets.size < ROUND_COUNT) targets.add(randomInt(10, 46));
   return shuffle(shapes).map((shape, index) => ({ shape, target: [...targets][index] as number }));

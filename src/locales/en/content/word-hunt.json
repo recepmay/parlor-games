@@ -424,6 +424,196 @@
         "dentist",
         "plumber"
       ]
+    },
+    {
+      "id": "trees",
+      "label": "Trees",
+      "words": [
+        "ash",
+        "beech",
+        "birch",
+        "cedar",
+        "cypress",
+        "elm",
+        "fir",
+        "maple",
+        "oak",
+        "olive",
+        "palm",
+        "pine",
+        "willow",
+        "yew"
+      ]
+    },
+    {
+      "id": "insects",
+      "label": "Insects",
+      "words": [
+        "ant",
+        "aphid",
+        "bee",
+        "beetle",
+        "cricket",
+        "flea",
+        "fly",
+        "hornet",
+        "ladybug",
+        "locust",
+        "mosquito",
+        "moth",
+        "termite",
+        "wasp"
+      ]
+    },
+    {
+      "id": "flowers",
+      "label": "Flowers",
+      "words": [
+        "aster",
+        "daisy",
+        "iris",
+        "lilac",
+        "lily",
+        "lotus",
+        "orchid",
+        "pansy",
+        "peony",
+        "poppy",
+        "rose",
+        "tulip",
+        "violet"
+      ]
+    },
+    {
+      "id": "drinks",
+      "label": "Drinks",
+      "words": [
+        "cider",
+        "cocoa",
+        "coffee",
+        "juice",
+        "latte",
+        "lemonade",
+        "milk",
+        "mocha",
+        "punch",
+        "smoothie",
+        "soda",
+        "tea",
+        "water"
+      ]
+    },
+    {
+      "id": "toys",
+      "label": "Toys",
+      "words": [
+        "ball",
+        "blocks",
+        "bricks",
+        "doll",
+        "drum",
+        "kite",
+        "marbles",
+        "puzzle",
+        "robot",
+        "teddy",
+        "train",
+        "truck",
+        "yoyo"
+      ]
+    },
+    {
+      "id": "home",
+      "label": "Home",
+      "words": [
+        "bed",
+        "chair",
+        "clock",
+        "desk",
+        "door",
+        "lamp",
+        "mirror",
+        "rug",
+        "shelf",
+        "sofa",
+        "stairs",
+        "table",
+        "vase",
+        "window"
+      ]
+    },
+    {
+      "id": "snacks",
+      "label": "Snacks",
+      "words": [
+        "biscuit",
+        "cake",
+        "candy",
+        "chips",
+        "cookie",
+        "cracker",
+        "donut",
+        "muffin",
+        "nuts",
+        "popcorn",
+        "pretzel",
+        "waffle"
+      ]
+    },
+    {
+      "id": "reptiles",
+      "label": "Reptiles",
+      "words": [
+        "adder",
+        "cobra",
+        "gecko",
+        "iguana",
+        "lizard",
+        "python",
+        "skink",
+        "snake",
+        "tortoise",
+        "turtle",
+        "viper"
+      ]
+    },
+    {
+      "id": "countries",
+      "label": "Countries",
+      "words": [
+        "brazil",
+        "chile",
+        "china",
+        "cuba",
+        "egypt",
+        "france",
+        "india",
+        "italy",
+        "japan",
+        "kenya",
+        "norway",
+        "peru",
+        "spain",
+        "turkey"
+      ]
+    },
+    {
+      "id": "shapes",
+      "label": "Shapes",
+      "words": [
+        "arrow",
+        "circle",
+        "cone",
+        "cross",
+        "cube",
+        "cylinder",
+        "heart",
+        "oval",
+        "sphere",
+        "square",
+        "star",
+        "triangle"
+      ]
     }
   ]
 }

@@ -9,14 +9,10 @@ import StatusLine from '@/components/atoms/status-line/status-line';
 import ArcadeCanvas from '@/components/molecules/arcade-canvas/arcade-canvas';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useArcadeRun } from '@/libraries/hooks/use-arcade-run';
+import { useCanvasDrawing } from '@/libraries/hooks/use-canvas-drawing';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
-import {
-  capturePointer,
-  pointerToField,
-  prepareContext,
-  readCssColors,
-} from '@/libraries/utilities/canvas';
+import { capturePointer, pointerToField } from '@/libraries/utilities/canvas';
 import { type Player, PLAYERS } from '@/libraries/utilities/two-player';
 import layout from '@/styles/layout.module.scss';
 
@@ -68,8 +64,7 @@ const KEY_DIRECTIONS: Record<
 
 function AirHockey({ onFinish }: GameProps) {
   const { t } = useT();
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const palette = useRef<null | Palette>(null);
+  const canvas = useCanvasDrawing(COLORS, CANVAS_SCALE);
   const [firstMatch] = useState(() => newMatch(1));
   const match = useRef<AirHockeyState>(firstMatch);
   const pressed = useRef<Pressed>({ 1: new Set(), 2: new Set() });
@@ -82,9 +77,8 @@ function AirHockey({ onFinish }: GameProps) {
   const names: Record<Player, string> = { 1: t('common.player1'), 2: t('common.player2') };
 
   const draw = () => {
-    const context = prepareContext(canvasRef.current, CANVAS_SCALE);
-    palette.current ??= readCssColors(COLORS);
-    if (context) drawTable(context, match.current, palette.current);
+    const scene = canvas.prepare();
+    if (scene) drawTable(scene.context, match.current, scene.colors);
   };
 
   useEffect(() => {
@@ -205,7 +199,7 @@ function AirHockey({ onFinish }: GameProps) {
         you={{ label: names[1], score: scores[1] }}
       />
       <ArcadeCanvas
-        canvasRef={canvasRef}
+        canvasRef={canvas.canvasRef}
         fieldHeight={FIELD_HEIGHT}
         fieldWidth={FIELD_WIDTH}
         label={t('play.airHockey.fieldLabel')}

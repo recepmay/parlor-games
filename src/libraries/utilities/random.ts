@@ -30,11 +30,11 @@ export function sample<T>(items: readonly T[], count: number): T[] {
   return shuffle(items).slice(0, count);
 }
 
-/** Fisher–Yates. Returns a new array. */
-export function shuffle<T>(items: readonly T[]): T[] {
+/** Fisher–Yates. Returns a new array. Pass a seeded `random` to get the same order every time. */
+export function shuffle<T>(items: readonly T[], random: () => number = Math.random): T[] {
   const copy = [...items];
   for (let index = copy.length - 1; index > 0; index--) {
-    const swapIndex = randomInt(0, index + 1);
+    const swapIndex = Math.floor(random() * (index + 1));
     [copy[index], copy[swapIndex]] = [copy[swapIndex] as T, copy[index] as T];
   }
   return copy;

@@ -2206,6 +2206,336 @@
           "count": 3
         }
       ]
+    },
+    {
+      "prompt": "Name something you find in a school bag",
+      "answers": [
+        {
+          "text": "Pencil case",
+          "aliases": ["pencils", "pencil", "pens", "pen"],
+          "count": 26
+        },
+        {
+          "text": "Books",
+          "aliases": ["book", "textbooks", "notebook", "notebooks"],
+          "count": 25
+        },
+        {
+          "text": "Lunchbox",
+          "aliases": ["lunch", "lunch box", "sandwich"],
+          "count": 18
+        },
+        {
+          "text": "Water bottle",
+          "aliases": ["bottle", "drink"],
+          "count": 12
+        },
+        {
+          "text": "Ruler",
+          "aliases": ["rulers"],
+          "count": 7
+        },
+        {
+          "text": "Calculator",
+          "aliases": [],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "prompt": "Name an animal you might see on a farm",
+      "answers": [
+        {
+          "text": "Cow",
+          "aliases": ["cows"],
+          "count": 30
+        },
+        {
+          "text": "Pig",
+          "aliases": ["pigs"],
+          "count": 20
+        },
+        {
+          "text": "Chicken",
+          "aliases": ["chickens", "hen", "hens"],
+          "count": 17
+        },
+        {
+          "text": "Sheep",
+          "aliases": ["lamb", "lambs"],
+          "count": 14
+        },
+        {
+          "text": "Horse",
+          "aliases": ["horses"],
+          "count": 10
+        },
+        {
+          "text": "Goat",
+          "aliases": ["goats"],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name a color of the rainbow",
+      "answers": [
+        {
+          "text": "Red",
+          "aliases": [],
+          "count": 20
+        },
+        {
+          "text": "Blue",
+          "aliases": [],
+          "count": 18
+        },
+        {
+          "text": "Green",
+          "aliases": [],
+          "count": 17
+        },
+        {
+          "text": "Yellow",
+          "aliases": [],
+          "count": 16
+        },
+        {
+          "text": "Orange",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Purple",
+          "aliases": ["violet"],
+          "count": 9
+        },
+        {
+          "text": "Indigo",
+          "aliases": [],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "prompt": "Name a fast food people order",
+      "answers": [
+        {
+          "text": "Burger",
+          "aliases": ["hamburger", "cheeseburger", "burgers"],
+          "count": 34
+        },
+        {
+          "text": "Pizza",
+          "aliases": ["pizzas"],
+          "count": 24
+        },
+        {
+          "text": "Fries",
+          "aliases": ["chips", "french fries"],
+          "count": 18
+        },
+        {
+          "text": "Chicken nuggets",
+          "aliases": ["nuggets", "fried chicken"],
+          "count": 12
+        },
+        {
+          "text": "Hot dog",
+          "aliases": ["hotdog", "hot dogs"],
+          "count": 8
+        },
+        {
+          "text": "Taco",
+          "aliases": ["tacos"],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you wear in winter",
+      "answers": [
+        {
+          "text": "Coat",
+          "aliases": ["jacket", "overcoat"],
+          "count": 28
+        },
+        {
+          "text": "Scarf",
+          "aliases": ["scarves"],
+          "count": 20
+        },
+        {
+          "text": "Gloves",
+          "aliases": ["mittens", "glove"],
+          "count": 18
+        },
+        {
+          "text": "Hat",
+          "aliases": ["beanie", "woolly hat", "cap"],
+          "count": 16
+        },
+        {
+          "text": "Boots",
+          "aliases": ["boot"],
+          "count": 12
+        },
+        {
+          "text": "Sweater",
+          "aliases": ["jumper", "pullover", "hoodie"],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name something people take on a camping trip",
+      "answers": [
+        {
+          "text": "Tent",
+          "aliases": ["tents"],
+          "count": 34
+        },
+        {
+          "text": "Sleeping bag",
+          "aliases": ["sleeping bags"],
+          "count": 24
+        },
+        {
+          "text": "Torch",
+          "aliases": ["flashlight", "lantern"],
+          "count": 16
+        },
+        {
+          "text": "Marshmallows",
+          "aliases": ["marshmallow"],
+          "count": 10
+        },
+        {
+          "text": "Matches",
+          "aliases": ["lighter", "fire starter"],
+          "count": 9
+        },
+        {
+          "text": "Backpack",
+          "aliases": ["rucksack"],
+          "count": 7
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you see in the sky at night",
+      "answers": [
+        {
+          "text": "Moon",
+          "aliases": ["the moon"],
+          "count": 34
+        },
+        {
+          "text": "Stars",
+          "aliases": ["star"],
+          "count": 34
+        },
+        {
+          "text": "Planets",
+          "aliases": ["planet"],
+          "count": 8
+        },
+        {
+          "text": "Clouds",
+          "aliases": ["cloud"],
+          "count": 7
+        },
+        {
+          "text": "Plane",
+          "aliases": ["airplane", "aeroplane"],
+          "count": 6
+        },
+        {
+          "text": "Shooting star",
+          "aliases": ["meteor", "comet"],
+          "count": 5
+        },
+        {
+          "text": "Satellite",
+          "aliases": [],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "prompt": "Name a pet people keep at home",
+      "answers": [
+        {
+          "text": "Dog",
+          "aliases": ["dogs", "puppy"],
+          "count": 38
+        },
+        {
+          "text": "Cat",
+          "aliases": ["cats", "kitten"],
+          "count": 34
+        },
+        {
+          "text": "Fish",
+          "aliases": ["goldfish"],
+          "count": 10
+        },
+        {
+          "text": "Rabbit",
+          "aliases": ["bunny", "rabbits"],
+          "count": 7
+        },
+        {
+          "text": "Hamster",
+          "aliases": ["hamsters"],
+          "count": 6
+        },
+        {
+          "text": "Bird",
+          "aliases": ["parrot", "budgie"],
+          "count": 5
+        }
+      ]
+    },
+    {
+      "prompt": "Name a job where you wear a uniform",
+      "answers": [
+        {
+          "text": "Police officer",
+          "aliases": ["police", "policeman", "cop"],
+          "count": 28
+        },
+        {
+          "text": "Nurse",
+          "aliases": ["doctor"],
+          "count": 20
+        },
+        {
+          "text": "Firefighter",
+          "aliases": ["fireman", "firemen"],
+          "count": 18
+        },
+        {
+          "text": "Pilot",
+          "aliases": ["airline pilot"],
+          "count": 12
+        },
+        {
+          "text": "Soldier",
+          "aliases": ["army", "military"],
+          "count": 12
+        },
+        {
+          "text": "Chef",
+          "aliases": ["cook"],
+          "count": 6
+        },
+        {
+          "text": "Waiter",
+          "aliases": ["waitress"],
+          "count": 4
+        }
+      ]
     }
   ]
 }

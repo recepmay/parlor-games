@@ -7,19 +7,19 @@ import type { GameProps } from '@/types/game';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import ArcadeCanvas from '@/components/molecules/arcade-canvas/arcade-canvas';
-import Button from '@/components/molecules/button/button';
+import SteeringButtons from '@/components/molecules/steering-buttons/steering-buttons';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useArcadeRun } from '@/libraries/hooks/use-arcade-run';
+import { useCanvasDrawing } from '@/libraries/hooks/use-canvas-drawing';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
-import { useWindowKey } from '@/libraries/hooks/use-window-key';
-import { pointerToField, prepareContext, readCssColors } from '@/libraries/utilities/canvas';
+import { useSidewaysSteering } from '@/libraries/hooks/use-sideways-steering';
+import { pointerToField } from '@/libraries/utilities/canvas';
 import { freshSeed } from '@/libraries/utilities/seeded-random';
 import layout from '@/styles/layout.module.scss';
 
 import {
   advance,
   BASKET,
-  type Direction,
   FIELD_HEIGHT,
   FIELD_WIDTH,
   ITEM_RADIUS,
@@ -31,15 +31,6 @@ import {
 } from './catch-it.logic';
 
 const CANVAS_SCALE = 3;
-const DIRECTION_BY_KEY: Record<string, Direction> = {
-  a: -1,
-  A: -1,
-  ArrowLeft: -1,
-  ArrowRight: 1,
-  d: 1,
-  D: 1,
-};
-
 const COLORS = {
   apple: ['--crimson-500', '#e5384f'],
   basket: ['--color-you', '#3556ff'],
@@ -57,11 +48,9 @@ const STAR_POINTS = 5;
 function CatchIt({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
   const rules = RULES[difficulty];
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useRef<null | ReturnType<typeof readCssColors<typeof COLORS>>>(null);
+  const canvas = useCanvasDrawing(COLORS, CANVAS_SCALE);
   const [firstPlay] = useState(() => newPlay(freshSeed()));
   const play = useRef<Play>(firstPlay);
-  const direction = useRef<Direction>(0);
   const [hud, setHud] = useState({ lives: STARTING_LIVES, score: 0 });
   const run = useArcadeRun({
     goal: rules.goal,
@@ -71,10 +60,9 @@ function CatchIt({ difficulty, onFinish }: GameProps) {
   const { phase } = run;
 
   const draw = () => {
-    const context = prepareContext(canvasRef.current, CANVAS_SCALE);
-    colors.current ??= readCssColors(COLORS);
-    const palette = colors.current;
-    if (!context) return;
+    const scene = canvas.prepare();
+    if (!scene) return;
+    const { colors: palette, context } = scene;
     const current = play.current;
     context.fillStyle = palette.sky;
     context.fillRect(0, 0, FIELD_WIDTH, FIELD_HEIGHT);
@@ -135,24 +123,7 @@ function CatchIt({ difficulty, onFinish }: GameProps) {
     draw();
   });
 
-  useWindowKey(
-    'keydown',
-    (event) => {
-      const sideways = DIRECTION_BY_KEY[event.key];
-      if (sideways === undefined) return;
-      event.preventDefault();
-      direction.current = sideways;
-    },
-    { enabled: phase === 'running' }
-  );
-  useWindowKey(
-    'keyup',
-    (event) => {
-      const sideways = DIRECTION_BY_KEY[event.key];
-      if (sideways !== undefined && sideways === direction.current) direction.current = 0;
-    },
-    { enabled: phase === 'running' }
-  );
+  const { direction, hold } = useSidewaysSteering(phase === 'running');
 
   const steerWithPointer = (event: React.PointerEvent<HTMLCanvasElement>) => {
     if (phase !== 'running') return;
@@ -170,10 +141,6 @@ function CatchIt({ difficulty, onFinish }: GameProps) {
       run.finish(score, (best) => t('play.catchIt.summary', { best, score }));
     }
   }, phase === 'running');
-
-  const setDirection = (value: Direction) => {
-    direction.current = value;
-  };
 
   const status =
     phase === 'over'
@@ -197,36 +164,8 @@ function CatchIt({ difficulty, onFinish }: GameProps) {
         you={{ label: t('play.catchIt.score'), score: hud.score }}
       />
       <ArcadeCanvas
-        canvasRef={canvasRef}
-        controls={
-          phase === 'running' ? (
-            <>
-              <Button
-                icon="back"
-                onPointerCancel={() => setDirection(0)}
-                onPointerDown={() => setDirection(-1)}
-                onPointerLeave={() => setDirection(0)}
-                onPointerUp={() => setDirection(0)}
-                size="sm"
-                variant="secondary"
-              >
-                {t('play.catchIt.left')}
-              </Button>
-              <Button
-                icon="next"
-                iconAfter
-                onPointerCancel={() => setDirection(0)}
-                onPointerDown={() => setDirection(1)}
-                onPointerLeave={() => setDirection(0)}
-                onPointerUp={() => setDirection(0)}
-                size="sm"
-                variant="secondary"
-              >
-                {t('play.catchIt.right')}
-              </Button>
-            </>
-          ) : undefined
-        }
+        canvasRef={canvas.canvasRef}
+        controls={phase === 'running' ? <SteeringButtons onHold={hold} /> : undefined}
         fieldHeight={FIELD_HEIGHT}
         fieldWidth={FIELD_WIDTH}
         label={t('play.catchIt.fieldLabel')}

@@ -235,6 +235,208 @@
       "id": "metals",
       "items": ["iron", "copper", "gold", "silver", "tin", "zinc", "lead"],
       "name": "metals"
+    },
+    {
+      "id": "trees",
+      "items": [
+        "oak",
+        "pine",
+        "maple",
+        "birch",
+        "willow",
+        "cedar",
+        "elm",
+        "beech",
+        "ash",
+        "cypress"
+      ],
+      "name": "trees"
+    },
+    {
+      "id": "insects",
+      "items": ["ant", "bee", "wasp", "beetle", "fly", "moth", "ladybird", "mosquito", "butterfly"],
+      "name": "insects"
+    },
+    {
+      "id": "shapes",
+      "items": [
+        "circle",
+        "square",
+        "triangle",
+        "oval",
+        "hexagon",
+        "pentagon",
+        "rectangle",
+        "octagon",
+        "crescent"
+      ],
+      "name": "shapes"
+    },
+    {
+      "id": "drinks",
+      "items": ["water", "juice", "milk", "tea", "coffee", "soda", "lemonade", "cocoa", "smoothie"],
+      "name": "drinks"
+    },
+    {
+      "id": "flowers",
+      "items": [
+        "rose",
+        "tulip",
+        "daisy",
+        "lily",
+        "orchid",
+        "poppy",
+        "violet",
+        "sunflower",
+        "daffodil",
+        "lavender"
+      ],
+      "name": "flowers"
+    },
+    {
+      "id": "jobs",
+      "items": [
+        "doctor",
+        "teacher",
+        "pilot",
+        "farmer",
+        "baker",
+        "nurse",
+        "plumber",
+        "painter",
+        "chef",
+        "driver"
+      ],
+      "name": "jobs"
+    },
+    {
+      "id": "school",
+      "items": [
+        "pencil",
+        "eraser",
+        "ruler",
+        "notebook",
+        "backpack",
+        "marker",
+        "chalk",
+        "crayon",
+        "glue"
+      ],
+      "name": "school"
+    },
+    {
+      "id": "languages",
+      "items": [
+        "english",
+        "french",
+        "spanish",
+        "german",
+        "italian",
+        "turkish",
+        "arabic",
+        "hindi",
+        "greek",
+        "dutch"
+      ],
+      "name": "languages"
+    },
+    {
+      "id": "bathroom",
+      "items": [
+        "soap",
+        "towel",
+        "shampoo",
+        "toothbrush",
+        "mirror",
+        "sponge",
+        "razor",
+        "comb",
+        "shower"
+      ],
+      "name": "bathroom"
+    },
+    {
+      "id": "toys",
+      "items": ["doll", "ball", "kite", "puzzle", "robot", "teddy", "blocks", "marbles", "yoyo"],
+      "name": "toys"
+    },
+    {
+      "id": "snacks",
+      "items": ["chips", "cookie", "popcorn", "pretzel", "candy", "cracker", "nuts", "biscuit"],
+      "name": "snacks"
+    },
+    {
+      "id": "reptiles",
+      "items": [
+        "snake",
+        "lizard",
+        "turtle",
+        "crocodile",
+        "gecko",
+        "iguana",
+        "chameleon",
+        "alligator"
+      ],
+      "name": "reptiles"
+    },
+    {
+      "id": "shoes",
+      "items": ["sandal", "boot", "sneaker", "slipper", "loafer", "clog", "flip-flop"],
+      "name": "shoes"
+    },
+    {
+      "id": "dairy",
+      "items": ["cheese", "butter", "yogurt", "cream", "kefir", "custard"],
+      "name": "dairy"
+    },
+    {
+      "id": "grains",
+      "items": ["rice", "wheat", "oats", "barley", "rye", "millet", "quinoa"],
+      "name": "grains"
+    },
+    {
+      "id": "gems",
+      "items": ["ruby", "emerald", "sapphire", "opal", "topaz", "amber", "pearl", "garnet"],
+      "name": "gems"
+    },
+    {
+      "id": "buildings",
+      "items": [
+        "house",
+        "castle",
+        "tower",
+        "church",
+        "hotel",
+        "barn",
+        "palace",
+        "temple",
+        "garage"
+      ],
+      "name": "buildings"
+    },
+    {
+      "id": "rooms",
+      "items": ["kitchen", "bedroom", "bathroom", "attic", "cellar", "hallway", "balcony"],
+      "name": "rooms"
+    },
+    {
+      "id": "sea-life",
+      "items": [
+        "whale",
+        "dolphin",
+        "octopus",
+        "jellyfish",
+        "seahorse",
+        "starfish",
+        "lobster",
+        "squid"
+      ],
+      "name": "sea life"
+    },
+    {
+      "id": "months",
+      "items": ["january", "march", "june", "august", "october", "december"],
+      "name": "months"
     }
   ]
 }

@@ -558,6 +558,371 @@
           "value": 2
         }
       ]
+    },
+    {
+      "id": "deeper",
+      "question": "Which is deeper?",
+      "unit": "m",
+      "items": [
+        {
+          "label": "Mariana Trench",
+          "value": 10935
+        },
+        {
+          "label": "Puerto Rico Trench",
+          "value": 8376
+        },
+        {
+          "label": "Grand Canyon",
+          "value": 1857
+        },
+        {
+          "label": "Lake Baikal",
+          "value": 1642
+        },
+        {
+          "label": "Lake Superior",
+          "value": 406
+        },
+        {
+          "label": "Loch Ness",
+          "value": 230
+        }
+      ]
+    },
+    {
+      "id": "faster-vehicles",
+      "question": "Which goes faster at top speed?",
+      "unit": "km/h",
+      "items": [
+        {
+          "label": "Concorde",
+          "value": 2180
+        },
+        {
+          "label": "Passenger jet",
+          "value": 900
+        },
+        {
+          "label": "Bugatti Chiron",
+          "value": 420
+        },
+        {
+          "label": "Formula 1 car",
+          "value": 372
+        },
+        {
+          "label": "Bullet train",
+          "value": 320
+        },
+        {
+          "label": "Racing cyclist",
+          "value": 70
+        },
+        {
+          "label": "Commuter bicycle",
+          "value": 20
+        }
+      ]
+    },
+    {
+      "id": "bigger-stadium",
+      "question": "Which stadium holds more people?",
+      "unit": "seats",
+      "items": [
+        {
+          "label": "Narendra Modi Stadium",
+          "value": 132000
+        },
+        {
+          "label": "Camp Nou",
+          "value": 99000
+        },
+        {
+          "label": "Wembley Stadium",
+          "value": 90000
+        },
+        {
+          "label": "Allianz Arena",
+          "value": 75000
+        },
+        {
+          "label": "Old Trafford",
+          "value": 74000
+        },
+        {
+          "label": "Anfield",
+          "value": 61000
+        }
+      ]
+    },
+    {
+      "id": "longer-bridge",
+      "question": "Which bridge is longer?",
+      "unit": "m",
+      "items": [
+        {
+          "label": "Danyang–Kunshan Grand Bridge",
+          "value": 164800
+        },
+        {
+          "label": "Akashi Kaikyō Bridge",
+          "value": 3911
+        },
+        {
+          "label": "Golden Gate Bridge",
+          "value": 2737
+        },
+        {
+          "label": "Brooklyn Bridge",
+          "value": 1825
+        },
+        {
+          "label": "Sydney Harbour Bridge",
+          "value": 1149
+        },
+        {
+          "label": "Tower Bridge",
+          "value": 244
+        },
+        {
+          "label": "Rialto Bridge",
+          "value": 28
+        }
+      ]
+    },
+    {
+      "id": "higher-capital",
+      "question": "Which capital city is higher above sea level?",
+      "unit": "m",
+      "items": [
+        {
+          "label": "La Paz",
+          "value": 3640
+        },
+        {
+          "label": "Quito",
+          "value": 2850
+        },
+        {
+          "label": "Bogotá",
+          "value": 2640
+        },
+        {
+          "label": "Addis Ababa",
+          "value": 2355
+        },
+        {
+          "label": "Mexico City",
+          "value": 2240
+        },
+        {
+          "label": "Kabul",
+          "value": 1790
+        },
+        {
+          "label": "Madrid",
+          "value": 650
+        },
+        {
+          "label": "London",
+          "value": 11
+        }
+      ]
+    },
+    {
+      "id": "longer-tunnel",
+      "question": "Which tunnel is longer?",
+      "unit": "km",
+      "items": [
+        {
+          "label": "Gotthard Base Tunnel",
+          "value": 57
+        },
+        {
+          "label": "Seikan Tunnel",
+          "value": 54
+        },
+        {
+          "label": "Channel Tunnel",
+          "value": 50
+        },
+        {
+          "label": "Lærdal Tunnel",
+          "value": 24
+        },
+        {
+          "label": "Mont Blanc Tunnel",
+          "value": 12
+        },
+        {
+          "label": "Holland Tunnel",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "longer-pregnancy",
+      "question": "Which animal is pregnant for longer?",
+      "unit": "days",
+      "items": [
+        {
+          "label": "Elephant",
+          "value": 645
+        },
+        {
+          "label": "Giraffe",
+          "value": 450
+        },
+        {
+          "label": "Horse",
+          "value": 340
+        },
+        {
+          "label": "Cow",
+          "value": 283
+        },
+        {
+          "label": "Human",
+          "value": 280
+        },
+        {
+          "label": "Dog",
+          "value": 63
+        },
+        {
+          "label": "Rabbit",
+          "value": 31
+        },
+        {
+          "label": "Mouse",
+          "value": 20
+        }
+      ]
+    },
+    {
+      "id": "taller-statue",
+      "question": "Which statue is taller?",
+      "unit": "m",
+      "items": [
+        {
+          "label": "Statue of Unity",
+          "value": 182
+        },
+        {
+          "label": "Spring Temple Buddha",
+          "value": 128
+        },
+        {
+          "label": "The Motherland Calls",
+          "value": 85
+        },
+        {
+          "label": "Statue of Liberty",
+          "value": 46
+        },
+        {
+          "label": "Christ the Redeemer",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "id": "taller-waterfall",
+      "question": "Which waterfall is taller?",
+      "unit": "m",
+      "items": [
+        {
+          "label": "Angel Falls",
+          "value": 979
+        },
+        {
+          "label": "Tugela Falls",
+          "value": 948
+        },
+        {
+          "label": "Yosemite Falls",
+          "value": 739
+        },
+        {
+          "label": "Kaieteur Falls",
+          "value": 226
+        },
+        {
+          "label": "Victoria Falls",
+          "value": 108
+        },
+        {
+          "label": "Iguazu Falls",
+          "value": 82
+        },
+        {
+          "label": "Niagara Falls",
+          "value": 51
+        }
+      ]
+    },
+    {
+      "id": "bigger-desert",
+      "question": "Which desert is bigger?",
+      "unit": "km²",
+      "items": [
+        {
+          "label": "Sahara",
+          "value": 9200000
+        },
+        {
+          "label": "Arabian",
+          "value": 2330000
+        },
+        {
+          "label": "Gobi",
+          "value": 1295000
+        },
+        {
+          "label": "Kalahari",
+          "value": 900000
+        },
+        {
+          "label": "Patagonian",
+          "value": 673000
+        },
+        {
+          "label": "Sonoran",
+          "value": 311000
+        },
+        {
+          "label": "Mojave",
+          "value": 124000
+        }
+      ]
+    },
+    {
+      "id": "bigger-ocean",
+      "question": "Which ocean is bigger?",
+      "unit": "million km²",
+      "items": [
+        {
+          "label": "Pacific",
+          "value": 165
+        },
+        {
+          "label": "Atlantic",
+          "value": 106
+        },
+        {
+          "label": "Indian",
+          "value": 70
+        },
+        {
+          "label": "Southern",
+          "value": 20
+        },
+        {
+          "label": "Arctic",
+          "value": 14
+        }
+      ]
     }
   ]
 }

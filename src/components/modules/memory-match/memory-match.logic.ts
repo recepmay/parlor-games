@@ -59,11 +59,6 @@ export function createDeck(setup: Setup): Card[] {
   return shuffle(faces).map((face, id) => ({ ...face, id, matched: false, revealed: false }));
 }
 
-export function formatTime(seconds: number): string {
-  const minutes = Math.floor(seconds / 60);
-  return `${minutes}:${String(seconds % 60).padStart(2, '0')}`;
-}
-
 /** The cards currently face up and not yet matched: zero, one or two. */
 export function pendingCards(cards: readonly Card[]): Card[] {
   return cards.filter((card) => card.revealed && !card.matched);

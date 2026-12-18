@@ -9,13 +9,13 @@ import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
+import { formatClock } from '@/libraries/utilities/clock';
 import layout from '@/styles/layout.module.scss';
 
 import {
   allMatched,
   type Card,
   createDeck,
-  formatTime,
   pendingCards,
   resolvePair,
   revealCard,
@@ -70,7 +70,7 @@ function MemoryMatch({ difficulty, onFinish }: GameProps) {
           summary: t('play.memoryMatch.summary', {
             moves,
             score,
-            time: formatTime(seconds),
+            time: formatClock(seconds),
           }),
         }),
       FINISH_DELAY_MS
@@ -99,7 +99,7 @@ function MemoryMatch({ difficulty, onFinish }: GameProps) {
     <div className={layout.stack}>
       <ScoreBoard
         cpu={{ label: t('play.memoryMatch.moves'), neutral: true, score: moves }}
-        middle={t('play.memoryMatch.time', { time: formatTime(seconds) })}
+        middle={t('play.memoryMatch.time', { time: formatClock(seconds) })}
         you={{ label: t('play.memoryMatch.score'), score }}
       />
       <div

@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import {
   allMatched,
   createDeck,
-  formatTime,
   pendingCards,
   resolvePair,
   revealCard,
@@ -84,10 +83,5 @@ describe('memory match scoring and time', () => {
     expect(scoreFor(3, 0)).toBe(300);
     expect(scoreFor(3, 4)).toBe(260);
     expect(scoreFor(0, 5)).toBe(0);
-  });
-
-  it('formats elapsed seconds as minutes and seconds', () => {
-    expect(formatTime(0)).toBe('0:00');
-    expect(formatTime(75)).toBe('1:15');
   });
 });

@@ -16,6 +16,7 @@
 
 .side {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3);
@@ -29,13 +30,13 @@
 
 .you {
   --tone-soft: var(--color-you-soft);
-  --tone-ink: var(--cobalt-300);
+  --tone-ink: var(--color-you-text);
   --tone: var(--color-you);
 }
 
 .cpu {
   --tone-soft: var(--color-cpu-soft);
-  --tone-ink: var(--crimson-300);
+  --tone-ink: var(--color-cpu-text);
   --tone: var(--color-cpu);
 
   flex-direction: row-reverse;
@@ -57,7 +58,7 @@
   min-width: 0;
   font-size: var(--size-sm);
   font-weight: 650;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .score {
@@ -66,6 +67,11 @@
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.longScore {
+  font-size: var(--size-lg);
 }
 
 .middle {

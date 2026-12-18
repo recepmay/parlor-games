@@ -1,12 +1,13 @@
 'use client';
 
 import classNames from 'classnames';
-import { type ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import type { GameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
+import TextField from '@/components/atoms/text-field/text-field';
 import Button from '@/components/molecules/button/button';
 import StartGate from '@/components/molecules/start-gate/start-gate';
 import { TYPING_PHRASES } from '@/libraries/constants/typing-phrases';
@@ -31,7 +32,11 @@ type Winner = 'cpu' | 'you';
 function QuickType({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
   const phrases = useMemo(
-    () => sampleForLevel(TYPING_PHRASES, ROUND_COUNT, difficulty).map((phrase) => phrase.text),
+    () =>
+      sampleForLevel(TYPING_PHRASES, ROUND_COUNT, difficulty, {
+        keyOf: (phrase) => phrase.text,
+        scope: 'quick-type',
+      }).map((phrase) => phrase.text),
     [difficulty]
   );
   const [round, setRound] = useState(0);
@@ -77,9 +82,8 @@ function QuickType({ difficulty, onFinish }: GameProps) {
     setStage('typing');
   };
 
-  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (value: string) => {
     if (stage !== 'typing') return;
-    const value = event.target.value;
     setTyped(value);
     if (isComplete(phrase, value)) finishRound('you');
   };
@@ -163,18 +167,17 @@ function QuickType({ difficulty, onFinish }: GameProps) {
               />
             </span>
           </div>
-          <input
-            aria-label={t('play.quickType.inputLabel')}
+          <TextField
             autoCapitalize="off"
             autoComplete="off"
             autoCorrect="off"
-            className={styles.input}
             disabled={stage !== 'typing'}
+            hideLabel
+            inputRef={inputRef}
+            label={t('play.quickType.inputLabel')}
             onChange={handleChange}
             onPaste={(event) => event.preventDefault()}
-            ref={inputRef}
             spellCheck={false}
-            type="text"
             value={typed}
           />
         </div>

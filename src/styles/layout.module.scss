@@ -93,3 +93,25 @@
   justify-content: center;
   min-height: 3.25rem;
 }
+
+/* A text box and its submit button on one row: equal height, centred, wrapping on narrow screens. */
+.answerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+/* The width of a page's content column. The header and footer use the same widths to line up with it. */
+.wide {
+  width: min(100% - 2rem, var(--content-width));
+}
+
+.game {
+  width: min(100% - 2rem, var(--game-width));
+}
+
+.arena {
+  width: min(100% - 2rem, var(--arena-width));
+}

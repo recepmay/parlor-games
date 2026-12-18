@@ -7,13 +7,13 @@ import type { GameProps } from '@/types/game';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import ArcadeCanvas from '@/components/molecules/arcade-canvas/arcade-canvas';
-import Button from '@/components/molecules/button/button';
+import ArrowButtons from '@/components/molecules/arrow-buttons/arrow-buttons';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useArcadeRun } from '@/libraries/hooks/use-arcade-run';
+import { useCanvasDrawing } from '@/libraries/hooks/use-canvas-drawing';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
 import { useReducedMotion } from '@/libraries/hooks/use-reduced-motion';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
-import { prepareContext, readCssColors } from '@/libraries/utilities/canvas';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -85,8 +85,7 @@ function CrossTheRoad({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
   const rules = RULES[difficulty];
   const reducedMotion = useReducedMotion();
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const palette = useRef<null | Palette>(null);
+  const canvas = useCanvasDrawing(COLORS, CANVAS_SCALE);
   const [firstPlay] = useState(() => newPlay(rules));
   const play = useRef<Play>(firstPlay);
   const view = useRef<View>(viewOf(firstPlay));
@@ -101,10 +100,9 @@ function CrossTheRoad({ difficulty, onFinish }: GameProps) {
   const { phase } = run;
 
   const draw = () => {
-    const context = prepareContext(canvasRef.current, CANVAS_SCALE);
-    palette.current ??= readCssColors(COLORS);
-    if (!context) return;
-    const colors = palette.current;
+    const scene = canvas.prepare();
+    if (!scene) return;
+    const { colors, context } = scene;
     const shown = view.current;
     for (const lane of play.current.lanes) {
       const top = FIELD_HEIGHT - (lane.row - shown.cameraRow + 1) * CELL_SIZE;
@@ -206,23 +204,13 @@ function CrossTheRoad({ difficulty, onFinish }: GameProps) {
         you={{ label: t('play.crossTheRoad.score'), score }}
       />
       <ArcadeCanvas
-        canvasRef={canvasRef}
+        canvasRef={canvas.canvasRef}
         controls={
           phase === 'running' ? (
-            <>
-              <Button icon="back" onClick={() => hopTowards('left')} size="sm" variant="secondary">
-                {t('play.crossTheRoad.left')}
-              </Button>
-              <Button icon="up" onClick={() => hopTowards('up')} size="sm" variant="primary">
-                {t('play.crossTheRoad.forward')}
-              </Button>
-              <Button icon="down" onClick={() => hopTowards('down')} size="sm" variant="secondary">
-                {t('play.crossTheRoad.back')}
-              </Button>
-              <Button icon="next" onClick={() => hopTowards('right')} size="sm" variant="secondary">
-                {t('play.crossTheRoad.right')}
-              </Button>
-            </>
+            <ArrowButtons
+              labels={{ down: t('play.crossTheRoad.back'), up: t('play.crossTheRoad.forward') }}
+              onPress={hopTowards}
+            />
           ) : undefined
         }
         fieldHeight={FIELD_HEIGHT}

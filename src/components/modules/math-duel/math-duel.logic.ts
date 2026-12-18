@@ -50,8 +50,8 @@ export const POINTS_BY_OPERATION: Record<Operation, number> = {
   subtract: 1,
 };
 
-const LARGEST_SUM: Record<Difficulty, number> = { easy: 20, hard: 500, medium: 100 };
-const LARGEST_FACTOR: Record<Difficulty, number> = { easy: 5, hard: 15, medium: 10 };
+const LARGEST_SUM: Record<Difficulty, number> = { easy: 30, hard: 900, medium: 150 };
+const LARGEST_FACTOR: Record<Difficulty, number> = { easy: 6, hard: 20, medium: 12 };
 
 /** Applies the player's answer to the current question and moves on to a fresh one. */
 export function answerQuestion(state: DuelState, rawAnswer: string): DuelState {
@@ -64,7 +64,7 @@ export function answerQuestion(state: DuelState, rawAnswer: string): DuelState {
   return {
     ...state,
     lastAnswer: { expected: state.question.answer, isCorrect, points },
-    question: createQuestion(state.difficulty),
+    question: createQuestion(state.difficulty, state.question),
     scores: { ...state.scores, [state.player]: state.scores[state.player] + points },
     solved: { ...state.solved, [state.player]: state.solved[state.player] + (isCorrect ? 1 : 0) },
   };
@@ -86,29 +86,9 @@ export function createDuel(difficulty: Difficulty): DuelState {
  * A question whose answer is always a whole number that is not negative:
  * subtractions never go below zero and divisions always come out even.
  */
-export function createQuestion(difficulty: Difficulty): MathQuestion {
-  const operation = pick(OPERATIONS_BY_DIFFICULTY[difficulty]);
-  const largestSum = LARGEST_SUM[difficulty];
-  const largestFactor = LARGEST_FACTOR[difficulty];
-
-  if (operation === 'add') {
-    const firstNumber = randomInt(1, largestSum);
-    const secondNumber = randomInt(1, largestSum);
-    return { answer: firstNumber + secondNumber, firstNumber, operation, secondNumber };
-  }
-  if (operation === 'subtract') {
-    const firstNumber = randomInt(2, largestSum + 1);
-    const secondNumber = randomInt(1, firstNumber);
-    return { answer: firstNumber - secondNumber, firstNumber, operation, secondNumber };
-  }
-  if (operation === 'multiply') {
-    const firstNumber = randomInt(2, largestFactor + 1);
-    const secondNumber = randomInt(2, largestFactor + 1);
-    return { answer: firstNumber * secondNumber, firstNumber, operation, secondNumber };
-  }
-  const secondNumber = randomInt(2, largestFactor + 1);
-  const answer = randomInt(2, largestFactor + 1);
-  return { answer, firstNumber: secondNumber * answer, operation, secondNumber };
+export function createQuestion(difficulty: Difficulty, previous?: MathQuestion): MathQuestion {
+  const question = drawQuestion(difficulty);
+  return previous && isSameQuestion(question, previous) ? drawQuestion(difficulty) : question;
 }
 
 /** Ends the current player's turn: the other player is up next, or the duel is over. */
@@ -133,4 +113,38 @@ export function startTurn(state: DuelState): DuelState {
 export function winnerOf(state: DuelState): null | Player {
   if (state.scores[1] === state.scores[2]) return null;
   return state.scores[1] > state.scores[2] ? 1 : 2;
+}
+
+function drawQuestion(difficulty: Difficulty): MathQuestion {
+  const operation = pick(OPERATIONS_BY_DIFFICULTY[difficulty]);
+  const largestSum = LARGEST_SUM[difficulty];
+  const largestFactor = LARGEST_FACTOR[difficulty];
+
+  if (operation === 'add') {
+    const firstNumber = randomInt(1, largestSum);
+    const secondNumber = randomInt(1, largestSum);
+    return { answer: firstNumber + secondNumber, firstNumber, operation, secondNumber };
+  }
+  if (operation === 'subtract') {
+    const firstNumber = randomInt(2, largestSum + 1);
+    const secondNumber = randomInt(1, firstNumber);
+    return { answer: firstNumber - secondNumber, firstNumber, operation, secondNumber };
+  }
+  if (operation === 'multiply') {
+    const firstNumber = randomInt(2, largestFactor + 1);
+    const secondNumber = randomInt(2, largestFactor + 1);
+    return { answer: firstNumber * secondNumber, firstNumber, operation, secondNumber };
+  }
+  const secondNumber = randomInt(2, largestFactor + 1);
+  const answer = randomInt(2, largestFactor + 1);
+  return { answer, firstNumber: secondNumber * answer, operation, secondNumber };
+}
+
+/** The same sum twice in a row looks like a glitch, so a repeat is drawn again once. */
+function isSameQuestion(first: MathQuestion, second: MathQuestion): boolean {
+  return (
+    first.operation === second.operation &&
+    first.firstNumber === second.firstNumber &&
+    first.secondNumber === second.secondNumber
+  );
 }

@@ -7,7 +7,7 @@ import type { GameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
-import Button from '@/components/molecules/button/button';
+import ArrowButtons from '@/components/molecules/arrow-buttons/arrow-buttons';
 import StartGate from '@/components/molecules/start-gate/start-gate';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
@@ -114,20 +114,7 @@ function SnakeRun({ difficulty, onFinish }: GameProps) {
         </div>
       </StartGate>
       <StatusLine>{t('play.snakeRun.hint', { count: level.apples })}</StatusLine>
-      <div className={styles.pad}>
-        <Button icon="up" onClick={() => steer('up')} size="sm" variant="secondary">
-          {t('play.snakeRun.up')}
-        </Button>
-        <Button icon="back" onClick={() => steer('left')} size="sm" variant="secondary">
-          {t('play.snakeRun.left')}
-        </Button>
-        <Button icon="down" onClick={() => steer('down')} size="sm" variant="secondary">
-          {t('play.snakeRun.down')}
-        </Button>
-        <Button icon="next" onClick={() => steer('right')} size="sm" variant="secondary">
-          {t('play.snakeRun.right')}
-        </Button>
-      </div>
+      <ArrowButtons onPress={steer} />
     </div>
   );
 }

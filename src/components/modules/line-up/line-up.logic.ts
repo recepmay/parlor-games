@@ -1,7 +1,8 @@
 import type { Difficulty } from '@/types/game';
 
 import { COUNTRIES } from '@/libraries/constants/countries';
-import { randomInt, sample, shuffle } from '@/libraries/utilities/random';
+import { drawFresh } from '@/libraries/utilities/fresh-picks';
+import { randomInt, shuffle } from '@/libraries/utilities/random';
 
 export const ROUND_COUNT = 4;
 export const ITEMS_PER_ROUND = 5;
@@ -92,7 +93,11 @@ export function buildChallenges(sets: readonly CuratedSet[]): Challenge[] {
     ),
     kind: 'area',
   };
-  const curated: Challenge[] = sample(sets, ROUND_COUNT - 2).map((set) => ({
+  const curated: Challenge[] = drawFresh(
+    { keyOf: (set) => set.id, scope: 'line-up' },
+    sets,
+    ROUND_COUNT - 2
+  ).map((set) => ({
     direction: direction(),
     items: pickApart(
       set.items.map((index) => ({

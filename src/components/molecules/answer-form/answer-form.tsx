@@ -2,6 +2,7 @@
 
 import { type FormEvent, type HTMLAttributes, type Ref, useState } from 'react';
 
+import TextField from '@/components/atoms/text-field/text-field';
 import Button from '@/components/molecules/button/button';
 
 import styles from './answer-form.module.scss';
@@ -10,6 +11,8 @@ export interface AnswerFormProps {
   /** The text on the submit button, for example "Guess". */
   buttonLabel: string;
   disabled?: boolean;
+  /** Keeps the label for assistive technology but does not show it. */
+  hideLabel?: boolean;
   inputMode?: HTMLAttributes<HTMLInputElement>['inputMode'];
   inputRef?: Ref<HTMLInputElement>;
   /** The visible label above the field. */
@@ -27,6 +30,7 @@ export interface AnswerFormProps {
 function AnswerForm({
   buttonLabel,
   disabled,
+  hideLabel,
   inputMode,
   inputRef,
   label,
@@ -45,24 +49,21 @@ function AnswerForm({
 
   return (
     <form className={styles.root} onSubmit={submit}>
-      <label className={styles.field}>
-        <span className={styles.label}>{label}</span>
-        <input
-          autoCapitalize="off"
-          autoComplete="off"
-          autoCorrect="off"
-          className={styles.input}
-          disabled={disabled}
-          inputMode={inputMode}
-          maxLength={maxLength}
-          onChange={(event) => setText(event.target.value)}
-          placeholder={placeholder}
-          ref={inputRef}
-          spellCheck={false}
-          type="text"
-          value={text}
-        />
-      </label>
+      <TextField
+        autoCapitalize="off"
+        autoComplete="off"
+        autoCorrect="off"
+        disabled={disabled}
+        hideLabel={hideLabel}
+        inputMode={inputMode}
+        inputRef={inputRef}
+        label={label}
+        maxLength={maxLength}
+        onChange={setText}
+        placeholder={placeholder}
+        spellCheck={false}
+        value={text}
+      />
       <Button disabled={disabled || text.trim() === ''} icon="play" type="submit" variant="accent">
         {buttonLabel}
       </Button>

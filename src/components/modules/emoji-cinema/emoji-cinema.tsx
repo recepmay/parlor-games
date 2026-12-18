@@ -17,7 +17,10 @@ function EmojiCinema({ difficulty, onFinish }: LevelGameProps) {
   const { emojiCinema } = useContent();
   const items = useMemo<TypedItem[]>(
     () =>
-      sampleForLevel(emojiCinema.titles, ROUNDS, difficulty).map((title) => ({
+      sampleForLevel(emojiCinema.titles, ROUNDS, difficulty, {
+        keyOf: (title) => title.title,
+        scope: 'emoji-cinema',
+      }).map((title) => ({
         aliases: title.aliases,
         answer: title.title,
         id: title.title,

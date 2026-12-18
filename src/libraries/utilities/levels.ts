@@ -1,5 +1,6 @@
 import type { Difficulty, Level } from '@/types/game';
 
+import { type FreshMemory, orderFresh, rememberDealt } from './fresh-picks';
 import { sample } from './random';
 
 /** Content entries can carry a `level` so each difficulty draws from its own slice of a data set. */
@@ -22,25 +23,24 @@ export const levelsByDistance = (level: Level): readonly Level[] => [level, ...N
 /**
  * Picks `count` items for a difficulty: its own level first, topped up from the nearest levels
  * only if the data set is too small, so a short list never leaves a round empty.
+ * With a `memory`, items this player has not been dealt before come first inside each level.
  */
 export function sampleForLevel<T extends Leveled>(
   items: readonly T[],
   count: number,
-  difficulty: Level
+  difficulty: Level,
+  memory?: FreshMemory<T>
 ): T[] {
-  const picked = sample(
-    items.filter((item) => item.level === difficulty),
-    count
-  );
+  const drawFromLevel = (level: Level, wanted: number): T[] => {
+    const inLevel = items.filter((item) => item.level === level);
+    return memory ? orderFresh(memory, inLevel).slice(0, wanted) : sample(inLevel, wanted);
+  };
+  const picked = drawFromLevel(difficulty, count);
   for (const level of NEIGHBOURS[difficulty]) {
     if (picked.length >= count) break;
-    picked.push(
-      ...sample(
-        items.filter((item) => item.level === level),
-        count - picked.length
-      )
-    );
+    picked.push(...drawFromLevel(level, count - picked.length));
   }
+  if (memory) rememberDealt(memory, picked);
   return picked;
 }
 

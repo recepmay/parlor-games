@@ -20,6 +20,9 @@ export interface ScoreSide {
   score: number | string;
 }
 
+/** A score longer than this (key hints, "0 / 38") is set smaller so it leaves room for the name. */
+const LONG_SCORE_LENGTH = 5;
+
 function ScoreBoard({ cpu, middle, you }: ScoreBoardProps) {
   return (
     <div className={styles.root}>
@@ -37,7 +40,14 @@ function Side({ side, tone }: { side: ScoreSide; tone: 'cpu' | 'neutral' | 'you'
       className={classNames(styles.side, styles[tone], side.active && styles.active)}
     >
       <span className={styles.label}>{side.label}</span>
-      <span className={styles.score}>{side.score}</span>
+      <span
+        className={classNames(
+          styles.score,
+          String(side.score).length > LONG_SCORE_LENGTH && styles.longScore
+        )}
+      >
+        {side.score}
+      </span>
     </div>
   );
 }

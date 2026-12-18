@@ -115,6 +115,7 @@ function FastestFinger({ onFinish }: GameProps) {
         </div>
         <SegmentedControl
           label={t('play.fastestFinger.playersLabel')}
+          layout="inline"
           onChange={(value) => setPlayerCount(Number(value))}
           options={PLAYER_COUNTS.map((count) => ({
             label: t('play.fastestFinger.playersOption', { count }),

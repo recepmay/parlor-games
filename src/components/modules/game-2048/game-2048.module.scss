@@ -98,10 +98,12 @@
 
 .tile[data-value='4'] {
   background: var(--cobalt-300);
+  color: var(--on-bright);
 }
 
 .tile[data-value='8'] {
   background: var(--grape-300);
+  color: var(--on-bright);
 }
 
 .tile[data-value='16'] {
@@ -121,6 +123,7 @@
 .tile[data-value='128'],
 .tile[data-value='256'] {
   background: var(--sun-300);
+  color: var(--on-bright);
 }
 
 .tile[data-value='512'],
@@ -128,11 +131,5 @@
 .tile[data-value='2048'],
 .tile[data-value='big'] {
   background: var(--mint-500);
-}
-
-.pad {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2);
+  color: var(--on-bright);
 }

@@ -8,18 +8,20 @@ import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import ArcadeCanvas from '@/components/molecules/arcade-canvas/arcade-canvas';
 import Button from '@/components/molecules/button/button';
+import SteeringButtons from '@/components/molecules/steering-buttons/steering-buttons';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useArcadeRun } from '@/libraries/hooks/use-arcade-run';
+import { useCanvasDrawing } from '@/libraries/hooks/use-canvas-drawing';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
 import { useReducedMotion } from '@/libraries/hooks/use-reduced-motion';
+import { useSidewaysSteering } from '@/libraries/hooks/use-sideways-steering';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
-import { pointerToField, prepareContext, readCssColors } from '@/libraries/utilities/canvas';
+import { pointerToField } from '@/libraries/utilities/canvas';
 import layout from '@/styles/layout.module.scss';
 
 import {
   advance,
   CELL,
-  type Direction,
   FIELD_HEIGHT,
   FIELD_WIDTH,
   fire,
@@ -34,14 +36,6 @@ import {
 
 const CANVAS_SCALE = 3;
 const FIRE_KEYS = [' ', 'ArrowUp', 'w', 'W'];
-const DIRECTION_BY_KEY: Record<string, Direction> = {
-  a: -1,
-  A: -1,
-  ArrowLeft: -1,
-  ArrowRight: 1,
-  d: 1,
-  D: 1,
-};
 const BLINKS_PER_SECOND = 8;
 
 const COLORS = {
@@ -58,11 +52,9 @@ function SpaceInvaders({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
   const rules = RULES[difficulty];
   const reducedMotion = useReducedMotion();
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const palette = useRef<null | ReturnType<typeof readCssColors<typeof COLORS>>>(null);
+  const canvas = useCanvasDrawing(COLORS, CANVAS_SCALE);
   const [firstPlay] = useState(() => newWave(rules, 1));
   const play = useRef<Play>(firstPlay);
-  const direction = useRef<Direction>(0);
   const clock = useRef(0);
   const [ending, setEnding] = useState<'lost' | 'won' | null>(null);
   const [hud, setHud] = useState({ lives: STARTING_LIVES, score: 0, wave: 1 });
@@ -74,10 +66,9 @@ function SpaceInvaders({ difficulty, onFinish }: GameProps) {
   const { phase } = run;
 
   const draw = () => {
-    const context = prepareContext(canvasRef.current, CANVAS_SCALE);
-    palette.current ??= readCssColors(COLORS);
-    const colors = palette.current;
-    if (!context) return;
+    const scene = canvas.prepare();
+    if (!scene) return;
+    const { colors, context } = scene;
     const current = play.current;
     context.fillStyle = colors.sky;
     context.fillRect(0, 0, FIELD_WIDTH, FIELD_HEIGHT);
@@ -133,25 +124,13 @@ function SpaceInvaders({ difficulty, onFinish }: GameProps) {
     if (phase === 'running') play.current = fire(play.current);
   };
 
+  const { direction, hold } = useSidewaysSteering(phase === 'running');
   useWindowKey(
     'keydown',
     (event) => {
-      const sideways = DIRECTION_BY_KEY[event.key];
-      if (sideways !== undefined) {
-        event.preventDefault();
-        direction.current = sideways;
-      } else if (FIRE_KEYS.includes(event.key)) {
-        event.preventDefault();
-        shoot();
-      }
-    },
-    { enabled: phase === 'running' }
-  );
-  useWindowKey(
-    'keyup',
-    (event) => {
-      const sideways = DIRECTION_BY_KEY[event.key];
-      if (sideways !== undefined && sideways === direction.current) direction.current = 0;
+      if (!FIRE_KEYS.includes(event.key)) return;
+      event.preventDefault();
+      shoot();
     },
     { enabled: phase === 'running' }
   );
@@ -187,9 +166,6 @@ function SpaceInvaders({ difficulty, onFinish }: GameProps) {
     }
   }, phase === 'running');
 
-  const setDirection = (value: Direction) => {
-    direction.current = value;
-  };
   const status =
     phase === 'over'
       ? ending === 'won'
@@ -211,37 +187,14 @@ function SpaceInvaders({ difficulty, onFinish }: GameProps) {
         you={{ label: t('play.spaceInvaders.score'), score: hud.score }}
       />
       <ArcadeCanvas
-        canvasRef={canvasRef}
+        canvasRef={canvas.canvasRef}
         controls={
           phase === 'running' ? (
-            <>
-              <Button
-                icon="back"
-                onPointerCancel={() => setDirection(0)}
-                onPointerDown={() => setDirection(-1)}
-                onPointerLeave={() => setDirection(0)}
-                onPointerUp={() => setDirection(0)}
-                size="sm"
-                variant="secondary"
-              >
-                {t('play.spaceInvaders.left')}
-              </Button>
+            <SteeringButtons onHold={hold}>
               <Button icon="up" onClick={shoot} size="sm" variant="primary">
                 {t('play.spaceInvaders.fire')}
               </Button>
-              <Button
-                icon="next"
-                iconAfter
-                onPointerCancel={() => setDirection(0)}
-                onPointerDown={() => setDirection(1)}
-                onPointerLeave={() => setDirection(0)}
-                onPointerUp={() => setDirection(0)}
-                size="sm"
-                variant="secondary"
-              >
-                {t('play.spaceInvaders.right')}
-              </Button>
-            </>
+            </SteeringButtons>
           ) : undefined
         }
         fieldHeight={FIELD_HEIGHT}

@@ -9,6 +9,7 @@ import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import { useContent, useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
+import { drawFresh } from '@/libraries/utilities/fresh-picks';
 import { pick } from '@/libraries/utilities/random';
 import layout from '@/styles/layout.module.scss';
 
@@ -39,7 +40,15 @@ function WordHunt({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
   const later = useLater();
   const { wordHunt } = useContent();
-  const theme = useMemo(() => pick(wordHunt.themes), [wordHunt.themes]);
+  const theme = useMemo(
+    () =>
+      drawFresh(
+        { keyOf: (candidate) => candidate.id, scope: 'word-hunt' },
+        wordHunt.themes,
+        1
+      )[0] ?? pick(wordHunt.themes),
+    [wordHunt.themes]
+  );
   const puzzle = useMemo(() => buildPuzzle(theme.words), [theme]);
   const words = useMemo(
     () => puzzle.placements.map((placement) => placement.word).sort(),

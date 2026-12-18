@@ -1,0 +1,103 @@
+.board {
+  display: block;
+  width: min(100%, 30rem, 62vh);
+  margin-inline: auto;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  box-shadow: inset 0 0 0 2px var(--color-control-border);
+  box-sizing: content-box;
+}
+
+.dot {
+  fill: var(--ink-400);
+  opacity: 0.55;
+}
+
+.arrow {
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform var(--duration-base) var(--ease-in, ease-in),
+    opacity var(--duration-base);
+}
+
+.hit {
+  fill: none;
+  stroke: transparent;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: stroke;
+}
+
+.line {
+  fill: none;
+  stroke: var(--ink-950);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.head {
+  fill: var(--ink-950);
+  stroke: var(--ink-950);
+  stroke-linejoin: round;
+  stroke-width: 0.06;
+}
+
+.arrow:hover .line,
+.arrow:focus-visible .line {
+  stroke: var(--sun-300);
+}
+
+.arrow:hover .head,
+.arrow:focus-visible .head {
+  fill: var(--sun-300);
+  stroke: var(--sun-300);
+}
+
+/* The arrow slides out the way it points, and fades. It stays in the page so nothing shifts. */
+.gone {
+  opacity: 0;
+  pointer-events: none;
+  transform: var(--slide);
+  visibility: hidden;
+  transition:
+    transform var(--duration-base) ease-in,
+    opacity var(--duration-base),
+    visibility 0s var(--duration-base);
+}
+
+.blocked .line,
+.blocked .head {
+  fill: var(--crimson-300);
+  stroke: var(--crimson-300);
+}
+
+.blocked .line {
+  fill: none;
+}
+
+.blocking .line {
+  stroke: var(--sun-500);
+}
+
+.blocking .head {
+  fill: var(--sun-500);
+  stroke: var(--sun-500);
+}
+
+.hinted .line {
+  stroke: var(--mint-300);
+}
+
+.hinted .head {
+  fill: var(--mint-300);
+  stroke: var(--mint-300);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow,
+  .gone {
+    transition: none;
+  }
+}

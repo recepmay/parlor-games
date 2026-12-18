@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useCallback, useId, useRef, useState } from 'react';
 
 import Badge from '@/components/atoms/badge/badge';
+import ControlField from '@/components/atoms/control-field/control-field';
 import Heading from '@/components/atoms/heading/heading';
 import SegmentedControl from '@/components/atoms/segmented-control/segmented-control';
 import Text from '@/components/atoms/text/text';
@@ -93,8 +94,7 @@ function GameTemplate({ slug }: GameTemplateProps) {
   );
 
   const stats = (
-    <div className={styles.stats}>
-      <span className={styles.fieldLabel}>{t('game.stats')}</span>
+    <ControlField label={t('game.stats')}>
       <dl className={styles.statList}>
         <div className={classNames(styles.stat, styles.statWon)}>
           <dt>{t('game.statWon')}</dt>
@@ -109,7 +109,7 @@ function GameTemplate({ slug }: GameTemplateProps) {
           <dd>{record.draw}</dd>
         </div>
       </dl>
-    </div>
+    </ControlField>
   );
 
   const backRow = (
@@ -138,10 +138,7 @@ function GameTemplate({ slug }: GameTemplateProps) {
 
   const toolbar = (
     <div className={styles.toolbar}>
-      <div className={styles.field}>
-        <span className={styles.fieldLabel}>{t('game.category')}</span>
-        {categoryBadge}
-      </div>
+      <ControlField label={t('game.category')}>{categoryBadge}</ControlField>
       {meta.modes.length > 1 && (
         <SegmentedControl
           label={t('game.mode')}

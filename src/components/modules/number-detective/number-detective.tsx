@@ -7,6 +7,7 @@ import type { GameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
+import TextField from '@/components/atoms/text-field/text-field';
 import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
@@ -145,23 +146,20 @@ function NumberDetective({ difficulty, onFinish }: GameProps) {
       </ol>
 
       <form className={styles.form} noValidate onSubmit={submit}>
-        <label className={styles.label} htmlFor="number-detective-answer">
-          {t('play.numberDetective.answerLabel')}
-        </label>
-        <input
-          aria-invalid={invalid}
+        <TextField
           autoComplete="off"
-          className={styles.input}
           disabled={locked}
-          id="number-detective-answer"
           inputMode="numeric"
-          onChange={(event) => {
-            setAnswerText(event.target.value);
+          inputRef={focusOnMount}
+          invalid={invalid}
+          label={t('play.numberDetective.answerLabel')}
+          onChange={(value) => {
+            setAnswerText(value);
             setInvalid(false);
           }}
-          ref={focusOnMount}
-          type="text"
+          size="large"
           value={answerText}
+          width="compact"
         />
         <div className={layout.center}>
           <Button disabled={locked || answerText.trim() === ''} size="sm" type="submit">

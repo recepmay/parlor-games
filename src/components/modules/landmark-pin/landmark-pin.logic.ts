@@ -34,7 +34,10 @@ export function landmarksFor(difficulty: Level): Landmark[] {
 }
 
 export function pickLandmarks(difficulty: Level): Landmark[] {
-  return sampleForLevel(LANDMARKS, ROUNDS, difficulty);
+  return sampleForLevel(LANDMARKS, ROUNDS, difficulty, {
+    keyOf: (landmark) => landmark.name,
+    scope: 'landmark-pin',
+  });
 }
 
 export function roundWinner(youKm: number, cpuKm: number): RoundWinner {

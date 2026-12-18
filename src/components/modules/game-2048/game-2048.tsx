@@ -7,7 +7,7 @@ import type { GameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
-import Button from '@/components/molecules/button/button';
+import ArrowButtons from '@/components/molecules/arrow-buttons/arrow-buttons';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
 import layout from '@/styles/layout.module.scss';
@@ -119,20 +119,7 @@ function Game2048({ difficulty, onFinish }: GameProps) {
         </div>
       </div>
       <StatusLine>{t('play.game2048.hint', { tile: target })}</StatusLine>
-      <div className={styles.pad}>
-        <Button icon="up" onClick={() => play('up')} size="sm" variant="secondary">
-          {t('play.game2048.up')}
-        </Button>
-        <Button icon="back" onClick={() => play('left')} size="sm" variant="secondary">
-          {t('play.game2048.left')}
-        </Button>
-        <Button icon="down" onClick={() => play('down')} size="sm" variant="secondary">
-          {t('play.game2048.down')}
-        </Button>
-        <Button icon="next" onClick={() => play('right')} size="sm" variant="secondary">
-          {t('play.game2048.right')}
-        </Button>
-      </div>
+      <ArrowButtons onPress={play} />
     </div>
   );
 }

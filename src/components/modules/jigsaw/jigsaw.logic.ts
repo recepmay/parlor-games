@@ -1,5 +1,7 @@
 import type { Difficulty } from '@/types/game';
 
+import { shuffle } from '@/libraries/utilities/random';
+
 export interface Grid {
   columns: number;
   rows: number;
@@ -58,20 +60,11 @@ export function createPuzzle(grid: Grid, random: () => number): JigsawState {
       });
     }
   }
-  const pieceOrder = shuffled(
+  const pieceOrder = shuffle(
     pieces.map((piece) => piece.id),
     random
   );
   return { ...grid, hintsUsed: 0, pieceOrder, pieces };
-}
-
-function shuffled<T>(items: readonly T[], random: () => number): T[] {
-  const result = [...items];
-  for (let index = result.length - 1; index > 0; index--) {
-    const other = Math.floor(random() * (index + 1));
-    [result[index], result[other]] = [result[other] as T, result[index] as T];
-  }
-  return result;
 }
 
 const pieceById = (state: JigsawState, id: number): Piece | undefined =>

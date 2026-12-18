@@ -12,9 +12,9 @@ import ArcadeCanvas from '@/components/molecules/arcade-canvas/arcade-canvas';
 import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useArcadeRun } from '@/libraries/hooks/use-arcade-run';
+import { useCanvasDrawing } from '@/libraries/hooks/use-canvas-drawing';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
-import { prepareContext, readCssColors } from '@/libraries/utilities/canvas';
 import { type Player } from '@/libraries/utilities/two-player';
 import layout from '@/styles/layout.module.scss';
 
@@ -140,8 +140,7 @@ const formatSeconds = (milliseconds: number) => (milliseconds / 1000).toFixed(1)
 
 function MazeRace({ onFinish }: GameProps) {
   const { t } = useT();
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const palette = useRef<null | Palette>(null);
+  const canvas = useCanvasDrawing(COLORS, CANVAS_SCALE);
   const [size, setSize] = useState<MazeSize>('medium');
   const [firstRace] = useState(() => createRace('medium', Math.random));
   const race = useRef<RaceState>(firstRace);
@@ -153,9 +152,8 @@ function MazeRace({ onFinish }: GameProps) {
   const names: Record<Player, string> = { 1: t('common.player1'), 2: t('common.player2') };
 
   const draw = () => {
-    const context = prepareContext(canvasRef.current, CANVAS_SCALE);
-    palette.current ??= readCssColors(COLORS);
-    if (context) drawRace(context, race.current, palette.current);
+    const scene = canvas.prepare();
+    if (scene) drawRace(scene.context, race.current, scene.colors);
   };
 
   useEffect(() => {
@@ -297,7 +295,7 @@ function MazeRace({ onFinish }: GameProps) {
         </GameSettings>
       )}
       <ArcadeCanvas
-        canvasRef={canvasRef}
+        canvasRef={canvas.canvasRef}
         fieldHeight={MAZE_CELLS[size] * CELL_SIZE}
         fieldWidth={MAZE_CELLS[size] * CELL_SIZE}
         label={t('play.mazeRace.fieldLabel')}

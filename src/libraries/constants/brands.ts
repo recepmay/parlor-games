@@ -333,4 +333,28 @@ export const BRANDS: readonly Brand[] = [
     name: 'KLM',
     sector: 'transport',
   },
+  {
+    clue: 'A bottled water brand named after a French spring, sold in a clear bottle.',
+    level: 'medium',
+    name: 'Evian',
+    sector: 'drink',
+  },
+  {
+    clue: 'A Dutch-born lager whose green bottles are sold across the world.',
+    level: 'medium',
+    name: 'Heineken',
+    sector: 'drink',
+  },
+  {
+    clue: 'A golden-arched chain that sells burgers and fries in almost every country.',
+    level: 'easy',
+    name: "McDonald's",
+    sector: 'food',
+  },
+  {
+    clue: 'A Swiss chocolate-and-snacks company that also makes instant coffee and baby food.',
+    level: 'medium',
+    name: 'Nestlé',
+    sector: 'food',
+  },
 ];

@@ -1,0 +1,24 @@
+.root {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.label {
+  font-size: var(--size-sm);
+  font-weight: 650;
+  color: var(--color-text-muted);
+}
+
+.input {
+  width: min(100%, 12rem);
+  min-width: 9rem;
+
+  /* A slider's thumb is its touch target, so the row is at least as tall as the smallest allowed target. */
+  min-height: 1.5rem;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}

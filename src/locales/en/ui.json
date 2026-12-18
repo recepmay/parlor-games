@@ -626,6 +626,50 @@
       ],
       "note": "Use the arrow keys to move between lights and Space or Enter to press. Fewer moves is better."
     },
+    "ring-sort": {
+      "title": "Ring Sort",
+      "tagline": "Put every color on its own peg.",
+      "rules": [
+        "Tap a peg to lift its top ring, then tap another peg to drop it there.",
+        "A peg can only hold so many rings. A full peg cannot take another one.",
+        "Win when every peg holds a single color and no color is split over two pegs.",
+        "Every puzzle is shuffled with real moves, so it can always be solved. Harder levels have more colors and less spare room."
+      ],
+      "note": "Each ring also has a shape, so you can tell the colors apart. Undo takes your last move back. Fewer moves is better."
+    },
+    "arrows": {
+      "title": "Arrows",
+      "tagline": "Slide every arrow out of the grid.",
+      "rules": [
+        "Tap an arrow to slide it out the way its head points.",
+        "An arrow cannot leave while another arrow is in its way. Tap it and the arrows in its way light up.",
+        "Clear every arrow to win.",
+        "Every puzzle can be solved, and taking an arrow out never blocks another one. Use a hint to see an arrow that can leave now."
+      ],
+      "note": "Choose the grid size in the settings. Tab moves between arrows, and Space or Enter slides one out. Less time is better."
+    },
+    "shikaku": {
+      "title": "Shikaku",
+      "tagline": "Cut the grid into rectangles.",
+      "rules": [
+        "Divide the grid into rectangles so that every cell is in one.",
+        "Each rectangle holds exactly one number, and its area is that number.",
+        "Tap a cell and then the opposite corner, or drag across the cells. Tap a rectangle to take it away.",
+        "Every puzzle is cut from a real solution, so it can always be solved. A hint draws one rectangle for you."
+      ],
+      "note": "Choose the grid size in the settings. With a keyboard, use the arrow keys to move and Space or Enter to choose each corner. Less time is better."
+    },
+    "kings": {
+      "title": "Kings",
+      "tagline": "One king in every row, column and color.",
+      "rules": [
+        "Place one king in every row, every column and every colored region.",
+        "Kings may not touch each other, not even at a corner.",
+        "Tap a cell once for a dot that reminds you there is no king there, twice for a king, and a third time to clear it.",
+        "Every puzzle has exactly one solution. A hint places one king for you."
+      ],
+      "note": "Choose the grid size in the settings. With a keyboard, use the arrow keys to move and Space or Enter to change a cell. Less time is better."
+    },
     "simon-says": {
       "title": "Simon Says",
       "tagline": "Watch the pattern. Repeat it back.",
@@ -1758,10 +1802,6 @@
       "best": "Best tile: {tile}",
       "boardLabel": "The 2048 board.",
       "hint": "Reach the {tile} tile. Arrow keys or swipe.",
-      "up": "Up",
-      "down": "Down",
-      "left": "Left",
-      "right": "Right",
       "reached": "You built the {tile} tile.",
       "stuck": "No moves left. Best tile: {tile}."
     },
@@ -1782,10 +1822,6 @@
       "start": "Start",
       "boardLabel": "The snake board.",
       "hint": "Eat {count} apples. Catch the yellow mouse for two.",
-      "up": "Up",
-      "down": "Down",
-      "left": "Left",
-      "right": "Right",
       "crashed": "You crashed after {count} apples.",
       "won": "You ate all {count} apples."
     },
@@ -1921,6 +1957,83 @@
       "prompt": "{count} lights are on. Turn them all off.",
       "solved": "All lights are off after {moves} moves!",
       "summary": "{moves} moves and {hints} hints."
+    },
+    "ringSort": {
+      "boardLabel": "Ring Sort pegs",
+      "peg": "Peg {number}: {contents}",
+      "empty": "empty",
+      "rings": "{rings}, top ring first",
+      "color": {
+        "red": "red",
+        "blue": "blue",
+        "yellow": "yellow",
+        "silver": "silver",
+        "green": "green"
+      },
+      "moves": "Moves",
+      "sorted": "Sorted",
+      "undo": "Undo",
+      "prompt": "Tap a peg to lift its top ring.",
+      "chooseTarget": "Tap the peg to drop the ring on. Tap the same peg to put it back.",
+      "full": "That peg is full. Pick another one.",
+      "solved": "Every color has its own peg after {moves} moves!",
+      "summary": "{moves} moves."
+    },
+    "arrows": {
+      "sizeLabel": "Grid size",
+      "sizeOption": "{size} × {size}",
+      "boardLabel": "Arrows grid",
+      "arrow": "Arrow {number}, pointing {direction}",
+      "direction": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+      },
+      "time": "Time",
+      "left": "Arrows left",
+      "hint": "Hint",
+      "prompt": "Tap an arrow to slide it out.",
+      "blocked": "Something is in the way. The arrows blocking it are lit.",
+      "solved": "Every arrow is out!",
+      "summary": "{time}, {mistakes} blocked taps and {hints} hints."
+    },
+    "shikaku": {
+      "sizeLabel": "Grid size",
+      "sizeOption": "{size} × {size}",
+      "boardLabel": "Shikaku grid",
+      "cell": "Row {row}, column {column}: {clue}, {state}",
+      "clue": "number {clue}",
+      "noClue": "no number",
+      "cellRight": "in a rectangle of area {area}, matching",
+      "cellWrong": "in a rectangle of area {area}, not matching",
+      "cellCorner": "first corner chosen",
+      "cellFree": "empty",
+      "time": "Time",
+      "done": "Rectangles",
+      "hint": "Hint",
+      "prompt": "Tap a cell, then the opposite corner. You can also drag.",
+      "chooseCorner": "Now tap the opposite corner. Tap the same cell to cancel.",
+      "solved": "Every cell is in the right rectangle!",
+      "summary": "{time} and {hints} hints."
+    },
+    "kings": {
+      "sizeLabel": "Grid size",
+      "sizeOption": "{size} × {size}",
+      "boardLabel": "Kings grid",
+      "cell": "Row {row}, column {column}, region {region}: {state}",
+      "state": {
+        "empty": "empty",
+        "note": "marked, no king",
+        "king": "king"
+      },
+      "time": "Time",
+      "placed": "Kings",
+      "hint": "Hint",
+      "prompt": "Tap a cell for a dot, tap again for a king.",
+      "conflict": "Some kings share a row, column or color, or touch.",
+      "solved": "Every king is in place!",
+      "summary": "{time} and {hints} hints."
     },
     "simonSays": {
       "start": "Start",
@@ -2061,8 +2174,6 @@
       "score": "Score",
       "lives": "Lives",
       "wave": "Wave {count} of {total}",
-      "left": "Left",
-      "right": "Right",
       "fire": "Fire",
       "ready": "Press Start. Clear {waves} waves to win.",
       "playing": "Shoot the invaders.",
@@ -2076,10 +2187,6 @@
       "score": "Score",
       "lives": "Lives",
       "level": "Maze {count} of {total}",
-      "left": "Left",
-      "right": "Right",
-      "up": "Up",
-      "down": "Down",
       "ready": "Press Start. Mazes to clear: {levels}.",
       "playing": "Eat every dot. Avoid the ghosts.",
       "won": "All mazes cleared with {score} points!",
@@ -2124,17 +2231,15 @@
       "fieldLabel": "Cross the Road play area",
       "score": "Rows",
       "best": "Best",
-      "left": "Left",
-      "forward": "Forward",
-      "back": "Back",
-      "right": "Right",
       "ready": "Press Start. Reach row {goal} to win.",
       "running": "Wait for a gap, then hop.",
       "crossed": "Made it! {score} rows.",
       "crashed": "Run over at row {score}.",
       "drowned": "Fell in the water at row {score}.",
       "carried": "Carried off by a log at row {score}.",
-      "summary": "{score} rows. Best: {best}."
+      "summary": "{score} rows. Best: {best}.",
+      "forward": "Forward",
+      "back": "Back"
     },
     "targetHunter": {
       "fieldLabel": "Target Hunter play area",
@@ -2720,12 +2825,10 @@
     "catchIt": {
       "best": "Best {best}",
       "fieldLabel": "Catch It play field",
-      "left": "Left",
       "lives": "Lives",
       "over": "Out of lives. You scored {score}.",
       "playing": "Catch the apples and stars. Dodge the bombs.",
       "ready": "Press Start. Score {goal} to win.",
-      "right": "Right",
       "score": "Score",
       "summary": "You scored {score}. Your best is {best}."
     },
@@ -2751,10 +2854,8 @@
       "fell": "You fell. You climbed {height}.",
       "fieldLabel": "Endless Jumper play field",
       "height": "Height",
-      "left": "Left",
       "playing": "Steer to land on the next platform.",
       "ready": "Press Start. Climb to {goal} to win.",
-      "right": "Right",
       "summary": "You climbed {height}. Your best is {best}."
     },
     "hotPotato": {

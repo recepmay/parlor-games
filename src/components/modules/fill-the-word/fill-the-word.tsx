@@ -18,7 +18,10 @@ function FillTheWord({ difficulty, onFinish }: LevelGameProps) {
   const { fillTheWord } = useContent();
   const items = useMemo<TypedItem[]>(
     () =>
-      sampleForLevel(fillTheWord.clues, ROUNDS, difficulty).map((character) => ({
+      sampleForLevel(fillTheWord.clues, ROUNDS, difficulty, {
+        keyOf: (clue) => clue.answer,
+        scope: 'fill-the-word',
+      }).map((character) => ({
         aliases: 'aliases' in character ? (character.aliases as string[]) : [],
         answer: character.answer,
         id: character.answer,

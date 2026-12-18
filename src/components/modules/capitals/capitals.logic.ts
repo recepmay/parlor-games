@@ -1,6 +1,7 @@
 import { COUNTRIES, type Country } from '@/libraries/constants/countries';
 import { buildOptions } from '@/libraries/utilities/choices';
-import { chance, sample } from '@/libraries/utilities/random';
+import { drawFresh } from '@/libraries/utilities/fresh-picks';
+import { chance } from '@/libraries/utilities/random';
 
 export const ROUND_COUNT = 10;
 
@@ -25,20 +26,22 @@ export function buildQuestions(
   pool: readonly Country[] = COUNTRIES
 ): CapitalQuestion[] {
   const usable = pool.filter((country) => !AMBIGUOUS.has(country.capital));
-  return sample(usable, count).map((country) => {
-    const direction: Direction = chance(0.5) ? 'capitalOf' : 'countryOf';
-    const label = (otherCountry: Country) =>
-      direction === 'capitalOf' ? otherCountry.capital : otherCountry.name;
-    return {
-      country,
-      direction,
-      options: buildOptions(
+  return drawFresh({ keyOf: (country) => country.code, scope: 'capitals' }, usable, count).map(
+    (country) => {
+      const direction: Direction = chance(0.5) ? 'capitalOf' : 'countryOf';
+      const label = (otherCountry: Country) =>
+        direction === 'capitalOf' ? otherCountry.capital : otherCountry.name;
+      return {
         country,
-        usable,
-        label,
-        4,
-        (otherCountry) => otherCountry.region === country.region
-      ),
-    };
-  });
+        direction,
+        options: buildOptions(
+          country,
+          usable,
+          label,
+          4,
+          (otherCountry) => otherCountry.region === country.region
+        ),
+      };
+    }
+  );
 }

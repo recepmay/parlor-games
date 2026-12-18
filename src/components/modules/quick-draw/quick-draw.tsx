@@ -14,7 +14,7 @@ import { useContent, useT } from '@/libraries/contexts/i18n-context';
 import { useCountdown } from '@/libraries/hooks/use-countdown';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
 import { focusOnMount } from '@/libraries/utilities/focus';
-import { sample } from '@/libraries/utilities/random';
+import { drawFresh } from '@/libraries/utilities/fresh-picks';
 import { outcomeOf, type Player } from '@/libraries/utilities/two-player';
 import layout from '@/styles/layout.module.scss';
 
@@ -39,7 +39,14 @@ function QuickDraw({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
   const { quickDraw } = useContent();
   const [game, setGame] = useState(() =>
-    createQuickDraw(sample(quickDraw.words[difficulty], ROUNDS), difficulty)
+    createQuickDraw(
+      drawFresh(
+        { keyOf: (word) => word, scope: `quick-draw-${difficulty}` },
+        quickDraw.words[difficulty],
+        ROUNDS
+      ),
+      difficulty
+    )
   );
   const [isWordPeeked, setIsWordPeeked] = useState(false);
   const names: Record<Player, string> = { 1: t('common.player1'), 2: t('common.player2') };

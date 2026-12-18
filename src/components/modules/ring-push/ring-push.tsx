@@ -4,6 +4,7 @@ import { type PointerEvent, useEffect, useRef, useState } from 'react';
 
 import type { GameProps } from '@/types/game';
 
+import RangeField from '@/components/atoms/range-field/range-field';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import Button from '@/components/molecules/button/button';
@@ -215,30 +216,24 @@ function RingPush({ difficulty, onFinish }: GameProps) {
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
 
       <div className={styles.controls}>
-        <label className={styles.slider}>
-          <span>{t('play.ringPush.direction')}</span>
-          <input
-            disabled={stage !== 'aiming'}
-            max={180}
-            min={-180}
-            onChange={(event) => setAngle(Number(event.target.value))}
-            step={5}
-            type="range"
-            value={angle}
-          />
-        </label>
-        <label className={styles.slider}>
-          <span>{t('play.ringPush.power')}</span>
-          <input
-            disabled={stage !== 'aiming'}
-            max={100}
-            min={10}
-            onChange={(event) => setPower(Number(event.target.value))}
-            step={5}
-            type="range"
-            value={power}
-          />
-        </label>
+        <RangeField
+          disabled={stage !== 'aiming'}
+          label={t('play.ringPush.direction')}
+          max={180}
+          min={-180}
+          onChange={setAngle}
+          step={5}
+          value={angle}
+        />
+        <RangeField
+          disabled={stage !== 'aiming'}
+          label={t('play.ringPush.power')}
+          max={100}
+          min={10}
+          onChange={setPower}
+          step={5}
+          value={power}
+        />
         <Button
           disabled={stage !== 'aiming'}
           icon="next"

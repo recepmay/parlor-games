@@ -1,12 +1,13 @@
 'use client';
 
-import classNames from 'classnames';
 import { type FormEvent, useId, useMemo, useState } from 'react';
 
 import type { GameProps } from '@/types/game';
 
+import RangeField from '@/components/atoms/range-field/range-field';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
+import TextField from '@/components/atoms/text-field/text-field';
 import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { focusOnMount } from '@/libraries/utilities/focus';
@@ -30,7 +31,6 @@ import styles from './sealed-bids.module.scss';
 
 function SealedBids({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
-  const inputId = useId();
   const errorId = useId();
   const [index, setIndex] = useState(0);
   const [standing, setStanding] = useState<Standing>(initialStanding);
@@ -154,38 +154,34 @@ function SealedBids({ difficulty, onFinish }: GameProps) {
       </div>
 
       <form className={styles.form} noValidate onSubmit={submit}>
-        <label className={styles.label} htmlFor={inputId}>
-          {t('play.sealedBids.bidLabel', { max: bidLimit })}
-        </label>
-        <input
+        <TextField
           aria-describedby={error ? errorId : undefined}
-          aria-invalid={error}
-          className={classNames(styles.input, error && styles.invalid)}
           disabled={result !== null}
-          id={inputId}
           inputMode="numeric"
+          invalid={error}
+          label={t('play.sealedBids.bidLabel', { max: bidLimit })}
           max={bidLimit}
           min={0}
-          onChange={(event) => {
-            setBid(event.target.value);
+          onChange={(value) => {
+            setBid(value);
             setError(false);
           }}
+          size="large"
           step={1}
           type="number"
           value={bid}
+          width="compact"
         />
-        <input
-          aria-label={t('play.sealedBids.sliderLabel')}
-          className={styles.slider}
+        <RangeField
           disabled={result !== null}
+          hideLabel
+          label={t('play.sealedBids.sliderLabel')}
           max={bidLimit}
           min={0}
-          onChange={(event) => {
-            setBid(event.target.value);
+          onChange={(value) => {
+            setBid(String(value));
             setError(false);
           }}
-          step={1}
-          type="range"
           value={Math.min(bidLimit, Number(bid) || 0)}
         />
         {error && (

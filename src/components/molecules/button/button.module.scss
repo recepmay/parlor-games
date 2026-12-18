@@ -40,11 +40,15 @@
   filter: brightness(0.94);
 }
 
+/* Disabled reads as unavailable, not as a dimmer version of its colour, and the label stays legible. */
 .root:disabled {
-  opacity: 0.55;
+  background: var(--ink-100);
+  background-image: none;
+  color: var(--color-text-muted);
   box-shadow:
-    inset 0 0 0 2px var(--btn-ring),
-    0 4px 0 0 var(--btn-edge);
+    inset 0 0 0 2px var(--color-control-border),
+    0 4px 0 0 transparent;
+  cursor: not-allowed;
 }
 
 .accent {
@@ -103,17 +107,26 @@
   box-shadow: none;
 }
 
+.ghost:disabled {
+  background: transparent;
+  box-shadow: none;
+  opacity: 0.55;
+}
+
 .sm {
+  min-height: 2.5rem;
   padding: 0.6rem 1rem;
   font-size: var(--size-xs);
 }
 
 .md {
+  min-height: 2.75rem;
   padding: 0.85rem 1.4rem;
   font-size: var(--size-sm);
 }
 
 .lg {
+  min-height: 3.25rem;
   padding: 1.05rem 1.8rem;
   font-size: var(--size-md);
 }

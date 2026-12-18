@@ -6,6 +6,7 @@ import type { GameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
+import TextField from '@/components/atoms/text-field/text-field';
 import Button from '@/components/molecules/button/button';
 import { useContent, useT } from '@/libraries/contexts/i18n-context';
 import { sample } from '@/libraries/utilities/random';
@@ -31,7 +32,6 @@ interface Played {
 function Ballpark({ difficulty, onFinish }: GameProps) {
   const { locale, t } = useT();
   const { ballpark } = useContent();
-  const inputId = useId();
   const errorId = useId();
   const questions = useMemo(
     () => sample<BallparkQuestion>(ballpark.questions as BallparkQuestion[], ROUND_COUNT),
@@ -111,25 +111,24 @@ function Ballpark({ difficulty, onFinish }: GameProps) {
         <h3 className={layout.promptTitle}>{question.prompt}</h3>
       </div>
 
-      <form className={styles.form} noValidate onSubmit={submit}>
-        <label className={styles.srOnly} htmlFor={inputId}>
-          {t('play.ballpark.inputLabel')}
-        </label>
-        <input
+      <form className={layout.answerRow} noValidate onSubmit={submit}>
+        <TextField
           aria-describedby={invalid ? errorId : undefined}
-          aria-invalid={invalid}
           autoComplete="off"
-          className={styles.input}
           disabled={played !== null}
-          id={inputId}
+          hideLabel
           inputMode="decimal"
-          onChange={(event) => {
-            setText(event.target.value);
+          inputRef={inputRef}
+          invalid={invalid}
+          label={t('play.ballpark.inputLabel')}
+          onChange={(value) => {
+            setText(value);
             setInvalid(false);
           }}
           placeholder={t('play.ballpark.placeholder')}
-          ref={inputRef}
+          size="large"
           value={text}
+          width="compact"
         />
         {!played && (
           <Button type="submit" variant="accent">

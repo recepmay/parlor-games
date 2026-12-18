@@ -10,6 +10,8 @@ import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useBestTime } from '@/libraries/hooks/use-best-time';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
+import { formatClock } from '@/libraries/utilities/clock';
+import { arrowKeySteps } from '@/libraries/utilities/keyboard';
 import { freshSeed } from '@/libraries/utilities/seeded-random';
 import layout from '@/styles/layout.module.scss';
 
@@ -38,21 +40,12 @@ import {
 import styles from './tangram.module.scss';
 
 const ONE_SECOND_MILLISECONDS = 1000;
-const SECONDS_PER_MINUTE = 60;
 const DEGREES_PER_STEP = 45;
-
-const clock = (seconds: number): string =>
-  `${Math.floor(seconds / SECONDS_PER_MINUTE)}:${String(seconds % SECONDS_PER_MINUTE).padStart(2, '0')}`;
 
 const pointsOf = (polygon: Polygon): string =>
   polygon.map((point) => `${point.x.toFixed(3)},${point.y.toFixed(3)}`).join(' ');
 
-const KEY_MOVES: Record<string, { x: number; y: number }> = {
-  ArrowDown: { x: 0, y: KEY_STEP },
-  ArrowLeft: { x: -KEY_STEP, y: 0 },
-  ArrowRight: { x: KEY_STEP, y: 0 },
-  ArrowUp: { x: 0, y: -KEY_STEP },
-};
+const KEY_MOVES = arrowKeySteps(KEY_STEP);
 
 interface Drag {
   id: number;
@@ -87,7 +80,10 @@ function Tangram({ difficulty, onFinish }: GameProps) {
         ? {
             headline: t('play.tangram.winHeadline'),
             outcome: 'win',
-            summary: t('play.tangram.summary', { hints: game.hintsUsed, time: clock(seconds) }),
+            summary: t('play.tangram.summary', {
+              hints: game.hintsUsed,
+              time: formatClock(seconds),
+            }),
           }
         : null,
     [game.hintsUsed, isFinished, seconds, t]
@@ -219,7 +215,7 @@ function Tangram({ difficulty, onFinish }: GameProps) {
   return (
     <div className={layout.stack}>
       <ScoreBoard
-        cpu={{ label: t('play.tangram.time'), neutral: true, score: clock(seconds) }}
+        cpu={{ label: t('play.tangram.time'), neutral: true, score: formatClock(seconds) }}
         middle={t('play.tangram.target', { number: game.targetNumber, total: TARGETS_PER_GAME })}
         you={{
           label: t('play.tangram.placed'),
@@ -343,7 +339,7 @@ function Tangram({ difficulty, onFinish }: GameProps) {
       </div>
       <p className={layout.hint}>
         {t('play.tangram.help', {
-          best: bestTime.best === null ? t('play.tangram.noBest') : clock(bestTime.best),
+          best: bestTime.best === null ? t('play.tangram.noBest') : formatClock(bestTime.best),
         })}
       </p>
     </div>

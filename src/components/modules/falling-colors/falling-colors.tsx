@@ -10,10 +10,11 @@ import ArcadeCanvas from '@/components/molecules/arcade-canvas/arcade-canvas';
 import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useArcadeRun } from '@/libraries/hooks/use-arcade-run';
+import { useCanvasDrawing } from '@/libraries/hooks/use-canvas-drawing';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
 import { useReducedMotion } from '@/libraries/hooks/use-reduced-motion';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
-import { prepareContext, readCssColors } from '@/libraries/utilities/canvas';
+import { readCssColors } from '@/libraries/utilities/canvas';
 import { freshSeed } from '@/libraries/utilities/seeded-random';
 import layout from '@/styles/layout.module.scss';
 
@@ -74,8 +75,7 @@ function FallingColors({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
   const rules = RULES[difficulty];
   const reducedMotion = useReducedMotion();
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useRef<null | Palette>(null);
+  const canvas = useCanvasDrawing(COLORS, CANVAS_SCALE);
   const [firstPlay] = useState(() => newPlay(freshSeed(), rules));
   const play = useRef<Play>(firstPlay);
   const isSoftDropping = useRef(false);
@@ -129,10 +129,9 @@ function FallingColors({ difficulty, onFinish }: GameProps) {
   };
 
   const draw = () => {
-    const context = prepareContext(canvasRef.current, CANVAS_SCALE);
-    colors.current ??= readCssColors(COLORS);
-    const palette = colors.current;
-    if (!context) return;
+    const scene = canvas.prepare();
+    if (!scene) return;
+    const { colors: palette, context } = scene;
     const current = play.current;
 
     context.fillStyle = palette.panel;
@@ -291,7 +290,7 @@ function FallingColors({ difficulty, onFinish }: GameProps) {
         you={{ label: t('play.fallingColors.score'), score: hud.score }}
       />
       <ArcadeCanvas
-        canvasRef={canvasRef}
+        canvasRef={canvas.canvasRef}
         controls={
           phase === 'running' ? (
             <>

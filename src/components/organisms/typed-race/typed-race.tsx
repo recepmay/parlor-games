@@ -1,11 +1,12 @@
 'use client';
 
 import classNames from 'classnames';
-import { type FormEvent, type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { type FormEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 
 import type { GameResult, Level } from '@/types/game';
 
 import LetterSlots from '@/components/atoms/letter-slots/letter-slots';
+import TextField from '@/components/atoms/text-field/text-field';
 import Button from '@/components/molecules/button/button';
 import RaceFrame from '@/components/organisms/race-frame/race-frame';
 import { useT } from '@/libraries/contexts/i18n-context';
@@ -52,7 +53,6 @@ function TypedRace({
   roundMs = 60000,
 }: TypedRaceProps) {
   const { t } = useT();
-  const inputId = useId();
   const race = useRace({
     cpuDelayScale,
     difficulty,
@@ -123,25 +123,23 @@ function TypedRace({
         showAll={over}
       />
       <form
-        className={classNames(styles.form, shakeKey > 0 && !over && styles.wrong)}
+        className={classNames(layout.answerRow, shakeKey > 0 && !over && styles.wrong)}
         key={`form-${shakeKey}`}
         noValidate
         onSubmit={submit}
       >
-        <label className={styles.srOnly} htmlFor={inputId}>
-          {t('race.typed.label')}
-        </label>
-        <input
+        <TextField
           autoCapitalize="off"
           autoComplete="off"
-          className={styles.input}
           disabled={over}
-          id={inputId}
-          onChange={(event) => setTyped({ round: race.round, text: event.target.value })}
+          hideLabel
+          inputRef={inputRef}
+          label={t('race.typed.label')}
+          onChange={(text) => setTyped({ round: race.round, text })}
           placeholder={t('race.typed.placeholder')}
-          ref={inputRef}
           spellCheck={false}
           value={guess}
+          width="compact"
         />
         <Button disabled={over || guess.trim() === ''} type="submit" variant="accent">
           {t('race.typed.submit')}

@@ -13,6 +13,7 @@ import {
 
 import type { GameProps } from '@/types/game';
 
+import RangeField from '@/components/atoms/range-field/range-field';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import Button from '@/components/molecules/button/button';
@@ -207,32 +208,21 @@ function CleanCut({ difficulty, onFinish }: GameProps) {
       {open ? (
         <fieldset className={styles.controls}>
           <legend className="visuallyHidden">{t('play.cleanCut.keyboardLegend')}</legend>
-          <label className={styles.slider}>
-            <span>{t('play.cleanCut.angle')}</span>
-            <input
-              max={179}
-              min={0}
-              onChange={(event) =>
-                setAim({ angle: Number(event.target.value), offset: aim?.offset ?? 0 })
-              }
-              step={1}
-              type="range"
-              value={Math.round(aim?.angle ?? 90) % 180}
-            />
-          </label>
-          <label className={styles.slider}>
-            <span>{t('play.cleanCut.position')}</span>
-            <input
-              max={45}
-              min={-45}
-              onChange={(event) =>
-                setAim({ angle: aim?.angle ?? 90, offset: Number(event.target.value) })
-              }
-              step={0.5}
-              type="range"
-              value={aim?.offset ?? 0}
-            />
-          </label>
+          <RangeField
+            label={t('play.cleanCut.angle')}
+            max={179}
+            min={0}
+            onChange={(angle) => setAim({ angle, offset: aim?.offset ?? 0 })}
+            value={Math.round(aim?.angle ?? 90) % 180}
+          />
+          <RangeField
+            label={t('play.cleanCut.position')}
+            max={45}
+            min={-45}
+            onChange={(offset) => setAim({ angle: aim?.angle ?? 90, offset })}
+            step={0.5}
+            value={aim?.offset ?? 0}
+          />
           <Button disabled={!aim} icon="check" onClick={() => aim && commit(aim)} variant="accent">
             {t('play.cleanCut.cutButton')}
           </Button>

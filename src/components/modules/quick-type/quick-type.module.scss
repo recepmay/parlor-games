@@ -72,18 +72,3 @@
 .fillCpu {
   background: var(--color-cpu);
 }
-
-.input {
-  width: 100%;
-  padding: var(--space-3) var(--space-4);
-  border: 2px solid var(--color-control-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-family: var(--font-display);
-  font-size: var(--size-lg);
-}
-
-.input:disabled {
-  opacity: 0.6;
-}

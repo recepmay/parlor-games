@@ -226,6 +226,7 @@ function WallRace({ difficulty, onFinish }: GameProps) {
         <SegmentedControl
           disabled={state.turn !== 'you' || Boolean(champion)}
           label={t('play.wallRace.action')}
+          layout="inline"
           onChange={setTool}
           options={[
             { label: t('play.wallRace.move'), value: 'move' },

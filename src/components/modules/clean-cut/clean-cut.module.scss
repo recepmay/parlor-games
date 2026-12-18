@@ -76,19 +76,6 @@
   border: 0;
 }
 
-.slider {
-  display: grid;
-  gap: var(--space-1);
-  font-size: var(--size-sm);
-  font-weight: 650;
-  color: var(--color-text-muted);
-}
-
-.slider input {
-  width: 9rem;
-  accent-color: var(--color-accent);
-}
-
 .result {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));

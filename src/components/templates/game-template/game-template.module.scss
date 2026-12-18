@@ -9,6 +9,11 @@
 }
 
 .categoryLink {
+  display: inline-flex;
+
+  /* The tag is small; the extra padding makes the link easy to hit without moving the layout. */
+  margin-block: -0.5rem;
+  padding-block: 0.5rem;
   border-radius: var(--radius-pill, 999px);
   text-decoration: none;
 }
@@ -28,10 +33,8 @@
 }
 
 .toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-5);
+  display: grid;
+  gap: var(--space-4);
 }
 
 .info {
@@ -195,18 +198,6 @@
     padding: var(--space-5);
   }
 
-  /* Settings stack: each label sits above its full-width control. */
-  .splitControls .toolbar {
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  /* Each segmented control is a div: its label goes above its track, and the track fills the column. */
-  .splitControls .toolbar > div {
-    display: grid;
-    gap: var(--space-2);
-  }
-
   .splitControls .toolbar > button {
     justify-self: start;
   }
@@ -222,25 +213,6 @@
 }
 
 /* A labelled row in the left column, laid out like the mode and difficulty controls. */
-.field,
-.stats {
-  display: grid;
-  gap: var(--space-2);
-  justify-items: start;
-}
-
-.field {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.fieldLabel {
-  font-size: var(--size-sm);
-  font-weight: 600;
-  color: var(--color-text-muted);
-}
-
 .statList {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -285,12 +257,4 @@
 
 .statDrawn {
   --stat-bg: var(--color-record-drawn);
-}
-
-@include media-query-from($breakpoint-large) {
-  /* On wide screens the label sits above, like the segmented controls. */
-  .splitControls .field {
-    display: grid;
-    gap: var(--space-2);
-  }
 }

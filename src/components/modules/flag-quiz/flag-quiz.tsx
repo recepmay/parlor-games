@@ -10,7 +10,7 @@ import ChoiceRace, { type ChoiceQuestion } from '@/components/organisms/choice-r
 import { countriesOfLevel, type Country } from '@/libraries/constants/countries';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { buildOptions } from '@/libraries/utilities/choices';
-import { sample } from '@/libraries/utilities/random';
+import { drawFresh } from '@/libraries/utilities/fresh-picks';
 
 import styles from './flag-quiz.module.scss';
 
@@ -28,27 +28,29 @@ function FlagQuiz({ difficulty, onFinish }: LevelGameProps) {
   const questions = useMemo<ChoiceQuestion[]>(() => {
     // Questions and wrong answers both come from the level's tier, so "hard" is a field of unfamiliar flags, not one odd flag among famous ones.
     const pool = countriesOfLevel(difficulty).filter((country) => flags[country.code]);
-    return sample(pool, ROUNDS).map((country) => ({
-      correctId: country.code,
-      id: country.code,
-      options: buildOptions(
-        country,
-        pool,
-        (otherCountry) => otherCountry.name,
-        4,
-        (otherCountry) => otherCountry.region === country.region
-      ).map((otherCountry) => ({ id: otherCountry.code, label: otherCountry.name })),
-      prompt: (
-        <>
-          <Heading as="h3" size="lg">
-            {t('play.flagQuiz.question')}
-          </Heading>
-          <div aria-label={t('play.flagQuiz.flagLabel')} className={styles.frame} role="img">
-            <FlagPicture country={country} />
-          </div>
-        </>
-      ),
-    }));
+    return drawFresh({ keyOf: (country) => country.code, scope: 'flag-quiz' }, pool, ROUNDS).map(
+      (country) => ({
+        correctId: country.code,
+        id: country.code,
+        options: buildOptions(
+          country,
+          pool,
+          (otherCountry) => otherCountry.name,
+          4,
+          (otherCountry) => otherCountry.region === country.region
+        ).map((otherCountry) => ({ id: otherCountry.code, label: otherCountry.name })),
+        prompt: (
+          <>
+            <Heading as="h3" size="lg">
+              {t('play.flagQuiz.question')}
+            </Heading>
+            <div aria-label={t('play.flagQuiz.flagLabel')} className={styles.frame} role="img">
+              <FlagPicture country={country} />
+            </div>
+          </>
+        ),
+      })
+    );
   }, [t, difficulty]);
   return <ChoiceRace difficulty={difficulty} onFinish={onFinish} questions={questions} />;
 }

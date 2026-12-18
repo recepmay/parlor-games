@@ -1,3 +1,4 @@
+import { type FreshMemory, orderFresh, rememberDealt } from '@/libraries/utilities/fresh-picks';
 import { levelsByDistance } from '@/libraries/utilities/levels';
 import { shuffle } from '@/libraries/utilities/random';
 import { isLevel, type Level } from '@/types/game';
@@ -29,6 +30,12 @@ export interface Statement {
 }
 
 export const STATEMENTS_PER_ROUND = 12;
+
+/** Remembers which statements this player has seen, so a new round starts with unseen ones. */
+const FRESH_STATEMENTS: FreshMemory<Statement> = {
+  keyOf: (statement) => statement.statement,
+  scope: 'true-or-false',
+};
 
 export const SECONDS_BY_DIFFICULTY: Record<Level, number> = {
   easy: 12,
@@ -86,9 +93,15 @@ export function buildRound(
   shuffleItems: <T>(items: readonly T[]) => T[] = shuffle
 ): Statement[] {
   const ordered = levelsByDistance(difficulty).flatMap((tier) =>
-    shuffleItems(statements.filter((statement) => statement.difficulty === tier))
+    orderFresh(
+      FRESH_STATEMENTS,
+      statements.filter((statement) => statement.difficulty === tier),
+      shuffleItems
+    )
   );
-  return shuffleItems(ordered.slice(0, count));
+  const dealt = ordered.slice(0, count);
+  rememberDealt(FRESH_STATEMENTS, dealt);
+  return shuffleItems(dealt);
 }
 
 export function createRound(statements: readonly Statement[]): RoundState {

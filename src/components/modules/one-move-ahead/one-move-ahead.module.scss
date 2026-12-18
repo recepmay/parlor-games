@@ -25,7 +25,12 @@
 .used {
   border-style: dashed;
   background: var(--color-surface);
-  opacity: 0.45;
+  color: var(--color-text);
+}
+
+/* Stays readable when the whole board is locked at the end of the round. */
+.used:disabled {
+  color: var(--color-text);
 }
 
 .target {
@@ -37,6 +42,7 @@
 .firstToken,
 .secondToken {
   border-style: solid;
+  color: var(--on-brand);
   opacity: 1;
 }
 
@@ -46,6 +52,6 @@
 }
 
 .secondToken {
-  border-color: var(--color-cpu);
-  background: var(--color-cpu);
+  border-color: var(--crimson-600);
+  background: var(--crimson-600);
 }

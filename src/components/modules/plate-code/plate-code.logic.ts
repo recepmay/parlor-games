@@ -1,6 +1,7 @@
 import type { Difficulty } from '@/types/game';
 
 import provincesData from '@/libraries/constants/turkey-provinces.json';
+import { drawFresh } from '@/libraries/utilities/fresh-picks';
 import { sample, shuffle } from '@/libraries/utilities/random';
 
 export interface PlateQuestion {
@@ -39,7 +40,11 @@ export function buildProvinceOptions(answer: Province, pool: readonly Province[]
 
 /** Builds the round list, alternating between the two question kinds. */
 export function buildQuestions(difficulty: Difficulty): PlateQuestion[] {
-  return sample(provincesFor(difficulty), ROUND_COUNT).map((province, index) => ({
+  return drawFresh(
+    { keyOf: (province) => String(province.plate), scope: `plate-code-${difficulty}` },
+    provincesFor(difficulty),
+    ROUND_COUNT
+  ).map((province, index) => ({
     kind: index % 2 === 0 ? 'province-of-code' : 'code-of-province',
     province,
   }));

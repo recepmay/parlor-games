@@ -61,9 +61,13 @@
   --color-you: var(--cobalt-500);
   --color-you-edge: var(--cobalt-600);
   --color-you-soft: var(--cobalt-100);
+
+  /* For words and numbers in the player's colour: lighter than the fill so it reads on dark surfaces. */
+  --color-you-text: var(--cobalt-300);
   --color-cpu: var(--crimson-500);
   --color-cpu-edge: var(--crimson-600);
   --color-cpu-soft: var(--crimson-100);
+  --color-cpu-text: var(--crimson-300);
 
   /* Game categories (shared by tiles, badges and filters) */
   --cat-word: var(--cobalt-500);

@@ -659,6 +659,514 @@
           "value": 58
         }
       ]
+    },
+    {
+      "id": "oceans",
+      "title": "Oceans",
+      "unit": "million km²",
+      "measure": "area",
+      "items": [
+        {
+          "label": "Pacific",
+          "value": 165
+        },
+        {
+          "label": "Atlantic",
+          "value": 106
+        },
+        {
+          "label": "Indian",
+          "value": 70
+        },
+        {
+          "label": "Southern",
+          "value": 20
+        },
+        {
+          "label": "Arctic",
+          "value": 14
+        }
+      ]
+    },
+    {
+      "id": "deserts",
+      "title": "Deserts",
+      "unit": "km²",
+      "measure": "area",
+      "items": [
+        {
+          "label": "Sahara",
+          "value": 9200000
+        },
+        {
+          "label": "Arabian",
+          "value": 2330000
+        },
+        {
+          "label": "Gobi",
+          "value": 1295000
+        },
+        {
+          "label": "Kalahari",
+          "value": 900000
+        },
+        {
+          "label": "Patagonian",
+          "value": 673000
+        },
+        {
+          "label": "Sonoran",
+          "value": 311000
+        },
+        {
+          "label": "Mojave",
+          "value": 124000
+        }
+      ]
+    },
+    {
+      "id": "waterfalls",
+      "title": "Waterfalls",
+      "unit": "m",
+      "measure": "height",
+      "items": [
+        {
+          "label": "Angel Falls",
+          "value": 979
+        },
+        {
+          "label": "Tugela Falls",
+          "value": 948
+        },
+        {
+          "label": "Yosemite Falls",
+          "value": 739
+        },
+        {
+          "label": "Kaieteur Falls",
+          "value": 226
+        },
+        {
+          "label": "Victoria Falls",
+          "value": 108
+        },
+        {
+          "label": "Iguazu Falls",
+          "value": 82
+        },
+        {
+          "label": "Niagara Falls",
+          "value": 51
+        }
+      ]
+    },
+    {
+      "id": "statues",
+      "title": "Statues",
+      "unit": "m",
+      "measure": "height",
+      "items": [
+        {
+          "label": "Statue of Unity",
+          "value": 182
+        },
+        {
+          "label": "Spring Temple Buddha",
+          "value": 128
+        },
+        {
+          "label": "The Motherland Calls",
+          "value": 85
+        },
+        {
+          "label": "Statue of Liberty",
+          "value": 46
+        },
+        {
+          "label": "Christ the Redeemer",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "id": "elements",
+      "title": "Chemical elements",
+      "unit": "",
+      "measure": "atomic number",
+      "items": [
+        {
+          "label": "Hydrogen",
+          "value": 1
+        },
+        {
+          "label": "Helium",
+          "value": 2
+        },
+        {
+          "label": "Carbon",
+          "value": 6
+        },
+        {
+          "label": "Oxygen",
+          "value": 8
+        },
+        {
+          "label": "Iron",
+          "value": 26
+        },
+        {
+          "label": "Silver",
+          "value": 47
+        },
+        {
+          "label": "Gold",
+          "value": 79
+        },
+        {
+          "label": "Uranium",
+          "value": 92
+        }
+      ]
+    },
+    {
+      "id": "olympics",
+      "title": "Summer Olympic host cities",
+      "unit": "",
+      "measure": "first hosted in",
+      "items": [
+        {
+          "label": "Athens",
+          "value": 1896
+        },
+        {
+          "label": "Paris",
+          "value": 1900
+        },
+        {
+          "label": "St. Louis",
+          "value": 1904
+        },
+        {
+          "label": "London",
+          "value": 1908
+        },
+        {
+          "label": "Stockholm",
+          "value": 1912
+        },
+        {
+          "label": "Antwerp",
+          "value": 1920
+        },
+        {
+          "label": "Los Angeles",
+          "value": 1932
+        },
+        {
+          "label": "Berlin",
+          "value": 1936
+        }
+      ]
+    },
+    {
+      "id": "films",
+      "title": "Famous films",
+      "unit": "",
+      "measure": "release year",
+      "items": [
+        {
+          "label": "Star Wars",
+          "value": 1977
+        },
+        {
+          "label": "Jaws",
+          "value": 1975
+        },
+        {
+          "label": "Jurassic Park",
+          "value": 1993
+        },
+        {
+          "label": "Toy Story",
+          "value": 1995
+        },
+        {
+          "label": "Titanic",
+          "value": 1997
+        },
+        {
+          "label": "Avatar",
+          "value": 2009
+        },
+        {
+          "label": "Frozen",
+          "value": 2013
+        },
+        {
+          "label": "The Lion King",
+          "value": 1994
+        }
+      ]
+    },
+    {
+      "id": "gestation",
+      "title": "Animal pregnancy",
+      "unit": "days",
+      "measure": "length",
+      "items": [
+        {
+          "label": "Elephant",
+          "value": 645
+        },
+        {
+          "label": "Giraffe",
+          "value": 450
+        },
+        {
+          "label": "Horse",
+          "value": 340
+        },
+        {
+          "label": "Cow",
+          "value": 283
+        },
+        {
+          "label": "Human",
+          "value": 280
+        },
+        {
+          "label": "Dog",
+          "value": 63
+        },
+        {
+          "label": "Rabbit",
+          "value": 31
+        },
+        {
+          "label": "Mouse",
+          "value": 20
+        }
+      ]
+    },
+    {
+      "id": "stars",
+      "title": "Stars",
+      "unit": "light-years",
+      "measure": "distance from Earth",
+      "items": [
+        {
+          "label": "Proxima Centauri",
+          "value": 4
+        },
+        {
+          "label": "Sirius",
+          "value": 9
+        },
+        {
+          "label": "Vega",
+          "value": 25
+        },
+        {
+          "label": "Arcturus",
+          "value": 37
+        },
+        {
+          "label": "Polaris",
+          "value": 433
+        },
+        {
+          "label": "Betelgeuse",
+          "value": 550
+        },
+        {
+          "label": "Rigel",
+          "value": 860
+        },
+        {
+          "label": "Deneb",
+          "value": 2600
+        }
+      ]
+    },
+    {
+      "id": "paintings",
+      "title": "Famous paintings",
+      "unit": "",
+      "measure": "year painted",
+      "items": [
+        {
+          "label": "The Last Supper",
+          "value": 1498
+        },
+        {
+          "label": "Mona Lisa",
+          "value": 1503
+        },
+        {
+          "label": "The Night Watch",
+          "value": 1642
+        },
+        {
+          "label": "Girl with a Pearl Earring",
+          "value": 1665
+        },
+        {
+          "label": "The Starry Night",
+          "value": 1889
+        },
+        {
+          "label": "The Scream",
+          "value": 1893
+        },
+        {
+          "label": "The Persistence of Memory",
+          "value": 1931
+        },
+        {
+          "label": "Guernica",
+          "value": 1937
+        }
+      ]
+    },
+    {
+      "id": "novels",
+      "title": "Famous novels",
+      "unit": "",
+      "measure": "year published",
+      "items": [
+        {
+          "label": "Pride and Prejudice",
+          "value": 1813
+        },
+        {
+          "label": "Frankenstein",
+          "value": 1818
+        },
+        {
+          "label": "Moby-Dick",
+          "value": 1851
+        },
+        {
+          "label": "Dracula",
+          "value": 1897
+        },
+        {
+          "label": "The Great Gatsby",
+          "value": 1925
+        },
+        {
+          "label": "The Hobbit",
+          "value": 1937
+        },
+        {
+          "label": "1984",
+          "value": 1949
+        },
+        {
+          "label": "Harry Potter and the Philosopher's Stone",
+          "value": 1997
+        }
+      ]
+    },
+    {
+      "id": "bridges",
+      "title": "Bridges",
+      "unit": "m",
+      "measure": "length",
+      "items": [
+        {
+          "label": "Danyang–Kunshan Grand Bridge",
+          "value": 164800
+        },
+        {
+          "label": "Akashi Kaikyō Bridge",
+          "value": 3911
+        },
+        {
+          "label": "Golden Gate Bridge",
+          "value": 2737
+        },
+        {
+          "label": "Brooklyn Bridge",
+          "value": 1825
+        },
+        {
+          "label": "Sydney Harbour Bridge",
+          "value": 1149
+        },
+        {
+          "label": "Tower Bridge",
+          "value": 244
+        },
+        {
+          "label": "Rialto Bridge",
+          "value": 28
+        }
+      ]
+    },
+    {
+      "id": "tunnels",
+      "title": "Tunnels",
+      "unit": "km",
+      "measure": "length",
+      "items": [
+        {
+          "label": "Gotthard Base Tunnel",
+          "value": 57
+        },
+        {
+          "label": "Seikan Tunnel",
+          "value": 54
+        },
+        {
+          "label": "Channel Tunnel",
+          "value": 50
+        },
+        {
+          "label": "Lærdal Tunnel",
+          "value": 24
+        },
+        {
+          "label": "Mont Blanc Tunnel",
+          "value": 12
+        },
+        {
+          "label": "Holland Tunnel",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "stadiums",
+      "title": "Stadiums",
+      "unit": "seats",
+      "measure": "capacity",
+      "items": [
+        {
+          "label": "Narendra Modi Stadium",
+          "value": 132000
+        },
+        {
+          "label": "Camp Nou",
+          "value": 99000
+        },
+        {
+          "label": "Wembley Stadium",
+          "value": 90000
+        },
+        {
+          "label": "Allianz Arena",
+          "value": 75000
+        },
+        {
+          "label": "Old Trafford",
+          "value": 74000
+        },
+        {
+          "label": "Anfield",
+          "value": 61000
+        }
+      ]
     }
   ]
 }

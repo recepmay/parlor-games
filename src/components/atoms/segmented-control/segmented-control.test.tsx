@@ -21,4 +21,17 @@ describe('SegmentedControl', () => {
 
     expect(onChange).toHaveBeenCalledWith('hard');
   });
+
+  it('becomes a dropdown when there are too many options to show as pills', () => {
+    const manyOptions = ['a', 'b', 'c', 'd', 'e', 'f'].map((value) => ({
+      label: value.toUpperCase(),
+      value,
+    }));
+    render(
+      <SegmentedControl label="Topic" onChange={() => undefined} options={manyOptions} value="a" />
+    );
+
+    expect(screen.getByRole('combobox', { name: 'Topic' })).toBeInTheDocument();
+    expect(screen.queryByRole('radio')).not.toBeInTheDocument();
+  });
 });

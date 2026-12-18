@@ -1,15 +1,16 @@
 'use client';
 
 import classNames from 'classnames';
-import { type FormEvent, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 
 import type { GameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
+import TextField from '@/components/atoms/text-field/text-field';
 import Button from '@/components/molecules/button/button';
 import { useContent, useT } from '@/libraries/contexts/i18n-context';
-import { sample } from '@/libraries/utilities/random';
+import { drawFresh } from '@/libraries/utilities/fresh-picks';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -31,8 +32,15 @@ interface Played {
 function TopAnswer({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
   const { topAnswer } = useContent();
-  const inputId = useId();
-  const questions = useMemo(() => sample(topAnswer.questions, ROUND_COUNT), [topAnswer.questions]);
+  const questions = useMemo(
+    () =>
+      drawFresh(
+        { keyOf: (question) => question.prompt, scope: 'top-answer' },
+        topAnswer.questions,
+        ROUND_COUNT
+      ),
+    [topAnswer.questions]
+  );
   const [index, setIndex] = useState(0);
   const [guess, setGuess] = useState('');
   const [played, setPlayed] = useState<null | Played>(null);
@@ -105,21 +113,19 @@ function TopAnswer({ difficulty, onFinish }: GameProps) {
         <h3 className={layout.promptTitle}>{question.prompt}</h3>
       </div>
 
-      <form className={styles.form} noValidate onSubmit={submit}>
-        <label className={styles.srOnly} htmlFor={inputId}>
-          {t('play.topAnswer.inputLabel')}
-        </label>
-        <input
+      <form className={layout.answerRow} noValidate onSubmit={submit}>
+        <TextField
           autoCapitalize="off"
           autoComplete="off"
-          className={styles.input}
           disabled={played !== null}
-          id={inputId}
-          onChange={(event) => setGuess(event.target.value)}
+          hideLabel
+          inputRef={inputRef}
+          label={t('play.topAnswer.inputLabel')}
+          onChange={setGuess}
           placeholder={t('play.topAnswer.placeholder')}
-          ref={inputRef}
           spellCheck={false}
           value={guess}
+          width="compact"
         />
         {!played && (
           <Button disabled={guess.trim() === ''} type="submit" variant="accent">
