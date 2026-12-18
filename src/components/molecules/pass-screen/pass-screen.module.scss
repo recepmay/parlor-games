@@ -1,9 +1,11 @@
+@use '@/styles/functions/units' as *;
+
 .root {
   display: grid;
   gap: var(--space-4);
   justify-items: center;
   padding: var(--space-8) var(--space-5);
-  border: 2px solid var(--player-color);
+  border: rem(2) solid var(--player-color);
   border-radius: var(--radius-lg);
   text-align: center;
   background: var(--color-surface-sunken);
@@ -27,6 +29,6 @@
 }
 
 .description {
-  max-width: 28rem;
+  max-width: rem(448);
   margin: 0;
 }

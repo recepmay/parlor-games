@@ -1,7 +1,9 @@
+@use '@/styles/functions/units' as *;
+
 .area {
   position: relative;
   width: 100%;
-  max-width: 30rem;
+  max-width: min(rem(608), 70vh);
   margin-inline: auto;
   border-radius: 0;
   background: var(--color-surface-sunken);
@@ -14,7 +16,7 @@
   position: absolute;
   inset-block-start: 0;
   inset-inline: 0;
-  border: 2px dashed var(--color-control-border);
+  border: rem(2) dashed var(--color-control-border);
   border-radius: var(--radius-sm);
   background-size: 100% 100%;
   opacity: 0.28;
@@ -23,17 +25,17 @@
 .piece {
   position: absolute;
   padding: 0;
-  border: 1px solid rgb(0 0 0 / 55%);
-  border-radius: 2px;
+  border: rem(1) solid rgb(0 0 0 / 55%);
+  border-radius: rem(2);
   background-color: var(--color-surface);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 35%);
+  box-shadow: 0 rem(2) rem(4) rgb(0 0 0 / 35%);
   cursor: grab;
   touch-action: none;
 }
 
 .piece:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 1px;
+  outline: rem(3) solid var(--color-focus);
+  outline-offset: rem(1);
 }
 
 .placed {
@@ -44,7 +46,7 @@
 
 .dragging {
   cursor: grabbing;
-  box-shadow: 0 6px 12px rgb(0 0 0 / 45%);
+  box-shadow: 0 rem(6) rem(12) rgb(0 0 0 / 45%);
 }
 
 .actions {
@@ -56,9 +58,9 @@
 }
 
 .source {
-  width: 4.5rem;
-  height: 4.5rem;
-  border: 2px solid var(--color-control-border);
+  width: rem(72);
+  height: rem(72);
+  border: rem(2) solid var(--color-control-border);
   border-radius: var(--radius-sm);
   background-size: 100% 100%;
 }

@@ -1,12 +1,14 @@
+@use '@/styles/functions/units' as *;
+
 .pad {
   display: grid;
   grid-template-areas:
     '. north .'
     'west south east';
-  grid-template-columns: repeat(3, minmax(3.5rem, 1fr));
+  grid-template-columns: repeat(3, minmax(rem(56), 1fr));
   gap: var(--space-2);
   width: 100%;
-  max-width: 14rem;
+  max-width: rem(224);
   min-width: 0;
   margin-inline: auto;
 }

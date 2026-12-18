@@ -1,13 +1,15 @@
+@use '@/styles/functions/units' as *;
+
 .board {
   display: grid;
   grid-template-columns: repeat(var(--size), minmax(0, 1fr));
   gap: var(--space-1);
-  width: min(100%, 30rem, 62vh);
+  width: min(100%, rem(608), 70vh);
   margin-inline: auto;
   padding: var(--space-2);
   border-radius: var(--radius-md);
   background: var(--color-surface-sunken);
-  box-shadow: inset 0 0 0 2px var(--color-control-border);
+  box-shadow: inset 0 0 0 rem(2) var(--color-control-border);
   touch-action: none;
   user-select: none;
 }
@@ -22,7 +24,7 @@
   border-radius: var(--radius-sm);
   background: var(--ink-100);
   color: var(--color-text);
-  font-size: clamp(0.875rem, 4.2vw, 1.5rem);
+  font-size: clamp(rem(14), 4.2vw, rem(24));
   font-weight: 800;
   cursor: pointer;
 }
@@ -86,12 +88,12 @@
 
 /* A rectangle that does not hold one matching number gets a red edge. */
 .wrong {
-  box-shadow: inset 0 0 0 3px var(--crimson-600);
+  box-shadow: inset 0 0 0 rem(3) var(--crimson-600);
 }
 
 .anchor,
 .preview {
   background: var(--color-info-soft);
-  box-shadow: inset 0 0 0 3px var(--color-focus);
+  box-shadow: inset 0 0 0 rem(3) var(--color-focus);
   color: var(--color-text);
 }

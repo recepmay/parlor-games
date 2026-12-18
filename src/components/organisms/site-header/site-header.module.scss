@@ -1,3 +1,5 @@
+@use '@/styles/functions/units' as *;
+
 .root {
   padding-block: var(--space-4);
 }
@@ -20,13 +22,13 @@
 .mark {
   display: inline-flex;
   align-items: flex-end;
-  gap: 3px;
+  gap: rem(3);
 }
 
 .mark i {
   display: block;
-  width: 1.05rem;
-  height: 1.05rem;
+  width: rem(16.8);
+  height: rem(16.8);
   transition: transform var(--duration-slow) var(--ease-spring);
 }
 
@@ -37,8 +39,8 @@
 }
 
 .arch {
-  height: 1.4rem !important;
-  border-radius: 999px 999px 3px 3px;
+  height: rem(22.4) !important;
+  border-radius: rem(999) rem(999) rem(3) rem(3);
   background: var(--flame-500);
 }
 
@@ -49,11 +51,11 @@
 }
 
 .brand:hover .pebble {
-  transform: translateY(-4px);
+  transform: translateY(rem(-4));
 }
 
 .brand:hover .arch {
-  transform: translateY(-2px);
+  transform: translateY(rem(-2));
 }
 
 .brand:hover .leaf {
@@ -265,7 +267,7 @@
 }
 
 .link {
-  padding: 0.5rem 0.9rem;
+  padding: rem(8) rem(14.4);
   border-radius: var(--radius-pill);
   font-size: var(--size-sm);
   font-weight: 650;

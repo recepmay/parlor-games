@@ -1,3 +1,5 @@
+@use '@/styles/functions/units' as *;
+
 .field {
   position: relative;
   width: 100%;
@@ -6,7 +8,7 @@
   border-radius: 0;
   cursor: crosshair;
   background: var(--color-surface-sunken);
-  box-shadow: inset 0 0 0 2px var(--color-control-border);
+  box-shadow: inset 0 0 0 rem(2) var(--color-control-border);
 
   /* Taps are for hitting targets, so double-tap zoom must not get in the way. */
   touch-action: manipulation;
@@ -32,12 +34,12 @@
     var(--color-bg) 43% 58%,
     var(--ring) 59% 100%
   );
-  box-shadow: 0 0 0 2px var(--color-bg);
+  box-shadow: 0 0 0 rem(2) var(--color-bg);
   transform: translate(-50%, -50%);
 
   &:focus-visible {
-    outline: 3px solid var(--color-text);
-    outline-offset: 3px;
+    outline: rem(3) solid var(--color-text);
+    outline-offset: rem(3);
   }
 }
 

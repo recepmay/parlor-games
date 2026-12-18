@@ -1,3 +1,5 @@
+@use '@/styles/functions/units' as *;
+
 /*
  * SEMANTIC ALIASES
  * These describe *purpose*, not appearance. Components use only these.
@@ -40,10 +42,10 @@
   --color-restart-edge: #ca8a04;
 
   /* The won, lost and drawn tiles: strong colours that stay clear of the start, pause and restart buttons. */
-  --color-record-won: #15803d;
-  --color-record-lost: #be123c;
-  --color-record-drawn: #6d28d9;
-  --color-record-text: #fff;
+  --color-record-won: #a8e6c1;
+  --color-record-lost: #f7b9c4;
+  --color-record-drawn: #aed6f7;
+  --color-record-text: var(--on-bright);
 
   /* Feedback */
   --color-success: var(--mint-500);
@@ -94,7 +96,7 @@
   --font-body: var(--font-body-stack);
 
   /* Elevation: a hard offset edge instead of a blurred shadow */
-  --edge-sm: 0 3px 0 0 var(--color-border-strong);
-  --edge-md: 0 5px 0 0 var(--color-border-strong);
-  --lift: 0 12px 30px -12px rgb(0 0 0 / 55%);
+  --edge-sm: 0 #{rem(3)} 0 0 var(--color-border-strong);
+  --edge-md: 0 #{rem(5)} 0 0 var(--color-border-strong);
+  --lift: 0 #{rem(12)} #{rem(30)} #{rem(-12)} rgb(0 0 0 / 55%);
 }

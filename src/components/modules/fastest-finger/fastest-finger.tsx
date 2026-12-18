@@ -123,7 +123,7 @@ function FastestFinger({ onFinish }: GameProps) {
           }))}
           value={String(playerCount)}
         />
-        <Button icon="play" onClick={startMatch} ref={focusOnMount} size="lg" variant="accent">
+        <Button icon="play" onClick={startMatch} ref={focusOnMount} size="lg" variant="start">
           {t('play.fastestFinger.start')}
         </Button>
       </div>

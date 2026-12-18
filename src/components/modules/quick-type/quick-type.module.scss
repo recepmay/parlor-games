@@ -1,3 +1,5 @@
+@use '@/styles/functions/units' as *;
+
 .gate {
   border-radius: var(--radius-lg);
 }
@@ -11,7 +13,7 @@
 }
 
 .hidden .phrase {
-  filter: blur(6px);
+  filter: blur(rem(6));
   user-select: none;
 }
 
@@ -30,21 +32,21 @@
 }
 
 .wrong {
-  border-radius: 3px;
+  border-radius: rem(3);
   background: var(--red-100);
   color: var(--red-300);
 }
 
 .caret {
-  border-radius: 3px;
+  border-radius: rem(3);
   background: var(--cobalt-100);
   color: var(--color-text);
-  box-shadow: 0 2px 0 0 var(--cobalt-300);
+  box-shadow: 0 rem(2) 0 0 var(--cobalt-300);
 }
 
 .lane {
   display: grid;
-  grid-template-columns: 3rem 1fr;
+  grid-template-columns: rem(48) 1fr;
   align-items: center;
   gap: var(--space-3);
   font-size: var(--size-sm);
@@ -53,7 +55,7 @@
 }
 
 .track {
-  height: 0.75rem;
+  height: rem(12);
   overflow: hidden;
   border-radius: var(--radius-pill);
   background: var(--ink-100);

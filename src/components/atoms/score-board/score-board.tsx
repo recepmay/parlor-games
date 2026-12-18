@@ -1,6 +1,8 @@
-import type { ReactNode } from 'react';
-
 import classNames from 'classnames';
+import { type ReactNode, useContext } from 'react';
+import { createPortal } from 'react-dom';
+
+import { ScorePanelContext } from '@/libraries/contexts/score-panel-context';
 
 import styles from './score-board.module.scss';
 
@@ -23,14 +25,18 @@ export interface ScoreSide {
 /** A score longer than this (key hints, "0 / 38") is set smaller so it leaves room for the name. */
 const LONG_SCORE_LENGTH = 5;
 
+/** In the two-column layout the board moves into the panel above the game; elsewhere it stays in place. */
 function ScoreBoard({ cpu, middle, you }: ScoreBoardProps) {
-  return (
+  const panel = useContext(ScorePanelContext);
+  const board = (
     <div className={styles.root}>
       <Side side={you} tone="you" />
       {middle && <div className={styles.middle}>{middle}</div>}
       <Side side={cpu} tone={cpu.neutral ? 'neutral' : 'cpu'} />
     </div>
   );
+
+  return panel ? createPortal(board, panel) : board;
 }
 
 function Side({ side, tone }: { side: ScoreSide; tone: 'cpu' | 'neutral' | 'you' }) {

@@ -1,5 +1,7 @@
+@use '../functions/units' as *;
+
 /// Viewport widths where layouts change.
-$breakpoint-extraSmall: 30rem;
-$breakpoint-small: 36rem;
-$breakpoint-medium: 40rem;
-$breakpoint-large: 72rem;
+$breakpoint-extraSmall: rem(480);
+$breakpoint-small: rem(576);
+$breakpoint-medium: rem(640);
+$breakpoint-large: rem(1152);

@@ -1,28 +1,30 @@
+@use '@/styles/functions/units' as *;
+
 .pictures {
   display: grid;
   gap: var(--space-3);
   width: 100%;
-  max-width: 44rem;
+  max-width: rem(896);
   margin-inline: auto;
 }
 
-@media (width >= 40rem) {
+@media (width >= rem(640)) {
   .pictures {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .pictures:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 3px;
+  outline: rem(3) solid var(--color-focus);
+  outline-offset: rem(3);
 }
 
 .picture {
   display: block;
   width: 100%;
-  max-width: 22rem;
+  max-width: rem(352);
   margin-inline: auto;
-  border: 2px solid var(--color-control-border);
+  border: rem(2) solid var(--color-control-border);
   border-radius: 0;
   cursor: crosshair;
   touch-action: manipulation;

@@ -1,5 +1,6 @@
 @use '@/styles/mixins/media-query' as *;
 @use '@/styles/variables/breakpoints' as *;
+@use '@/styles/functions/units' as *;
 
 .topRow {
   display: flex;
@@ -12,9 +13,9 @@
   display: inline-flex;
 
   /* The tag is small; the extra padding makes the link easy to hit without moving the layout. */
-  margin-block: -0.5rem;
-  padding-block: 0.5rem;
-  border-radius: var(--radius-pill, 999px);
+  margin-block: rem(-8);
+  padding-block: rem(8);
+  border-radius: var(--radius-pill, rem(999));
   text-decoration: none;
 }
 
@@ -41,9 +42,9 @@
   display: grid;
   gap: var(--space-3);
   align-content: start;
-  min-height: 9rem;
+  min-height: rem(144);
   padding: var(--space-4) var(--space-5);
-  border: 2px solid var(--color-control-border);
+  border: rem(2) solid var(--color-control-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface-sunken);
 }
@@ -69,16 +70,15 @@
 
 .stage {
   position: relative;
-  padding: var(--space-5);
   border-radius: var(--radius-xl);
   background: var(--color-surface);
-  box-shadow: 0 6px 0 0 var(--color-border-strong);
-  min-height: 22rem;
+  box-shadow: 0 rem(6) 0 0 var(--color-border-strong);
+  min-height: rem(352);
 }
 
 @include media-query-below($breakpoint-large) {
   .info {
-    min-height: 3rem;
+    min-height: rem(48);
     padding: var(--space-2) var(--space-4);
   }
 
@@ -93,14 +93,22 @@
   }
 
   .stage {
-    padding: var(--space-4) var(--space-3);
     border-radius: var(--radius-lg);
+  }
+
+  .stageBody {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .scorePanel {
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   }
 }
 
 /* The info panel folds away while the result panel arrives in its place. */
 .splitControls .info {
-  max-height: 13rem;
+  max-height: rem(208);
   overflow-y: auto;
   transition:
     max-height var(--duration-base, 250ms) ease,
@@ -155,13 +163,31 @@
   gap: var(--space-4);
 }
 
+/* The game's content, with the room the stage used to have all round. */
+.stageBody {
+  position: relative;
+  padding: var(--space-5);
+}
+
+/* The score board is a header band of the stage card, a cobalt-to-grape gradient from the palette the score tiles already use. */
+.scorePanel {
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: linear-gradient(90deg, var(--cobalt-600), var(--grape-600));
+  box-shadow: inset 0 rem(1) 0 rgb(255 255 255 / 12%);
+}
+
+.scorePanel:empty {
+  display: none;
+}
+
 .gameSettings:empty {
   display: none;
 }
 
 .splitControls .info {
   /* Room for the status and a short explanation, so the panel does not change height from round to round. */
-  min-height: 7.5rem;
+  min-height: rem(120);
   padding: var(--space-2) var(--space-4);
 }
 
@@ -171,7 +197,7 @@
 
 @include media-query-from($breakpoint-large) {
   .split {
-    grid-template-columns: 20rem minmax(0, 1fr);
+    grid-template-columns: rem(320) minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
     column-gap: var(--space-6);
     align-items: start;
@@ -195,7 +221,6 @@
 
   .splitStage .stage {
     min-height: 0;
-    padding: var(--space-5);
   }
 
   .splitControls .toolbar > button {
@@ -203,7 +228,7 @@
   }
 
   .splitControls .info {
-    min-height: 13rem;
+    min-height: rem(208);
     padding: var(--space-4) var(--space-5);
   }
 

@@ -1,7 +1,9 @@
+@use '@/styles/functions/units' as *;
+
 .board {
   display: block;
   width: 100%;
-  max-width: 34rem;
+  max-width: min(rem(608), 70vh);
   margin-inline: auto;
   border-radius: 0;
   background: var(--color-surface-sunken);

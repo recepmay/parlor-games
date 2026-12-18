@@ -1,5 +1,6 @@
 @use '@/styles/mixins/media-query' as *;
 @use '@/styles/variables/breakpoints' as *;
+@use '@/styles/functions/units' as *;
 
 /* Layout helpers shared by every game. */
 .stack {
@@ -67,12 +68,12 @@
 @keyframes shake {
   20%,
   60% {
-    transform: translateX(-6px);
+    transform: translateX(rem(-6));
   }
 
   40%,
   80% {
-    transform: translateX(6px);
+    transform: translateX(rem(6));
   }
 }
 
@@ -91,7 +92,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.25rem;
+  min-height: rem(52);
 }
 
 /* A text box and its submit button on one row: equal height, centred, wrapping on narrow screens. */
@@ -105,13 +106,13 @@
 
 /* The width of a page's content column. The header and footer use the same widths to line up with it. */
 .wide {
-  width: min(100% - 2rem, var(--content-width));
+  width: min(100% - rem(32), var(--content-width));
 }
 
 .game {
-  width: min(100% - 2rem, var(--game-width));
+  width: min(100% - rem(32), var(--game-width));
 }
 
 .arena {
-  width: min(100% - 2rem, var(--arena-width));
+  width: min(100% - rem(32), var(--arena-width));
 }

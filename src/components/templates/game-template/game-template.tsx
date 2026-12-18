@@ -18,6 +18,7 @@ import GameLoader from '@/components/utilities/game-loader/game-loader';
 import { type GameSlug, getGame } from '@/libraries/constants/games';
 import { hasFiveLevels } from '@/libraries/constants/level-games';
 import { useT } from '@/libraries/contexts/i18n-context';
+import { ScorePanelContext } from '@/libraries/contexts/score-panel-context';
 import { SettingsPanelContext } from '@/libraries/contexts/settings-panel-context';
 import { StatusPanelContext } from '@/libraries/contexts/status-panel-context';
 import { useRecord } from '@/libraries/hooks/use-record';
@@ -44,6 +45,7 @@ function GameTemplate({ slug }: GameTemplateProps) {
   const [result, setResult] = useState<GameResult | null>(null);
   const [infoTarget, setInfoTarget] = useState<HTMLElement | null>(null);
   const [settingsTarget, setSettingsTarget] = useState<HTMLElement | null>(null);
+  const [scoreTarget, setScoreTarget] = useState<HTMLElement | null>(null);
   const finished = useRef(false);
   const stageHeadingId = useId();
 
@@ -166,13 +168,17 @@ function GameTemplate({ slug }: GameTemplateProps) {
       <h2 className="visuallyHidden" id={stageHeadingId}>
         {t('game.stageLabel')}
       </h2>
-      <GameLoader
-        difficulty={difficulty}
-        key={runId}
-        mode={mode}
-        onFinish={handleFinish}
-        slug={slug}
-      />
+      {/* The game's score board is moved in here: a header band across the top of the card. */}
+      <div className={styles.scorePanel} ref={setScoreTarget} />
+      <div className={styles.stageBody}>
+        <GameLoader
+          difficulty={difficulty}
+          key={runId}
+          mode={mode}
+          onFinish={handleFinish}
+          slug={slug}
+        />
+      </div>
     </section>
   );
 
@@ -212,23 +218,25 @@ function GameTemplate({ slug }: GameTemplateProps) {
   return (
     <StatusPanelContext value={infoTarget}>
       <SettingsPanelContext value={settingsTarget}>
-        <div className={styles.split}>
-          <div className={styles.splitControls}>
-            {backRow}
-            {header}
-            {toolbar}
-            {/* The game's own settings (maze size, category, ...) are moved in here. */}
-            <div className={styles.gameSettings} ref={setSettingsTarget} />
-            {restartButton}
-            {stats}
-            {infoPanel}
+        <ScorePanelContext value={scoreTarget}>
+          <div className={styles.split}>
+            <div className={styles.splitControls}>
+              {backRow}
+              {header}
+              {toolbar}
+              {/* The game's own settings (maze size, category, ...) are moved in here. */}
+              <div className={styles.gameSettings} ref={setSettingsTarget} />
+              {restartButton}
+              {stats}
+              {infoPanel}
+            </div>
+            <div className={styles.splitStage}>{stage}</div>
+            <div className={styles.splitAfter}>
+              {resultPanel}
+              {rules}
+            </div>
           </div>
-          <div className={styles.splitStage}>{stage}</div>
-          <div className={styles.splitAfter}>
-            {resultPanel}
-            {rules}
-          </div>
-        </div>
+        </ScorePanelContext>
       </SettingsPanelContext>
       {result && result.outcome !== 'draw' && (
         <OutcomeToast

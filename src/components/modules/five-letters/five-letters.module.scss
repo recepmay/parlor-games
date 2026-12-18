@@ -1,5 +1,6 @@
 @use '@/styles/mixins/media-query' as *;
 @use '@/styles/variables/breakpoints' as *;
+@use '@/styles/functions/units' as *;
 
 .layout {
   display: grid;
@@ -15,15 +16,15 @@
 
 .grid {
   display: grid;
-  gap: 6px;
-  width: min(100%, 20rem);
+  gap: rem(6);
+  width: min(100%, rem(320));
   margin-inline: auto;
 }
 
 .row {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
+  gap: rem(6);
 }
 
 .shake {
@@ -36,7 +37,7 @@
   place-items: center;
   border-radius: var(--radius-sm);
   background: var(--color-surface-sunken);
-  box-shadow: inset 0 0 0 2px var(--ink-400);
+  box-shadow: inset 0 0 0 rem(2) var(--ink-400);
   font-family: var(--font-display);
   font-size: var(--size-xl);
   font-weight: 800;
@@ -44,7 +45,7 @@
 }
 
 .filled {
-  box-shadow: inset 0 0 0 2px var(--color-text);
+  box-shadow: inset 0 0 0 rem(2) var(--color-text);
   animation: pop 120ms var(--ease-out);
 }
 
@@ -96,25 +97,25 @@
 
 .mini {
   display: grid;
-  gap: 3px;
+  gap: rem(3);
 }
 
 .miniRow {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 3px;
+  gap: rem(3);
 }
 
 .miniTile {
-  width: 1rem;
-  height: 1rem;
-  border-radius: 3px;
+  width: rem(16);
+  height: rem(16);
+  border-radius: rem(3);
   background: var(--ink-200);
 }
 
 .keyboard {
   display: grid;
-  gap: 6px;
+  gap: rem(6);
 }
 
 @include media-query-below($breakpoint-small) {
@@ -130,7 +131,7 @@
 
   .mini {
     grid-auto-flow: column;
-    gap: 6px;
+    gap: rem(6);
   }
 
   .miniRow {
@@ -141,12 +142,12 @@
 @keyframes shake {
   20%,
   60% {
-    transform: translateX(-6px);
+    transform: translateX(rem(-6));
   }
 
   40%,
   80% {
-    transform: translateX(6px);
+    transform: translateX(rem(6));
   }
 }
 

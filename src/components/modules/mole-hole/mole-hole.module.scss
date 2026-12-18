@@ -1,4 +1,5 @@
 @use '@/styles/mixins/media-query' as *;
+@use '@/styles/functions/units' as *;
 
 .lawn {
   display: grid;
@@ -80,11 +81,11 @@
 }
 
 .byYou {
-  filter: drop-shadow(0 0 6px var(--color-you));
+  filter: drop-shadow(0 0 rem(6) var(--color-you));
 }
 
 .byCpu {
-  filter: drop-shadow(0 0 6px var(--color-cpu));
+  filter: drop-shadow(0 0 rem(6) var(--color-cpu));
 }
 
 .points {
@@ -92,7 +93,7 @@
   top: 6%;
   left: 50%;
   translate: -50% 0;
-  padding: 0.05rem 0.55rem;
+  padding: rem(0.8) rem(8.8);
   border-radius: var(--radius-pill);
   background: var(--color-you);
   color: var(--on-brand);
@@ -119,14 +120,14 @@
 
 @keyframes float {
   from {
-    transform: translateY(8px);
+    transform: translateY(rem(8));
     opacity: 0;
   }
 }
 
 .hole:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: -3px;
+  outline: rem(3) solid var(--color-focus);
+  outline-offset: rem(-3);
 }
 
 @include reduced-motion {

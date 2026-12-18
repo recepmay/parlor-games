@@ -1,9 +1,11 @@
+@use '@/styles/functions/units' as *;
+
 .stage {
   display: grid;
   gap: var(--space-3);
   place-items: center;
   padding: var(--space-6) var(--space-4);
-  border: 3px solid var(--color-control-border);
+  border: rem(3) solid var(--color-control-border);
   border-radius: var(--radius-xl);
   background: var(--color-surface-sunken);
   text-align: center;
@@ -44,7 +46,7 @@
 
 .passFirst,
 .passSecond {
-  min-height: 4rem;
+  min-height: rem(64);
 }
 
 @keyframes tick {

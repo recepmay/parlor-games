@@ -1,27 +1,29 @@
+@use '@/styles/functions/units' as *;
+
 /* A card is a white playing card, in every theme, so that the symbol colours always read well. */
 .card {
   position: relative;
   width: 100%;
-  max-width: 18rem;
+  max-width: rem(288);
   aspect-ratio: 1;
   margin-inline: auto;
-  border: 3px solid #e3dccb;
+  border: rem(3) solid #e3dccb;
   border-radius: 50%;
   background: #fffdf7;
-  box-shadow: 0 3px 0 rgb(0 0 0 / 18%);
+  box-shadow: 0 rem(3) 0 rgb(0 0 0 / 18%);
 }
 
 .small {
-  max-width: 11rem;
+  max-width: rem(176);
 }
 
 .hidden {
   background: repeating-linear-gradient(
     45deg,
     #e3dccb,
-    #e3dccb 0.5rem,
-    #fffdf7 0.5rem,
-    #fffdf7 1rem
+    #e3dccb rem(8),
+    #fffdf7 rem(8),
+    #fffdf7 rem(16)
   );
 }
 
@@ -30,7 +32,7 @@
   display: grid;
   place-items: center;
   width: var(--symbol-size);
-  min-width: 1.75rem;
+  min-width: rem(28);
   aspect-ratio: 1;
   padding: 0;
   border: 0;
@@ -49,8 +51,8 @@ button.symbol:hover {
 }
 
 button.symbol:focus-visible {
-  outline: 3px solid #1b1b1b;
-  outline-offset: 1px;
+  outline: rem(3) solid #1b1b1b;
+  outline-offset: rem(1);
 }
 
 .still {
@@ -65,12 +67,12 @@ button.symbol:focus-visible {
 
 .correct {
   background: rgb(31 157 85 / 28%);
-  box-shadow: 0 0 0 3px #1f9d55;
+  box-shadow: 0 0 0 rem(3) #1f9d55;
 }
 
 .wrong {
   background: rgb(214 40 57 / 25%);
-  box-shadow: 0 0 0 3px #d62839;
+  box-shadow: 0 0 0 rem(3) #d62839;
 }
 
 @media (prefers-reduced-motion: no-preference) {

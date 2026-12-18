@@ -65,7 +65,7 @@ function RaceFrame({ children, onFinish, race, reveal }: RaceFrameProps) {
       {status === 'resolved' && reveal}
       <div className={styles.actionSlot}>
         {status === 'resolved' && (
-          <Button icon="next" iconAfter onClick={race.next} ref={nextRef}>
+          <Button icon="next" iconAfter onClick={race.next} ref={nextRef} variant="accent">
             {race.isLastRound ? t('race.seeResult') : t('race.next')}
           </Button>
         )}

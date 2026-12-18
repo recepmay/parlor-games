@@ -1,4 +1,5 @@
 @use '@/styles/mixins/media-query' as *;
+@use '@/styles/functions/units' as *;
 
 *,
 *::before,
@@ -69,8 +70,8 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 3px;
+  outline: rem(3) solid var(--color-focus);
+  outline-offset: rem(3);
 }
 
 ::selection {
@@ -80,9 +81,9 @@ a {
 
 .visuallyHidden {
   position: absolute !important;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
+  width: rem(1);
+  height: rem(1);
+  margin: rem(-1);
   padding: 0;
   overflow: hidden;
   clip-path: inset(50%);

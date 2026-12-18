@@ -1,13 +1,15 @@
+@use '@/styles/functions/units' as *;
+
 .board {
   display: grid;
   grid-template-columns: repeat(var(--size), minmax(0, 1fr));
   gap: var(--space-2);
-  width: min(100%, 26rem, 62vh);
+  width: min(100%, rem(608), 70vh);
   margin-inline: auto;
   padding: var(--space-3);
   border-radius: calc(var(--radius-md) + var(--space-3));
   background: var(--color-surface-sunken);
-  box-shadow: inset 0 0 0 2px var(--color-control-border);
+  box-shadow: inset 0 0 0 rem(2) var(--color-control-border);
 }
 
 .light {
@@ -17,7 +19,7 @@
   border: 0;
   border-radius: var(--radius-md);
   background: var(--ink-900);
-  box-shadow: inset 0 0 0 2px var(--color-border-strong);
+  box-shadow: inset 0 0 0 rem(2) var(--color-border-strong);
   cursor: pointer;
   transition:
     background var(--duration-fast),
@@ -25,26 +27,26 @@
 }
 
 .light:hover:not(:disabled) {
-  box-shadow: inset 0 0 0 2px var(--sun-300);
+  box-shadow: inset 0 0 0 rem(2) var(--sun-300);
 }
 
 .on {
   background: var(--sun-500);
   box-shadow:
-    inset 0 -4px 0 var(--sun-600),
-    0 0 14px rgb(255 194 26 / 45%);
+    inset 0 rem(-4) 0 var(--sun-600),
+    0 0 rem(14) rgb(255 194 26 / 45%);
 }
 
 .on:hover:not(:disabled) {
   box-shadow:
-    inset 0 -4px 0 var(--sun-600),
-    0 0 14px rgb(255 194 26 / 45%),
-    inset 0 0 0 2px #fff;
+    inset 0 rem(-4) 0 var(--sun-600),
+    0 0 rem(14) rgb(255 194 26 / 45%),
+    inset 0 0 0 rem(2) #fff;
 }
 
 .hinted {
-  outline: 3px dashed var(--color-you);
-  outline-offset: 2px;
+  outline: rem(3) dashed var(--color-you);
+  outline-offset: rem(2);
 }
 
 .light:disabled {

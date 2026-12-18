@@ -1,8 +1,10 @@
+@use '@/styles/functions/units' as *;
+
 .board {
   display: grid;
   grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr));
   gap: var(--space-2);
-  width: min(100%, 30rem);
+  width: min(100%, rem(608), 70vh);
   margin-inline: auto;
 }
 
@@ -14,14 +16,14 @@
   border: 0;
   border-radius: var(--radius-md);
   background: var(--grape-500);
-  box-shadow: inset 0 -4px 0 var(--grape-600);
+  box-shadow: inset 0 rem(-4) 0 var(--grape-600);
   transition:
     background var(--duration-fast),
     transform var(--duration-fast);
 }
 
 .card:hover:not(:disabled) {
-  transform: translateY(-2px);
+  transform: translateY(rem(-2));
 }
 
 .card:disabled {
@@ -30,17 +32,17 @@
 
 .faceUp {
   background: var(--color-surface-sunken);
-  box-shadow: inset 0 0 0 2px var(--color-control-border);
+  box-shadow: inset 0 0 0 rem(2) var(--color-control-border);
   animation: turn 220ms var(--ease-out);
 }
 
 .matched {
   background: var(--color-success-soft);
-  box-shadow: inset 0 0 0 3px var(--color-success);
+  box-shadow: inset 0 0 0 rem(3) var(--color-success);
 }
 
 .face {
-  font-size: clamp(1.5rem, 8vw, 2.5rem);
+  font-size: clamp(rem(24), 8vw, rem(40));
   line-height: 1;
 }
 

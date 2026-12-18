@@ -1,25 +1,27 @@
+@use '@/styles/functions/units' as *;
+
 .card {
   position: relative;
   display: block;
   aspect-ratio: 5 / 7;
-  border-radius: 0.7rem;
+  border-radius: rem(11.2);
   flex: none;
 }
 
 .md {
-  width: 3.7rem;
+  width: rem(59.2);
 }
 
 .lg {
-  width: 6.4rem;
+  width: rem(102.4);
 }
 
 .face {
   background: var(--mist-0);
   color: var(--ink-900);
   box-shadow:
-    inset 0 0 0 2px var(--ink-200),
-    0 3px 0 0 var(--ink-200);
+    inset 0 0 0 rem(2) var(--ink-200),
+    0 rem(3) 0 0 var(--ink-200);
 }
 
 .red {
@@ -28,11 +30,11 @@
 
 .back {
   background:
-    repeating-linear-gradient(45deg, transparent 0 6px, rgb(255 255 255 / 16%) 6px 9px),
+    repeating-linear-gradient(45deg, transparent 0 rem(6), rgb(255 255 255 / 16%) rem(6) rem(9)),
     var(--grape-500);
   box-shadow:
-    inset 0 0 0 4px var(--mist-0),
-    0 3px 0 0 var(--grape-600);
+    inset 0 0 0 rem(4) var(--mist-0),
+    0 rem(3) 0 0 var(--grape-600);
 }
 
 .corner {
@@ -51,27 +53,27 @@
 }
 
 .md .rank {
-  font-size: 1.05rem;
+  font-size: rem(16.8);
 }
 
 .lg .rank {
-  font-size: 1.8rem;
+  font-size: rem(28.8);
 }
 
 .cornerSuit {
   width: 0.8em;
   height: 0.8em;
-  margin-top: 2px;
+  margin-top: rem(2);
 }
 
 .md .cornerSuit {
-  width: 0.85rem;
-  height: 0.85rem;
+  width: rem(13.6);
+  height: rem(13.6);
 }
 
 .lg .cornerSuit {
-  width: 1.4rem;
-  height: 1.4rem;
+  width: rem(22.4);
+  height: rem(22.4);
 }
 
 .centre {

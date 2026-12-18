@@ -1,11 +1,13 @@
+@use '@/styles/functions/units' as *;
+
 .board {
   display: block;
-  width: min(100%, 26rem);
+  width: min(100%, rem(608), 70vh);
   margin-inline: auto;
   aspect-ratio: 1;
   border-radius: 0;
   background: var(--color-surface-sunken);
-  box-shadow: inset 0 0 0 2px var(--color-border);
+  box-shadow: inset 0 0 0 rem(2) var(--color-border);
   touch-action: none;
   user-select: none;
 }
@@ -56,11 +58,11 @@
 
 .percent {
   font-family: var(--font-display);
-  font-size: 7px;
+  font-size: rem(7);
   font-weight: 800;
   fill: #fff;
   stroke: rgb(0 0 0 / 55%);
-  stroke-width: 1.6px;
+  stroke-width: rem(1.6);
   paint-order: stroke;
   pointer-events: none;
 }
@@ -78,7 +80,7 @@
 
 .result {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(rem(160), 1fr));
   gap: var(--space-3);
   margin: 0;
 }

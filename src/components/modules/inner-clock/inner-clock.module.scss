@@ -1,8 +1,10 @@
+@use '@/styles/functions/units' as *;
+
 .face {
   display: grid;
   justify-items: center;
   gap: var(--space-4);
-  width: min(100%, 26rem);
+  width: min(100%, rem(608), 70vh);
   margin-inline: auto;
   padding: var(--space-8) var(--space-6);
   border-radius: var(--radius-xl);
@@ -16,7 +18,7 @@
 
 .digits {
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 14vw, 6.5rem);
+  font-size: clamp(rem(56), 14vw, rem(104));
   font-weight: 800;
   font-variation-settings: 'wdth' 90;
   letter-spacing: -0.04em;
@@ -55,7 +57,7 @@
 }
 
 .gate {
-  width: min(100%, 30rem);
+  width: min(100%, rem(480));
   margin-inline: auto;
   border-radius: var(--radius-xl);
 }

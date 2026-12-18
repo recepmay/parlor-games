@@ -157,7 +157,7 @@ function HighCard({ difficulty, onFinish }: GameProps) {
 
       <div className={layout.actionSlot}>
         {played && !finished && (
-          <Button icon="next" iconAfter onClick={next} ref={nextRef}>
+          <Button icon="next" iconAfter onClick={next} ref={nextRef} variant="accent">
             {t('play.highCard.nextRound')}
           </Button>
         )}

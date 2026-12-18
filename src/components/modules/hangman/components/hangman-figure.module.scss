@@ -1,0 +1,344 @@
+@use '@/styles/functions/units' as *;
+
+.svg {
+  width: min(100%, rem(240));
+  height: auto;
+  overflow: visible;
+}
+
+.ground {
+  fill: var(--ink-200);
+}
+
+.shadow {
+  fill: rgb(0 0 0 / 30%);
+}
+
+/* Every part draws itself in with a stroke animation; the head pops in instead. */
+.part {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: draw var(--limb-draw-duration) var(--ease-out) backwards;
+}
+
+/* Natural colours for the figure, kept local to this drawing. */
+.svg {
+  --wood: #b98152;
+  --slide-duration: 900ms;
+  --hang-duration: 1100ms;
+
+  /* The last limb draws in, then its hand or shoe fades in, before the figure starts to hang. */
+  --limb-settle-delay: 560ms;
+  --limb-draw-duration: 380ms;
+}
+
+/* The figure stands under the rope; when the word is saved it slides to the middle of the ground. */
+.stage {
+  transform: translateX(rem(30));
+  transition: transform var(--slide-duration) ease-in-out;
+}
+
+.gallows {
+  transition: opacity var(--slide-duration) ease-in-out;
+}
+
+.skin {
+  stroke: rgb(0 0 0 / 14%);
+  stroke-width: 2;
+}
+
+.sleeve {
+  stroke-width: 14;
+}
+
+.bareArm {
+  stroke-width: 11;
+}
+
+.trousers {
+  stroke-width: 15;
+}
+
+.shorts {
+  stroke-width: 16;
+}
+
+.lens {
+  fill: rgb(255 255 255 / 18%);
+  stroke: var(--on-bright);
+  stroke-width: 2.4;
+}
+
+.darkLens {
+  fill: rgb(18 14 43 / 88%);
+  stroke: var(--on-bright);
+  stroke-width: 2.4;
+}
+
+.bridge,
+.wrinkles {
+  fill: none;
+  stroke: var(--on-bright);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.wrinkles {
+  stroke: rgb(0 0 0 / 28%);
+  stroke-width: 1.6;
+}
+
+.string {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.brim {
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.headband {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.timber {
+  fill: none;
+  stroke: var(--wood);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rope {
+  fill: none;
+  stroke: var(--sand-200);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.head {
+  animation: pop 380ms var(--ease-spring) backwards;
+  transform-origin: rem(100) rem(66);
+}
+
+.pop {
+  animation: pop 380ms var(--ease-spring) backwards;
+  transform-origin: rem(100) rem(122);
+}
+
+.eye {
+  fill: var(--on-bright);
+}
+
+.face {
+  fill: none;
+  stroke: var(--on-bright);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.grin {
+  fill: var(--on-bright);
+  stroke: var(--on-bright);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+/* Losing: once the last limb has drawn in, the figure eases off the ground, the head tilts and the limbs go limp. */
+.lost .hero {
+  transform: translateY(rem(-10));
+  transform-origin: rem(100) rem(28);
+  transition: transform var(--hang-duration) ease-in-out var(--limb-settle-delay);
+  animation: sway 3600ms ease-in-out calc(var(--limb-settle-delay) + var(--hang-duration)) infinite;
+}
+
+.lost .head {
+  transform: rotate(16deg);
+  transform-origin: rem(100) rem(88);
+  transition: transform var(--hang-duration) ease-in-out var(--limb-settle-delay);
+}
+
+.lost .armLeft {
+  transform: rotate(-7deg);
+  transform-origin: rem(86) rem(110);
+  transition: transform var(--hang-duration) ease-in-out var(--limb-settle-delay);
+}
+
+.lost .armRight {
+  transform: rotate(7deg);
+  transform-origin: rem(114) rem(110);
+  transition: transform var(--hang-duration) ease-in-out var(--limb-settle-delay);
+}
+
+.lost .legLeft {
+  transform: rotate(4deg);
+  transform-origin: rem(92) rem(146);
+  transition: transform var(--hang-duration) ease-in-out var(--limb-settle-delay);
+}
+
+.lost .legRight {
+  transform: rotate(-4deg);
+  transform-origin: rem(108) rem(146);
+  transition: transform var(--hang-duration) ease-in-out var(--limb-settle-delay);
+}
+
+/* Hands and shoes appear only once the limb has finished drawing in, so they are never detached. */
+.hand,
+.shoe {
+  animation: fade-in 120ms ease-out var(--limb-draw-duration) backwards;
+}
+
+/* Winning: the whole figure hops, both arms go up and wave, and the legs kick. */
+.won .stage {
+  transform: translateX(0);
+}
+
+.won .gallows {
+  opacity: 0;
+}
+
+.won .hero {
+  animation: hop 640ms var(--ease-spring) var(--slide-duration) infinite;
+  transform-origin: rem(100) rem(222);
+}
+
+.won .armLeft {
+  transform: rotate(136deg);
+  transform-origin: rem(86) rem(110);
+  transition: transform 600ms ease-out;
+  animation: wave-left 900ms ease-in-out var(--slide-duration) infinite;
+}
+
+.won .armRight {
+  transform: rotate(-136deg);
+  transform-origin: rem(114) rem(110);
+  transition: transform 600ms ease-out;
+  animation: wave-right 900ms ease-in-out var(--slide-duration) infinite;
+}
+
+.won .legLeft {
+  transform-origin: rem(92) rem(146);
+  animation: kick-left 640ms ease-in-out var(--slide-duration) infinite;
+}
+
+.won .legRight {
+  transform-origin: rem(108) rem(146);
+  animation: kick-right 640ms ease-in-out var(--slide-duration) infinite;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateY(rem(-10)) rotate(0deg);
+  }
+
+  25% {
+    transform: translateY(rem(-10)) rotate(2deg);
+  }
+
+  75% {
+    transform: translateY(rem(-10)) rotate(-2deg);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(rem(-26));
+  }
+}
+
+@keyframes wave-left {
+  0%,
+  100% {
+    transform: rotate(136deg);
+  }
+
+  33% {
+    transform: rotate(152deg);
+  }
+
+  66% {
+    transform: rotate(120deg);
+  }
+}
+
+@keyframes wave-right {
+  0%,
+  100% {
+    transform: rotate(-136deg);
+  }
+
+  33% {
+    transform: rotate(-152deg);
+  }
+
+  66% {
+    transform: rotate(-120deg);
+  }
+}
+
+@keyframes kick-left {
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes kick-right {
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .gallows,
+  .lost .hero,
+  .lost .head,
+  .lost .armLeft,
+  .lost .armRight,
+  .lost .legLeft,
+  .lost .legRight,
+  .won .armLeft,
+  .won .armRight {
+    transition: none;
+  }
+
+  .won .hero,
+  .lost .hero,
+  .won .armLeft,
+  .won .armRight,
+  .won .legLeft,
+  .won .legRight {
+    animation: none;
+  }
+}

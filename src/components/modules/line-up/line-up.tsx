@@ -228,7 +228,7 @@ function LineUp({ difficulty, onFinish }: GameProps) {
             {t('play.lineUp.check')}
           </Button>
         ) : (
-          <Button icon="next" iconAfter onClick={next} ref={focusOnMount}>
+          <Button icon="next" iconAfter onClick={next} ref={focusOnMount} variant="accent">
             {index + 1 >= ROUND_COUNT ? t('race.seeResult') : t('race.next')}
           </Button>
         )}

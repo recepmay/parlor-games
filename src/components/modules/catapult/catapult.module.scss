@@ -1,3 +1,5 @@
+@use '@/styles/functions/units' as *;
+
 .scene {
   border-radius: 0;
   background: var(--cobalt-100);
@@ -19,7 +21,7 @@
 }
 
 .beam {
-  transform-origin: 200px 125px;
+  transform-origin: rem(200) rem(125);
   transform-box: view-box;
   transition: transform 520ms var(--ease-spring);
 }
@@ -82,9 +84,9 @@
 }
 
 .input {
-  width: min(100%, 18rem);
-  padding: 0.85rem 1.2rem;
-  border: 3px solid var(--color-border-strong);
+  width: min(100%, rem(288));
+  padding: rem(13.6) rem(19.2);
+  border: rem(3) solid var(--color-border-strong);
   border-radius: var(--radius-pill);
   background: var(--color-surface-sunken);
   font-family: var(--font-display);
@@ -113,7 +115,7 @@
 
 .cpuBar {
   flex: 1;
-  height: 0.5rem;
+  height: rem(8);
   border-radius: var(--radius-pill);
   background: var(--color-cpu-soft);
   overflow: hidden;
@@ -135,25 +137,25 @@
 @keyframes shake {
   20%,
   60% {
-    transform: translateX(-6px);
+    transform: translateX(rem(-6));
   }
 
   40%,
   80% {
-    transform: translateX(6px);
+    transform: translateX(rem(6));
   }
 }
 
 @keyframes fling-left {
   to {
-    transform: translate(-220px, -190px) rotate(-540deg);
+    transform: translate(rem(-220), rem(-190)) rotate(-540deg);
     opacity: 0;
   }
 }
 
 @keyframes fling-right {
   to {
-    transform: translate(220px, -190px) rotate(540deg);
+    transform: translate(rem(220), rem(-190)) rotate(540deg);
     opacity: 0;
   }
 }

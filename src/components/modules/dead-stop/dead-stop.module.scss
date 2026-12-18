@@ -1,27 +1,29 @@
+@use '@/styles/functions/units' as *;
+
 .bar {
   position: relative;
-  height: 7rem;
-  margin-inline: 0.75rem;
+  height: rem(112);
+  margin-inline: rem(12);
 
   /* The tick labels hang below the bar; keep the button clear of them. */
-  margin-bottom: 2.5rem;
+  margin-bottom: rem(40);
 }
 
 .fillBar {
   /* Room under the rail for the CPU's block, so it never reaches the controls below. */
-  height: 9.5rem;
+  height: rem(152);
 }
 
 .rope {
   position: absolute;
   inset: 50% 0 auto;
-  height: 1.7rem;
+  height: rem(27.2);
   translate: 0 -50%;
   border-radius: var(--radius-pill);
   background: repeating-linear-gradient(
     115deg,
-    var(--sun-500) 0 0.55rem,
-    var(--sun-300) 0.55rem 1.1rem
+    var(--sun-500) 0 rem(8.8),
+    var(--sun-300) rem(8.8) rem(17.6)
   );
 }
 
@@ -29,8 +31,8 @@
   position: absolute;
   bottom: 0;
   width: 0;
-  height: 1.2rem;
-  border-left: 2px solid var(--ink-300);
+  height: rem(19.2);
+  border-left: rem(2) solid var(--ink-300);
 }
 
 .tick span {
@@ -46,21 +48,21 @@
 .blade {
   position: absolute;
   top: 0;
-  bottom: 1.2rem;
-  width: 0.5rem;
+  bottom: rem(19.2);
+  width: rem(8);
   translate: -50% 0;
   border-radius: var(--radius-pill);
   background: var(--ink-900);
-  box-shadow: 0 0 0 3px var(--mist-0);
+  box-shadow: 0 0 0 rem(3) var(--mist-0);
 }
 
 .blade::before {
   content: '';
   position: absolute;
-  top: -0.4rem;
+  top: rem(-6.4);
   left: 50%;
   translate: -50% 0;
-  border: 0.7rem solid transparent;
+  border: rem(11.2) solid transparent;
   border-top-color: var(--ink-900);
 }
 
@@ -74,10 +76,10 @@
 
 .mark {
   position: absolute;
-  top: 0.5rem;
-  bottom: 1.7rem;
+  top: rem(8);
+  bottom: rem(27.2);
   width: 0;
-  border-left: 3px dashed;
+  border-left: rem(3) dashed;
 }
 
 .targetMark {
@@ -91,7 +93,7 @@
 .rail {
   position: absolute;
   inset: 50% 0 auto;
-  height: 3.2rem;
+  height: rem(51.2);
   translate: 0 -50%;
   border-radius: var(--radius-md);
   background: var(--ink-100);
@@ -100,21 +102,21 @@
 .gap {
   position: absolute;
   top: 50%;
-  height: 3.2rem;
+  height: rem(51.2);
   translate: 0 -50%;
   border-radius: var(--radius-sm);
-  border: 3px dashed var(--ink-400);
+  border: rem(3) dashed var(--ink-400);
   background: var(--mist-0);
 }
 
 .block {
   position: absolute;
   top: 50%;
-  height: 2.6rem;
+  height: rem(41.6);
   translate: 0 -50%;
   border-radius: var(--radius-sm);
   background: var(--color-you);
-  box-shadow: inset 0 -5px 0 var(--color-you-edge);
+  box-shadow: inset 0 rem(-5) 0 var(--color-you-edge);
 }
 
 .dropped {
@@ -124,8 +126,8 @@
 .ghostBlock {
   position: absolute;
   top: 50%;
-  height: 2.6rem;
-  translate: 0 calc(-50% + 3.4rem);
+  height: rem(41.6);
+  translate: 0 calc(-50% + rem(54.4));
   border-radius: var(--radius-sm);
   background: var(--color-cpu-edge);
   opacity: 0.85;
@@ -142,6 +144,6 @@
 
 @keyframes settle {
   from {
-    transform: translateY(-10px);
+    transform: translateY(rem(-10));
   }
 }

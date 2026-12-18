@@ -1,3 +1,5 @@
+@use '@/styles/functions/units' as *;
+
 .root {
   display: grid;
   gap: var(--space-4);
@@ -9,7 +11,7 @@
    * Wide fields use the room they are given. The height never passes 66% of the screen, so a tall
    * field stays a moderate frame instead of a long strip.
    */
-  width: min(100%, 60rem, calc(66dvh * var(--aspect, 1)));
+  width: min(100%, rem(960), calc(72dvh * var(--aspect, 1)));
   border-radius: 0;
 }
 
@@ -25,7 +27,7 @@
   height: 100%;
   border-radius: 0;
   background: var(--color-surface-sunken);
-  box-shadow: inset 0 0 0 2px var(--color-control-border);
+  box-shadow: inset 0 0 0 rem(2) var(--color-control-border);
 
   /* The finger plays on the canvas, so the page must not scroll or zoom under it. */
   touch-action: none;
@@ -55,5 +57,5 @@
   gap: var(--space-3);
   align-items: center;
   justify-content: center;
-  min-height: 2.5rem;
+  min-height: rem(40);
 }

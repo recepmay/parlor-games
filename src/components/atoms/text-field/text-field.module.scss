@@ -1,12 +1,14 @@
+@use '@/styles/functions/units' as *;
+
 .root {
   display: grid;
-  flex: 1 1 12rem;
+  flex: 1 1 rem(192);
   gap: var(--space-2);
   min-width: 0;
 }
 
 .compact {
-  max-width: 20rem;
+  max-width: rem(320);
 }
 
 .label {
@@ -17,9 +19,9 @@
 
 .input {
   width: 100%;
-  min-height: 2.75rem;
+  min-height: rem(44);
   padding: var(--space-2) var(--space-4);
-  border: 2px solid var(--color-control-border);
+  border: rem(2) solid var(--color-control-border);
   border-radius: var(--radius-pill);
   background: var(--color-surface-sunken);
   color: var(--color-text);

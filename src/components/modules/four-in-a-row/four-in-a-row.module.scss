@@ -1,15 +1,17 @@
+@use '@/styles/functions/units' as *;
+
 .frame {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 0;
-  width: min(100%, 31rem, 58vh);
+  width: min(100%, rem(608), 70vh);
 
   /* Room above the board for the disc that hovers over the chosen column. */
-  margin: 3rem auto 0;
+  margin: rem(48) auto 0;
   padding: var(--space-2);
   border-radius: var(--radius-lg);
   background: var(--cobalt-500);
-  box-shadow: 0 6px 0 0 var(--cobalt-600);
+  box-shadow: 0 rem(6) 0 0 var(--cobalt-600);
 }
 
 .column {
@@ -46,7 +48,7 @@
   height: 100%;
   border-radius: 50%;
   background: var(--color-bg);
-  box-shadow: inset 0 3px 0 rgb(27 22 64 / 22%);
+  box-shadow: inset 0 rem(3) 0 rgb(27 22 64 / 22%);
 }
 
 .disc {
@@ -59,12 +61,12 @@
 
 .first {
   background: var(--sun-500);
-  box-shadow: inset 0 -4px 0 var(--sun-600);
+  box-shadow: inset 0 rem(-4) 0 var(--sun-600);
 }
 
 .second {
   background: var(--color-cpu);
-  box-shadow: inset 0 -4px 0 var(--color-cpu-edge);
+  box-shadow: inset 0 rem(-4) 0 var(--color-cpu-edge);
 }
 
 .falling {
@@ -73,13 +75,13 @@
 
 .winning {
   animation: pulse 700ms ease-in-out infinite alternate;
-  outline: 3px solid var(--mist-0);
-  outline-offset: -3px;
+  outline: rem(3) solid var(--mist-0);
+  outline-offset: rem(-3);
 }
 
 .ghost {
   position: absolute;
-  top: -0.35rem;
+  top: rem(-5.6);
   left: 50%;
   width: 50%;
   aspect-ratio: 1;

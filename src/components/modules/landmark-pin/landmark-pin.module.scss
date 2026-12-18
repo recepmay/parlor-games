@@ -1,9 +1,11 @@
+@use '@/styles/functions/units' as *;
+
 .stage {
   display: grid;
   gap: var(--space-4);
 }
 
-@media (width >= 64rem) {
+@media (width >= rem(1024)) {
   /* Photo beside the map, so both fit on screen without scrolling. */
   .stage {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
@@ -16,7 +18,7 @@
   display: grid;
   place-items: center;
   width: 100%;
-  min-height: 14rem;
+  min-height: rem(224);
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--color-surface-sunken);
@@ -32,7 +34,7 @@
 }
 
 .placeholder {
-  max-width: 28rem;
+  max-width: rem(448);
   margin: 0;
   padding: var(--space-4);
   text-align: center;

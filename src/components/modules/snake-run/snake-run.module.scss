@@ -1,6 +1,8 @@
+@use '@/styles/functions/units' as *;
+
 .gate {
   /* As wide as the play area allows, but never taller than the screen. */
-  width: min(100%, 60rem, calc(66dvh * var(--grid-columns, 20) / var(--grid-rows, 13)));
+  width: min(100%, rem(960), calc(66dvh * var(--grid-columns, 20) / var(--grid-rows, 13)));
   margin-inline: auto;
   border-radius: 0;
 }
@@ -17,7 +19,7 @@
 
 .cell {
   display: block;
-  margin: 1px;
+  margin: rem(1);
   border-radius: 25%;
 }
 
@@ -39,5 +41,5 @@
   position: relative;
   border-radius: 50% 50% 40% 40%;
   background: var(--sun-300);
-  box-shadow: inset 0 0 0 2px var(--sun-600);
+  box-shadow: inset 0 0 0 rem(2) var(--sun-600);
 }

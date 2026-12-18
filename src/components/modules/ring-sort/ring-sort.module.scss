@@ -1,17 +1,19 @@
+@use '@/styles/functions/units' as *;
+
 .board {
-  --ring-height: 1.75rem;
+  --ring-height: #{rem(28)};
 
   display: flex;
   align-items: flex-end;
   justify-content: center;
   gap: var(--space-2);
-  width: min(100%, 34rem);
+  width: min(100%, rem(608), 70vh);
   margin-inline: auto;
   padding: var(--space-4) var(--space-3) 0;
   border-bottom: var(--space-3) solid var(--sun-500);
   border-radius: var(--radius-md);
   background: var(--color-surface-sunken);
-  box-shadow: inset 0 0 0 2px var(--color-control-border);
+  box-shadow: inset 0 0 0 rem(2) var(--color-control-border);
 }
 
 /* One peg: a rod with its rings stacked from the bottom. The extra ring of height is room to lift one. */
@@ -20,10 +22,10 @@
   display: flex;
   flex: 1 1 0;
   flex-direction: column-reverse;
-  gap: 2px;
-  min-width: 2.75rem;
-  max-width: 6rem;
-  height: calc((var(--capacity) + 1) * (var(--ring-height) + 2px));
+  gap: rem(2);
+  min-width: rem(44);
+  max-width: rem(96);
+  height: calc((var(--capacity) + 1) * (var(--ring-height) + rem(2)));
   padding: 0;
   border: 0;
   border-radius: var(--radius-sm);
@@ -35,7 +37,7 @@
   content: '';
   position: absolute;
   inset-block: 0;
-  inset-inline: calc(50% - 0.25rem);
+  inset-inline: calc(50% - rem(4));
   border-radius: var(--radius-sm);
   background: var(--ink-600);
 }
@@ -56,14 +58,14 @@
   place-items: center;
   height: var(--ring-height);
   border-radius: var(--radius-md);
-  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 25%);
+  box-shadow: inset 0 rem(-3) 0 rgb(0 0 0 / 25%);
   font-size: var(--size-sm);
   font-weight: 800;
   transition: transform var(--duration-fast);
 }
 
 .lifted {
-  transform: translateY(calc(-1 * (var(--ring-height) + 2px)));
+  transform: translateY(calc(-1 * (var(--ring-height) + rem(2))));
 }
 
 .red {

@@ -29,6 +29,9 @@ import {
 } from './sealed-bids.logic';
 import styles from './sealed-bids.module.scss';
 
+/** A small coin shown beside the coin counts. */
+const COIN_EMOJI = '🪙';
+
 function SealedBids({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
   const errorId = useId();
@@ -130,7 +133,12 @@ function SealedBids({ difficulty, onFinish }: GameProps) {
       <div className={styles.table}>
         <div className={styles.purse}>
           <span className={styles.purseLabel}>{t('play.sealedBids.yourChips')}</span>
-          <strong className={styles.purseValue}>{standing.youChips}</strong>
+          <strong className={styles.purseValue}>
+            <span aria-hidden className={styles.coin}>
+              {COIN_EMOJI}
+            </span>
+            {standing.youChips}
+          </strong>
         </div>
         <div className={styles.item} key={index}>
           <ItemArt art={lot.art} className={styles.art} />
@@ -149,7 +157,12 @@ function SealedBids({ difficulty, onFinish }: GameProps) {
         </div>
         <div className={styles.purse}>
           <span className={styles.purseLabel}>{t('play.sealedBids.cpuChips')}</span>
-          <strong className={styles.purseValue}>{standing.cpuChips}</strong>
+          <strong className={styles.purseValue}>
+            <span aria-hidden className={styles.coin}>
+              {COIN_EMOJI}
+            </span>
+            {standing.cpuChips}
+          </strong>
         </div>
       </div>
 
@@ -200,7 +213,7 @@ function SealedBids({ difficulty, onFinish }: GameProps) {
 
       <div className={layout.actionSlot}>
         {result && (
-          <Button icon="next" iconAfter onClick={next} ref={focusOnMount}>
+          <Button icon="next" iconAfter onClick={next} ref={focusOnMount} variant="accent">
             {last ? t('race.seeResult') : t('race.next')}
           </Button>
         )}

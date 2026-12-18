@@ -1,5 +1,7 @@
+@use '@/styles/functions/units' as *;
+
 .track {
-  height: 0.6rem;
+  height: rem(9.6);
   border-radius: var(--radius-pill);
   background: var(--ink-100);
   overflow: hidden;

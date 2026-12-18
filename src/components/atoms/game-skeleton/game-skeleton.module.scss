@@ -1,14 +1,16 @@
+@use '@/styles/functions/units' as *;
+
 .root {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 20rem;
+  min-height: rem(320);
 }
 
 .dot {
-  width: 0.9rem;
-  height: 0.9rem;
+  width: rem(14.4);
+  height: rem(14.4);
   border-radius: 50%;
   background: var(--color-text-faint);
   animation: bob 900ms var(--ease-out) infinite alternate;
@@ -26,6 +28,6 @@
 
 @keyframes bob {
   to {
-    transform: translateY(-0.7rem);
+    transform: translateY(rem(-11.2));
   }
 }

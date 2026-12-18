@@ -1,3 +1,5 @@
+@use '@/styles/functions/units' as *;
+
 .tracker {
   display: grid;
   gap: var(--space-2);
@@ -5,7 +7,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: 4.5rem 1fr auto;
+  grid-template-columns: rem(72) 1fr auto;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-2) var(--space-4);
@@ -45,10 +47,10 @@
 }
 
 .pip {
-  width: 1.4rem;
-  height: 1.4rem;
+  width: rem(22.4);
+  height: rem(22.4);
   border-radius: 50%;
-  border: 3px solid currentcolor;
+  border: rem(3) solid currentcolor;
   opacity: 0.55;
 }
 
@@ -70,20 +72,20 @@
   border-radius: 0;
   background: repeating-linear-gradient(
     90deg,
-    var(--mint-300) 0 3.2rem,
-    var(--mint-500) 3.2rem 6.4rem
+    var(--mint-300) 0 rem(51.2),
+    var(--mint-500) rem(51.2) rem(102.4)
   );
   overflow: hidden;
 }
 
 .goal {
   position: relative;
-  width: min(100%, 26rem);
+  width: min(100%, rem(608), 70vh);
   aspect-ratio: 2.4 / 1;
   margin-inline: auto;
-  border: 7px solid var(--mist-0);
+  border: rem(7) solid var(--mist-0);
   border-bottom: 0;
-  border-radius: 6px 6px 0 0;
+  border-radius: rem(6) rem(6) 0 0;
   background: rgb(27 22 64 / 28%);
 }
 
@@ -91,9 +93,9 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgb(255 255 255 / 38%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 38%) 1px, transparent 1px);
-  background-size: 16px 16px;
+    linear-gradient(rgb(255 255 255 / 38%) rem(1), transparent rem(1)),
+    linear-gradient(90deg, rgb(255 255 255 / 38%) rem(1), transparent rem(1));
+  background-size: rem(16) rem(16);
 }
 
 .zone {
@@ -128,10 +130,10 @@
 }
 
 .target {
-  width: 2.4rem;
-  height: 2.4rem;
+  width: rem(38.4);
+  height: rem(38.4);
   border-radius: 50%;
-  border: 3px dashed var(--mist-0);
+  border: rem(3) dashed var(--mist-0);
   opacity: 0;
   transition:
     opacity var(--duration-fast),
@@ -157,14 +159,14 @@
   position: absolute;
   left: var(--kx);
   top: var(--ky);
-  width: 3.2rem;
-  height: 5.2rem;
+  width: rem(51.2);
+  height: rem(83.2);
   translate: -50% -50%;
   rotate: var(--tilt);
   display: grid;
   justify-items: center;
   align-content: start;
-  gap: 2px;
+  gap: rem(2);
   transition:
     left 420ms var(--ease-out),
     top 420ms var(--ease-out),
@@ -173,30 +175,30 @@
 }
 
 .head {
-  width: 1.3rem;
-  height: 1.3rem;
+  width: rem(20.8);
+  height: rem(20.8);
   border-radius: 50%;
   background: var(--sun-500);
 }
 
 .body {
-  width: 2.6rem;
-  height: 3.2rem;
-  border-radius: 0.9rem 0.9rem 0.5rem 0.5rem;
+  width: rem(41.6);
+  height: rem(51.2);
+  border-radius: rem(14.4) rem(14.4) rem(8) rem(8);
   background: var(--sun-500);
-  box-shadow: inset 0 -6px 0 var(--sun-600);
+  box-shadow: inset 0 rem(-6) 0 var(--sun-600);
 }
 
 .ball {
   position: absolute;
   left: var(--bx);
   top: var(--by);
-  width: 1.7rem;
-  height: 1.7rem;
+  width: rem(27.2);
+  height: rem(27.2);
   translate: -50% -50%;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff 0 45%, var(--ink-200) 100%);
-  border: 3px solid var(--ink-950);
+  border: rem(3) solid var(--ink-950);
   pointer-events: none;
   transition:
     left 480ms var(--ease-out),
@@ -209,8 +211,8 @@
 }
 
 .spot {
-  width: 1rem;
-  height: 0.4rem;
+  width: rem(16);
+  height: rem(6.4);
   margin: var(--space-6) auto 0;
   border-radius: 50%;
   background: var(--mist-0);

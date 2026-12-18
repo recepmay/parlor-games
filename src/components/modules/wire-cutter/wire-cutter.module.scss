@@ -1,3 +1,5 @@
+@use '@/styles/functions/units' as *;
+
 .clock {
   margin: 0;
   font-size: var(--size-xl);
@@ -12,7 +14,7 @@
 
 .clues {
   padding: var(--space-3) var(--space-4);
-  border: 2px solid var(--color-control-border);
+  border: rem(2) solid var(--color-control-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
 }
@@ -34,16 +36,16 @@
   grid-template-columns: repeat(var(--wire-count), minmax(0, 1fr));
   gap: var(--space-3);
   width: 100%;
-  max-width: 28rem;
+  max-width: min(rem(608), 70vh);
   margin-inline: auto;
 }
 
 .wire {
   display: grid;
   place-items: end center;
-  min-height: 9rem;
+  min-height: rem(144);
   padding: var(--space-2);
-  border: 2px solid var(--color-text);
+  border: rem(2) solid var(--color-text);
   border-radius: var(--radius-md);
   color: var(--color-text);
   cursor: pointer;
@@ -55,8 +57,8 @@
 }
 
 .wire:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+  outline: rem(3) solid var(--color-focus);
+  outline-offset: rem(2);
 }
 
 .wireNumber {
@@ -102,9 +104,9 @@
   background-image: repeating-linear-gradient(
     135deg,
     transparent 0,
-    transparent 0.6rem,
-    rgb(255 255 255 / 70%) 0.6rem,
-    rgb(255 255 255 / 70%) 1.1rem
+    transparent rem(9.6),
+    rgb(255 255 255 / 70%) rem(9.6),
+    rgb(255 255 255 / 70%) rem(17.6)
   );
 }
 
@@ -112,8 +114,8 @@
   background-image: repeating-linear-gradient(
     135deg,
     transparent 0,
-    transparent 0.6rem,
-    rgb(0 0 0 / 35%) 0.6rem,
-    rgb(0 0 0 / 35%) 1.1rem
+    transparent rem(9.6),
+    rgb(0 0 0 / 35%) rem(9.6),
+    rgb(0 0 0 / 35%) rem(17.6)
   );
 }

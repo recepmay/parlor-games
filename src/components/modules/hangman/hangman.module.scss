@@ -1,3 +1,5 @@
+@use '@/styles/functions/units' as *;
+
 .category {
   text-align: center;
   font-weight: 650;
@@ -11,48 +13,14 @@
   margin: 0;
 }
 
-.svg {
-  width: min(100%, 11rem);
-  height: auto;
-  overflow: visible;
-}
-
-.plinth {
-  fill: var(--cobalt-500);
-}
-
-.part {
-  fill: none;
-  stroke: var(--ink-900);
-  stroke-width: 9;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  animation: draw 380ms var(--ease-out) backwards;
-}
-
-.head {
-  stroke-dasharray: none;
-  fill: var(--sun-500);
-  animation: pop 380ms var(--ease-spring) backwards;
-  transform-origin: 100px 68px;
-}
-
-.eyes {
-  fill: none;
-  stroke: var(--on-bright);
-  stroke-width: 4;
-  stroke-linecap: round;
-}
-
 .row {
   display: flex;
   gap: var(--space-2);
 }
 
 .slot {
-  width: 1.7rem;
-  height: 0.6rem;
+  width: rem(27.2);
+  height: rem(9.6);
   border-radius: var(--radius-pill);
   background: var(--ink-100);
   transition: background var(--duration-base);
@@ -62,38 +30,12 @@
   background: var(--color-accent);
 }
 
-.cheer .svg {
-  animation: cheer 700ms var(--ease-spring) 2;
-  transform-origin: 50% 90%;
-}
-
 .keyboard {
   display: grid;
-  gap: 6px;
+  margin-block-start: var(--space-5);
+  gap: rem(6);
 }
 
 .key {
-  height: 2.9rem;
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-@keyframes pop {
-  from {
-    transform: scale(0);
-  }
-}
-
-@keyframes cheer {
-  40% {
-    transform: translateY(-14px) rotate(-3deg);
-  }
-
-  70% {
-    transform: translateY(0) rotate(2deg);
-  }
+  height: rem(46.4);
 }

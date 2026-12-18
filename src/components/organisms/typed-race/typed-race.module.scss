@@ -1,4 +1,5 @@
 @use '@/styles/mixins/media-query' as *;
+@use '@/styles/functions/units' as *;
 
 .wrong {
   animation: shake 360ms var(--ease-out);
@@ -22,12 +23,12 @@
 @keyframes shake {
   20%,
   60% {
-    transform: translateX(-6px);
+    transform: translateX(rem(-6));
   }
 
   40%,
   80% {
-    transform: translateX(6px);
+    transform: translateX(rem(6));
   }
 }
 

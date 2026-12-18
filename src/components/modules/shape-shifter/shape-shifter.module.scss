@@ -1,3 +1,5 @@
+@use '@/styles/functions/units' as *;
+
 .workspace {
   display: grid;
   gap: var(--space-4);
@@ -9,15 +11,15 @@
   grid-template-columns: repeat(var(--board-size), minmax(0, 1fr));
   gap: var(--space-1);
   width: 100%;
-  max-width: 26rem;
+  max-width: min(rem(608), 70vh);
 }
 
 .cell {
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  min-width: 2.5rem;
-  border: 2px solid transparent;
+  min-width: rem(40);
+  border: rem(2) solid transparent;
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-text);
@@ -32,7 +34,7 @@
 
 /* The silhouette to build. Its dashed edge is a second cue next to the fill. */
 .target {
-  border: 2px dashed var(--color-control-border);
+  border: rem(2) dashed var(--color-control-border);
   background: var(--color-surface-sunken);
 }
 
@@ -44,8 +46,8 @@
 }
 
 .selected {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 1px;
+  outline: rem(3) solid var(--color-focus);
+  outline-offset: rem(1);
 }
 
 .overlap {
@@ -68,10 +70,10 @@
   display: flex;
   gap: var(--space-2);
   align-items: center;
-  min-width: 3.5rem;
-  min-height: 3.5rem;
+  min-width: rem(56);
+  min-height: rem(56);
   padding: var(--space-2) var(--space-3);
-  border: 2px solid var(--color-control-border);
+  border: rem(2) solid var(--color-control-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   color: var(--color-text);
@@ -81,7 +83,7 @@
 
 .pieceSelected {
   border-color: var(--color-focus);
-  box-shadow: 0 0 0 2px var(--color-focus);
+  box-shadow: 0 0 0 rem(2) var(--color-focus);
 }
 
 .piecePlaced {
@@ -94,13 +96,13 @@
 
 .miniGrid {
   display: grid;
-  grid-template-columns: repeat(var(--mini-columns), 0.75rem);
-  gap: 2px;
+  grid-template-columns: repeat(var(--mini-columns), rem(12));
+  gap: rem(2);
 }
 
 .miniCell {
-  width: 0.75rem;
-  height: 0.75rem;
+  width: rem(12);
+  height: rem(12);
 }
 
 .miniFilled {

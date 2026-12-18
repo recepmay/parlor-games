@@ -4,7 +4,7 @@
   display: flex;
   align-items: stretch;
   overflow: hidden;
-  border: 3px solid var(--on-bright);
+  border: rem(3) solid var(--on-bright);
   border-radius: var(--radius-md);
   background: #f4f2ff;
   color: var(--on-bright);

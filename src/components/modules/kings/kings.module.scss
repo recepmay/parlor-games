@@ -1,9 +1,11 @@
+@use '@/styles/functions/units' as *;
+
 .board {
-  --edge: 3px;
+  --edge: #{rem(3)};
 
   display: grid;
   grid-template-columns: repeat(var(--size), minmax(0, 1fr));
-  width: min(100%, 30rem, 62vh);
+  width: min(100%, rem(608), 70vh);
   margin-inline: auto;
   overflow: hidden;
   border-radius: var(--radius-md);
@@ -16,7 +18,7 @@
   aspect-ratio: 1;
   min-width: 0;
   padding: 0;
-  border: 1px solid rgb(18 14 43 / 25%);
+  border: rem(1) solid rgb(18 14 43 / 25%);
   color: var(--on-bright);
   cursor: pointer;
 }
@@ -52,7 +54,7 @@
 /* A king that breaks a rule is outlined and its crown turns red. */
 .conflict {
   color: var(--crimson-600);
-  box-shadow: inset 0 0 0 3px var(--crimson-600);
+  box-shadow: inset 0 0 0 rem(3) var(--crimson-600);
 }
 
 .region0 {

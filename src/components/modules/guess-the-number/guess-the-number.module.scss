@@ -1,3 +1,5 @@
+@use '@/styles/functions/units' as *;
+
 .history {
   display: flex;
   flex-wrap: wrap;
@@ -9,9 +11,9 @@
 
 .guess {
   display: grid;
-  min-width: 5rem;
+  min-width: rem(80);
   padding: var(--space-2) var(--space-3);
-  border: 2px solid var(--color-control-border);
+  border: rem(2) solid var(--color-control-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface-sunken);
   text-align: center;

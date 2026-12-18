@@ -187,7 +187,7 @@ function QuickType({ difficulty, onFinish }: GameProps) {
 
       <div className={layout.actionSlot}>
         {stage === 'done' && (
-          <Button icon="next" iconAfter onClick={next} ref={nextRef}>
+          <Button icon="next" iconAfter onClick={next} ref={nextRef} variant="accent">
             {round + 1 >= ROUND_COUNT ? t('race.seeResult') : t('race.next')}
           </Button>
         )}

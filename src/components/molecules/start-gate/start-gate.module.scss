@@ -1,5 +1,8 @@
 .root {
   position: relative;
+
+  /* The play area never touches the edge of the dimmed overlay, before or after the start. */
+  padding: var(--space-4) var(--space-2);
 }
 
 /* Zero specificity: a game's own `gate` class always decides the corners, whichever stylesheet loads last. */

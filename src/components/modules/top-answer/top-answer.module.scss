@@ -1,4 +1,5 @@
 @use '@/styles/mixins/media-query' as *;
+@use '@/styles/functions/units' as *;
 
 .survey {
   margin: 0;
@@ -22,7 +23,7 @@
   align-items: center;
   gap: var(--space-3);
   overflow: hidden;
-  min-height: 2.8rem;
+  min-height: rem(44.8);
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-md);
   background: var(--ink-100);
@@ -49,11 +50,11 @@
 }
 
 .yours {
-  outline: 3px solid var(--color-you);
+  outline: rem(3) solid var(--color-you);
 }
 
 .cpu:not(.yours) {
-  outline: 3px solid var(--color-cpu);
+  outline: rem(3) solid var(--color-cpu);
 }
 
 .tags {
@@ -62,7 +63,7 @@
 }
 
 .tag {
-  padding: 0.1rem 0.55rem;
+  padding: rem(1.6) rem(8.8);
   border-radius: var(--radius-pill);
   background: var(--color-you);
   color: var(--mist-0);

@@ -1,3 +1,5 @@
+@use '@/styles/functions/units' as *;
+
 .wrapper {
   display: grid;
 }
@@ -10,8 +12,8 @@
 }
 
 .frame:focus-visible {
-  outline: 3px solid var(--color-you);
-  outline-offset: 2px;
+  outline: rem(3) solid var(--color-you);
+  outline-offset: rem(2);
 }
 
 .map {
@@ -58,13 +60,13 @@
 }
 
 .pinLabel {
-  font-size: 6.5px;
+  font-size: rem(6.5);
   font-weight: 700;
   text-anchor: middle;
   fill: var(--ink-950);
   paint-order: stroke;
   stroke: var(--mist-0);
-  stroke-width: 2px;
+  stroke-width: rem(2);
 }
 
 .you .pinDot {
@@ -83,10 +85,10 @@
 .crosshair {
   position: absolute;
   inset: 50% auto auto 50%;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin: -0.625rem 0 0 -0.625rem;
-  border: 2px solid var(--ink-950);
+  width: rem(20);
+  height: rem(20);
+  margin: rem(-10) 0 0 rem(-10);
+  border: rem(2) solid var(--ink-950);
   border-radius: 50%;
   opacity: 0;
   pointer-events: none;

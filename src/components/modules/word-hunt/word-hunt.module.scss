@@ -1,7 +1,9 @@
+@use '@/styles/functions/units' as *;
+
 .grid {
   display: grid;
-  gap: 2px;
-  width: min(100%, 30rem, 58vh);
+  gap: rem(2);
+  width: min(100%, rem(608), 70vh);
   margin-inline: auto;
   padding: var(--space-2);
   border-radius: var(--radius-lg);
@@ -13,7 +15,7 @@
 .line {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 2px;
+  gap: rem(2);
 }
 
 .cell {
@@ -26,14 +28,14 @@
   background: transparent;
   color: var(--ink-900);
   font-family: var(--font-display);
-  font-size: clamp(0.9rem, 3.6vw, 1.35rem);
+  font-size: clamp(rem(14.4), 3.6vw, rem(21.6));
   font-weight: 750;
   cursor: pointer;
 }
 
 .cell:focus-visible {
-  outline: 3px solid var(--ink-900);
-  outline-offset: -2px;
+  outline: rem(3) solid var(--ink-900);
+  outline-offset: rem(-2);
 }
 
 .selected {
@@ -62,7 +64,7 @@
 }
 
 .word {
-  padding: 0.25rem 0.8rem;
+  padding: rem(4) rem(12.8);
   border-radius: var(--radius-pill);
   background: var(--ink-100);
   font-weight: 700;
@@ -73,7 +75,7 @@
 .wordCpu {
   color: var(--mist-0);
   text-decoration: line-through;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: rem(2);
 }
 
 .wordYou {

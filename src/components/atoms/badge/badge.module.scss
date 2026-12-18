@@ -1,8 +1,10 @@
+@use '@/styles/functions/units' as *;
+
 .root {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding: 0.2rem 0.65rem;
+  padding: rem(3.2) rem(10.4);
   border-radius: var(--radius-pill);
   font-size: var(--size-xs);
   font-weight: 650;

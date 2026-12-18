@@ -251,7 +251,7 @@ function CleanCut({ difficulty, onFinish }: GameProps) {
       )}
       <div className={layout.actionSlot}>
         {reveal && (
-          <Button icon="next" iconAfter onClick={next} ref={nextRef}>
+          <Button icon="next" iconAfter onClick={next} ref={nextRef} variant="accent">
             {index + 1 >= ROUND_COUNT ? t('race.seeResult') : t('race.next')}
           </Button>
         )}

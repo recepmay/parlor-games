@@ -1,6 +1,8 @@
+@use '@/styles/functions/units' as *;
+
 .board {
   display: block;
-  width: min(100%, 26rem);
+  width: min(100%, rem(608), 70vh);
   margin-inline: auto;
   aspect-ratio: 1;
   border-radius: 50%;

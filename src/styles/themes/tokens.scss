@@ -1,3 +1,5 @@
+@use '@/styles/functions/units' as *;
+
 /*
  * PRIMITIVE TOKENS
  * Raw design values only. Components never read these directly —
@@ -73,34 +75,34 @@
   --font-display-stack:
     'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
   --font-body-stack: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
-  --size-2xs: 0.75rem;
-  --size-xs: 0.8125rem;
-  --size-sm: 0.9375rem;
-  --size-md: 1.0625rem;
-  --size-lg: 1.25rem;
-  --size-xl: 1.625rem;
-  --size-2xl: 2.25rem;
-  --size-3xl: clamp(2.5rem, 6vw, 4.5rem);
-  --size-4xl: clamp(3rem, 9vw, 7rem);
+  --size-2xs: #{rem(12)};
+  --size-xs: #{rem(13)};
+  --size-sm: #{rem(15)};
+  --size-md: #{rem(17)};
+  --size-lg: #{rem(20)};
+  --size-xl: #{rem(26)};
+  --size-2xl: #{rem(36)};
+  --size-3xl: clamp(#{rem(40)}, 6vw, #{rem(72)});
+  --size-4xl: clamp(#{rem(48)}, 9vw, #{rem(112)});
 
   /* Space (4px base) */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
-  --space-9: 6rem;
+  --space-1: #{rem(4)};
+  --space-2: #{rem(8)};
+  --space-3: #{rem(12)};
+  --space-4: #{rem(16)};
+  --space-5: #{rem(24)};
+  --space-6: #{rem(32)};
+  --space-7: #{rem(48)};
+  --space-8: #{rem(64)};
+  --space-9: #{rem(96)};
 
   /* Radius */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 36px;
-  --radius-pill: 999px;
+  --radius-xs: #{rem(6)};
+  --radius-sm: #{rem(10)};
+  --radius-md: #{rem(16)};
+  --radius-lg: #{rem(24)};
+  --radius-xl: #{rem(36)};
+  --radius-pill: #{rem(999)};
 
   /* Motion */
   --duration-fast: 120ms;
@@ -110,7 +112,7 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* Layout */
-  --content-width: 76rem;
-  --game-width: 66rem;
-  --arena-width: 84rem;
+  --content-width: #{rem(1216)};
+  --game-width: #{rem(1056)};
+  --arena-width: #{rem(1344)};
 }

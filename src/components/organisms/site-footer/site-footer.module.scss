@@ -1,7 +1,9 @@
+@use '@/styles/functions/units' as *;
+
 .root {
   margin-top: var(--space-9);
   padding-block: var(--space-6);
-  border-top: 2px solid var(--color-border-strong);
+  border-top: rem(2) solid var(--color-border-strong);
 }
 
 .inner {

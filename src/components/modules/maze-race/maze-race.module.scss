@@ -1,3 +1,5 @@
+@use '@/styles/functions/units' as *;
+
 .pads {
   display: flex;
   flex-wrap: wrap;
@@ -10,7 +12,7 @@
   grid-template-areas:
     '. north .'
     'west south east';
-  grid-template-columns: repeat(3, minmax(3.5rem, 1fr));
+  grid-template-columns: repeat(3, minmax(rem(56), 1fr));
   gap: var(--space-2);
   min-width: 0;
 }

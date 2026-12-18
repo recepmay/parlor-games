@@ -16,6 +16,8 @@ import { wordsForTier } from '@/libraries/utilities/levels';
 import { pick } from '@/libraries/utilities/random';
 import layout from '@/styles/layout.module.scss';
 
+import HangmanFigure from './components/hangman-figure';
+import { createLook } from './hangman-look';
 import {
   BODY_PARTS,
   guessLetter,
@@ -31,6 +33,10 @@ import styles from './hangman.module.scss';
 
 const ROWS = ['abcdefghi', 'jklmnopqr', 'stuvwxyz'];
 
+/** How long the figure celebrates before the result panel takes over. */
+const CELEBRATION_MS = 2600;
+const LOSS_PAUSE_MS = 3200;
+
 function Hangman({ difficulty, onFinish }: LevelGameProps) {
   const { t } = useT();
   const { hangman } = useContent();
@@ -43,7 +49,7 @@ function Hangman({ difficulty, onFinish }: LevelGameProps) {
       wordsForTier(category.words, difficulty),
       1
     );
-    return { category, word: word as string };
+    return { category, look: createLook(), word: word as string };
   }, [hangman, difficulty]);
   const [state, setState] = useState<HangmanState>({ guessed: [], word: round.word });
 
@@ -52,6 +58,8 @@ function Hangman({ difficulty, onFinish }: LevelGameProps) {
   const over = won || lost;
   const missed = misses(state);
   const parts = partsAfter(missed.length);
+  // A saved word brings the whole figure to life, so it can cheer with both arms and legs.
+  const drawn = won ? BODY_PARTS : parts;
 
   useEffect(() => {
     if (!over) return;
@@ -61,7 +69,7 @@ function Hangman({ difficulty, onFinish }: LevelGameProps) {
           outcome: won ? 'win' : 'lose',
           summary: t('play.hangman.wordWas', { word: round.word }),
         }),
-      1300
+      won ? CELEBRATION_MS : LOSS_PAUSE_MS
     );
   }, [over, won, round.word, later, onFinish, t]);
 
@@ -92,41 +100,17 @@ function Hangman({ difficulty, onFinish }: LevelGameProps) {
         {t('play.hangman.category', { category: round.category.label })}
       </p>
 
-      <figure className={classNames(styles.figure, won && styles.cheer)}>
-        <svg
-          aria-label={t('play.hangman.figureLabel', {
+      <figure className={styles.figure}>
+        <HangmanFigure
+          drawn={drawn}
+          label={t('play.hangman.figureLabel', {
             count: parts.length,
             total: BODY_PARTS.length,
           })}
-          className={styles.svg}
-          role="img"
-          viewBox="0 0 200 250"
-        >
-          <rect className={styles.plinth} height="18" rx="9" width="140" x="30" y="218" />
-          {parts.includes('head') && (
-            <circle className={classNames(styles.part, styles.head)} cx="100" cy="68" r="22" />
-          )}
-          {parts.includes('body') && (
-            <path className={styles.part} d="M100 92 L100 152" pathLength={1} />
-          )}
-          {parts.includes('leftArm') && (
-            <path className={styles.part} d="M100 108 L68 138" pathLength={1} />
-          )}
-          {parts.includes('rightArm') && (
-            <path className={styles.part} d="M100 108 L132 138" pathLength={1} />
-          )}
-          {parts.includes('leftLeg') && (
-            <path className={styles.part} d="M100 152 L76 214" pathLength={1} />
-          )}
-          {parts.includes('rightLeg') && (
-            <path className={styles.part} d="M100 152 L124 214" pathLength={1} />
-          )}
-          {lost && (
-            <g className={styles.eyes}>
-              <path d="M91 62 l6 6 m0 -6 l-6 6 M103 62 l6 6 m0 -6 l-6 6" />
-            </g>
-          )}
-        </svg>
+          look={round.look}
+          missCount={missed.length}
+          outcome={won ? 'won' : lost ? 'lost' : 'playing'}
+        />
         <figcaption aria-hidden="true" className={styles.row}>
           {BODY_PARTS.map((part, index) => (
             <span

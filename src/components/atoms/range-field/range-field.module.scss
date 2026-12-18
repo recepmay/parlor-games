@@ -1,3 +1,5 @@
+@use '@/styles/functions/units' as *;
+
 .root {
   display: grid;
   gap: var(--space-1);
@@ -10,11 +12,11 @@
 }
 
 .input {
-  width: min(100%, 12rem);
-  min-width: 9rem;
+  width: min(100%, rem(192));
+  min-width: rem(144);
 
   /* A slider's thumb is its touch target, so the row is at least as tall as the smallest allowed target. */
-  min-height: 1.5rem;
+  min-height: rem(24);
   accent-color: var(--color-accent);
   cursor: pointer;
 }

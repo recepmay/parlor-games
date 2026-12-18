@@ -1,6 +1,8 @@
+@use '@/styles/functions/units' as *;
+
 .field {
   position: relative;
-  width: min(100%, 24rem, calc(62vh * 9.5 / 13.5));
+  width: min(100%, rem(544), calc(70vh * 9.5 / 13.5));
   margin-inline: auto;
   aspect-ratio: 9.5 / 13.5;
 }
@@ -60,10 +62,10 @@
 
 .destination {
   position: absolute;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: rem(28);
+  height: rem(28);
   padding: 0;
-  border: 3px solid var(--color-success);
+  border: rem(3) solid var(--color-success);
   border-radius: 50%;
   background: rgb(255 255 255 / 15%);
   cursor: pointer;

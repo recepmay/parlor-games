@@ -1,12 +1,14 @@
+@use '@/styles/functions/units' as *;
+
 .root {
-  width: 4rem;
-  height: 4rem;
+  width: rem(64);
+  height: rem(64);
 }
 
 /* The odd one out on hard is only a little smaller, so the shapes share one frame. */
 .small {
-  width: 3.1rem;
-  height: 3.1rem;
+  width: rem(49.6);
+  height: rem(49.6);
 }
 
 .shape {

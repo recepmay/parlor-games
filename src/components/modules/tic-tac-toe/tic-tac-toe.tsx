@@ -169,7 +169,7 @@ function TicTacToe({ difficulty, mode, onFinish }: GameProps) {
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
       <div className={layout.actionSlot}>
         {roundEnd && !matchWinner && (
-          <Button icon="next" iconAfter onClick={startNextRound} ref={nextRef}>
+          <Button icon="next" iconAfter onClick={startNextRound} ref={nextRef} variant="accent">
             {t('play.ticTacToe.nextRound')}
           </Button>
         )}

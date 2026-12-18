@@ -1,7 +1,9 @@
+@use '@/styles/functions/units' as *;
+
 .stage {
   position: relative;
   width: 100%;
-  max-width: 28rem;
+  max-width: min(rem(608), 70vh);
   margin-inline: auto;
 }
 
@@ -59,7 +61,7 @@
 .markLabel {
   dominant-baseline: central;
   fill: var(--color-text);
-  font-size: 0.4px;
+  font-size: rem(0.4);
   font-weight: 800;
   pointer-events: none;
   text-anchor: middle;

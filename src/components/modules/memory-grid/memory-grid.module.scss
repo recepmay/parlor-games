@@ -1,3 +1,5 @@
+@use '@/styles/functions/units' as *;
+
 .level {
   margin: 0;
   text-align: center;
@@ -18,7 +20,7 @@
 
 .askIcon {
   display: grid;
-  width: 3.4rem;
+  width: rem(54.4);
   aspect-ratio: 1;
   place-items: center;
   border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
@@ -27,7 +29,7 @@
 }
 
 .timer {
-  height: 0.6rem;
+  height: rem(9.6);
   overflow: hidden;
   border-radius: var(--radius-pill);
   background: var(--ink-100);
@@ -43,7 +45,7 @@
   display: grid;
   grid-template-columns: repeat(var(--grid-columns, 4), minmax(0, 1fr));
   gap: var(--space-2);
-  width: min(100%, 26rem);
+  width: min(100%, rem(608), 70vh);
   margin-inline: auto;
 }
 
@@ -55,7 +57,7 @@
   border: 0;
   border-radius: var(--radius-md);
   background: var(--ink-100);
-  box-shadow: inset 0 -4px 0 var(--ink-200);
+  box-shadow: inset 0 rem(-4) 0 var(--ink-200);
   color: var(--ink-900);
   cursor: pointer;
   transition: background var(--duration-fast);
@@ -71,15 +73,15 @@
 
 .shown {
   background: var(--cat-brain-soft);
-  box-shadow: inset 0 -4px 0 var(--cat-brain);
+  box-shadow: inset 0 rem(-4) 0 var(--cat-brain);
 }
 
 .found {
   background: var(--mint-300);
-  box-shadow: inset 0 -4px 0 var(--mint-600);
+  box-shadow: inset 0 rem(-4) 0 var(--mint-600);
 }
 
 .wrong {
   background: var(--red-100);
-  box-shadow: inset 0 -4px 0 var(--color-danger);
+  box-shadow: inset 0 rem(-4) 0 var(--color-danger);
 }

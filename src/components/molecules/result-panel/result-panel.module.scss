@@ -1,3 +1,5 @@
+@use '@/styles/functions/units' as *;
+
 .root {
   display: flex;
   flex-wrap: wrap;
@@ -28,8 +30,8 @@
 .badge {
   display: grid;
   place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: rem(56);
+  height: rem(56);
   border-radius: 50%;
   background: var(--panel-badge);
   color: var(--on-bright);
@@ -37,7 +39,7 @@
 }
 
 .copy {
-  flex: 1 1 14rem;
+  flex: 1 1 rem(224);
   display: grid;
   gap: var(--space-1);
 }
@@ -50,7 +52,7 @@
 
 @keyframes arrive {
   from {
-    transform: translateY(12px) scale(0.98);
+    transform: translateY(rem(12)) scale(0.98);
     opacity: 0;
   }
 }

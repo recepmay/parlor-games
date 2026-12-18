@@ -148,7 +148,7 @@ function LandmarkPin({ difficulty, onFinish }: LevelGameProps) {
 
       <div className={layout.actionSlot}>
         {reveal ? (
-          <Button icon="next" iconAfter onClick={next}>
+          <Button icon="next" iconAfter onClick={next} variant="accent">
             {isLastRound ? t('race.seeResult') : t('race.next')}
           </Button>
         ) : (

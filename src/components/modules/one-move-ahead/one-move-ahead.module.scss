@@ -1,9 +1,11 @@
+@use '@/styles/functions/units' as *;
+
 .board {
   display: grid;
   grid-template-columns: repeat(var(--board-cells), minmax(0, 1fr));
   gap: var(--space-1);
   width: 100%;
-  max-width: 28rem;
+  max-width: min(rem(608), 70vh);
   margin-inline: auto;
 }
 
@@ -11,8 +13,8 @@
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  min-width: 2rem;
-  border: 2px solid var(--color-control-border);
+  min-width: rem(32);
+  border: rem(2) solid var(--color-control-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface-sunken);
   color: var(--color-surface);

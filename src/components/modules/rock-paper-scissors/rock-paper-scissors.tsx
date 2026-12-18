@@ -156,7 +156,7 @@ function RockPaperScissors({ difficulty, mode, onFinish }: GameProps) {
 
         {phase === 'reveal' && !matchOver && (
           <div className={styles.controlAction}>
-            <Button icon="next" iconAfter onClick={nextRound} ref={nextRef}>
+            <Button icon="next" iconAfter onClick={nextRound} ref={nextRef} variant="accent">
               {reveal?.winner === 'draw'
                 ? t('play.rockPaperScissors.replay')
                 : t('play.rockPaperScissors.nextRound')}

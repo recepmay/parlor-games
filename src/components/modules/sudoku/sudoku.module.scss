@@ -1,11 +1,13 @@
+@use '@/styles/functions/units' as *;
+
 .board {
   display: grid;
   grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: 2px;
-  width: min(100%, 30rem, 62vh);
+  gap: rem(2);
+  width: min(100%, rem(608), 70vh);
   margin-inline: auto;
-  padding: 3px;
-  border-radius: calc(var(--radius-sm) + 3px);
+  padding: rem(3);
+  border-radius: calc(var(--radius-sm) + rem(3));
   background: var(--color-border-strong);
 }
 
@@ -17,9 +19,9 @@
   min-width: 0;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: rem(4);
   font-family: var(--font-display);
-  font-size: clamp(1rem, 4.6vw, 1.6rem);
+  font-size: clamp(rem(16), 4.6vw, rem(25.6));
   font-weight: 750;
   line-height: 1;
   color: var(--color-you-text);
@@ -45,11 +47,11 @@
 
 /* The thicker lines between the nine boxes. */
 .boxRight {
-  box-shadow: 2px 0 0 0 var(--color-border-strong);
+  box-shadow: rem(2) 0 0 0 var(--color-border-strong);
 }
 
 .boxBottom {
-  margin-bottom: 2px;
+  margin-bottom: rem(2);
 }
 
 .given {
@@ -76,8 +78,8 @@
 .selected {
   position: relative;
   z-index: 1;
-  outline: 3px solid var(--color-you);
-  outline-offset: -3px;
+  outline: rem(3) solid var(--color-you);
+  outline-offset: rem(-3);
 }
 
 .notes {
@@ -85,9 +87,9 @@
   grid-template-columns: repeat(3, 1fr);
   width: 100%;
   height: 100%;
-  padding: 2px;
+  padding: rem(2);
   font-family: var(--font-body);
-  font-size: clamp(0.45rem, 1.7vw, 0.65rem);
+  font-size: clamp(rem(7.2), 1.7vw, rem(10.4));
   font-weight: 700;
   line-height: 1;
   color: var(--color-text-muted);
@@ -102,14 +104,14 @@
   display: grid;
   grid-template-columns: repeat(9, minmax(0, 1fr));
   gap: var(--space-1);
-  width: min(100%, 30rem);
+  width: min(100%, rem(480));
   margin-inline: auto;
 }
 
 .padButton {
-  min-height: 2.75rem;
+  min-height: rem(44);
   padding: 0;
-  border: 2px solid var(--color-control-border);
+  border: rem(2) solid var(--color-control-border);
   border-radius: var(--radius-sm);
   font-family: var(--font-display);
   font-size: var(--size-lg);

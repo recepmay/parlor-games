@@ -1,13 +1,15 @@
+@use '@/styles/functions/units' as *;
+
 .board {
-  --gap: 6px;
+  --gap: #{rem(6)};
 
   position: relative;
-  width: min(100%, 26rem, 62vh);
+  width: min(100%, rem(608), 70vh);
   aspect-ratio: 1;
   margin-inline: auto;
   border-radius: var(--radius-lg);
   background: var(--color-surface-sunken);
-  box-shadow: inset 0 0 0 2px var(--color-control-border);
+  box-shadow: inset 0 0 0 rem(2) var(--color-control-border);
 }
 
 .tile {
@@ -22,12 +24,12 @@
   border: 0;
   border-radius: var(--radius-md);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 8vw, 2.5rem);
+  font-size: clamp(rem(24), 8vw, rem(40));
   font-weight: 800;
   line-height: 1;
   color: var(--on-brand);
   background: var(--color-you);
-  box-shadow: inset 0 -4px 0 var(--color-you-edge);
+  box-shadow: inset 0 rem(-4) 0 var(--color-you-edge);
   cursor: pointer;
   transition:
     top var(--duration-fast) var(--ease-out),
@@ -42,7 +44,7 @@
 /* A tile in its final place turns green so progress is easy to see. */
 .home {
   background: var(--color-success-edge);
-  box-shadow: inset 0 -4px 0 var(--mint-100);
+  box-shadow: inset 0 rem(-4) 0 var(--mint-100);
 }
 
 .tile:disabled {

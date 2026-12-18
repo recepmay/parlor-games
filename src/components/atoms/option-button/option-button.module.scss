@@ -1,12 +1,14 @@
+@use '@/styles/functions/units' as *;
+
 .root {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
   gap: var(--space-1);
-  min-height: 4rem;
+  min-height: rem(64);
   padding: var(--space-3) var(--space-5);
-  border: 2px solid var(--color-control-border);
+  border: rem(2) solid var(--color-control-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   text-align: left;
@@ -22,7 +24,7 @@
 }
 
 .root:active:not(:disabled) {
-  box-shadow: 0 1px 0 0 var(--color-border-strong);
+  box-shadow: 0 rem(1) 0 0 var(--color-border-strong);
 }
 
 .label {

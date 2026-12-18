@@ -1,9 +1,11 @@
+@use '@/styles/functions/units' as *;
+
 .root {
   /* Lets the content height animate to and from auto. Browsers without it simply snap. */
   interpolate-size: allow-keywords;
   padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-lg);
-  border: 2px solid var(--color-border-strong);
+  border: rem(2) solid var(--color-border-strong);
 }
 
 .summary {
@@ -27,7 +29,7 @@
 
 .list {
   margin: var(--space-3) 0 0;
-  padding-left: 1.25rem;
+  padding-left: rem(20);
   display: grid;
   gap: var(--space-2);
   color: var(--color-text-muted);
@@ -60,14 +62,14 @@
 }
 
 /* Compact on phones: the rules are collapsed by default, and when opened they should not fill the screen. */
-@media (width < 30rem) {
+@media (width < rem(480)) {
   .root {
     padding: var(--space-3) var(--space-4);
   }
 
   .list {
     margin-top: var(--space-2);
-    padding-left: 1.1rem;
+    padding-left: rem(17.6);
     gap: var(--space-1);
     font-size: var(--size-xs);
     line-height: 1.45;

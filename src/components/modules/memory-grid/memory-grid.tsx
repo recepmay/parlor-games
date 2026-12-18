@@ -250,7 +250,7 @@ function MemoryGrid({ onFinish }: GameProps) {
           </Button>
         )}
         {phase === 'between' && !lastLevel && (
-          <Button icon="next" iconAfter onClick={nextLevel} ref={focusOnMount}>
+          <Button icon="next" iconAfter onClick={nextLevel} ref={focusOnMount} variant="accent">
             {t('play.memoryGrid.nextLevel')}
           </Button>
         )}
