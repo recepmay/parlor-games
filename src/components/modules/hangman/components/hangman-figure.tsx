@@ -17,6 +17,23 @@ export interface HangmanFigureProps {
 
 const WORRIED_AFTER_MISSES = 4;
 
+type Mouth = 'flat' | 'grin' | 'smile' | 'worried';
+
+const MOUTHS: readonly Mouth[] = ['smile', 'worried', 'flat', 'grin'];
+const MOUTH_PATHS: Record<Mouth, string> = {
+  flat: 'M93 82 L107 82',
+  grin: 'M89 76 Q100 92 111 76 Z',
+  smile: 'M92 77 Q100 85 108 77',
+  worried: 'M93 83 Q100 77 107 83',
+};
+const EYE_CENTERS = [90, 110] as const;
+
+function mouthFor(outcome: HangmanFigureProps['outcome'], missCount: number): Mouth {
+  if (outcome === 'lost') return 'flat';
+  if (outcome === 'won') return 'grin';
+  return missCount >= WORRIED_AFTER_MISSES ? 'worried' : 'smile';
+}
+
 /** Where along each arm and leg a short sleeve or a pair of shorts ends, as a share of the limb. */
 const SLEEVE_END = { left: { x: 79.6, y: 123.6 }, right: { x: 120.4, y: 123.6 } } as const;
 const SHORTS_END = { left: { x: 90.2, y: 174 }, right: { x: 109.8, y: 174 } } as const;
@@ -73,31 +90,65 @@ function arm(look: Look, side: 'left' | 'right', isDrawn: boolean) {
   );
 }
 
-function face(look: Look, outcome: HangmanFigureProps['outcome'], missCount: number) {
-  if (outcome === 'lost') {
-    return (
-      <path
-        className={styles.face}
-        d="M86 63 l8 8 m0 -8 l-8 8 M106 63 l8 8 m0 -8 l-8 8 M93 82 L107 82"
-      />
-    );
-  }
-  const isHidden = look.glasses === 'sunglasses';
-  const mouth =
-    outcome === 'won'
-      ? 'M89 76 Q100 92 111 76 Z'
-      : missCount >= WORRIED_AFTER_MISSES
-        ? 'M93 83 Q100 77 107 83'
-        : 'M92 77 Q100 85 108 77';
+/** Swimwear, briefs and skirts are drawn over the arms and legs, so an arm never cuts into them. */
+function clothingDetails(look: Look) {
   return (
     <>
-      {!isHidden && (
-        <>
-          <circle className={styles.eye} cx="90" cy="67" r="2.6" />
-          <circle className={styles.eye} cx="110" cy="67" r="2.6" />
-        </>
+      {look.top === 'bikini' && (
+        <g className={styles.pop} fill={look.topColor} stroke={look.topColor}>
+          <path d="M85 106 Q93 98 99 110 Q92 120 85 113 Z M115 106 Q107 98 101 110 Q108 120 115 113 Z" />
+          <path className={styles.string} d="M99 109 L101 109 M90 102 L93 93 M110 102 L107 93" />
+        </g>
       )}
-      <path className={outcome === 'won' ? styles.grin : styles.face} d={mouth} />
+      {look.bottom === 'skirt' && (
+        <path
+          className={styles.pop}
+          d="M82 138 L118 138 L127 178 L73 178 Z"
+          fill={look.bottomColor}
+        />
+      )}
+      {look.bottom === 'underwear' && (
+        <path className={styles.pop} d={BRIEFS} fill={look.bottomColor} />
+      )}
+      {look.bottom === 'bikini' && (
+        <path className={styles.pop} d={BIKINI_BOTTOM} fill={look.bottomColor} />
+      )}
+    </>
+  );
+}
+
+function face(look: Look, outcome: HangmanFigureProps['outcome'], missCount: number) {
+  const isLost = outcome === 'lost';
+  const showsPupils = !isLost && look.glasses !== 'sunglasses';
+  const activeMouth = mouthFor(outcome, missCount);
+
+  return (
+    <>
+      {EYE_CENTERS.map((centerX) => (
+        <g key={centerX}>
+          <circle
+            className={classNames(styles.eye, showsPupils && styles.eyeVisible)}
+            cx={centerX}
+            cy="67"
+            r="2.6"
+          />
+          <path
+            className={classNames(styles.crossEye, isLost && styles.crossEyeVisible)}
+            d={`M${centerX - 4} 63 l8 8 m0 -8 l-8 8`}
+          />
+        </g>
+      ))}
+      {MOUTHS.map((mouth) => (
+        <path
+          className={classNames(
+            mouth === 'grin' ? styles.grin : styles.face,
+            styles.mouth,
+            mouth === activeMouth && styles.mouthVisible
+          )}
+          d={MOUTH_PATHS[mouth]}
+          key={mouth}
+        />
+      ))}
     </>
   );
 }
@@ -120,7 +171,7 @@ function facialHair(look: Look) {
 function glasses(look: Look, isLost: boolean) {
   if (look.glasses === 'none') return null;
   const isSunglasses = look.glasses === 'sunglasses';
-  const lensClass = isSunglasses && !isLost ? styles.darkLens : styles.lens;
+  const lensClass = classNames(styles.lens, isSunglasses && !isLost && styles.lensDark);
   const frame =
     look.glasses === 'square' ? (
       <>
@@ -249,6 +300,7 @@ function HangmanFigure({ drawn, label, look, missCount, outcome }: HangmanFigure
         {drawn.includes('body') && torso(look)}
         {arm(look, 'left', drawn.includes('leftArm'))}
         {arm(look, 'right', drawn.includes('rightArm'))}
+        {drawn.includes('body') && clothingDetails(look)}
         {drawn.includes('head') && (
           <g className={styles.head}>
             {neckwear(look)}
@@ -338,36 +390,15 @@ function neckwear(look: Look) {
 function torso(look: Look) {
   const hasShirt = look.top === 'longSleeve' || look.top === 'tank' || look.top === 'tshirt';
   return (
-    <>
-      <rect
-        className={styles.pop}
-        fill={hasShirt ? look.topColor : look.skinTone}
-        height="56"
-        rx="15"
-        width="38"
-        x="81"
-        y="94"
-      />
-      {look.top === 'bikini' && (
-        <g className={styles.pop} fill={look.topColor} stroke={look.topColor}>
-          <path d="M85 106 Q93 98 99 110 Q92 120 85 113 Z M115 106 Q107 98 101 110 Q108 120 115 113 Z" />
-          <path className={styles.string} d="M99 109 L101 109 M90 102 L93 93 M110 102 L107 93" />
-        </g>
-      )}
-      {look.bottom === 'skirt' && (
-        <path
-          className={styles.pop}
-          d="M82 138 L118 138 L127 178 L73 178 Z"
-          fill={look.bottomColor}
-        />
-      )}
-      {look.bottom === 'underwear' && (
-        <path className={styles.pop} d={BRIEFS} fill={look.bottomColor} />
-      )}
-      {look.bottom === 'bikini' && (
-        <path className={styles.pop} d={BIKINI_BOTTOM} fill={look.bottomColor} />
-      )}
-    </>
+    <rect
+      className={styles.pop}
+      fill={hasShirt ? look.topColor : look.skinTone}
+      height="56"
+      rx="15"
+      width="38"
+      x="81"
+      y="94"
+    />
   );
 }
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { CARD_BACKGROUND, colorDistance } from './hangman-colors';
 import { createLook, OLD_HAIR_COLORS } from './hangman-look';
 
 const SAMPLE_SIZE = 600;
@@ -25,6 +26,27 @@ describe('createLook', () => {
         expect(look.top).toBe('none');
       }
       if (look.gender === 'woman') expect(look.top).not.toBe('none');
+    }
+  });
+
+  it('keeps accessories from clashing with hair and beards', () => {
+    for (const look of looks) {
+      if (look.headwear === 'cap') {
+        expect(['bald', 'bob', 'long', 'pigtails', 'ponytail', 'short']).toContain(look.hairstyle);
+      }
+      if (look.facialHair === 'beard') expect(look.neckwear).toBe('none');
+      if (look.neckwear === 'bowTie') expect(['longSleeve', 'tshirt']).toContain(look.top);
+    }
+  });
+
+  it('keeps hair and clothes clearly apart from the skin, each other and the card', () => {
+    for (const look of looks) {
+      expect(colorDistance(look.hairColor, look.skinTone)).toBeGreaterThanOrEqual(80);
+      expect(colorDistance(look.hairColor, CARD_BACKGROUND)).toBeGreaterThanOrEqual(50);
+      expect(colorDistance(look.topColor, look.skinTone)).toBeGreaterThanOrEqual(80);
+      expect(colorDistance(look.bottomColor, look.skinTone)).toBeGreaterThanOrEqual(80);
+      expect(colorDistance(look.topColor, look.bottomColor)).toBeGreaterThanOrEqual(70);
+      expect(colorDistance(look.accentColor, look.topColor)).toBeGreaterThanOrEqual(70);
     }
   });
 

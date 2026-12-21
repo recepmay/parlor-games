@@ -27,12 +27,14 @@
 .svg {
   --wood: #b98152;
   --gallows-fade-duration: 900ms;
+  --face-duration: 450ms;
   --cheer-delay: 600ms;
   --hang-duration: 1100ms;
 
   /* The last limb draws in, then its hand or shoe fades in, before the figure starts to hang. */
-  --limb-settle-delay: 560ms;
   --limb-draw-duration: 380ms;
+  --extremity-duration: 420ms;
+  --limb-settle-delay: calc(var(--limb-draw-duration) + var(--extremity-duration));
 }
 
 .gallows {
@@ -64,12 +66,11 @@
   fill: rgb(255 255 255 / 18%);
   stroke: var(--on-bright);
   stroke-width: 2.4;
+  transition: fill var(--face-duration) ease-in-out;
 }
 
-.darkLens {
+.lensDark {
   fill: rgb(18 14 43 / 88%);
-  stroke: var(--on-bright);
-  stroke-width: 2.4;
 }
 
 .bridge,
@@ -129,8 +130,42 @@
   transform-origin: rem(100) rem(122);
 }
 
+/* Eyes, crossed eyes and mouths all stay in the drawing; the current expression fades in as the others fade out. */
+.eye,
+.crossEye {
+  opacity: 0;
+  scale: 0.3;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity var(--face-duration) ease-in-out,
+    scale var(--face-duration) ease-in-out;
+}
+
 .eye {
   fill: var(--on-bright);
+}
+
+.crossEye {
+  fill: none;
+  stroke: var(--on-bright);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.eyeVisible,
+.crossEyeVisible {
+  opacity: 1;
+  scale: 1;
+}
+
+.mouth {
+  opacity: 0;
+  transition: opacity var(--face-duration) ease-in-out;
+}
+
+.mouthVisible {
+  opacity: 1;
 }
 
 .face {
@@ -191,10 +226,12 @@
   transition: transform var(--hang-duration) ease-in-out var(--limb-settle-delay);
 }
 
-/* Hands and shoes appear only once the limb has finished drawing in, so they are never detached. */
+/* Hands and shoes grow in from nothing once the limb has finished drawing, so they are never detached. */
 .hand,
 .shoe {
-  animation: fade-in 120ms ease-out var(--limb-draw-duration) backwards;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: grow-in var(--extremity-duration) var(--ease-out) var(--limb-draw-duration) backwards;
 }
 
 /* Winning: the whole figure hops, both arms go up and wave, and the legs kick. */
@@ -258,9 +295,10 @@
   }
 }
 
-@keyframes fade-in {
+@keyframes grow-in {
   from {
     opacity: 0;
+    scale: 0.2;
   }
 }
 
@@ -318,6 +356,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .eye,
+  .crossEye,
+  .mouth,
+  .lens,
   .gallows,
   .lost .rope,
   .lost .hero,

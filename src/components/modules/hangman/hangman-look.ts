@@ -1,5 +1,7 @@
 import { pick } from '@/libraries/utilities/random';
 
+import { CARD_BACKGROUND, pickDistinctColor } from './hangman-colors';
+
 export type Age = 'old' | 'young';
 export type Bottom = 'bikini' | 'shorts' | 'skirt' | 'trousers' | 'underwear';
 export type FacialHair = 'beard' | 'moustache' | 'none';
@@ -48,14 +50,14 @@ export const YOUNG_HAIR_COLORS = [
   '#c9923f',
   '#b5532e',
   '#5a5366',
-  '#3d3548',
+  '#4f465f',
   '#efe2b5',
   '#e65f8a',
   '#5aa0f0',
   '#9b6af0',
   '#2fbf8f',
 ] as const;
-export const OLD_HAIR_COLORS = ['#d9d6e0', '#b9b4c6', '#e8e4ee'] as const;
+export const OLD_HAIR_COLORS = ['#d9d6e0', '#b9b4c6', '#e8e4ee', '#9a95aa'] as const;
 export const CLOTHING_COLORS = [
   '#2fbf8f',
   '#e5534b',
@@ -105,6 +107,26 @@ const WOMAN_BOTTOMS: readonly Bottom[] = ['trousers', 'shorts', 'skirt', 'skirt'
 /** Share of figures that are in swimwear (women) or only their underwear (men). */
 const MINIMAL_CLOTHING_CHANCE = 0.2;
 
+/** How far colours must be from each other (see `colorDistance`) so no part blends into the next. */
+const HAIR_FROM_SKIN = 80;
+const HAIR_FROM_BACKGROUND = 50;
+const CLOTHING_FROM_SKIN = 80;
+const CLOTHING_FROM_BACKGROUND = 60;
+const CLOTHING_FROM_CLOTHING = 70;
+const ACCENT_FROM_HAIR = 60;
+const SHOE_FROM_SKIN = 70;
+const SHOE_FROM_BOTTOM = 80;
+
+/** A cap sits flat only on hair that is close to the head. */
+const CAP_FRIENDLY_HAIRSTYLES: readonly Hairstyle[] = [
+  'bald',
+  'bob',
+  'long',
+  'pigtails',
+  'ponytail',
+  'short',
+];
+
 const HEADWEARS: readonly Headwear[] = ['none', 'none', 'none', 'cap', 'headband'];
 const NECKWEARS: readonly Neckwear[] = ['none', 'none', 'scarf', 'bowTie'];
 const MAN_FACIAL_HAIR: readonly FacialHair[] = ['none', 'none', 'moustache', 'beard'];
@@ -124,22 +146,61 @@ export function createLook(): Look {
         ? OLD_WOMAN_HAIRSTYLES
         : WOMAN_HAIRSTYLES;
 
+  const hairstyle = pick(hairstyles);
+  const facialHair: FacialHair = gender === 'man' ? pick(MAN_FACIAL_HAIR) : 'none';
+  const headwear = pick(HEADWEARS);
+
+  const outfit = pickOutfit(gender);
+
+  // Colours are picked in order, each one avoiding the colours chosen before it.
+  const skinTone = pick(SKIN_TONES);
+  const hairColor = pickDistinctColor(isOld ? OLD_HAIR_COLORS : YOUNG_HAIR_COLORS, [
+    { color: skinTone, minimumDistance: HAIR_FROM_SKIN },
+    { color: CARD_BACKGROUND, minimumDistance: HAIR_FROM_BACKGROUND },
+  ]);
+  const topColor = pickDistinctColor(CLOTHING_COLORS, [
+    { color: skinTone, minimumDistance: CLOTHING_FROM_SKIN },
+    { color: CARD_BACKGROUND, minimumDistance: CLOTHING_FROM_BACKGROUND },
+  ]);
+  const bottomColor = pickDistinctColor(BOTTOM_COLORS, [
+    { color: skinTone, minimumDistance: CLOTHING_FROM_SKIN },
+    { color: CARD_BACKGROUND, minimumDistance: CLOTHING_FROM_BACKGROUND },
+    { color: topColor, minimumDistance: CLOTHING_FROM_CLOTHING },
+  ]);
+  const accentColor = pickDistinctColor(CLOTHING_COLORS, [
+    { color: skinTone, minimumDistance: CLOTHING_FROM_SKIN },
+    { color: topColor, minimumDistance: CLOTHING_FROM_CLOTHING },
+    { color: hairColor, minimumDistance: ACCENT_FROM_HAIR },
+  ]);
+  const shoeColor = pickDistinctColor(SHOE_COLORS, [
+    { color: skinTone, minimumDistance: SHOE_FROM_SKIN },
+    { color: bottomColor, minimumDistance: SHOE_FROM_BOTTOM },
+  ]);
+
   return {
-    ...pickOutfit(gender),
-    accentColor: pick(CLOTHING_COLORS),
+    ...outfit,
+    accentColor,
     age,
-    bottomColor: pick(BOTTOM_COLORS),
-    facialHair: gender === 'man' ? pick(MAN_FACIAL_HAIR) : 'none',
+    bottomColor,
+    facialHair,
     gender,
     glasses: pick(isOld ? OLD_GLASSES : YOUNG_GLASSES),
-    hairColor: pick(isOld ? OLD_HAIR_COLORS : YOUNG_HAIR_COLORS),
-    hairstyle: pick(hairstyles),
-    headwear: pick(HEADWEARS),
-    neckwear: pick(NECKWEARS),
-    shoeColor: pick(SHOE_COLORS),
-    skinTone: pick(SKIN_TONES),
-    topColor: pick(CLOTHING_COLORS),
+    hairColor,
+    hairstyle,
+    headwear:
+      headwear === 'cap' && !CAP_FRIENDLY_HAIRSTYLES.includes(hairstyle) ? 'none' : headwear,
+    neckwear: pickNeckwear(facialHair, outfit.top),
+    shoeColor,
+    skinTone,
+    topColor,
   };
+}
+
+/** A beard would hide a scarf or bow tie, and a bow tie needs a shirt. */
+function pickNeckwear(facialHair: FacialHair, top: Top): Neckwear {
+  if (facialHair === 'beard') return 'none';
+  const hasCollar = top === 'longSleeve' || top === 'tshirt';
+  return pick(hasCollar ? NECKWEARS : NECKWEARS.filter((neckwear) => neckwear !== 'bowTie'));
 }
 
 /** The top and bottom that go together: women in a bikini, men in only underwear, or a full outfit. */
