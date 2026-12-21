@@ -1167,6 +1167,326 @@
           "value": 61000
         }
       ]
+    },
+    {
+      "id": "skyscrapers",
+      "title": "Skyscrapers",
+      "unit": "m",
+      "measure": "height",
+      "items": [
+        {
+          "label": "Burj Khalifa",
+          "value": 828
+        },
+        {
+          "label": "Merdeka 118",
+          "value": 679
+        },
+        {
+          "label": "Shanghai Tower",
+          "value": 632
+        },
+        {
+          "label": "Abraj Al-Bait Clock Tower",
+          "value": 601
+        },
+        {
+          "label": "Ping An Finance Centre",
+          "value": 599
+        },
+        {
+          "label": "Lotte World Tower",
+          "value": 555
+        },
+        {
+          "label": "One World Trade Center",
+          "value": 541
+        },
+        {
+          "label": "Taipei 101",
+          "value": 508
+        }
+      ]
+    },
+    {
+      "id": "countries-area",
+      "title": "Countries",
+      "unit": "thousand km²",
+      "measure": "area",
+      "items": [
+        {
+          "label": "Russia",
+          "value": 17098
+        },
+        {
+          "label": "Canada",
+          "value": 9985
+        },
+        {
+          "label": "United States",
+          "value": 9834
+        },
+        {
+          "label": "China",
+          "value": 9597
+        },
+        {
+          "label": "Brazil",
+          "value": 8516
+        },
+        {
+          "label": "Australia",
+          "value": 7692
+        },
+        {
+          "label": "India",
+          "value": 3287
+        },
+        {
+          "label": "Argentina",
+          "value": 2780
+        }
+      ]
+    },
+    {
+      "id": "dinosaurs",
+      "title": "Dinosaurs",
+      "unit": "m",
+      "measure": "length",
+      "items": [
+        {
+          "label": "Argentinosaurus",
+          "value": 35
+        },
+        {
+          "label": "Diplodocus",
+          "value": 26
+        },
+        {
+          "label": "Brachiosaurus",
+          "value": 22
+        },
+        {
+          "label": "Spinosaurus",
+          "value": 15
+        },
+        {
+          "label": "Tyrannosaurus rex",
+          "value": 12
+        },
+        {
+          "label": "Triceratops",
+          "value": 9
+        },
+        {
+          "label": "Stegosaurus",
+          "value": 8
+        },
+        {
+          "label": "Velociraptor",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "big-cats",
+      "title": "Big cats",
+      "unit": "kg",
+      "measure": "weight",
+      "items": [
+        {
+          "label": "Siberian tiger",
+          "value": 230
+        },
+        {
+          "label": "Lion",
+          "value": 190
+        },
+        {
+          "label": "Jaguar",
+          "value": 100
+        },
+        {
+          "label": "Leopard",
+          "value": 60
+        },
+        {
+          "label": "Cheetah",
+          "value": 50
+        },
+        {
+          "label": "Snow leopard",
+          "value": 40
+        },
+        {
+          "label": "Lynx",
+          "value": 20
+        },
+        {
+          "label": "Serval",
+          "value": 12
+        }
+      ]
+    },
+    {
+      "id": "languages-years",
+      "title": "Programming languages",
+      "unit": "year",
+      "measure": "first release",
+      "items": [
+        {
+          "label": "Fortran",
+          "value": 1957
+        },
+        {
+          "label": "COBOL",
+          "value": 1959
+        },
+        {
+          "label": "C",
+          "value": 1972
+        },
+        {
+          "label": "Python",
+          "value": 1991
+        },
+        {
+          "label": "Java",
+          "value": 1995
+        },
+        {
+          "label": "C#",
+          "value": 2000
+        },
+        {
+          "label": "Go",
+          "value": 2009
+        },
+        {
+          "label": "Swift",
+          "value": 2014
+        }
+      ]
+    },
+    {
+      "id": "disney-years",
+      "title": "Disney animated films",
+      "unit": "year",
+      "measure": "release year",
+      "items": [
+        {
+          "label": "Snow White",
+          "value": 1937
+        },
+        {
+          "label": "Bambi",
+          "value": 1942
+        },
+        {
+          "label": "Cinderella",
+          "value": 1950
+        },
+        {
+          "label": "The Jungle Book",
+          "value": 1967
+        },
+        {
+          "label": "The Little Mermaid",
+          "value": 1989
+        },
+        {
+          "label": "The Lion King",
+          "value": 1994
+        },
+        {
+          "label": "Frozen",
+          "value": 2013
+        },
+        {
+          "label": "Moana",
+          "value": 2016
+        }
+      ]
+    },
+    {
+      "id": "space-missions",
+      "title": "Space milestones",
+      "unit": "year",
+      "measure": "year",
+      "items": [
+        {
+          "label": "Sputnik 1",
+          "value": 1957
+        },
+        {
+          "label": "Gagarin's first human spaceflight",
+          "value": 1961
+        },
+        {
+          "label": "Apollo 11 Moon landing",
+          "value": 1969
+        },
+        {
+          "label": "Voyager 1 launch",
+          "value": 1977
+        },
+        {
+          "label": "Hubble Space Telescope launch",
+          "value": 1990
+        },
+        {
+          "label": "First ISS module launched",
+          "value": 1998
+        },
+        {
+          "label": "Curiosity rover lands on Mars",
+          "value": 2012
+        },
+        {
+          "label": "Perseverance rover lands on Mars",
+          "value": 2021
+        }
+      ]
+    },
+    {
+      "id": "sun-distance",
+      "title": "Planets",
+      "unit": "million km",
+      "measure": "distance from the Sun",
+      "items": [
+        {
+          "label": "Mercury",
+          "value": 58
+        },
+        {
+          "label": "Venus",
+          "value": 108
+        },
+        {
+          "label": "Earth",
+          "value": 150
+        },
+        {
+          "label": "Mars",
+          "value": 228
+        },
+        {
+          "label": "Jupiter",
+          "value": 778
+        },
+        {
+          "label": "Saturn",
+          "value": 1434
+        },
+        {
+          "label": "Uranus",
+          "value": 2871
+        },
+        {
+          "label": "Neptune",
+          "value": 4495
+        }
+      ]
     }
   ]
 }

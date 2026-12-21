@@ -1210,6 +1210,181 @@
       "aliases": ["nausicaa of the valley of the wind"],
       "kind": "film",
       "level": "veryHard"
+    },
+    {
+      "emoji": "👗👠🎃",
+      "title": "Cinderella",
+      "aliases": [],
+      "kind": "film",
+      "level": "easy"
+    },
+    {
+      "emoji": "🍎👸🧙‍♀️",
+      "title": "Snow White",
+      "aliases": ["snow white and the seven dwarfs"],
+      "kind": "film",
+      "level": "easy"
+    },
+    {
+      "emoji": "🦌🌲💔",
+      "title": "Bambi",
+      "aliases": [],
+      "kind": "film",
+      "level": "medium"
+    },
+    {
+      "emoji": "🕵️‍♂️🍸🔫",
+      "title": "James Bond",
+      "aliases": ["bond", "007"],
+      "kind": "film",
+      "level": "medium"
+    },
+    {
+      "emoji": "📰👓🦸‍♂️",
+      "title": "Superman",
+      "aliases": [],
+      "kind": "film",
+      "level": "easy"
+    },
+    {
+      "emoji": "🐜🌳👑",
+      "title": "A Bug's Life",
+      "aliases": ["bugs life"],
+      "kind": "film",
+      "level": "medium"
+    },
+    {
+      "emoji": "🧸🪄🏠",
+      "title": "Coraline",
+      "aliases": [],
+      "kind": "film",
+      "level": "hard"
+    },
+    {
+      "emoji": "🦸‍♀️⭐🛡️",
+      "title": "Captain America",
+      "aliases": [],
+      "kind": "film",
+      "level": "easy"
+    },
+    {
+      "emoji": "🟢💪😡",
+      "title": "The Incredible Hulk",
+      "aliases": ["hulk"],
+      "kind": "film",
+      "level": "easy"
+    },
+    {
+      "emoji": "🧬🐺🦾",
+      "title": "X-Men",
+      "aliases": ["xmen"],
+      "kind": "film",
+      "level": "medium"
+    },
+    {
+      "emoji": "🎪🐘🎩",
+      "title": "The Greatest Showman",
+      "aliases": ["greatest showman"],
+      "kind": "film",
+      "level": "medium"
+    },
+    {
+      "emoji": "🍝🐶❤️",
+      "title": "Lady and the Tramp",
+      "aliases": [],
+      "kind": "film",
+      "level": "medium"
+    },
+    {
+      "emoji": "🐟🌊🔍",
+      "title": "Finding Dory",
+      "aliases": ["dory"],
+      "kind": "film",
+      "level": "easy"
+    },
+    {
+      "emoji": "🐒🌴🎬",
+      "title": "Planet of the Apes",
+      "aliases": [],
+      "kind": "film",
+      "level": "medium"
+    },
+    {
+      "emoji": "🦇🤡🌃",
+      "title": "Joker",
+      "aliases": [],
+      "kind": "film",
+      "level": "medium"
+    },
+    {
+      "emoji": "🤖❤️🌆",
+      "title": "Her",
+      "aliases": [],
+      "kind": "film",
+      "level": "hard"
+    },
+    {
+      "emoji": "🚀🐶🛰️",
+      "title": "Lilo and Stitch",
+      "aliases": ["lilo & stitch", "stitch"],
+      "kind": "film",
+      "level": "easy"
+    },
+    {
+      "emoji": "🧑‍🎤🎸🇬🇧",
+      "title": "Bohemian Rhapsody",
+      "aliases": [],
+      "kind": "film",
+      "level": "hard"
+    },
+    {
+      "emoji": "🎬🌟🌃",
+      "title": "A Star Is Born",
+      "aliases": ["star is born"],
+      "kind": "film",
+      "level": "veryHard"
+    },
+    {
+      "emoji": "🔍🧩🏨",
+      "title": "The Grand Budapest Hotel",
+      "aliases": ["grand budapest hotel"],
+      "kind": "film",
+      "level": "veryHard"
+    },
+    {
+      "emoji": "🧛‍♂️🏠🎥",
+      "title": "What We Do in the Shadows",
+      "aliases": [],
+      "kind": "show",
+      "level": "veryHard"
+    },
+    {
+      "emoji": "👩‍⚖️🏙️👠",
+      "title": "Suits",
+      "aliases": [],
+      "kind": "show",
+      "level": "medium"
+    },
+    {
+      "emoji": "🏥🩺❤️",
+      "title": "Grey's Anatomy",
+      "aliases": ["greys anatomy"],
+      "kind": "show",
+      "level": "medium"
+    },
+    {
+      "emoji": "🛡️🏙️🕷️",
+      "title": "Daredevil",
+      "aliases": [],
+      "kind": "show",
+      "level": "hard"
+    },
+    {
+      "emoji": "🍳🔪👨‍🍳",
+      "title": "The Bear",
+      "aliases": [],
+      "kind": "show",
+      "level": "medium"
     }
   ]
 }

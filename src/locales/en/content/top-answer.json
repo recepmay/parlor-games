@@ -621,14 +621,14 @@
           "count": 11
         },
         {
-          "text": "Fog",
-          "aliases": ["foggy", "mist"],
-          "count": 8
-        },
-        {
           "text": "Thunderstorm",
           "aliases": ["storm", "thunder", "lightning"],
           "count": 9
+        },
+        {
+          "text": "Fog",
+          "aliases": ["foggy", "mist"],
+          "count": 8
         }
       ]
     },
@@ -806,14 +806,14 @@
           "count": 20
         },
         {
-          "text": "Watch tv",
-          "aliases": ["television", "watch television"],
-          "count": 15
-        },
-        {
           "text": "Use your phone",
           "aliases": ["phone", "scroll", "scrolling"],
           "count": 16
+        },
+        {
+          "text": "Watch tv",
+          "aliases": ["television", "watch television"],
+          "count": 15
         },
         {
           "text": "Drink milk",
@@ -1006,6 +1006,11 @@
           "count": 16
         },
         {
+          "text": "Clothes shop",
+          "aliases": ["clothing store", "clothes store"],
+          "count": 14
+        },
+        {
           "text": "Pharmacy",
           "aliases": ["chemist"],
           "count": 12
@@ -1019,11 +1024,6 @@
           "text": "Butcher",
           "aliases": [],
           "count": 9
-        },
-        {
-          "text": "Clothes shop",
-          "aliases": ["clothing store", "clothes store"],
-          "count": 14
         },
         {
           "text": "Florist",
@@ -1181,14 +1181,14 @@
           "count": 14
         },
         {
-          "text": "Give speeches",
-          "aliases": ["speech", "speeches"],
-          "count": 10
-        },
-        {
           "text": "Drink",
           "aliases": ["drink champagne", "toast"],
           "count": 12
+        },
+        {
+          "text": "Give speeches",
+          "aliases": ["speech", "speeches"],
+          "count": 10
         },
         {
           "text": "Throw confetti",
@@ -1576,24 +1576,19 @@
       "prompt": "Name something you do before going out",
       "answers": [
         {
-          "text": "Brush your teeth",
-          "aliases": ["brush teeth", "teeth"],
-          "count": 18
-        },
-        {
           "text": "Get dressed",
           "aliases": ["dress", "put on clothes"],
           "count": 24
         },
         {
+          "text": "Brush your teeth",
+          "aliases": ["brush teeth", "teeth"],
+          "count": 18
+        },
+        {
           "text": "Put on shoes",
           "aliases": ["shoes", "put your shoes on"],
           "count": 16
-        },
-        {
-          "text": "Check your phone",
-          "aliases": ["phone"],
-          "count": 10
         },
         {
           "text": "Do your hair",
@@ -1604,6 +1599,11 @@
           "text": "Take your keys",
           "aliases": ["keys", "grab keys"],
           "count": 12
+        },
+        {
+          "text": "Check your phone",
+          "aliases": ["phone"],
+          "count": 10
         },
         {
           "text": "Put on makeup",
@@ -1671,11 +1671,6 @@
           "count": 18
         },
         {
-          "text": "Play volleyball",
-          "aliases": ["volleyball"],
-          "count": 8
-        },
-        {
           "text": "Paddle",
           "aliases": [],
           "count": 10
@@ -1684,6 +1679,11 @@
           "text": "Collect shells",
           "aliases": ["shells", "seashells"],
           "count": 10
+        },
+        {
+          "text": "Play volleyball",
+          "aliases": ["volleyball"],
+          "count": 8
         },
         {
           "text": "Read",
@@ -1701,14 +1701,14 @@
       "prompt": "Name a type of dance",
       "answers": [
         {
-          "text": "Salsa",
-          "aliases": [],
-          "count": 16
-        },
-        {
           "text": "Ballet",
           "aliases": [],
           "count": 20
+        },
+        {
+          "text": "Salsa",
+          "aliases": [],
+          "count": 16
         },
         {
           "text": "Waltz",
@@ -2534,6 +2534,881 @@
           "text": "Waiter",
           "aliases": ["waitress"],
           "count": 4
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you find in a toolbox",
+      "answers": [
+        {
+          "text": "Hammer",
+          "aliases": ["hammers"],
+          "count": 30
+        },
+        {
+          "text": "Screwdriver",
+          "aliases": ["screw driver", "screwdrivers"],
+          "count": 24
+        },
+        {
+          "text": "Pliers",
+          "aliases": ["pair of pliers"],
+          "count": 14
+        },
+        {
+          "text": "Wrench",
+          "aliases": ["spanner", "wrenches"],
+          "count": 12
+        },
+        {
+          "text": "Tape measure",
+          "aliases": ["measuring tape", "tape"],
+          "count": 10
+        },
+        {
+          "text": "Nails",
+          "aliases": ["nail", "screws"],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you do in the morning to wake up",
+      "answers": [
+        {
+          "text": "Drink coffee",
+          "aliases": ["coffee", "have coffee", "tea"],
+          "count": 30
+        },
+        {
+          "text": "Shower",
+          "aliases": ["take a shower", "have a shower"],
+          "count": 24
+        },
+        {
+          "text": "Stretch",
+          "aliases": ["stretching", "yawn"],
+          "count": 14
+        },
+        {
+          "text": "Wash your face",
+          "aliases": ["splash water", "brush teeth", "wash face"],
+          "count": 14
+        },
+        {
+          "text": "Exercise",
+          "aliases": ["go for a run", "workout", "jog"],
+          "count": 10
+        },
+        {
+          "text": "Open the curtains",
+          "aliases": ["open the window", "open curtains"],
+          "count": 8
+        }
+      ]
+    },
+    {
+      "prompt": "Name a type of pasta",
+      "answers": [
+        {
+          "text": "Spaghetti",
+          "aliases": ["spag"],
+          "count": 32
+        },
+        {
+          "text": "Penne",
+          "aliases": [],
+          "count": 18
+        },
+        {
+          "text": "Lasagne",
+          "aliases": ["lasagna"],
+          "count": 16
+        },
+        {
+          "text": "Macaroni",
+          "aliases": ["mac"],
+          "count": 14
+        },
+        {
+          "text": "Fusilli",
+          "aliases": ["twirls"],
+          "count": 10
+        },
+        {
+          "text": "Ravioli",
+          "aliases": [],
+          "count": 10
+        }
+      ]
+    },
+    {
+      "prompt": "Name a famous painter",
+      "answers": [
+        {
+          "text": "Picasso",
+          "aliases": ["pablo picasso"],
+          "count": 26
+        },
+        {
+          "text": "Van Gogh",
+          "aliases": ["vincent van gogh", "vangogh"],
+          "count": 24
+        },
+        {
+          "text": "Da Vinci",
+          "aliases": ["leonardo", "leonardo da vinci", "davinci"],
+          "count": 22
+        },
+        {
+          "text": "Monet",
+          "aliases": ["claude monet"],
+          "count": 12
+        },
+        {
+          "text": "Michelangelo",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Rembrandt",
+          "aliases": [],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name something that makes noise",
+      "answers": [
+        {
+          "text": "Alarm clock",
+          "aliases": ["alarm"],
+          "count": 24
+        },
+        {
+          "text": "Car horn",
+          "aliases": ["horn", "car"],
+          "count": 18
+        },
+        {
+          "text": "Dog",
+          "aliases": ["dog barking", "barking dog"],
+          "count": 16
+        },
+        {
+          "text": "Doorbell",
+          "aliases": ["bell"],
+          "count": 14
+        },
+        {
+          "text": "Phone",
+          "aliases": ["telephone", "ringtone", "mobile"],
+          "count": 14
+        },
+        {
+          "text": "Thunder",
+          "aliases": [],
+          "count": 14
+        }
+      ]
+    },
+    {
+      "prompt": "Name a country in South America",
+      "answers": [
+        {
+          "text": "Brazil",
+          "aliases": [],
+          "count": 32
+        },
+        {
+          "text": "Argentina",
+          "aliases": [],
+          "count": 24
+        },
+        {
+          "text": "Chile",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Peru",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Colombia",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Ecuador",
+          "aliases": ["bolivia"],
+          "count": 8
+        }
+      ]
+    },
+    {
+      "prompt": "Name a famous bridge",
+      "answers": [
+        {
+          "text": "Golden Gate Bridge",
+          "aliases": ["golden gate"],
+          "count": 34
+        },
+        {
+          "text": "Brooklyn Bridge",
+          "aliases": ["brooklyn"],
+          "count": 20
+        },
+        {
+          "text": "Tower Bridge",
+          "aliases": ["london bridge"],
+          "count": 20
+        },
+        {
+          "text": "Sydney Harbour Bridge",
+          "aliases": ["sydney bridge"],
+          "count": 10
+        },
+        {
+          "text": "Rialto Bridge",
+          "aliases": ["rialto"],
+          "count": 8
+        },
+        {
+          "text": "Bosphorus Bridge",
+          "aliases": ["bosphorus", "galata bridge"],
+          "count": 8
+        }
+      ]
+    },
+    {
+      "prompt": "Name a car brand",
+      "answers": [
+        {
+          "text": "Toyota",
+          "aliases": [],
+          "count": 24
+        },
+        {
+          "text": "Ford",
+          "aliases": [],
+          "count": 20
+        },
+        {
+          "text": "BMW",
+          "aliases": [],
+          "count": 16
+        },
+        {
+          "text": "Mercedes",
+          "aliases": ["mercedes-benz", "mercedes benz"],
+          "count": 16
+        },
+        {
+          "text": "Volkswagen",
+          "aliases": ["vw"],
+          "count": 12
+        },
+        {
+          "text": "Honda",
+          "aliases": [],
+          "count": 12
+        }
+      ]
+    },
+    {
+      "prompt": "Name a Disney movie",
+      "answers": [
+        {
+          "text": "The Lion King",
+          "aliases": ["lion king"],
+          "count": 28
+        },
+        {
+          "text": "Frozen",
+          "aliases": [],
+          "count": 22
+        },
+        {
+          "text": "Aladdin",
+          "aliases": [],
+          "count": 16
+        },
+        {
+          "text": "Moana",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Cinderella",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Toy Story",
+          "aliases": [],
+          "count": 10
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you do at the gym",
+      "answers": [
+        {
+          "text": "Lift weights",
+          "aliases": ["weights", "weightlifting", "lifting"],
+          "count": 30
+        },
+        {
+          "text": "Run on a treadmill",
+          "aliases": ["treadmill", "run", "running"],
+          "count": 24
+        },
+        {
+          "text": "Cycle",
+          "aliases": ["bike", "spin", "cycling"],
+          "count": 14
+        },
+        {
+          "text": "Stretch",
+          "aliases": ["stretching", "yoga"],
+          "count": 12
+        },
+        {
+          "text": "Squats",
+          "aliases": ["squat", "lunges"],
+          "count": 10
+        },
+        {
+          "text": "Swim",
+          "aliases": ["swimming"],
+          "count": 10
+        }
+      ]
+    },
+    {
+      "prompt": "Name a type of berry",
+      "answers": [
+        {
+          "text": "Strawberry",
+          "aliases": ["strawberries"],
+          "count": 30
+        },
+        {
+          "text": "Blueberry",
+          "aliases": ["blueberries"],
+          "count": 26
+        },
+        {
+          "text": "Raspberry",
+          "aliases": ["raspberries"],
+          "count": 20
+        },
+        {
+          "text": "Blackberry",
+          "aliases": ["blackberries"],
+          "count": 12
+        },
+        {
+          "text": "Cranberry",
+          "aliases": ["cranberries"],
+          "count": 6
+        },
+        {
+          "text": "Gooseberry",
+          "aliases": ["gooseberries"],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you do with your hands",
+      "answers": [
+        {
+          "text": "Write",
+          "aliases": ["writing"],
+          "count": 24
+        },
+        {
+          "text": "Clap",
+          "aliases": ["clapping"],
+          "count": 20
+        },
+        {
+          "text": "Wave",
+          "aliases": ["waving"],
+          "count": 16
+        },
+        {
+          "text": "Type",
+          "aliases": ["typing"],
+          "count": 14
+        },
+        {
+          "text": "Cook",
+          "aliases": ["cooking"],
+          "count": 14
+        },
+        {
+          "text": "Draw",
+          "aliases": ["drawing", "paint"],
+          "count": 12
+        }
+      ]
+    },
+    {
+      "prompt": "Name a type of soup",
+      "answers": [
+        {
+          "text": "Tomato",
+          "aliases": ["tomato soup"],
+          "count": 30
+        },
+        {
+          "text": "Chicken noodle",
+          "aliases": ["chicken soup", "chicken"],
+          "count": 26
+        },
+        {
+          "text": "Mushroom",
+          "aliases": ["mushroom soup"],
+          "count": 14
+        },
+        {
+          "text": "Vegetable",
+          "aliases": ["veg", "vegetable soup"],
+          "count": 12
+        },
+        {
+          "text": "Pea",
+          "aliases": ["pea and ham", "pea soup"],
+          "count": 10
+        },
+        {
+          "text": "Lentil",
+          "aliases": ["lentil soup"],
+          "count": 8
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you put in a suitcase",
+      "answers": [
+        {
+          "text": "Clothes",
+          "aliases": ["shirts", "outfits"],
+          "count": 34
+        },
+        {
+          "text": "Shoes",
+          "aliases": ["sandals", "trainers"],
+          "count": 18
+        },
+        {
+          "text": "Toothbrush",
+          "aliases": ["toiletries", "toiletry bag"],
+          "count": 16
+        },
+        {
+          "text": "Passport",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Charger",
+          "aliases": ["phone charger"],
+          "count": 10
+        },
+        {
+          "text": "Book",
+          "aliases": ["books"],
+          "count": 10
+        }
+      ]
+    },
+    {
+      "prompt": "Name a famous scientist",
+      "answers": [
+        {
+          "text": "Albert Einstein",
+          "aliases": ["einstein"],
+          "count": 38
+        },
+        {
+          "text": "Isaac Newton",
+          "aliases": ["newton"],
+          "count": 20
+        },
+        {
+          "text": "Marie Curie",
+          "aliases": ["curie"],
+          "count": 14
+        },
+        {
+          "text": "Charles Darwin",
+          "aliases": ["darwin"],
+          "count": 12
+        },
+        {
+          "text": "Stephen Hawking",
+          "aliases": ["hawking"],
+          "count": 10
+        },
+        {
+          "text": "Galileo",
+          "aliases": ["galileo galilei"],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name a type of window covering",
+      "answers": [
+        {
+          "text": "Curtains",
+          "aliases": ["curtain", "drapes"],
+          "count": 40
+        },
+        {
+          "text": "Blinds",
+          "aliases": ["blind", "venetian blinds"],
+          "count": 28
+        },
+        {
+          "text": "Shutters",
+          "aliases": ["shutter"],
+          "count": 12
+        },
+        {
+          "text": "Net curtains",
+          "aliases": ["nets", "voile"],
+          "count": 8
+        },
+        {
+          "text": "Shades",
+          "aliases": ["roller shade", "roman shade"],
+          "count": 8
+        },
+        {
+          "text": "Film",
+          "aliases": ["frosted film"],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "prompt": "Name a Greek god or goddess",
+      "answers": [
+        {
+          "text": "Zeus",
+          "aliases": [],
+          "count": 30
+        },
+        {
+          "text": "Athena",
+          "aliases": [],
+          "count": 18
+        },
+        {
+          "text": "Poseidon",
+          "aliases": [],
+          "count": 16
+        },
+        {
+          "text": "Apollo",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Aphrodite",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Hades",
+          "aliases": [],
+          "count": 10
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you do at a campfire",
+      "answers": [
+        {
+          "text": "Roast marshmallows",
+          "aliases": ["marshmallows", "toast marshmallows"],
+          "count": 34
+        },
+        {
+          "text": "Tell stories",
+          "aliases": ["ghost stories", "stories", "tell ghost stories"],
+          "count": 24
+        },
+        {
+          "text": "Sing",
+          "aliases": ["sing songs", "songs"],
+          "count": 18
+        },
+        {
+          "text": "Cook",
+          "aliases": ["cook food", "barbecue"],
+          "count": 12
+        },
+        {
+          "text": "Keep warm",
+          "aliases": ["warm up", "sit"],
+          "count": 8
+        },
+        {
+          "text": "Play guitar",
+          "aliases": ["guitar"],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "prompt": "Name an animal that lives in the Arctic",
+      "answers": [
+        {
+          "text": "Polar bear",
+          "aliases": ["bear"],
+          "count": 40
+        },
+        {
+          "text": "Penguin",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Arctic fox",
+          "aliases": ["fox"],
+          "count": 14
+        },
+        {
+          "text": "Seal",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Walrus",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Reindeer",
+          "aliases": ["caribou"],
+          "count": 10
+        }
+      ]
+    },
+    {
+      "prompt": "Name something you do before a job interview",
+      "answers": [
+        {
+          "text": "Dress up",
+          "aliases": ["wear a suit", "iron shirt", "get dressed"],
+          "count": 28
+        },
+        {
+          "text": "Research the company",
+          "aliases": ["research", "look up the company"],
+          "count": 26
+        },
+        {
+          "text": "Practise answers",
+          "aliases": ["practice", "rehearse", "prepare"],
+          "count": 20
+        },
+        {
+          "text": "Print your CV",
+          "aliases": ["resume", "cv", "prepare cv"],
+          "count": 12
+        },
+        {
+          "text": "Get nervous",
+          "aliases": ["worry", "feel nervous"],
+          "count": 8
+        },
+        {
+          "text": "Plan the route",
+          "aliases": ["check the route", "travel"],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "prompt": "Name something associated with Christmas",
+      "answers": [
+        {
+          "text": "Christmas tree",
+          "aliases": ["tree"],
+          "count": 30
+        },
+        {
+          "text": "Presents",
+          "aliases": ["gifts", "present"],
+          "count": 24
+        },
+        {
+          "text": "Santa",
+          "aliases": ["santa claus", "father christmas"],
+          "count": 20
+        },
+        {
+          "text": "Snow",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Reindeer",
+          "aliases": ["rudolph"],
+          "count": 8
+        },
+        {
+          "text": "Lights",
+          "aliases": ["decorations", "fairy lights"],
+          "count": 8
+        }
+      ]
+    },
+    {
+      "prompt": "Name a type of boat",
+      "answers": [
+        {
+          "text": "Yacht",
+          "aliases": [],
+          "count": 22
+        },
+        {
+          "text": "Canoe",
+          "aliases": ["kayak"],
+          "count": 20
+        },
+        {
+          "text": "Ferry",
+          "aliases": [],
+          "count": 18
+        },
+        {
+          "text": "Sailboat",
+          "aliases": ["sailing boat", "sail boat"],
+          "count": 16
+        },
+        {
+          "text": "Rowing boat",
+          "aliases": ["rowboat", "row boat"],
+          "count": 14
+        },
+        {
+          "text": "Submarine",
+          "aliases": ["sub"],
+          "count": 10
+        }
+      ]
+    },
+    {
+      "prompt": "Name a fruit that grows on a tree",
+      "answers": [
+        {
+          "text": "Apple",
+          "aliases": [],
+          "count": 34
+        },
+        {
+          "text": "Orange",
+          "aliases": [],
+          "count": 20
+        },
+        {
+          "text": "Pear",
+          "aliases": [],
+          "count": 14
+        },
+        {
+          "text": "Cherry",
+          "aliases": [],
+          "count": 12
+        },
+        {
+          "text": "Peach",
+          "aliases": [],
+          "count": 10
+        },
+        {
+          "text": "Lemon",
+          "aliases": [],
+          "count": 10
+        }
+      ]
+    },
+    {
+      "prompt": "Name a famous tower",
+      "answers": [
+        {
+          "text": "Eiffel Tower",
+          "aliases": ["eiffel"],
+          "count": 40
+        },
+        {
+          "text": "Big Ben",
+          "aliases": ["elizabeth tower"],
+          "count": 16
+        },
+        {
+          "text": "Leaning Tower of Pisa",
+          "aliases": ["pisa", "leaning tower"],
+          "count": 16
+        },
+        {
+          "text": "CN Tower",
+          "aliases": ["cn"],
+          "count": 10
+        },
+        {
+          "text": "Galata Tower",
+          "aliases": ["galata", "maiden's tower"],
+          "count": 10
+        },
+        {
+          "text": "Tokyo Tower",
+          "aliases": ["tokyo skytree", "skytree"],
+          "count": 8
+        }
+      ]
+    },
+    {
+      "prompt": "Name something people queue for",
+      "answers": [
+        {
+          "text": "Tickets",
+          "aliases": ["concert tickets", "cinema", "movie"],
+          "count": 24
+        },
+        {
+          "text": "Food",
+          "aliases": ["lunch", "restaurant"],
+          "count": 18
+        },
+        {
+          "text": "Bus",
+          "aliases": ["the bus", "train"],
+          "count": 18
+        },
+        {
+          "text": "Bank",
+          "aliases": ["cash machine", "atm"],
+          "count": 14
+        },
+        {
+          "text": "New phone",
+          "aliases": ["iphone", "phone launch"],
+          "count": 14
+        },
+        {
+          "text": "Toilets",
+          "aliases": ["toilet", "bathroom"],
+          "count": 12
         }
       ]
     }

@@ -614,6 +614,246 @@
         "star",
         "triangle"
       ]
+    },
+    {
+      "id": "furniture",
+      "label": "Furniture",
+      "words": [
+        "table",
+        "chair",
+        "sofa",
+        "desk",
+        "shelf",
+        "stool",
+        "bench",
+        "bed",
+        "cabinet",
+        "wardrobe",
+        "drawer",
+        "mirror",
+        "carpet",
+        "lamp"
+      ]
+    },
+    {
+      "id": "farm",
+      "label": "On the farm",
+      "words": [
+        "barn",
+        "tractor",
+        "hay",
+        "cow",
+        "sheep",
+        "pig",
+        "goat",
+        "horse",
+        "field",
+        "fence",
+        "chicken",
+        "duck",
+        "plough",
+        "silo"
+      ]
+    },
+    {
+      "id": "dinosaurs",
+      "label": "Dinosaurs",
+      "words": [
+        "raptor",
+        "fossil",
+        "tyrant",
+        "claw",
+        "tail",
+        "scales",
+        "egg",
+        "jaw",
+        "spike",
+        "giant",
+        "extinct",
+        "herd",
+        "swamp",
+        "bones"
+      ]
+    },
+    {
+      "id": "cities",
+      "label": "Cities",
+      "words": [
+        "paris",
+        "london",
+        "tokyo",
+        "rome",
+        "cairo",
+        "lima",
+        "oslo",
+        "dubai",
+        "delhi",
+        "madrid",
+        "berlin",
+        "moscow",
+        "sydney",
+        "vienna"
+      ]
+    },
+    {
+      "id": "holidays",
+      "label": "Holidays",
+      "words": [
+        "beach",
+        "hotel",
+        "tent",
+        "map",
+        "sun",
+        "suitcase",
+        "ticket",
+        "resort",
+        "cruise",
+        "island",
+        "camp",
+        "trip",
+        "guide",
+        "museum"
+      ]
+    },
+    {
+      "id": "bakery",
+      "label": "Bakery",
+      "words": [
+        "bread",
+        "cake",
+        "roll",
+        "bun",
+        "pie",
+        "tart",
+        "scone",
+        "muffin",
+        "donut",
+        "pastry",
+        "flour",
+        "dough",
+        "oven",
+        "icing"
+      ]
+    },
+    {
+      "id": "camping",
+      "label": "Camping",
+      "words": [
+        "tent",
+        "fire",
+        "lantern",
+        "sleeping",
+        "bag",
+        "trail",
+        "boots",
+        "stove",
+        "compass",
+        "torch",
+        "hike",
+        "stars",
+        "woods",
+        "canoe"
+      ]
+    },
+    {
+      "id": "pirates",
+      "label": "Pirates",
+      "words": [
+        "ship",
+        "treasure",
+        "parrot",
+        "map",
+        "gold",
+        "anchor",
+        "sword",
+        "flag",
+        "cannon",
+        "crew",
+        "captain",
+        "island",
+        "sail",
+        "chest"
+      ]
+    },
+    {
+      "id": "castle",
+      "label": "Castles",
+      "words": [
+        "tower",
+        "moat",
+        "gate",
+        "knight",
+        "king",
+        "queen",
+        "wall",
+        "dragon",
+        "crown",
+        "banner",
+        "bridge",
+        "dungeon",
+        "throne",
+        "armour"
+      ]
+    },
+    {
+      "id": "pets",
+      "label": "Pets",
+      "words": [
+        "dog",
+        "cat",
+        "hamster",
+        "rabbit",
+        "goldfish",
+        "parrot",
+        "lizard",
+        "puppy",
+        "kitten",
+        "budgie",
+        "turtle",
+        "gerbil",
+        "collar",
+        "leash"
+      ]
+    },
+    {
+      "id": "ocean",
+      "label": "Ocean",
+      "words": [
+        "wave",
+        "tide",
+        "reef",
+        "coral",
+        "whale",
+        "shark",
+        "dolphin",
+        "shell",
+        "sand",
+        "salt",
+        "anchor",
+        "current",
+        "depths",
+        "kelp"
+      ]
+    },
+    {
+      "id": "rockets",
+      "label": "Rockets",
+      "words": [
+        "rocket",
+        "launch",
+        "orbit",
+        "comet",
+        "crater",
+        "lunar",
+        "probe",
+        "shuttle",
+        "capsule",
+        "astronaut",
+        "engine",
+        "fuel",
+        "dock",
+        "gravity"
+      ]
     }
   ]
 }

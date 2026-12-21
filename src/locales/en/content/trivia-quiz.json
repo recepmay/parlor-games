@@ -2311,6 +2311,738 @@
       "explanation": "Emperor penguins can be over a metre tall.",
       "question": "What is the largest species of penguin?",
       "wrong": ["The king penguin", "The Adelie penguin", "The gentoo penguin"]
+    },
+    {
+      "answer": "Green",
+      "category": "culture",
+      "difficulty": "veryEasy",
+      "explanation": "Blue and yellow paint mix to make green.",
+      "question": "What colour do you get by mixing blue and yellow?",
+      "wrong": ["Purple", "Orange", "Brown"]
+    },
+    {
+      "answer": "Seven",
+      "category": "culture",
+      "difficulty": "veryEasy",
+      "explanation": "A week has seven days.",
+      "question": "How many days are there in a week?",
+      "wrong": ["Five", "Six", "Eight"]
+    },
+    {
+      "answer": "Cow",
+      "category": "nature",
+      "difficulty": "veryEasy",
+      "explanation": "Cows make a mooing sound.",
+      "question": "Which animal says 'moo'?",
+      "wrong": ["Sheep", "Horse", "Duck"]
+    },
+    {
+      "answer": "Pacific Ocean",
+      "category": "geography",
+      "difficulty": "veryEasy",
+      "explanation": "The Pacific covers about a third of the Earth's surface.",
+      "question": "Which ocean is the largest?",
+      "wrong": ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean"]
+    },
+    {
+      "answer": "Ice",
+      "category": "science",
+      "difficulty": "veryEasy",
+      "explanation": "Water turns into ice when it freezes.",
+      "question": "What is frozen water called?",
+      "wrong": ["Steam", "Fog", "Dew"]
+    },
+    {
+      "answer": "Eleven",
+      "category": "sport",
+      "difficulty": "veryEasy",
+      "explanation": "A football team plays with eleven players.",
+      "question": "How many players are on the pitch for one football team?",
+      "wrong": ["Nine", "Ten", "Twelve"]
+    },
+    {
+      "answer": "Pumpkin",
+      "category": "culture",
+      "difficulty": "veryEasy",
+      "explanation": "Pumpkins are carved into jack-o'-lanterns.",
+      "question": "Which fruit is traditionally used to make a Halloween lantern?",
+      "wrong": ["Melon", "Apple", "Orange"]
+    },
+    {
+      "answer": "The Sun",
+      "category": "science",
+      "difficulty": "veryEasy",
+      "explanation": "The Sun is the star the planets orbit.",
+      "question": "What is the name of the star at the centre of our solar system?",
+      "wrong": ["The Moon", "Polaris", "Sirius"]
+    },
+    {
+      "answer": "Puppy",
+      "category": "nature",
+      "difficulty": "veryEasy",
+      "explanation": "A young dog is a puppy.",
+      "question": "What do we call a baby dog?",
+      "wrong": ["Kitten", "Cub", "Foal"]
+    },
+    {
+      "answer": "Triangle",
+      "category": "science",
+      "difficulty": "veryEasy",
+      "explanation": "A triangle has three sides and three corners.",
+      "question": "What shape has three sides?",
+      "wrong": ["Square", "Circle", "Pentagon"]
+    },
+    {
+      "answer": "Cold",
+      "category": "culture",
+      "difficulty": "veryEasy",
+      "explanation": "Cold is the opposite of hot.",
+      "question": "What is the opposite of 'hot'?",
+      "wrong": ["Warm", "Wet", "Dry"]
+    },
+    {
+      "answer": "Badminton",
+      "category": "sport",
+      "difficulty": "veryEasy",
+      "explanation": "Badminton is played with rackets and a shuttlecock.",
+      "question": "Which sport uses a racket and a shuttlecock?",
+      "wrong": ["Squash", "Tennis", "Golf"]
+    },
+    {
+      "answer": "Oxygen",
+      "category": "science",
+      "difficulty": "veryEasy",
+      "explanation": "We take in oxygen with every breath.",
+      "question": "What gas do humans need to breathe in to live?",
+      "wrong": ["Helium", "Nitrogen", "Hydrogen"]
+    },
+    {
+      "answer": "February",
+      "category": "culture",
+      "difficulty": "veryEasy",
+      "explanation": "February follows January.",
+      "question": "Which month comes right after January?",
+      "wrong": ["March", "December", "April"]
+    },
+    {
+      "answer": "Yellow",
+      "category": "nature",
+      "difficulty": "veryEasy",
+      "explanation": "Ripe bananas are yellow.",
+      "question": "What colour is a ripe banana?",
+      "wrong": ["Blue", "Red", "Purple"]
+    },
+    {
+      "answer": "Igloo",
+      "category": "culture",
+      "difficulty": "veryEasy",
+      "explanation": "Igloos are traditional Arctic snow houses.",
+      "question": "What do you call a house made of ice?",
+      "wrong": ["Cabin", "Tent", "Castle"]
+    },
+    {
+      "answer": "Two",
+      "category": "technology",
+      "difficulty": "veryEasy",
+      "explanation": "A bicycle has two wheels.",
+      "question": "How many wheels does a bicycle have?",
+      "wrong": ["One", "Three", "Four"]
+    },
+    {
+      "answer": "Mercury",
+      "category": "science",
+      "difficulty": "easy",
+      "explanation": "Mercury orbits closer to the Sun than any other planet.",
+      "question": "Which planet is the closest to the Sun?",
+      "wrong": ["Venus", "Earth", "Mars"]
+    },
+    {
+      "answer": "Piano",
+      "category": "culture",
+      "difficulty": "easy",
+      "explanation": "A piano has 88 black and white keys.",
+      "question": "Which instrument has black and white keys?",
+      "wrong": ["Guitar", "Violin", "Trumpet"]
+    },
+    {
+      "answer": "Water",
+      "category": "science",
+      "difficulty": "easy",
+      "explanation": "H2O is two hydrogen atoms and one oxygen atom: water.",
+      "question": "What is H2O more commonly known as?",
+      "wrong": ["Salt", "Hydrogen", "Air"]
+    },
+    {
+      "answer": "Basketball",
+      "category": "sport",
+      "difficulty": "easy",
+      "explanation": "A slam dunk is a basketball shot thrown down through the hoop.",
+      "question": "In which sport do players score a 'slam dunk'?",
+      "wrong": ["Volleyball", "Handball", "Rugby"]
+    },
+    {
+      "answer": "Dove",
+      "category": "culture",
+      "difficulty": "easy",
+      "explanation": "The dove with an olive branch stands for peace.",
+      "question": "Which bird is a symbol of peace?",
+      "wrong": ["Eagle", "Owl", "Swan"]
+    },
+    {
+      "answer": "Pluto",
+      "category": "culture",
+      "difficulty": "easy",
+      "explanation": "Pluto is Mickey's pet dog.",
+      "question": "What is the name of Mickey Mouse's dog?",
+      "wrong": ["Goofy", "Max", "Odie"]
+    },
+    {
+      "answer": "France",
+      "category": "history",
+      "difficulty": "easy",
+      "explanation": "France presented it in 1886.",
+      "question": "Which country gave the Statue of Liberty to the United States?",
+      "wrong": ["England", "Spain", "Canada"]
+    },
+    {
+      "answer": "Amazon",
+      "category": "geography",
+      "difficulty": "easy",
+      "explanation": "The Amazon is the longest river in South America.",
+      "question": "Which is the longest river in South America?",
+      "wrong": ["Orinoco", "Paraná", "Magdalena"]
+    },
+    {
+      "answer": "Pound sterling",
+      "category": "culture",
+      "difficulty": "easy",
+      "explanation": "The UK uses the pound sterling.",
+      "question": "What is the currency of the United Kingdom?",
+      "wrong": ["Euro", "Dollar", "Franc"]
+    },
+    {
+      "answer": "Temperature",
+      "category": "science",
+      "difficulty": "easy",
+      "explanation": "Thermometers measure temperature.",
+      "question": "What does a thermometer measure?",
+      "wrong": ["Pressure", "Speed", "Weight"]
+    },
+    {
+      "answer": "Australia",
+      "category": "nature",
+      "difficulty": "easy",
+      "explanation": "Kangaroos are native to Australia.",
+      "question": "Which country is home to the kangaroo?",
+      "wrong": ["New Zealand", "South Africa", "Brazil"]
+    },
+    {
+      "answer": "Iron",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "Fe comes from the Latin word ferrum.",
+      "question": "Which element has the chemical symbol 'Fe'?",
+      "wrong": ["Fluorine", "Lead", "Tin"]
+    },
+    {
+      "answer": "William Shakespeare",
+      "category": "culture",
+      "difficulty": "medium",
+      "explanation": "Shakespeare wrote it in the 1590s.",
+      "question": "Who wrote 'Romeo and Juliet'?",
+      "wrong": ["Charles Dickens", "Christopher Marlowe", "Jane Austen"]
+    },
+    {
+      "answer": "1989",
+      "category": "history",
+      "difficulty": "medium",
+      "explanation": "The wall opened on 9 November 1989.",
+      "question": "In what year did the Berlin Wall fall?",
+      "wrong": ["1985", "1991", "1979"]
+    },
+    {
+      "answer": "Saturn",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "Saturn's rings are made of ice and rock.",
+      "question": "Which planet has the most prominent rings?",
+      "wrong": ["Jupiter", "Uranus", "Neptune"]
+    },
+    {
+      "answer": "Fifteen",
+      "category": "sport",
+      "difficulty": "medium",
+      "explanation": "Rugby union teams field fifteen players.",
+      "question": "How many players are in a rugby union team on the pitch?",
+      "wrong": ["Eleven", "Thirteen", "Seventeen"]
+    },
+    {
+      "answer": "Albert Einstein",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "Einstein published it in 1915.",
+      "question": "Who developed the theory of general relativity?",
+      "wrong": ["Isaac Newton", "Niels Bohr", "Galileo Galilei"]
+    },
+    {
+      "answer": "Antarctic Desert",
+      "category": "geography",
+      "difficulty": "medium",
+      "explanation": "Antarctica is a polar desert with very little precipitation.",
+      "question": "What is the largest desert in the world, counting polar ones?",
+      "wrong": ["Sahara", "Gobi", "Arabian"]
+    },
+    {
+      "answer": "Mandarin Chinese",
+      "category": "culture",
+      "difficulty": "medium",
+      "explanation": "Mandarin has more native speakers than any other language.",
+      "question": "Which language has the most native speakers?",
+      "wrong": ["English", "Spanish", "Hindi"]
+    },
+    {
+      "answer": "HyperText Transfer Protocol",
+      "category": "technology",
+      "difficulty": "medium",
+      "explanation": "HTTP is the protocol web browsers use to fetch pages.",
+      "question": "What does 'HTTP' stand for?",
+      "wrong": [
+        "High Tech Transfer Process",
+        "Hyperlink Text Tool Protocol",
+        "Host Transfer Text Page"
+      ]
+    },
+    {
+      "answer": "Inca",
+      "category": "history",
+      "difficulty": "medium",
+      "explanation": "The Inca built it in the 15th century.",
+      "question": "Which ancient civilisation built Machu Picchu?",
+      "wrong": ["Aztec", "Maya", "Olmec"]
+    },
+    {
+      "answer": "Rome",
+      "category": "history",
+      "difficulty": "medium",
+      "explanation": "The Colosseum is in the centre of Rome.",
+      "question": "In which city is the Colosseum?",
+      "wrong": ["Athens", "Naples", "Milan"]
+    },
+    {
+      "answer": "Nitrogen",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "About 78% of the air is nitrogen.",
+      "question": "Which gas makes up most of Earth's atmosphere?",
+      "wrong": ["Oxygen", "Carbon dioxide", "Argon"]
+    },
+    {
+      "answer": "J. K. Rowling",
+      "category": "culture",
+      "difficulty": "medium",
+      "explanation": "The first book came out in 1997.",
+      "question": "Who is the author of the 'Harry Potter' books?",
+      "wrong": ["Roald Dahl", "J. R. R. Tolkien", "Philip Pullman"]
+    },
+    {
+      "answer": "Brazil",
+      "category": "sport",
+      "difficulty": "medium",
+      "explanation": "Brazil has won five times.",
+      "question": "Which country has won the most football World Cups?",
+      "wrong": ["Germany", "Italy", "Argentina"]
+    },
+    {
+      "answer": "Two",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "Two is the smallest and the only even prime.",
+      "question": "What is the smallest prime number?",
+      "wrong": ["One", "Three", "Zero"]
+    },
+    {
+      "answer": "Apple",
+      "category": "technology",
+      "difficulty": "medium",
+      "explanation": "Apple launched the first iPhone in 2007.",
+      "question": "Which company created the iPhone?",
+      "wrong": ["Samsung", "Nokia", "Microsoft"]
+    },
+    {
+      "answer": "Ural Mountains",
+      "category": "geography",
+      "difficulty": "medium",
+      "explanation": "The Urals mark the traditional boundary.",
+      "question": "Which mountain range separates Europe from Asia in Russia?",
+      "wrong": ["Alps", "Caucasus", "Carpathians"]
+    },
+    {
+      "answer": "Cherry blossom",
+      "category": "culture",
+      "difficulty": "medium",
+      "explanation": "Cherry blossoms (sakura) are a spring symbol.",
+      "question": "What is the national flower of Japan commonly associated with spring?",
+      "wrong": ["Lotus", "Chrysanthemum", "Plum blossom"]
+    },
+    {
+      "answer": "Alexander Fleming",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "Fleming noticed it in 1928.",
+      "question": "Which scientist discovered penicillin?",
+      "wrong": ["Louis Pasteur", "Marie Curie", "Joseph Lister"]
+    },
+    {
+      "answer": "Six",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "Hex means six.",
+      "question": "How many sides does a hexagon have?",
+      "wrong": ["Five", "Seven", "Eight"]
+    },
+    {
+      "answer": "Cycling",
+      "category": "sport",
+      "difficulty": "medium",
+      "explanation": "It is a road cycling race.",
+      "question": "Which sport is played at the Tour de France?",
+      "wrong": ["Running", "Motor racing", "Rowing"]
+    },
+    {
+      "answer": "Femur",
+      "category": "science",
+      "difficulty": "medium",
+      "explanation": "The thigh bone is the longest.",
+      "question": "What is the longest bone in the human body?",
+      "wrong": ["Tibia", "Humerus", "Spine"]
+    },
+    {
+      "answer": "Constantine",
+      "category": "history",
+      "difficulty": "hard",
+      "explanation": "Constantine and Licinius issued it in 313.",
+      "question": "Which Roman emperor made Christianity legal with the Edict of Milan?",
+      "wrong": ["Nero", "Augustus", "Diocletian"]
+    },
+    {
+      "answer": "Vatican City",
+      "category": "geography",
+      "difficulty": "hard",
+      "explanation": "Vatican City covers about 0.44 square kilometres.",
+      "question": "What is the smallest country in the world by area?",
+      "wrong": ["Monaco", "San Marino", "Liechtenstein"]
+    },
+    {
+      "answer": "Antonio Vivaldi",
+      "category": "culture",
+      "difficulty": "hard",
+      "explanation": "Vivaldi published it in 1725.",
+      "question": "Who composed 'The Four Seasons'?",
+      "wrong": ["Johann Sebastian Bach", "Wolfgang Amadeus Mozart", "Claudio Monteverdi"]
+    },
+    {
+      "answer": "Gold",
+      "category": "science",
+      "difficulty": "hard",
+      "explanation": "Gold's symbol Au comes from the Latin aurum.",
+      "question": "Which element has the atomic number 79?",
+      "wrong": ["Silver", "Platinum", "Mercury"]
+    },
+    {
+      "answer": "1912",
+      "category": "history",
+      "difficulty": "hard",
+      "explanation": "It sank on 15 April 1912.",
+      "question": "In which year did the Titanic sink?",
+      "wrong": ["1905", "1915", "1921"]
+    },
+    {
+      "answer": "Johannes Kepler",
+      "category": "science",
+      "difficulty": "hard",
+      "explanation": "Kepler published them between 1609 and 1619.",
+      "question": "Which scientist proposed the three laws of planetary motion?",
+      "wrong": ["Nicolaus Copernicus", "Tycho Brahe", "Galileo Galilei"]
+    },
+    {
+      "answer": "Volga",
+      "category": "geography",
+      "difficulty": "hard",
+      "explanation": "The Volga is about 3,500 km long.",
+      "question": "What is the longest river in Europe?",
+      "wrong": ["Danube", "Rhine", "Dnieper"]
+    },
+    {
+      "answer": "Python",
+      "category": "technology",
+      "difficulty": "hard",
+      "explanation": "Python first appeared in 1991.",
+      "question": "Which programming language was created by Guido van Rossum?",
+      "wrong": ["Ruby", "Java", "Perl"]
+    },
+    {
+      "answer": "Marie Curie",
+      "category": "science",
+      "difficulty": "hard",
+      "explanation": "Curie won the physics prize in 1903.",
+      "question": "Who was the first woman to win a Nobel Prize?",
+      "wrong": ["Dorothy Hodgkin", "Irène Joliot-Curie", "Rosalind Franklin"]
+    },
+    {
+      "answer": "Waterloo",
+      "category": "history",
+      "difficulty": "hard",
+      "explanation": "Wellington and Blücher defeated him at Waterloo.",
+      "question": "Which battle in 1815 ended Napoleon's rule?",
+      "wrong": ["Austerlitz", "Trafalgar", "Leipzig"]
+    },
+    {
+      "answer": "Four",
+      "category": "sport",
+      "difficulty": "hard",
+      "explanation": "The Australian Open, French Open, Wimbledon and US Open.",
+      "question": "In tennis, how many Grand Slam tournaments are there each year?",
+      "wrong": ["Three", "Five", "Six"]
+    },
+    {
+      "answer": "Rembrandt",
+      "category": "culture",
+      "difficulty": "hard",
+      "explanation": "Rembrandt finished it in 1642.",
+      "question": "Which Dutch painter created 'The Night Watch'?",
+      "wrong": ["Vermeer", "Frans Hals", "Van Gogh"]
+    },
+    {
+      "answer": "Elephant",
+      "category": "nature",
+      "difficulty": "hard",
+      "explanation": "An elephant carries its calf for about 22 months.",
+      "question": "Which animal has the longest pregnancy of any land mammal?",
+      "wrong": ["Rhinoceros", "Giraffe", "Hippopotamus"]
+    },
+    {
+      "answer": "Addis Ababa",
+      "category": "geography",
+      "difficulty": "hard",
+      "explanation": "Addis Ababa means 'new flower'.",
+      "question": "What is the capital of Ethiopia?",
+      "wrong": ["Nairobi", "Khartoum", "Asmara"]
+    },
+    {
+      "answer": "George Orwell",
+      "category": "culture",
+      "difficulty": "hard",
+      "explanation": "Orwell published it in 1949.",
+      "question": "Who wrote the novel '1984'?",
+      "wrong": ["Aldous Huxley", "Ray Bradbury", "H. G. Wells"]
+    },
+    {
+      "answer": "Central",
+      "category": "technology",
+      "difficulty": "hard",
+      "explanation": "CPU means central processing unit.",
+      "question": "What does the 'C' in CPU stand for?",
+      "wrong": ["Computer", "Core", "Control"]
+    },
+    {
+      "answer": "Dead Sea",
+      "category": "geography",
+      "difficulty": "hard",
+      "explanation": "The Dead Sea is about ten times saltier than the ocean.",
+      "question": "Which sea is the saltiest and lies between Israel and Jordan?",
+      "wrong": ["Red Sea", "Black Sea", "Caspian Sea"]
+    },
+    {
+      "answer": "Ottoman Empire",
+      "category": "history",
+      "difficulty": "hard",
+      "explanation": "He ruled from 1520 to 1566.",
+      "question": "Which empire was ruled by Suleiman the Magnificent?",
+      "wrong": ["Persian Empire", "Mughal Empire", "Byzantine Empire"]
+    },
+    {
+      "answer": "One",
+      "category": "geography",
+      "difficulty": "hard",
+      "explanation": "Mainland France uses Central European Time.",
+      "question": "How many time zones does mainland France use?",
+      "wrong": ["Two", "Three", "Four"]
+    },
+    {
+      "answer": "J. J. Thomson",
+      "category": "science",
+      "difficulty": "veryHard",
+      "explanation": "Thomson identified it while studying cathode rays.",
+      "question": "Which physicist discovered the electron in 1897?",
+      "wrong": ["Ernest Rutherford", "James Chadwick", "Niels Bohr"]
+    },
+    {
+      "answer": "Kublai Khan",
+      "category": "history",
+      "difficulty": "veryHard",
+      "explanation": "Kublai declared the Yuan dynasty in 1271.",
+      "question": "Which Mongol ruler founded the Yuan dynasty in China?",
+      "wrong": ["Genghis Khan", "Ögedei Khan", "Tamerlane"]
+    },
+    {
+      "answer": "Challenger Deep",
+      "category": "geography",
+      "difficulty": "veryHard",
+      "explanation": "It lies in the Mariana Trench, about 10,900 metres down.",
+      "question": "What is the deepest known point in the Earth's oceans?",
+      "wrong": ["Puerto Rico Trench", "Java Trench", "Tonga Trench"]
+    },
+    {
+      "answer": "Gabriel García Márquez",
+      "category": "culture",
+      "difficulty": "veryHard",
+      "explanation": "The novel appeared in 1967.",
+      "question": "Who wrote 'One Hundred Years of Solitude'?",
+      "wrong": ["Mario Vargas Llosa", "Jorge Luis Borges", "Isabel Allende"]
+    },
+    {
+      "answer": "Farad",
+      "category": "science",
+      "difficulty": "veryHard",
+      "explanation": "The farad is named after Michael Faraday.",
+      "question": "What is the SI unit of electrical capacitance?",
+      "wrong": ["Henry", "Ohm", "Tesla"]
+    },
+    {
+      "answer": "Justinian I",
+      "category": "history",
+      "difficulty": "veryHard",
+      "explanation": "It was completed in 537.",
+      "question": "Which Byzantine emperor commissioned the Hagia Sophia in its present form?",
+      "wrong": ["Constantine XI", "Heraclius", "Basil II"]
+    },
+    {
+      "answer": "Dijkstra's algorithm",
+      "category": "technology",
+      "difficulty": "veryHard",
+      "explanation": "Edsger Dijkstra published it in 1959.",
+      "question": "Which algorithm, published in 1959, finds shortest paths in a weighted graph?",
+      "wrong": ["Kruskal's algorithm", "Floyd–Warshall", "A* search"]
+    },
+    {
+      "answer": "France",
+      "category": "geography",
+      "difficulty": "veryHard",
+      "explanation": "French territories span twelve time zones.",
+      "question": "Which country has the most time zones when overseas territories are counted?",
+      "wrong": ["Russia", "United States", "United Kingdom"]
+    },
+    {
+      "answer": "Euclid",
+      "category": "science",
+      "difficulty": "veryHard",
+      "explanation": "Euclid wrote it around 300 BCE.",
+      "question": "Which Greek mathematician wrote 'Elements', the basis of geometry?",
+      "wrong": ["Archimedes", "Pythagoras", "Apollonius"]
+    },
+    {
+      "answer": "Roald Amundsen",
+      "category": "history",
+      "difficulty": "veryHard",
+      "explanation": "Amundsen's team arrived on 14 December 1911.",
+      "question": "Who was the first person to reach the South Pole?",
+      "wrong": ["Robert Falcon Scott", "Ernest Shackleton", "Fridtjof Nansen"]
+    },
+    {
+      "answer": "AB negative",
+      "category": "science",
+      "difficulty": "veryHard",
+      "explanation": "AB negative is found in under 1% of people.",
+      "question": "What is the rarest blood type in the ABO and Rh system?",
+      "wrong": ["O negative", "B negative", "A negative"]
+    },
+    {
+      "answer": "Castling",
+      "category": "sport",
+      "difficulty": "veryHard",
+      "explanation": "Castling is the only move that shifts two pieces at once.",
+      "question": "In chess, what is the name of the move where a king and rook swap places?",
+      "wrong": ["En passant", "Fianchetto", "Zugzwang"]
+    },
+    {
+      "answer": "Wolfgang Amadeus Mozart",
+      "category": "culture",
+      "difficulty": "veryHard",
+      "explanation": "Mozart premiered it in 1791.",
+      "question": "Which composer wrote the opera 'The Magic Flute'?",
+      "wrong": ["Giuseppe Verdi", "Richard Wagner", "Ludwig van Beethoven"]
+    },
+    {
+      "answer": "Ostrich",
+      "category": "nature",
+      "difficulty": "veryHard",
+      "explanation": "An ostrich egg weighs around 1.4 kilograms.",
+      "question": "Which bird lays the largest egg in the world?",
+      "wrong": ["Emu", "Albatross", "Cassowary"]
+    },
+    {
+      "answer": "Redundant Array of Independent Disks",
+      "category": "technology",
+      "difficulty": "veryHard",
+      "explanation": "RAID combines several drives for speed or safety.",
+      "question": "What does the acronym 'RAID' refer to in computer storage?",
+      "wrong": [
+        "Random Access Integrated Drive",
+        "Rapid Access Index Disk",
+        "Remote Array of Internal Devices"
+      ]
+    },
+    {
+      "answer": "Shah Jahan",
+      "category": "history",
+      "difficulty": "veryHard",
+      "explanation": "He built it for his wife Mumtaz Mahal.",
+      "question": "Which Indian emperor built the Taj Mahal?",
+      "wrong": ["Akbar", "Aurangzeb", "Humayun"]
+    },
+    {
+      "answer": "Juan Sebastián Elcano",
+      "category": "history",
+      "difficulty": "veryHard",
+      "explanation": "Elcano finished the voyage in 1522.",
+      "question": "Which sailor completed the first circumnavigation expedition after Magellan's death?",
+      "wrong": ["Francis Drake", "Vasco da Gama", "Pedro Álvares Cabral"]
+    },
+    {
+      "answer": "The maximum mass of a white dwarf star",
+      "category": "science",
+      "difficulty": "veryHard",
+      "explanation": "Beyond about 1.4 solar masses a white dwarf collapses.",
+      "question": "What is the Chandrasekhar limit about?",
+      "wrong": [
+        "The speed of light in glass",
+        "The size of a black hole",
+        "The age of the universe"
+      ]
+    },
+    {
+      "answer": "Herring",
+      "category": "culture",
+      "difficulty": "veryHard",
+      "explanation": "Surströmming is fermented Baltic herring.",
+      "question": "Which fish is the main ingredient of traditional Swedish surströmming?",
+      "wrong": ["Cod", "Salmon", "Mackerel"]
+    },
+    {
+      "answer": "Wilt Chamberlain",
+      "category": "sport",
+      "difficulty": "veryHard",
+      "explanation": "Chamberlain scored 100 against the New York Knicks.",
+      "question": "Which NBA player scored 100 points in a single game in 1962?",
+      "wrong": ["Michael Jordan", "Kareem Abdul-Jabbar", "Bill Russell"]
+    },
+    {
+      "answer": "Coast redwood",
+      "category": "nature",
+      "difficulty": "veryHard",
+      "explanation": "Hyperion, a coast redwood, stands about 116 metres tall.",
+      "question": "Which tree species is the tallest in the world?",
+      "wrong": ["Giant sequoia", "Douglas fir", "Mountain ash"]
     }
   ]
 }

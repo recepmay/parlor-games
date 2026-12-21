@@ -1160,6 +1160,226 @@
       "clue": "The highest point or perfect example of something",
       "answer": "apotheosis",
       "level": "veryHard"
+    },
+    {
+      "clue": "Opposite of up",
+      "answer": "down",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "A red fruit that keeps the doctor away",
+      "answer": "apple",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "It tells the time on your wrist",
+      "answer": "watch",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "You drink it hot with milk or lemon",
+      "answer": "tea",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "The season after winter",
+      "answer": "spring",
+      "level": "easy"
+    },
+    {
+      "clue": "The room where you cook",
+      "answer": "kitchen",
+      "level": "easy"
+    },
+    {
+      "clue": "A building where you buy food and goods",
+      "answer": "supermarket",
+      "level": "easy"
+    },
+    {
+      "clue": "It grows on trees and falls in autumn",
+      "answer": "leaf",
+      "level": "easy"
+    },
+    {
+      "clue": "A flying toy on a string",
+      "answer": "kite",
+      "level": "easy"
+    },
+    {
+      "clue": "You use it to write on paper",
+      "answer": "pencil",
+      "level": "easy"
+    },
+    {
+      "clue": "A doctor for animals",
+      "answer": "vet",
+      "level": "easy"
+    },
+    {
+      "clue": "A big yellow flower that follows the sun",
+      "answer": "sunflower",
+      "level": "easy"
+    },
+    {
+      "clue": "A frozen spike hanging from a roof",
+      "answer": "icicle",
+      "level": "medium"
+    },
+    {
+      "clue": "The study of the stars and planets",
+      "answer": "astronomy",
+      "level": "medium"
+    },
+    {
+      "clue": "A scientist who studies rocks",
+      "answer": "geologist",
+      "level": "medium"
+    },
+    {
+      "clue": "A long narrow boat used in Venice",
+      "answer": "gondola",
+      "level": "medium"
+    },
+    {
+      "clue": "A sweet pastry from France shaped like a crescent",
+      "answer": "croissant",
+      "level": "medium"
+    },
+    {
+      "clue": "An animal that carries its house on its back",
+      "answer": "snail",
+      "level": "medium"
+    },
+    {
+      "clue": "A shape with five sides",
+      "answer": "pentagon",
+      "level": "medium"
+    },
+    {
+      "clue": "A large bird that cannot fly and lives in Australia",
+      "answer": "emu",
+      "level": "medium"
+    },
+    {
+      "clue": "A gemstone that is bright green",
+      "answer": "emerald",
+      "level": "medium"
+    },
+    {
+      "clue": "A Japanese form of poetry with three lines",
+      "answer": "haiku",
+      "level": "medium"
+    },
+    {
+      "clue": "A medicine that stops infections caused by bacteria",
+      "answer": "antibiotic",
+      "level": "hard"
+    },
+    {
+      "clue": "A scientist who studies animals",
+      "answer": "zoologist",
+      "level": "hard"
+    },
+    {
+      "clue": "A fear of heights",
+      "answer": "acrophobia",
+      "level": "hard"
+    },
+    {
+      "clue": "A line that joins two points on a circle through its centre",
+      "answer": "diameter",
+      "level": "hard"
+    },
+    {
+      "clue": "The edge of a circle",
+      "answer": "circumference",
+      "level": "hard"
+    },
+    {
+      "clue": "A person who studies the weather",
+      "answer": "meteorologist",
+      "level": "hard"
+    },
+    {
+      "clue": "A period of one hundred years",
+      "answer": "century",
+      "level": "medium"
+    },
+    {
+      "clue": "The hard outer layer of the Earth",
+      "answer": "crust",
+      "level": "hard"
+    },
+    {
+      "clue": "A volcano's molten rock above ground",
+      "answer": "lava",
+      "level": "medium"
+    },
+    {
+      "clue": "A mix of two metals such as bronze",
+      "answer": "alloy",
+      "level": "hard"
+    },
+    {
+      "clue": "Small organisms that can cause disease, seen under a microscope",
+      "answer": "bacteria",
+      "level": "hard"
+    },
+    {
+      "clue": "A very large wave caused by an earthquake",
+      "answer": "tsunami",
+      "level": "hard"
+    },
+    {
+      "clue": "A fear of spiders",
+      "answer": "arachnophobia",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A person who cannot be bribed",
+      "answer": "incorruptible",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A mild word used instead of a harsh one",
+      "answer": "euphemism",
+      "level": "veryHard"
+    },
+    {
+      "clue": "The study of the Earth's physical features",
+      "answer": "geography",
+      "level": "hard"
+    },
+    {
+      "clue": "A tiny sharp-pointed pest that bites",
+      "answer": "mosquito",
+      "level": "hard"
+    },
+    {
+      "clue": "The scientific study of plants",
+      "answer": "botany",
+      "level": "hard"
+    },
+    {
+      "clue": "A rich, sweet dessert of whipped egg whites and sugar",
+      "answer": "meringue",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A feeling of looking back fondly on the past",
+      "answer": "nostalgia",
+      "level": "veryHard"
+    },
+    {
+      "clue": "The act of putting off tasks until later",
+      "answer": "procrastination",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A very small amount of time",
+      "answer": "moment",
+      "level": "medium"
     }
   ]
 }

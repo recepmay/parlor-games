@@ -923,6 +923,173 @@
           "value": 14
         }
       ]
+    },
+    {
+      "id": "taller-mountain",
+      "question": "Which mountain is taller?",
+      "unit": "m",
+      "items": [
+        {
+          "label": "Mount Everest",
+          "value": 8849
+        },
+        {
+          "label": "K2",
+          "value": 8611
+        },
+        {
+          "label": "Kilimanjaro",
+          "value": 5895
+        },
+        {
+          "label": "Mont Blanc",
+          "value": 4806
+        },
+        {
+          "label": "Mount Fuji",
+          "value": 3776
+        },
+        {
+          "label": "Ben Nevis",
+          "value": 1345
+        },
+        {
+          "label": "Snowdon",
+          "value": 1085
+        }
+      ]
+    },
+    {
+      "id": "more-moons",
+      "question": "Which planet has more known moons (2023)?",
+      "unit": "moons",
+      "items": [
+        {
+          "label": "Saturn",
+          "value": 146
+        },
+        {
+          "label": "Jupiter",
+          "value": 95
+        },
+        {
+          "label": "Uranus",
+          "value": 28
+        },
+        {
+          "label": "Neptune",
+          "value": 16
+        },
+        {
+          "label": "Mars",
+          "value": 2
+        },
+        {
+          "label": "Earth",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "faster-animal",
+      "question": "Which animal is faster at top speed?",
+      "unit": "km/h",
+      "items": [
+        {
+          "label": "Peregrine falcon",
+          "value": 320
+        },
+        {
+          "label": "Cheetah",
+          "value": 110
+        },
+        {
+          "label": "Pronghorn",
+          "value": 88
+        },
+        {
+          "label": "Greyhound",
+          "value": 72
+        },
+        {
+          "label": "Horse",
+          "value": 70
+        },
+        {
+          "label": "Human sprinter",
+          "value": 44
+        },
+        {
+          "label": "Giant tortoise",
+          "value": 0.3
+        }
+      ]
+    },
+    {
+      "id": "bigger-country",
+      "question": "Which country is bigger by area?",
+      "unit": "km²",
+      "items": [
+        {
+          "label": "Russia",
+          "value": 17098000
+        },
+        {
+          "label": "Canada",
+          "value": 9985000
+        },
+        {
+          "label": "United States",
+          "value": 9834000
+        },
+        {
+          "label": "China",
+          "value": 9597000
+        },
+        {
+          "label": "Brazil",
+          "value": 8516000
+        },
+        {
+          "label": "Australia",
+          "value": 7692000
+        },
+        {
+          "label": "India",
+          "value": 3287000
+        }
+      ]
+    },
+    {
+      "id": "heavier-planet",
+      "question": "Which planet is more massive?",
+      "unit": "×10²⁴ kg",
+      "items": [
+        {
+          "label": "Jupiter",
+          "value": 1898
+        },
+        {
+          "label": "Saturn",
+          "value": 568
+        },
+        {
+          "label": "Neptune",
+          "value": 102
+        },
+        {
+          "label": "Uranus",
+          "value": 87
+        },
+        {
+          "label": "Earth",
+          "value": 6
+        },
+        {
+          "label": "Venus",
+          "value": 5
+        }
+      ]
     }
   ]
 }

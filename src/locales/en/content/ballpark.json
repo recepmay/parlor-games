@@ -695,6 +695,162 @@
       "answer": 5,
       "unit": "arms",
       "kind": "quantity"
+    },
+    {
+      "prompt": "How many countries are there in Africa?",
+      "answer": 54,
+      "unit": "countries",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "How long is the Great Wall of China, in total, according to the 2012 survey?",
+      "answer": 21196,
+      "unit": "kilometres",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "How many teeth does an adult human normally have?",
+      "answer": 32,
+      "unit": "teeth",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "How tall is the Statue of Liberty from base to torch?",
+      "answer": 93,
+      "unit": "metres",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "How many keys are there on a standard computer keyboard (full-size)?",
+      "answer": 104,
+      "unit": "keys",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "How many players are in a basketball team on the court?",
+      "answer": 5,
+      "unit": "players",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "What is the boiling point of water at sea level in degrees Fahrenheit?",
+      "answer": 212,
+      "unit": "degrees Fahrenheit",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "How many bones are in a human hand and wrist?",
+      "answer": 27,
+      "unit": "bones",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "How many species of penguin are there?",
+      "answer": 18,
+      "unit": "species",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "What is the distance of a lap on a standard outdoor running track?",
+      "answer": 400,
+      "unit": "metres",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "How tall is the Burj Khalifa in Dubai?",
+      "answer": 828,
+      "unit": "metres",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "How many chromosomes does a human cell normally have?",
+      "answer": 46,
+      "unit": "chromosomes",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "How many languages are officially spoken in Switzerland?",
+      "answer": 4,
+      "unit": "languages",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "How many points is a touchdown worth in American football?",
+      "answer": 6,
+      "unit": "points",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "How long is the Nile, roughly?",
+      "answer": 6650,
+      "unit": "kilometres",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "How high is the summit of Mont Blanc?",
+      "answer": 4806,
+      "unit": "metres",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "How fast does light travel in a vacuum, rounded?",
+      "answer": 299792,
+      "unit": "kilometres per second",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "How many hearts does an earthworm have?",
+      "answer": 5,
+      "unit": "hearts",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "How many metres is the length of an Olympic swimming pool?",
+      "answer": 50,
+      "unit": "metres",
+      "kind": "quantity"
+    },
+    {
+      "prompt": "In which year did Christopher Columbus first reach the Americas?",
+      "answer": 1492,
+      "unit": "year",
+      "kind": "year"
+    },
+    {
+      "prompt": "In which year was the Declaration of Independence of the United States adopted?",
+      "answer": 1776,
+      "unit": "year",
+      "kind": "year"
+    },
+    {
+      "prompt": "In which year was the Suez Canal opened?",
+      "answer": 1869,
+      "unit": "year",
+      "kind": "year"
+    },
+    {
+      "prompt": "In which year was the first Harry Potter book published in the UK?",
+      "answer": 1997,
+      "unit": "year",
+      "kind": "year"
+    },
+    {
+      "prompt": "In which year was the Eiffel Tower opened to the public?",
+      "answer": 1889,
+      "unit": "year",
+      "kind": "year"
+    },
+    {
+      "prompt": "In which year did the Republic of Turkey get founded?",
+      "answer": 1923,
+      "unit": "year",
+      "kind": "year"
+    },
+    {
+      "prompt": "In which year did the first FIFA World Cup take place?",
+      "answer": 1930,
+      "unit": "year",
+      "kind": "year"
     }
   ]
 }

@@ -91,7 +91,11 @@
         "platypus",
         "echidna",
         "meerkat",
-        "pangolin"
+        "pangolin",
+        "chameleon",
+        "wombat",
+        "alpaca",
+        "panther"
       ]
     },
     {
@@ -161,7 +165,11 @@
         "burrito",
         "risotto",
         "couscous",
-        "baklava"
+        "baklava",
+        "pudding",
+        "falafel",
+        "hummus",
+        "casserole"
       ]
     },
     {
@@ -224,7 +232,11 @@
         "peninsula",
         "laboratory",
         "monastery",
-        "marketplace"
+        "marketplace",
+        "bakery",
+        "pharmacy",
+        "cinema",
+        "tunnel"
       ]
     },
     {
@@ -274,7 +286,8 @@
         "artist",
         "banker",
         "fisher",
-        "accountant"
+        "accountant",
+        "librarian"
       ]
     },
     {
@@ -325,7 +338,8 @@
         "squash",
         "soccer",
         "curling",
-        "skateboarding"
+        "skateboarding",
+        "snooker"
       ]
     },
     {
@@ -384,7 +398,14 @@
         "jungle",
         "valley",
         "breeze",
-        "whirlwind"
+        "whirlwind",
+        "desert",
+        "lagoon",
+        "prairie",
+        "tundra",
+        "swamp",
+        "geyser",
+        "monsoon"
       ]
     },
     {
@@ -437,7 +458,10 @@
         "cloud",
         "cursor",
         "network",
-        "smartphone"
+        "smartphone",
+        "scanner",
+        "webcam",
+        "charger"
       ]
     },
     {
@@ -487,7 +511,12 @@
         "hallway",
         "basement",
         "fireplace",
-        "microwave"
+        "microwave",
+        "bucket",
+        "blender",
+        "fridge",
+        "cushion",
+        "radiator"
       ]
     },
     {
@@ -534,7 +563,12 @@
         "harmonica",
         "accordion",
         "conductor",
-        "percussion"
+        "percussion",
+        "guitarist",
+        "drummer",
+        "ballet",
+        "tempo",
+        "soprano"
       ]
     },
     {
@@ -572,7 +606,11 @@
         "shoes",
         "shorts",
         "uniform",
-        "overalls"
+        "overalls",
+        "mittens",
+        "apron",
+        "helmet",
+        "cardigan"
       ]
     },
     {
@@ -619,7 +657,8 @@
         "hovercraft",
         "motorbike",
         "bulldozer",
-        "limousine"
+        "limousine",
+        "lorry"
       ]
     },
     {
@@ -666,7 +705,8 @@
         "skull",
         "tongue",
         "throat",
-        "kneecap"
+        "kneecap",
+        "chest"
       ]
     },
     {
@@ -704,7 +744,11 @@
         "library",
         "alphabet",
         "timetable",
-        "uniform"
+        "uniform",
+        "whiteboard",
+        "exam",
+        "sharpener",
+        "marker"
       ]
     },
     {
@@ -751,7 +795,10 @@
         "buzzard",
         "nightingale",
         "albatross",
-        "cormorant"
+        "cormorant",
+        "vulture",
+        "toucan",
+        "swallow"
       ]
     },
     {
@@ -784,7 +831,11 @@
         "snowdrop",
         "foxglove",
         "geranium",
-        "chrysanthemum"
+        "chrysanthemum",
+        "petal",
+        "blossom",
+        "clover",
+        "thistle"
       ]
     },
     {
@@ -823,7 +874,9 @@
         "tweezers",
         "crowbar",
         "blowtorch",
-        "hacksaw"
+        "hacksaw",
+        "mallet",
+        "pickaxe"
       ]
     },
     {
@@ -898,7 +951,9 @@
         "beige",
         "khaki",
         "violet",
-        "maroon"
+        "maroon",
+        "silver",
+        "golden"
       ]
     },
     {
@@ -988,7 +1043,8 @@
         "punch",
         "latte",
         "mocha",
-        "nectar"
+        "nectar",
+        "squash"
       ]
     },
     {
@@ -1075,7 +1131,14 @@
         "humidity",
         "downpour",
         "heatwave",
-        "overcast"
+        "overcast",
+        "rainy",
+        "stormy",
+        "cloudy",
+        "frosty",
+        "snowy",
+        "humid",
+        "breezy"
       ]
     },
     {
@@ -1182,7 +1245,8 @@
         "harpsichord",
         "accordion",
         "xylophone",
-        "synthesizer"
+        "synthesizer",
+        "bagpipes"
       ]
     },
     {
@@ -1210,7 +1274,11 @@
         "mahogany",
         "bamboo",
         "olive",
-        "almond"
+        "almond",
+        "elm",
+        "ash",
+        "cherry",
+        "palm"
       ]
     },
     {
@@ -1268,7 +1336,9 @@
         "tide",
         "current",
         "oyster",
-        "crab"
+        "crab",
+        "turtle",
+        "stingray"
       ]
     },
     {
@@ -1294,7 +1364,10 @@
         "rocket",
         "carousel",
         "frisbee",
-        "spinner"
+        "spinner",
+        "puppet",
+        "skipping",
+        "plush"
       ]
     },
     {
@@ -1322,7 +1395,10 @@
         "trivia",
         "sudoku",
         "crossword",
-        "jenga"
+        "jenga",
+        "cluedo",
+        "dominoes",
+        "snap"
       ]
     },
     {
@@ -1349,7 +1425,240 @@
         "enchanted",
         "wolf",
         "forest",
-        "kingdom"
+        "kingdom",
+        "prince",
+        "curse",
+        "cottage",
+        "mermaid"
+      ]
+    },
+    {
+      "id": "cities",
+      "label": "Cities",
+      "words": [
+        "paris",
+        "london",
+        "tokyo",
+        "berlin",
+        "madrid",
+        "lisbon",
+        "vienna",
+        "prague",
+        "athens",
+        "cairo",
+        "moscow",
+        "sydney",
+        "toronto",
+        "mumbai",
+        "nairobi",
+        "istanbul",
+        "amsterdam",
+        "brussels",
+        "dublin",
+        "helsinki",
+        "rome",
+        "oslo",
+        "lima",
+        "delhi",
+        "seoul",
+        "bangkok",
+        "warsaw",
+        "budapest",
+        "zurich",
+        "geneva",
+        "lyon",
+        "milan",
+        "venice",
+        "florence"
+      ]
+    },
+    {
+      "id": "furniture",
+      "label": "Furniture",
+      "words": [
+        "sofa",
+        "table",
+        "chair",
+        "wardrobe",
+        "bookcase",
+        "bench",
+        "stool",
+        "dresser",
+        "cabinet",
+        "desk",
+        "bunkbed",
+        "armchair",
+        "hammock",
+        "cupboard",
+        "sideboard",
+        "footstool",
+        "futon",
+        "ottoman",
+        "lampstand",
+        "chest",
+        "bookshelf",
+        "mirror",
+        "rocker",
+        "settee",
+        "sofabed"
+      ]
+    },
+    {
+      "id": "fruit",
+      "label": "Fruit",
+      "words": [
+        "apple",
+        "banana",
+        "cherry",
+        "grape",
+        "lemon",
+        "mango",
+        "melon",
+        "orange",
+        "peach",
+        "pear",
+        "plum",
+        "kiwi",
+        "papaya",
+        "apricot",
+        "pineapple",
+        "strawberry",
+        "raspberry",
+        "coconut",
+        "pomegranate",
+        "blueberry",
+        "lime",
+        "grapefruit",
+        "fig",
+        "nectarine",
+        "tangerine",
+        "guava"
+      ]
+    },
+    {
+      "id": "kitchen",
+      "label": "In the kitchen",
+      "words": [
+        "spoon",
+        "fork",
+        "knife",
+        "plate",
+        "bowl",
+        "kettle",
+        "saucepan",
+        "whisk",
+        "ladle",
+        "grater",
+        "colander",
+        "teapot",
+        "toaster",
+        "blender",
+        "apron",
+        "fridge",
+        "freezer",
+        "microwave",
+        "cooker",
+        "grill",
+        "peeler",
+        "tongs",
+        "spatula",
+        "skillet",
+        "jug",
+        "mug",
+        "tray",
+        "cup",
+        "pan"
+      ]
+    },
+    {
+      "id": "farm",
+      "label": "On the farm",
+      "words": [
+        "barn",
+        "tractor",
+        "scarecrow",
+        "stable",
+        "orchard",
+        "harvest",
+        "haystack",
+        "plough",
+        "fence",
+        "hen",
+        "sheep",
+        "goat",
+        "pig",
+        "rooster",
+        "meadow",
+        "cow",
+        "duck",
+        "turkey",
+        "donkey",
+        "pony",
+        "lamb",
+        "calf",
+        "foal",
+        "furrow",
+        "trough",
+        "dairy",
+        "shed"
+      ]
+    },
+    {
+      "id": "holidays",
+      "label": "Holidays",
+      "words": [
+        "christmas",
+        "easter",
+        "birthday",
+        "wedding",
+        "festival",
+        "carnival",
+        "halloween",
+        "picnic",
+        "parade",
+        "fireworks",
+        "vacation",
+        "ramadan",
+        "diwali",
+        "thanksgiving",
+        "newyear",
+        "valentine",
+        "lantern",
+        "balloon",
+        "candle",
+        "gift",
+        "feast",
+        "party",
+        "present"
+      ]
+    },
+    {
+      "id": "shapes",
+      "label": "Shapes",
+      "words": [
+        "circle",
+        "square",
+        "triangle",
+        "rectangle",
+        "oval",
+        "diamond",
+        "pentagon",
+        "hexagon",
+        "octagon",
+        "cube",
+        "sphere",
+        "cone",
+        "cylinder",
+        "pyramid",
+        "crescent",
+        "ellipse",
+        "star",
+        "heart",
+        "arrow",
+        "prism",
+        "rhombus",
+        "trapezoid",
+        "spiral"
       ]
     }
   ]

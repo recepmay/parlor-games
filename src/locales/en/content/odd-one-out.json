@@ -437,6 +437,276 @@
       "id": "months",
       "items": ["january", "march", "june", "august", "october", "december"],
       "name": "months"
+    },
+    {
+      "id": "cheeses",
+      "items": [
+        "cheddar",
+        "brie",
+        "gouda",
+        "feta",
+        "mozzarella",
+        "parmesan",
+        "camembert",
+        "edam",
+        "halloumi",
+        "stilton",
+        "ricotta",
+        "gruyere"
+      ],
+      "name": "cheeses"
+    },
+    {
+      "id": "pasta",
+      "items": [
+        "spaghetti",
+        "penne",
+        "fusilli",
+        "lasagne",
+        "ravioli",
+        "macaroni",
+        "tagliatelle",
+        "linguine",
+        "farfalle",
+        "rigatoni",
+        "tortellini",
+        "cannelloni"
+      ],
+      "name": "pasta shapes"
+    },
+    {
+      "id": "herbs",
+      "items": [
+        "basil",
+        "parsley",
+        "thyme",
+        "rosemary",
+        "sage",
+        "dill",
+        "oregano",
+        "chives",
+        "coriander",
+        "tarragon",
+        "marjoram",
+        "lovage"
+      ],
+      "name": "herbs"
+    },
+    {
+      "id": "spices",
+      "items": [
+        "cinnamon",
+        "paprika",
+        "cumin",
+        "nutmeg",
+        "turmeric",
+        "clove",
+        "cardamom",
+        "saffron",
+        "allspice",
+        "cayenne",
+        "fennel seed",
+        "star anise"
+      ],
+      "name": "spices"
+    },
+    {
+      "id": "dances",
+      "items": [
+        "waltz",
+        "tango",
+        "salsa",
+        "ballet",
+        "samba",
+        "polka",
+        "foxtrot",
+        "flamenco",
+        "rumba",
+        "jive",
+        "quickstep",
+        "mambo"
+      ],
+      "name": "dances"
+    },
+    {
+      "id": "currencies",
+      "items": [
+        "dollar",
+        "euro",
+        "pound",
+        "yen",
+        "franc",
+        "peso",
+        "rupee",
+        "krone",
+        "rand",
+        "lira",
+        "won",
+        "ruble"
+      ],
+      "name": "currencies"
+    },
+    {
+      "id": "dogs",
+      "items": [
+        "poodle",
+        "beagle",
+        "boxer",
+        "collie",
+        "husky",
+        "terrier",
+        "labrador",
+        "dachshund",
+        "bulldog",
+        "pug",
+        "spaniel",
+        "greyhound"
+      ],
+      "name": "dog breeds"
+    },
+    {
+      "id": "cats",
+      "items": [
+        "siamese",
+        "persian",
+        "bengal",
+        "sphynx",
+        "ragdoll",
+        "burmese",
+        "manx",
+        "birman",
+        "abyssinian",
+        "savannah",
+        "tonkinese",
+        "korat"
+      ],
+      "name": "cat breeds"
+    },
+    {
+      "id": "rivers",
+      "items": [
+        "nile",
+        "amazon",
+        "danube",
+        "thames",
+        "rhine",
+        "volga",
+        "ganges",
+        "yangtze",
+        "mississippi",
+        "congo",
+        "seine",
+        "tiber"
+      ],
+      "name": "rivers"
+    },
+    {
+      "id": "mountains",
+      "items": [
+        "everest",
+        "kilimanjaro",
+        "matterhorn",
+        "fuji",
+        "denali",
+        "elbrus",
+        "aconcagua",
+        "etna",
+        "vesuvius",
+        "olympus",
+        "k2",
+        "annapurna"
+      ],
+      "name": "mountains"
+    },
+    {
+      "id": "writers",
+      "items": [
+        "shakespeare",
+        "dickens",
+        "austen",
+        "tolstoy",
+        "orwell",
+        "hemingway",
+        "twain",
+        "homer",
+        "dante",
+        "goethe",
+        "kafka",
+        "hugo"
+      ],
+      "name": "writers"
+    },
+    {
+      "id": "scientists",
+      "items": [
+        "newton",
+        "einstein",
+        "darwin",
+        "curie",
+        "galileo",
+        "tesla",
+        "pasteur",
+        "hawking",
+        "faraday",
+        "edison",
+        "bohr",
+        "kepler"
+      ],
+      "name": "scientists"
+    },
+    {
+      "id": "painters",
+      "items": [
+        "picasso",
+        "monet",
+        "rembrandt",
+        "dali",
+        "matisse",
+        "vermeer",
+        "warhol",
+        "klimt",
+        "munch",
+        "goya",
+        "cezanne",
+        "renoir"
+      ],
+      "name": "painters"
+    },
+    {
+      "id": "composers",
+      "items": [
+        "mozart",
+        "beethoven",
+        "bach",
+        "chopin",
+        "vivaldi",
+        "wagner",
+        "verdi",
+        "handel",
+        "brahms",
+        "haydn",
+        "debussy",
+        "tchaikovsky"
+      ],
+      "name": "composers"
+    },
+    {
+      "id": "capitals",
+      "items": [
+        "paris",
+        "berlin",
+        "madrid",
+        "rome",
+        "vienna",
+        "lisbon",
+        "athens",
+        "oslo",
+        "warsaw",
+        "dublin",
+        "bern",
+        "prague"
+      ],
+      "name": "capital cities"
     }
   ]
 }

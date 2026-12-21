@@ -707,6 +707,312 @@
       "explanation": "Mount Everest is. Fuji is the highest in Japan.",
       "isTrue": false,
       "statement": "Mount Fuji is the highest mountain in Asia."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "It is far too narrow to be seen from the Moon without aid.",
+      "isTrue": false,
+      "statement": "The Great Wall of China can be seen with the naked eye from the Moon."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "Sharks are fish and breathe with gills.",
+      "isTrue": false,
+      "statement": "Sharks are mammals."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Other mammals only glide.",
+      "isTrue": true,
+      "statement": "Bats are the only mammals that can truly fly."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "It covers around nine million square kilometres.",
+      "isTrue": true,
+      "statement": "The Sahara is the largest hot desert in the world."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Goldfish can remember things for months.",
+      "isTrue": false,
+      "statement": "Goldfish have a memory of only three seconds."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Copper-based haemocyanin carries oxygen and makes the blood blue.",
+      "isTrue": true,
+      "statement": "An octopus has blue blood."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "The Pacific is the largest ocean.",
+      "isTrue": false,
+      "statement": "The Pacific Ocean is smaller than the Atlantic Ocean."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "It develops from a flower's ovary and holds seeds.",
+      "isTrue": true,
+      "statement": "A tomato is botanically a fruit."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "We also sense balance, temperature, pain and body position.",
+      "isTrue": false,
+      "statement": "Humans have five senses and no others."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "He was about average height; the myth comes from unit confusion and propaganda.",
+      "isTrue": false,
+      "statement": "Napoleon Bonaparte was unusually short for his time."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "The iron expands in heat and can add about 15 centimetres.",
+      "isTrue": true,
+      "statement": "The Eiffel Tower grows taller in hot weather."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Switzerland uses the Swiss franc.",
+      "isTrue": false,
+      "statement": "The currency of Switzerland is the euro."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Lower air pressure lowers the boiling point.",
+      "isTrue": true,
+      "statement": "Water boils at a lower temperature on top of a high mountain."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Its thick atmosphere traps heat, making it hotter than Mercury.",
+      "isTrue": true,
+      "statement": "Venus is the hottest planet in the solar system."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Estimates are around 640.",
+      "isTrue": true,
+      "statement": "The human body has more than 600 muscles."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "Penguins live in the Southern Hemisphere, not the Arctic.",
+      "isTrue": false,
+      "statement": "Penguins live at the North Pole."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Athens hosted the first modern Games.",
+      "isTrue": true,
+      "statement": "The first modern Olympic Games took place in Athens in 1896."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "Diamond is a crystal form of pure carbon.",
+      "isTrue": true,
+      "statement": "Diamonds are made of carbon."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Despite its ice, it receives very little precipitation.",
+      "isTrue": true,
+      "statement": "Antarctica is the driest continent."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "Both weigh one kilogram.",
+      "isTrue": false,
+      "statement": "A kilogram of feathers weighs less than a kilogram of iron."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Its low moisture and acidity keep microbes away.",
+      "isTrue": true,
+      "statement": "Honey can stay edible for thousands of years."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "The Amazon is in South America.",
+      "isTrue": false,
+      "statement": "The Amazon River flows through Africa."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "It is made of cardiac muscle.",
+      "isTrue": true,
+      "statement": "The heart is a muscle."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Plate movement pushes the Himalayas up by a few millimetres a year.",
+      "isTrue": true,
+      "statement": "Mount Everest gets slightly taller every year."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "It reflects the Sun's light.",
+      "isTrue": false,
+      "statement": "The Moon has its own light."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "An adult has 206.",
+      "isTrue": true,
+      "statement": "There are more than 200 bones in the adult human body."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Its coastline is more than 200,000 kilometres.",
+      "isTrue": true,
+      "statement": "Canada has the longest coastline of any country."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "Dolphins are mammals.",
+      "isTrue": false,
+      "statement": "Dolphins are fish."
+    },
+    {
+      "difficulty": "veryHard",
+      "explanation": "Latin had no distinct J; it was a later development of I.",
+      "isTrue": false,
+      "statement": "The Roman Empire used the letter J in its alphabet."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "The extra day is 29 February.",
+      "isTrue": true,
+      "statement": "A leap year has 366 days."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "It has been in the Louvre since the early 19th century.",
+      "isTrue": true,
+      "statement": "The Mona Lisa hangs in the Louvre in Paris."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "Light is far faster, which is why you see lightning before thunder.",
+      "isTrue": true,
+      "statement": "Light travels faster than sound."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Phobos and Deimos.",
+      "isTrue": true,
+      "statement": "Mars has two moons."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "The Nile and the Amazon are longer.",
+      "isTrue": false,
+      "statement": "The longest river in the world is the Mississippi."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Banana plants are giant herbs, not trees.",
+      "isTrue": false,
+      "statement": "Bananas grow on trees."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "She wrote an algorithm for Babbage's Analytical Engine in the 1840s.",
+      "isTrue": true,
+      "statement": "The first computer programmer is often said to be Ada Lovelace."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Bulls are colour-blind to red; they react to the cape's movement.",
+      "isTrue": false,
+      "statement": "Bulls get angry at the colour red."
+    },
+    {
+      "difficulty": "veryEasy",
+      "explanation": "Giraffes can stand about five metres tall.",
+      "isTrue": true,
+      "statement": "The tallest living animal is the giraffe."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Gold's density is about 19.3 g/cm³, lead's about 11.3.",
+      "isTrue": true,
+      "statement": "Gold is heavier than lead."
+    },
+    {
+      "difficulty": "veryHard",
+      "explanation": "Australia is about 4,000 km across; the Moon is about 3,474 km in diameter.",
+      "isTrue": true,
+      "statement": "Australia is wider than the Moon."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Chess developed in India as chaturanga.",
+      "isTrue": false,
+      "statement": "Chess was invented in Russia."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Rivers carry salts from land into the sea.",
+      "isTrue": true,
+      "statement": "The ocean is mostly salty because of minerals washed from rocks."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "Its copper skin developed a green patina.",
+      "isTrue": false,
+      "statement": "The Statue of Liberty is green because it is painted green."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "England, Scotland, Wales and Northern Ireland make up the UK.",
+      "isTrue": true,
+      "statement": "Wales is part of the United Kingdom."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "Cheetahs purr and chirp; big cats like lions roar.",
+      "isTrue": false,
+      "statement": "A cheetah can roar."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "They lie low or run; the head-burying story is a myth.",
+      "isTrue": false,
+      "statement": "Ostriches bury their heads in the sand when frightened."
+    },
+    {
+      "difficulty": "veryHard",
+      "explanation": "In dry conditions some snails seal themselves in and sleep for long periods.",
+      "isTrue": true,
+      "statement": "A snail can sleep for up to three years."
+    },
+    {
+      "difficulty": "medium",
+      "explanation": "It melts at about -39 °C.",
+      "isTrue": true,
+      "statement": "The metal mercury is liquid at room temperature."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "The web is a service that runs on the Internet.",
+      "isTrue": false,
+      "statement": "The Internet and the World Wide Web are the same thing."
+    },
+    {
+      "difficulty": "easy",
+      "explanation": "The capital is Ankara.",
+      "isTrue": false,
+      "statement": "The capital of Turkey is Istanbul."
+    },
+    {
+      "difficulty": "hard",
+      "explanation": "This is a myth; they are more likely just startled by sudden movement.",
+      "isTrue": false,
+      "statement": "Elephants are afraid of mice."
     }
   ]
 }
