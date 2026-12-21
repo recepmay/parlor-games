@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 
 import {
   advance,
+  type Bullet,
   CELL,
+  dropChanceFor,
   FIELD_WIDTH,
   fire,
   formationSpeed,
@@ -11,16 +13,29 @@ import {
   invaderCount,
   moveShipTo,
   newWave,
+  noPowers,
   type Play,
   pointsFor,
+  POWER_KINDS,
+  POWER_SECONDS,
   RULES,
+  type Rules,
   SHIP,
   STARTING_LIVES,
+  unlockedPowers,
 } from './space-invaders.logic';
 
 const rules = RULES.easy;
 const MIDDLE = () => 0.5;
 const fresh = () => newWave(rules, 1);
+const ALWAYS_DROP = () => 0;
+const straightShot = (x: number, y: number): Bullet => ({
+  isExplosive: false,
+  velocityX: 0,
+  velocityY: -430,
+  x,
+  y,
+});
 
 /** A wave with only the listed invaders still alive. */
 const withAlive = (indexes: number[], overrides: Partial<Play> = {}): Play => ({
@@ -40,22 +55,22 @@ describe('the ship', () => {
 
   it('fires one shot at a time and waits to reload', () => {
     const shot = fire(fresh());
-    expect(shot.bullet).toEqual({ x: shot.shipX, y: SHIP.y });
+    expect(shot.bullets).toEqual([straightShot(shot.shipX, SHIP.y)]);
 
     expect(fire(shot)).toBe(shot);
-    const flown = advance({ ...shot, bullet: null }, 0.01, rules, 0, MIDDLE).play;
-    expect(fire(flown).bullet).toBeNull();
+    const flown = advance({ ...shot, bullets: [] }, 0.01, rules, 0, MIDDLE).play;
+    expect(fire(flown).bullets).toHaveLength(0);
     const reloaded = advance(flown, 0.5, rules, 0, MIDDLE).play;
-    expect(fire(reloaded).bullet).not.toBeNull();
+    expect(fire(reloaded).bullets).toHaveLength(1);
   });
 
   it('flies the shot upward and removes it at the top', () => {
     const shot = fire(fresh());
     const later = advance(shot, 0.1, rules, 0, MIDDLE).play;
-    expect(later.bullet?.y).toBeLessThan(SHIP.y);
+    expect(later.bullets[0]?.y).toBeLessThan(SHIP.y);
 
-    const gone = advance({ ...shot, bullet: { x: 10, y: 3 } }, 0.1, rules, 0, MIDDLE).play;
-    expect(gone.bullet).toBeNull();
+    const gone = advance({ ...shot, bullets: [straightShot(10, 3)] }, 0.1, rules, 0, MIDDLE).play;
+    expect(gone.bullets).toHaveLength(0);
   });
 });
 
@@ -82,7 +97,7 @@ describe('hitting invaders', () => {
     const play = fresh();
     const target = { x: play.offsetX + 5, y: play.offsetY + 12 };
     const result = advance(
-      { ...play, bullet: { x: target.x, y: target.y + 3 } },
+      { ...play, bullets: [straightShot(target.x, target.y + 3)] },
       0.01,
       rules,
       0,
@@ -92,7 +107,7 @@ describe('hitting invaders', () => {
     expect(result.events).toContain('invader-hit');
     expect(invaderCount(result.play)).toBe(invaderCount(play) - 1);
     expect(result.play.score).toBe(pointsFor(0));
-    expect(result.play.bullet).toBeNull();
+    expect(result.play.bullets).toHaveLength(0);
     expect(pointsFor(0)).toBeGreaterThan(pointsFor(3));
   });
 });
@@ -183,7 +198,7 @@ describe('losing', () => {
 describe('waves', () => {
   it('starts the next wave with the score and lives kept and a faster formation', () => {
     const lastOne = withAlive([0], { lives: 2, score: 40 });
-    const shot = { ...lastOne, bullet: { x: lastOne.offsetX + 5, y: lastOne.offsetY + 12 } };
+    const shot = { ...lastOne, bullets: [straightShot(lastOne.offsetX + 5, lastOne.offsetY + 12)] };
 
     const result = advance(shot, 0.01, rules, 0, MIDDLE);
 
@@ -197,7 +212,7 @@ describe('waves', () => {
 
   it('wins after clearing the last wave', () => {
     const lastOne = withAlive([0], { wave: rules.waves });
-    const shot = { ...lastOne, bullet: { x: lastOne.offsetX + 5, y: lastOne.offsetY + 12 } };
+    const shot = { ...lastOne, bullets: [straightShot(lastOne.offsetX + 5, lastOne.offsetY + 12)] };
 
     expect(advance(shot, 0.01, rules, 0, MIDDLE).play.status).toBe('won');
   });
@@ -216,5 +231,124 @@ describe('waves', () => {
         FIELD_WIDTH
       );
     }
+  });
+});
+
+describe('power-ups', () => {
+  const noDrops: Rules = { ...rules, dropChance: 0 };
+  const powered = (kind: keyof Play['powers']): Play => ({
+    ...fresh(),
+    powers: { ...noPowers(), [kind]: POWER_SECONDS },
+  });
+  const hitFirstInvader = (play: Play, chanceRules: Rules, random: () => number) => {
+    const target = { x: play.offsetX + 5, y: play.offsetY + 12 };
+    return advance(
+      {
+        ...play,
+        bullets: [{ ...straightShot(target.x, target.y + 3), isExplosive: play.powers.blast > 0 }],
+      },
+      0.01,
+      chanceRules,
+      0,
+      random
+    );
+  };
+
+  it('drops a package when the chance comes up and none when it does not', () => {
+    const lucky = hitFirstInvader(fresh(), rules, ALWAYS_DROP);
+    expect(lucky.play.drops).toHaveLength(1);
+    expect(POWER_KINDS).toContain(lucky.play.drops[0]?.kind);
+
+    expect(hitFirstInvader(fresh(), noDrops, ALWAYS_DROP).play.drops).toHaveLength(0);
+    expect(hitFirstInvader(fresh(), rules, () => 0.99).play.drops).toHaveLength(0);
+  });
+
+  it('lets a package fall and catches it with the ship', () => {
+    const play = fresh();
+    const above = { kind: 'rapid' as const, x: play.shipX, y: SHIP.y - 20 };
+    const result = advance({ ...play, drops: [above] }, 0.2, rules, 0, MIDDLE);
+
+    expect(result.events).toContain('power-up');
+    expect(result.play.drops).toHaveLength(0);
+    expect(result.play.powers.rapid).toBe(POWER_SECONDS);
+  });
+
+  it('loses a package that is missed off the bottom of the field', () => {
+    const play = fresh();
+    const missed = { kind: 'multi' as const, x: 20, y: 470 };
+    const result = advance({ ...play, drops: [missed], shipX: 300 }, 0.5, rules, 0, MIDDLE);
+
+    expect(result.play.drops).toHaveLength(0);
+    expect(result.play.powers.multi).toBe(0);
+  });
+
+  it('runs a power-up out after its time', () => {
+    const later = advance(powered('rapid'), POWER_SECONDS + 1, rules, 0, MIDDLE).play;
+
+    expect(later.powers.rapid).toBe(0);
+  });
+
+  it('keeps the powers into the next wave', () => {
+    expect(newWave(rules, 2, powered('spread')).powers.spread).toBe(POWER_SECONDS);
+  });
+
+  it('shoots faster with rapid fire, even with shots in the air', () => {
+    const first = fire(powered('rapid'));
+    const second = fire({ ...first, cooldown: 0 });
+
+    expect(second.bullets).toHaveLength(2);
+    expect(first.cooldown).toBeLessThan(fire(fresh()).cooldown);
+  });
+
+  it('fires three side by side with multi shot', () => {
+    const volley = fire(powered('multi')).bullets;
+
+    expect(volley).toHaveLength(3);
+    expect(new Set(volley.map((bullet) => bullet.x)).size).toBe(3);
+    expect(volley.every((bullet) => bullet.velocityX === 0)).toBe(true);
+  });
+
+  it('fans the shots out with spread', () => {
+    const volley = fire(powered('spread')).bullets;
+
+    expect(volley).toHaveLength(3);
+    expect(volley.map((bullet) => Math.sign(bullet.velocityX)).sort()).toEqual([-1, 0, 1]);
+  });
+
+  it('combines multi and spread into nine shots', () => {
+    const both = { ...fresh(), powers: { ...noPowers(), multi: 5, spread: 5 } };
+
+    expect(fire(both).bullets).toHaveLength(9);
+  });
+
+  it('takes the neighbours down with an explosive shot', () => {
+    const result = hitFirstInvader(powered('blast'), noDrops, MIDDLE);
+
+    // The corner invader and its three neighbours.
+    expect(invaderCount(result.play)).toBe(invaderCount(fresh()) - 4);
+    expect(result.events).toContain('explosion');
+    expect(result.play.explosions).toHaveLength(1);
+  });
+
+  it('lets an explosion fade away', () => {
+    const blasted = hitFirstInvader(powered('blast'), noDrops, MIDDLE).play;
+
+    expect(advance(blasted, 1, rules, 0, MIDDLE).play.explosions).toHaveLength(0);
+  });
+
+  it('hands out few packages early and more later', () => {
+    const chances = [1, 2].map((wave) => dropChanceFor(rules, wave));
+
+    expect(chances[0]).toBeLessThan(chances[1] as number);
+    expect(chances[1]).toBeCloseTo(rules.dropChance);
+    expect(dropChanceFor(RULES.hard, 1)).toBeLessThan(dropChanceFor(RULES.hard, 4));
+  });
+
+  it('keeps the strong powers for the later waves', () => {
+    expect(unlockedPowers(RULES.hard, 1)).toEqual(['rapid']);
+    expect(unlockedPowers(RULES.hard, 2)).toEqual(['rapid', 'multi']);
+    expect(unlockedPowers(RULES.hard, 3)).toEqual(['rapid', 'multi', 'spread']);
+    expect(unlockedPowers(RULES.hard, 4)).toEqual(POWER_KINDS);
+    expect(unlockedPowers(rules, 2)).toEqual(POWER_KINDS);
   });
 });

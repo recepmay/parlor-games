@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   advance,
+  type Ball,
   BALL_RADIUS,
   ballSpeed,
   BRICK_COLUMNS,
@@ -12,21 +13,30 @@ import {
   brickPoints,
   clampPaddle,
   createBricks,
+  dropChanceFor,
   FIELD_HEIGHT,
   FIELD_WIDTH,
   launch,
   levelCleared,
+  MAX_BALLS,
   newLevel,
+  noPowers,
   PADDLE_Y,
   type Play,
+  POWER_KINDS,
+  POWER_SECONDS,
+  type PowerKind,
   RULES,
+  serveAgain,
+  unlockedPowers,
 } from './brick-breaker.logic';
 
 const PADDLE = RULES.medium.paddleWidth;
 
 /** A level in play with a custom ball and an optional single brick. */
-const playWith = (overrides: Partial<Play>): Play => ({
+const playWith = ({ ball, ...overrides }: Partial<Play> & { ball?: Ball }): Play => ({
   ...newLevel(1, 0),
+  ...(ball ? { balls: [ball] } : {}),
   waiting: false,
   ...overrides,
 });
@@ -51,12 +61,12 @@ describe('brick breaker setup', () => {
     const moved = advance({ ...start, paddleX: 100 }, 0.1, PADDLE, 1).play;
 
     expect(moved.waiting).toBe(true);
-    expect(moved.ball.x).toBe(100);
+    expect(moved.balls[0]?.x).toBe(100);
 
     const launched = launch(start, 80);
     expect(launched.waiting).toBe(false);
-    expect(launched.ball.vy).toBeLessThan(0);
-    expect(Math.hypot(launched.ball.vx, launched.ball.vy)).toBeCloseTo(80, 5);
+    expect(launched.balls[0]!.vy).toBeLessThan(0);
+    expect(Math.hypot(launched.balls[0]!.vx, launched.balls[0]!.vy)).toBeCloseTo(80, 5);
   });
 
   it('speeds the ball up on later levels and keeps the paddle inside the field', () => {
@@ -87,9 +97,9 @@ describe('brick breaker collisions', () => {
       1
     );
 
-    expect(left.play.ball.vx).toBeGreaterThan(0);
-    expect(right.play.ball.vx).toBeLessThan(0);
-    expect(top.play.ball.vy).toBeGreaterThan(0);
+    expect(left.play.balls[0]!.vx).toBeGreaterThan(0);
+    expect(right.play.balls[0]!.vx).toBeLessThan(0);
+    expect(top.play.balls[0]!.vy).toBeGreaterThan(0);
   });
 
   it('bounces off the paddle, angling by where it lands', () => {
@@ -110,8 +120,8 @@ describe('brick breaker collisions', () => {
     );
 
     expect(centre.events).toContain('paddle');
-    expect(centre.play.ball.vy).toBeLessThan(0);
-    expect(Math.abs(edge.play.ball.vx)).toBeGreaterThan(Math.abs(centre.play.ball.vx));
+    expect(centre.play.balls[0]!.vy).toBeLessThan(0);
+    expect(Math.abs(edge.play.balls[0]!.vx)).toBeGreaterThan(Math.abs(centre.play.balls[0]!.vx));
   });
 
   it('removes a brick that is hit, scores it and reverses the ball', () => {
@@ -130,7 +140,7 @@ describe('brick breaker collisions', () => {
     expect(result.events).toContain('brick');
     expect(result.play.bricks.filter((brick) => !brick.alive)).toHaveLength(1);
     expect(result.play.score).toBe(brickPoints(target.row, 5));
-    expect(result.play.ball.vy).toBeGreaterThan(0);
+    expect(result.play.balls[0]!.vy).toBeGreaterThan(0);
   });
 
   it('reports the ball falling past the paddle as a lost ball', () => {
@@ -174,5 +184,134 @@ describe('brick breaker progress', () => {
     expect(
       levelCleared({ ...play, bricks: play.bricks.map((brick) => ({ ...brick, alive: false })) })
     ).toBe(true);
+  });
+});
+
+describe('brick breaker power-ups', () => {
+  const ALWAYS = () => 0;
+  const powered = (kind: PowerKind, overrides: Partial<Play> = {}): Play =>
+    playWith({ powers: { ...noPowers(), [kind]: POWER_SECONDS }, ...overrides });
+  const bottomBrick = createBricks(1).at(-1)!;
+  const belowBottomBrick: Ball = {
+    vx: 0,
+    vy: -80,
+    x: bottomBrick.x + BRICK_WIDTH / 2,
+    y: bottomBrick.y + BRICK_HEIGHT + BALL_RADIUS + 0.2,
+  };
+
+  it('drops a package from a broken brick only when the chance comes up', () => {
+    const lucky = advance(playWith({ ball: belowBottomBrick }), 0.05, PADDLE, 1, 1, ALWAYS);
+    expect(lucky.play.drops).toHaveLength(1);
+    expect(POWER_KINDS).toContain(lucky.play.drops[0]?.kind);
+
+    const unlucky = advance(playWith({ ball: belowBottomBrick }), 0.05, PADDLE, 1, 0, ALWAYS);
+    expect(unlucky.play.drops).toHaveLength(0);
+  });
+
+  it('catches a timed power with the paddle and runs it out', () => {
+    const above = { kind: 'fire' as const, x: 80, y: PADDLE_Y - 8 };
+    const caught = advance(
+      playWith({ ball: { vx: 0, vy: 0, x: 10, y: 20 }, drops: [above], paddleX: 80 }),
+      0.2,
+      PADDLE,
+      1
+    );
+
+    expect(caught.events).toContain('power-up');
+    expect(caught.play.drops).toHaveLength(0);
+    expect(caught.play.powers.fire).toBeGreaterThan(POWER_SECONDS - 0.5);
+    expect(advance(caught.play, POWER_SECONDS + 1, PADDLE, 1).play.powers.fire).toBe(0);
+  });
+
+  it('misses a package that falls beside the paddle', () => {
+    const missed = { kind: 'big' as const, x: 10, y: PADDLE_Y - 8 };
+    const result = advance(
+      playWith({ ball: { vx: 0, vy: 0, x: 150, y: 20 }, drops: [missed], paddleX: 120 }),
+      0.5,
+      PADDLE,
+      1
+    );
+
+    expect(result.play.powers.big).toBe(0);
+    expect(result.play.drops).toHaveLength(0);
+  });
+
+  it('splits every ball into three with a multi ball, up to the limit', () => {
+    const above = { kind: 'multi' as const, x: 80, y: PADDLE_Y - 8 };
+    const ball = { vx: 0, vy: -80, x: 80, y: 60 };
+    const result = advance(playWith({ ball, drops: [above], paddleX: 80 }), 0.2, PADDLE, 1);
+
+    expect(result.play.balls).toHaveLength(3);
+    expect(new Set(result.play.balls.map((each) => Math.sign(each.vx))).size).toBe(3);
+
+    const crowded = playWith({
+      balls: Array.from({ length: MAX_BALLS - 1 }, () => ({ ...ball })),
+      drops: [above],
+      paddleX: 80,
+    });
+    expect(advance(crowded, 0.2, PADDLE, 1).play.balls).toHaveLength(MAX_BALLS);
+  });
+
+  it('only loses a life when the last ball falls', () => {
+    const falling = { vx: 0, vy: 90, x: 10, y: FIELD_HEIGHT - 1 };
+    const safe = { vx: 0, vy: 0, x: 100, y: 20 };
+    const paddleFar = { paddleX: 140 };
+
+    expect(
+      advance(playWith({ balls: [falling, safe], ...paddleFar }), 0.3, PADDLE, 1).events
+    ).not.toContain('floor');
+    expect(
+      advance(playWith({ balls: [falling, safe], ...paddleFar }), 0.3, PADDLE, 1).play.balls
+    ).toHaveLength(1);
+    expect(advance(playWith({ balls: [falling], ...paddleFar }), 0.3, PADDLE, 1).events).toContain(
+      'floor'
+    );
+  });
+
+  it('passes straight through bricks with a fire ball', () => {
+    const result = advance(powered('fire', { balls: [belowBottomBrick] }), 0.05, PADDLE, 1);
+
+    expect(result.events).toContain('brick');
+    expect(result.play.balls[0]?.vy).toBeLessThan(0);
+  });
+
+  it('hits bricks from further away with a big ball', () => {
+    const near = { ...belowBottomBrick, y: belowBottomBrick.y + 1 };
+
+    expect(advance(playWith({ ball: near }), 0.001, PADDLE, 1).events).not.toContain('brick');
+    expect(advance(powered('big', { balls: [near] }), 0.001, PADDLE, 1).events).toContain('brick');
+  });
+
+  it('breaks the bricks around the hit one with an explosive ball', () => {
+    const result = advance(powered('blast', { balls: [belowBottomBrick] }), 0.05, PADDLE, 1);
+    const broken = result.play.bricks.filter((brick) => !brick.alive).length;
+
+    // The hit brick is in the last row and the last column, so it has three neighbours.
+    expect(broken).toBeGreaterThanOrEqual(4);
+    expect(result.events).toContain('explosion');
+    expect(result.play.explosions).toHaveLength(1);
+    expect(advance(result.play, 1, PADDLE, 1).play.explosions).toHaveLength(0);
+  });
+
+  it('serves a single plain ball again after a lost ball', () => {
+    const messy = powered('fire', { drops: [{ kind: 'big', x: 5, y: 5 }] });
+    const served = serveAgain(messy);
+
+    expect(served.balls).toHaveLength(1);
+    expect(served.waiting).toBe(true);
+    expect(served.drops).toHaveLength(0);
+    expect(served.powers).toEqual(noPowers());
+  });
+
+  it('hands out few packages on level 1 and more later', () => {
+    expect(dropChanceFor(0.1, 1)).toBeLessThan(dropChanceFor(0.1, 2));
+    expect(dropChanceFor(0.1, 2)).toBeLessThan(dropChanceFor(0.1, 3));
+    expect(dropChanceFor(0.1, 3)).toBeCloseTo(0.1);
+  });
+
+  it('keeps the strong balls for the later levels', () => {
+    expect(unlockedPowers(1)).toEqual(['big']);
+    expect(unlockedPowers(2)).toEqual(['multi', 'big']);
+    expect(unlockedPowers(3)).toEqual(POWER_KINDS);
   });
 });

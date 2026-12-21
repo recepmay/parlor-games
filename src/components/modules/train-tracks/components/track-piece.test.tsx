@@ -28,15 +28,15 @@ describe('TrackPiece', () => {
     expect(pathsOf(container)[0]).toBe('M50 0 Q50 50 100 50');
   });
 
-  it('draws a stub from one side to the middle', () => {
+  it('fills the cell with a straight piece when it reaches only one side', () => {
     const { container } = render(<TrackPiece sides={['left']} />);
 
-    expect(pathsOf(container)[0]).toBe('M0 50 L50 50');
+    expect(pathsOf(container)[0]).toBe('M0 50 L100 50');
   });
 
-  it('draws a dot when the piece reaches no side', () => {
+  it('fills the cell with a straight piece when it reaches no side yet', () => {
     const { container } = render(<TrackPiece sides={[]} />);
 
-    expect(container.querySelector('circle')).not.toBeNull();
+    expect(pathsOf(container)[0]).toBe('M0 50 L100 50');
   });
 });

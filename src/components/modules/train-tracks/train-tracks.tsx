@@ -37,6 +37,7 @@ import {
   findHint,
   GRID_SIZES,
   type GridSize,
+  hasCrossings,
   isSolved,
   type Mark,
   nextMark,
@@ -44,6 +45,7 @@ import {
   rowOf,
   solutionSides,
   trackSides,
+  trackTotal,
 } from './train-tracks.logic';
 import styles from './train-tracks.module.scss';
 
@@ -198,7 +200,7 @@ function TrainTracks({ difficulty, onFinish }: GameProps) {
         cpu={{ label: t('play.trainTracks.time'), neutral: true, score: formatClock(seconds) }}
         you={{
           label: t('play.trainTracks.track'),
-          score: `${trackCount}/${puzzle.solution.length}`,
+          score: `${trackCount}/${trackTotal(puzzle)}`,
         }}
       />
       <div
@@ -262,7 +264,8 @@ function TrainTracks({ difficulty, onFinish }: GameProps) {
               : [];
           const isWrong =
             mark === 'track' &&
-            (sides.length > 2 ||
+            (sides.length === 3 ||
+              (sides.length === 4 && !hasCrossings(puzzle)) ||
               countInRow(marks, puzzle.size, rowOf(puzzle.size, cell)) >
                 (puzzle.rowClues[rowOf(puzzle.size, cell)] ?? 0) ||
               countInColumn(marks, puzzle.size, columnOf(puzzle.size, cell)) >

@@ -16,11 +16,13 @@ import layout from '@/styles/layout.module.scss';
 
 import {
   advance,
-  BALL_RADIUS,
+  ballRadius,
   ballSpeed,
   BRICK_HEIGHT,
   BRICK_WIDTH,
   clampPaddle,
+  DROP,
+  EXPLOSION_SECONDS,
   FIELD_HEIGHT,
   FIELD_WIDTH,
   launch,
@@ -31,9 +33,13 @@ import {
   PADDLE_SPEED,
   PADDLE_Y,
   type Play,
-  restingBall,
+  POWER_KINDS,
+  POWER_SECONDS,
+  type PowerKind,
   RULES,
+  serveAgain,
   STARTING_LIVES,
+  TIMED_POWERS,
 } from './brick-breaker.logic';
 import styles from './brick-breaker.module.scss';
 
@@ -51,10 +57,21 @@ const ROW_COLORS = [
   '--cat-brain',
 ];
 
+/** One letter on each package, so the powers do not rely on colour alone. */
+const POWER_LETTERS: Record<PowerKind, string> = { big: 'B', blast: 'E', fire: 'F', multi: 'M' };
+const POWER_COLORS: Record<PowerKind, [string, string]> = {
+  big: ['--sky-500', '#38bdf8'],
+  blast: ['--red-500', '#e5384f'],
+  fire: ['--orange-500', '#ff8a3d'],
+  multi: ['--mint-500', '#21c08b'],
+};
+const POWER_BAR = { height: 1.2, margin: 2, width: 9 } as const;
+
 interface Palette {
   ball: string;
   court: string;
   paddle: string;
+  powers: Record<PowerKind, string>;
   rows: string[];
 }
 
@@ -78,7 +95,8 @@ function BrickBreaker({ difficulty, onFinish }: GameProps) {
     const colors = palette.current;
     const context = canvas?.getContext('2d');
     if (!canvas || !context || !colors) return;
-    const { ball, bricks, paddleX } = play.current;
+    const current = play.current;
+    const { balls, bricks, drops, explosions, paddleX, powers } = current;
     context.setTransform(CANVAS_SCALE, 0, 0, CANVAS_SCALE, 0, 0);
     context.fillStyle = colors.court;
     context.fillRect(0, 0, FIELD_WIDTH, FIELD_HEIGHT);
@@ -89,10 +107,48 @@ function BrickBreaker({ difficulty, onFinish }: GameProps) {
     }
     context.fillStyle = colors.paddle;
     context.fillRect(paddleX - rules.paddleWidth / 2, PADDLE_Y, rules.paddleWidth, PADDLE_HEIGHT);
-    context.fillStyle = colors.ball;
-    context.beginPath();
-    context.arc(ball.x, ball.y, BALL_RADIUS, 0, Math.PI * 2);
-    context.fill();
+    for (const explosion of explosions) {
+      const progress = explosion.age / EXPLOSION_SECONDS;
+      context.globalAlpha = 1 - progress;
+      context.fillStyle = colors.powers.blast;
+      context.beginPath();
+      context.arc(explosion.x, explosion.y, BRICK_WIDTH * (0.5 + progress), 0, Math.PI * 2);
+      context.fill();
+      context.globalAlpha = 1;
+    }
+
+    const radius = ballRadius(current);
+    const ballColor = powers.fire > 0 ? colors.powers.fire : colors.ball;
+    for (const ball of balls) {
+      context.fillStyle = ballColor;
+      context.beginPath();
+      context.arc(ball.x, ball.y, radius, 0, Math.PI * 2);
+      context.fill();
+      if (powers.blast > 0) {
+        context.strokeStyle = colors.powers.blast;
+        context.lineWidth = 0.8;
+        context.stroke();
+      }
+    }
+
+    context.font = 'bold 4.5px sans-serif';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    for (const drop of drops) {
+      context.fillStyle = colors.powers[drop.kind];
+      context.fillRect(drop.x - DROP.width / 2, drop.y, DROP.width, DROP.height);
+      context.fillStyle = colors.court;
+      context.fillText(POWER_LETTERS[drop.kind], drop.x, drop.y + DROP.height / 2 + 0.3);
+    }
+
+    // A small bar for each running power, draining as it runs out.
+    TIMED_POWERS.filter((kind) => powers[kind] > 0).forEach((kind, position) => {
+      const left = POWER_BAR.margin + position * (POWER_BAR.width + POWER_BAR.margin);
+      const share = Math.min(1, powers[kind] / POWER_SECONDS);
+      context.fillStyle = colors.powers[kind];
+      context.fillRect(left, 2, POWER_BAR.width * share, POWER_BAR.height);
+      context.fillText(POWER_LETTERS[kind], left + POWER_BAR.width / 2, 6.5);
+    });
   };
 
   // Read the theme colours once, then paint the first frame.
@@ -104,6 +160,9 @@ function BrickBreaker({ difficulty, onFinish }: GameProps) {
       ball: read('--color-text', '#ffffff'),
       court: read('--color-surface-sunken', '#181536'),
       paddle: read('--color-you', '#3556ff'),
+      powers: Object.fromEntries(
+        POWER_KINDS.map((kind) => [kind, read(...POWER_COLORS[kind])])
+      ) as Record<PowerKind, string>,
       rows: ROW_COLORS.map((name) => read(name, '#7a4ef0')),
     };
     draw();
@@ -166,7 +225,13 @@ function BrickBreaker({ difficulty, onFinish }: GameProps) {
       play.current.paddleX + direction.current * PADDLE_SPEED * seconds,
       rules.paddleWidth
     );
-    const result = advance({ ...play.current, paddleX: moved }, seconds, rules.paddleWidth, level);
+    const result = advance(
+      { ...play.current, paddleX: moved },
+      seconds,
+      rules.paddleWidth,
+      level,
+      rules.dropChance
+    );
     play.current = result.play;
     if (result.play.score !== score) setScore(result.play.score);
 
@@ -177,7 +242,7 @@ function BrickBreaker({ difficulty, onFinish }: GameProps) {
       if (remaining <= 0) {
         finish('lose', result.play.score);
       } else {
-        play.current = { ...result.play, ball: restingBall(result.play.paddleX), waiting: true };
+        play.current = serveAgain(result.play);
       }
     } else if (levelCleared(result.play)) {
       if (level >= LEVEL_COUNT) {

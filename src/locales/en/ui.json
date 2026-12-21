@@ -565,6 +565,7 @@
       "rules": [
         "Move the paddle left and right to keep the ball in play. Where the ball lands on the paddle decides where it goes next.",
         "Every brick the ball hits breaks and scores points. Bricks near the top are worth more.",
+        "Broken bricks sometimes drop a package. Catch it with the paddle: M splits the ball into three, F is a fire ball that smashes through bricks, B is a big ball and E is an explosive ball that breaks the bricks around it. F, B and E last ten seconds. Packages are rare on level 1, and the stronger balls only turn up on the later levels.",
         "You have three lives. Lose the ball past the paddle and you lose a life.",
         "Clear the wall to reach the next level. Clear all three levels to win."
       ],
@@ -676,7 +677,7 @@
       "rules": [
         "Lay a single track that runs from the entrance on the left to the exit on the right.",
         "The number beside each row and above each column says how many of its squares hold track.",
-        "The track never touches itself, and it goes straight or turns in every square. Squares that start with track cannot be changed.",
+        "The track never touches itself, and it goes straight or turns in every square. On Hard it can also cross itself: a square with track on all four sides is a crossing that the track runs straight through twice. Squares that start with track cannot be changed.",
         "Tap a square for track, tap again for a cross that marks where there is none, or drag to lay several pieces. A hint fixes one square."
       ],
       "note": "Choose the grid size in the settings. With a keyboard, use the arrow keys to move and Space or Enter to change a square. Less time is better."
@@ -766,7 +767,8 @@
       "tagline": "Shoot down the invaders before they land.",
       "rules": [
         "Move your ship with the left and right arrows, or drag on the field. Fire with Space or by tapping.",
-        "You can only have one shot in the air at a time, so aim before you fire.",
+        "Without a power-up you can only have one shot in the air at a time, so aim before you fire.",
+        "Shot invaders sometimes drop a package. Catch it with your ship for ten seconds of R rapid fire, M triple shot, S spread shot or B explosive shots, which can be combined. Packages are rare in the first wave, and the stronger powers only turn up in later waves.",
         "The invaders move sideways, drop a row at each edge and shoot back. You have three lives.",
         "Clear every wave to win. Each new wave is faster. If the invaders reach your ship, it is over."
       ],
@@ -1921,7 +1923,7 @@
       "level": "Level {count} of {total}",
       "launch": "Launch",
       "launchHint": "Press Space or tap the field to launch the ball.",
-      "hint": "Keep the ball in play. Arrow keys, A and D, or drag.",
+      "hint": "Keep the ball in play and catch the falling packages. Arrow keys, A and D, or drag.",
       "won": "You cleared every level with {score} points.",
       "lost": "Out of lives with {score} points."
     },
@@ -2209,7 +2211,7 @@
       "wave": "Wave {count} of {total}",
       "fire": "Fire",
       "ready": "Press Start. Clear {waves} waves to win.",
-      "playing": "Shoot the invaders.",
+      "playing": "Shoot the invaders and catch the falling packages.",
       "won": "Every wave cleared with {score} points!",
       "lost": "The invaders got through. {score} points.",
       "summaryWon": "All waves cleared, {score} points. Best: {best}.",

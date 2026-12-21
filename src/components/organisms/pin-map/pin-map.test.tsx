@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import PinMap from './pin-map';
+import { mapToPoint, viewHeight, WHOLE_WORLD } from './pin-map.geo';
 import { PIN_MAP_STUB } from './pin-map.stubs';
 
 describe('PinMap', () => {
@@ -19,7 +20,12 @@ describe('PinMap', () => {
 
     fireEvent.keyDown(screen.getByRole('application'), { key: 'Enter' });
 
-    expect(onPlace).toHaveBeenCalledWith({ lat: 0, lng: 0 });
+    const centre = mapToPoint(
+      WHOLE_WORLD.x + WHOLE_WORLD.width / 2,
+      WHOLE_WORLD.y + viewHeight(WHOLE_WORLD.width) / 2
+    );
+    expect(onPlace).toHaveBeenCalledWith(centre);
+    expect(centre.lng).toBeCloseTo(0);
   });
 
   it('zooms in with the button so the pin lands somewhere closer', () => {

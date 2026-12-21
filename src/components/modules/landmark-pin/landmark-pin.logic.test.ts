@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { LANDMARKS } from '@/libraries/constants/landmarks';
+import { LEVELS } from '@/types/game';
 
 import { cpuGuess, landmarksFor, pickLandmarks, ROUNDS, roundWinner } from './landmark-pin.logic';
 
@@ -14,10 +15,17 @@ describe('landmark data', () => {
     expect(new Set(LANDMARKS.map((landmark) => landmark.name)).size).toBe(LANDMARKS.length);
   });
 
-  it('has enough landmarks at each level to fill a game', () => {
-    for (const difficulty of ['easy', 'medium', 'hard'] as const) {
-      expect(landmarksFor(difficulty).length).toBeGreaterThanOrEqual(ROUNDS * 2);
+  it('has enough landmarks at each level to fill several games', () => {
+    for (const difficulty of LEVELS) {
+      expect(landmarksFor(difficulty).length, difficulty).toBeGreaterThanOrEqual(ROUNDS * 3);
     }
+    expect(LANDMARKS.length).toBeGreaterThanOrEqual(250);
+  });
+
+  it('uses each Wikipedia article for one landmark only, so no two rounds show the same picture', () => {
+    const titles = LANDMARKS.map((landmark) => landmark.wikipediaTitle);
+
+    expect(new Set(titles).size).toBe(titles.length);
   });
 });
 

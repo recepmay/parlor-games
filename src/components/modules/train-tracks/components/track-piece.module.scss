@@ -12,6 +12,9 @@
   fill: none;
   stroke: var(--sand-200);
   stroke-dasharray: 4 6;
+
+  /* Starts three units into a gap, so the sleepers sit in the middle of every ten units. */
+  stroke-dashoffset: 7;
   stroke-width: 40;
 }
 
@@ -34,8 +37,4 @@
 
 .wrong {
   stroke: var(--crimson-300);
-}
-
-.lone {
-  fill: var(--cobalt-300);
 }

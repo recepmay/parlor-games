@@ -1,17 +1,25 @@
 import type { GeometryCollection, Topology } from 'topojson-specification';
 
-import { geoEquirectangular, geoPath } from 'd3-geo';
+import { geoMercator, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import atlas from 'world-atlas/countries-50m.json';
 
 import type { GeoPoint } from '@/libraries/utilities/geo';
 
-/** The map is drawn in degrees: x is longitude + 180 and y is 90 - latitude. */
+/**
+ * The map uses the Mercator projection, like web maps, so countries keep their real shapes. It is
+ * drawn in degrees of longitude: x is longitude + 180, and y counts down from the top of the
+ * square world, which Mercator cuts off at about 85 degrees north and south.
+ */
 export const WORLD_WIDTH = 360;
-export const WORLD_HEIGHT = 180;
+export const WORLD_HEIGHT = 360;
 
-/** The window is wider than tall, but less extreme than the world's own 2:1, so the map is not squashed. */
+/** The window is wider than tall, to fit the space the map is given. */
 export const ASPECT = 1.6;
+
+/** The latitude where the square Mercator world ends. */
+const MAXIMUM_LATITUDE = 85.0511;
+const RADIANS_PER_DEGREE = Math.PI / 180;
 
 export interface MapView {
   /** Width of the visible window in degrees of longitude. The height follows from ASPECT. */
@@ -24,10 +32,11 @@ export function viewHeight(width: number): number {
   return width / ASPECT;
 }
 
+/** All of the world's longitudes, from about 78 degrees north to 68 degrees south, where the land is. */
 export const WHOLE_WORLD: MapView = {
   width: WORLD_WIDTH,
   x: 0,
-  y: (WORLD_HEIGHT - viewHeight(WORLD_WIDTH)) / 2,
+  y: 50,
 };
 export const MIN_VIEW_WIDTH = 2;
 
@@ -56,11 +65,15 @@ export function gridStep(viewWidth: number): number {
 }
 
 export function mapToPoint(x: number, y: number): GeoPoint {
-  return { lat: 90 - y, lng: x - 180 };
+  const stretched = (WORLD_HEIGHT / 2 - y) * RADIANS_PER_DEGREE;
+  const lat = (2 * Math.atan(Math.exp(stretched)) - Math.PI / 2) / RADIANS_PER_DEGREE;
+  return { lat, lng: x - 180 };
 }
 
 export function pointToMap(point: GeoPoint): { x: number; y: number } {
-  return { x: point.lng + 180, y: 90 - point.lat };
+  const lat = Math.min(MAXIMUM_LATITUDE, Math.max(-MAXIMUM_LATITUDE, point.lat));
+  const stretched = Math.log(Math.tan(Math.PI / 4 + (lat * RADIANS_PER_DEGREE) / 2));
+  return { x: point.lng + 180, y: WORLD_HEIGHT / 2 - stretched / RADIANS_PER_DEGREE };
 }
 
 /** A view that shows every point with some margin around them. */
@@ -95,7 +108,7 @@ export function landPath(): string {
   if (cachedLandPath) return cachedLandPath;
   const topology = atlas as unknown as Topology;
   const countries = feature(topology, topology.objects.countries as GeometryCollection);
-  const projection = geoEquirectangular()
+  const projection = geoMercator()
     .scale(180 / Math.PI)
     .translate([WORLD_WIDTH / 2, WORLD_HEIGHT / 2]);
   const path = geoPath(projection);

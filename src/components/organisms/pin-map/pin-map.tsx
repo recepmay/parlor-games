@@ -197,8 +197,10 @@ function PinMap({ fitPoints, labels, markers, onPlace, resetKey }: PinMapProps) 
     verticalLines.push(lng + 180);
   }
   const horizontalLines: number[] = [];
-  for (let lat = Math.ceil((90 - view.y - height) / step) * step; lat <= 90 - view.y; lat += step) {
-    horizontalLines.push(90 - lat);
+  const topLatitude = mapToPoint(0, view.y).lat;
+  const bottomLatitude = mapToPoint(0, view.y + height).lat;
+  for (let lat = Math.ceil(bottomLatitude / step) * step; lat <= topLatitude; lat += step) {
+    horizontalLines.push(pointToMap({ lat, lng: 0 }).y);
   }
 
   return (

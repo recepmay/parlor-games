@@ -5,12 +5,14 @@ import {
   cellOf,
   countInColumn,
   countInRow,
+  countTurns,
   createMarks,
   createPuzzle,
   entryCell,
   exitCell,
   findHint,
   GRID_SIZES,
+  hasCrossings,
   isSolved,
   type Mark,
   nextMark,
@@ -139,16 +141,50 @@ describe('createPuzzle', () => {
     }
   });
 
-  it('never lets the track touch itself', () => {
+  it('never lets the track touch itself, except where it crosses over itself', () => {
     for (const puzzle of puzzles) {
-      puzzle.solution.forEach((cell, index) => {
+      const cells = [...new Set(puzzle.solution)];
+      for (const cell of cells) {
         const touching = adjacentCells(puzzle.size, cell).filter((next) =>
-          puzzle.solution.includes(next.cell)
+          cells.includes(next.cell)
         );
-        const expected = index === 0 || index === puzzle.solution.length - 1 ? 1 : 2;
-        expect(touching).toHaveLength(expected);
-      });
+        const isEnd = cell === entryCell(puzzle) || cell === exitCell(puzzle);
+        const isCrossing = puzzle.solution.indexOf(cell) !== puzzle.solution.lastIndexOf(cell);
+        expect(touching).toHaveLength(isCrossing ? 4 : isEnd ? 1 : 2);
+      }
     }
+  });
+
+  it('only crosses itself on hard, and does so on most hard puzzles', () => {
+    const crossingCounts = (difficulty: 'easy' | 'hard' | 'medium') =>
+      GRID_SIZES.flatMap((size) =>
+        Array.from({ length: 10 }, (_, seed) =>
+          hasCrossings(createPuzzle(size, difficulty, seededRandom(seed + 3 * size)))
+        )
+      );
+
+    expect(crossingCounts('easy').some(Boolean)).toBe(false);
+    expect(crossingCounts('medium').some(Boolean)).toBe(false);
+    const hard = crossingCounts('hard');
+    expect(hard.filter(Boolean).length).toBeGreaterThan(hard.length / 2);
+  });
+
+  it('is solved by a track that goes straight over a crossing twice, and not with an arm missing', () => {
+    let puzzle = createPuzzle(7, 'hard', seededRandom(1));
+    for (let seed = 2; !hasCrossings(puzzle) && seed < 20; seed++) {
+      puzzle = createPuzzle(7, 'hard', seededRandom(seed));
+    }
+    expect(hasCrossings(puzzle)).toBe(true);
+    const marks = createMarks(puzzle).map((): Mark => 'empty');
+    for (const cell of puzzle.solution) marks[cell] = 'track';
+    expect(isSolved(marks, puzzle)).toBe(true);
+
+    const crossing = puzzle.solution.find(
+      (cell) => puzzle.solution.indexOf(cell) !== puzzle.solution.lastIndexOf(cell)
+    ) as number;
+    const arm = adjacentCells(puzzle.size, crossing)[0]?.cell as number;
+    marks[arm] = 'empty';
+    expect(isSolved(marks, puzzle)).toBe(false);
   });
 
   it('gives every row and column the number of its track cells', () => {
@@ -171,6 +207,28 @@ describe('createPuzzle', () => {
       expect(puzzle.givens).toContain(exitCell(puzzle));
       puzzle.givens.forEach((cell) => expect(puzzle.solution).toContain(cell));
     }
+  });
+
+  it('turns a little on easy, more on medium, and winds on hard', () => {
+    for (const size of GRID_SIZES) {
+      const turns = (difficulty: 'easy' | 'hard' | 'medium') =>
+        Array.from({ length: 12 }, (_, seed) =>
+          countTurns(createPuzzle(size, difficulty, seededRandom(seed + 7 * size)))
+        );
+
+      turns('easy').forEach((count) => expect(count).toBeLessThanOrEqual(4));
+      const average = (counts: number[]) =>
+        counts.reduce((sum, count) => sum + count, 0) / counts.length;
+      expect(average(turns('medium'))).toBeGreaterThan(average(turns('easy')));
+      expect(average(turns('hard'))).toBeGreaterThan(average(turns('medium')));
+    }
+  });
+
+  it('counts the turns of a track, including the ones at the entry and the exit', () => {
+    expect(countTurns(PUZZLE)).toBe(2);
+    expect(
+      countTurns({ ...PUZZLE, entryRow: 0, exitRow: 0, size: 4, solution: [0, 1, 2, 3] })
+    ).toBe(0);
   });
 
   it('shows less of the track on harder levels', () => {

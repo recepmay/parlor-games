@@ -22,6 +22,8 @@ import layout from '@/styles/layout.module.scss';
 import {
   advance,
   CELL,
+  DROP,
+  EXPLOSION_SECONDS,
   FIELD_HEIGHT,
   FIELD_WIDTH,
   fire,
@@ -29,6 +31,9 @@ import {
   moveShipTo,
   newWave,
   type Play,
+  POWER_KINDS,
+  POWER_SECONDS,
+  type PowerKind,
   RULES,
   SHIP,
   STARTING_LIVES,
@@ -39,14 +44,27 @@ const FIRE_KEYS = [' ', 'ArrowUp', 'w', 'W'];
 const BLINKS_PER_SECOND = 8;
 
 const COLORS = {
+  blast: ['--orange-500', '#ff8a3d'],
   enemyShot: ['--red-500', '#e5384f'],
   invaderOne: ['--rose-500', '#ff5c9a'],
   invaderThree: ['--mint-500', '#21c08b'],
   invaderTwo: ['--grape-500', '#8b5cf6'],
+  multi: ['--mint-500', '#21c08b'],
+  rapid: ['--yellow-500', '#ffd23f'],
   ship: ['--color-you', '#3556ff'],
   shot: ['--color-text', '#ffffff'],
   sky: ['--color-surface-sunken', '#181536'],
+  spread: ['--sky-500', '#38bdf8'],
 } as const;
+
+/** One letter on each package, so the powers do not rely on colour alone. */
+const POWER_LETTERS: Record<PowerKind, string> = {
+  blast: 'B',
+  multi: 'M',
+  rapid: 'R',
+  spread: 'S',
+};
+const POWER_BAR = { height: 4, margin: 6, width: 22 } as const;
 
 function SpaceInvaders({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
@@ -98,10 +116,46 @@ function SpaceInvaders({ difficulty, onFinish }: GameProps) {
       context.fillRect(left + INVADER.width - 10, top + 4, 3, 3);
     });
 
-    context.fillStyle = colors.shot;
-    if (current.bullet) context.fillRect(current.bullet.x - 1.5, current.bullet.y, 3, 10);
+    for (const bullet of current.bullets) {
+      context.fillStyle = bullet.isExplosive ? colors.blast : colors.shot;
+      context.fillRect(bullet.x - 1.5, bullet.y, 3, 10);
+    }
     context.fillStyle = colors.enemyShot;
     for (const bullet of current.enemyBullets) context.fillRect(bullet.x - 2, bullet.y, 4, 10);
+
+    for (const explosion of current.explosions) {
+      const progress = explosion.age / EXPLOSION_SECONDS;
+      context.globalAlpha = 1 - progress;
+      context.fillStyle = colors.blast;
+      context.beginPath();
+      context.arc(explosion.x, explosion.y, CELL.width * (0.5 + progress), 0, Math.PI * 2);
+      context.fill();
+      context.globalAlpha = 1;
+    }
+
+    context.font = 'bold 12px sans-serif';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    for (const drop of current.drops) {
+      context.fillStyle = colors[drop.kind];
+      context.fillRect(drop.x - DROP.width / 2, drop.y, DROP.width, DROP.height);
+      context.fillStyle = colors.sky;
+      context.fillText(POWER_LETTERS[drop.kind], drop.x, drop.y + DROP.height / 2 + 1);
+    }
+
+    // A small bar for each power the ship has, draining as it runs out.
+    POWER_KINDS.filter((kind) => current.powers[kind] > 0).forEach((kind, position) => {
+      const share = Math.min(1, current.powers[kind] / POWER_SECONDS);
+      const left = POWER_BAR.margin + position * (POWER_BAR.width + POWER_BAR.margin);
+      context.fillStyle = colors[kind];
+      context.fillRect(
+        left,
+        FIELD_HEIGHT - POWER_BAR.margin - POWER_BAR.height,
+        POWER_BAR.width * share,
+        POWER_BAR.height
+      );
+      context.fillText(POWER_LETTERS[kind], left + POWER_BAR.width / 2, FIELD_HEIGHT - 20);
+    });
 
     // The ship blinks while it is protected. Reduced motion shows it dimmed instead.
     const protectedNow = current.invulnerable > 0;
