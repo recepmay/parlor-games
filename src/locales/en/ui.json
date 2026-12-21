@@ -670,6 +670,17 @@
       ],
       "note": "Choose the grid size in the settings. With a keyboard, use the arrow keys to move and Space or Enter to change a cell. Less time is better."
     },
+    "train-tracks": {
+      "title": "Train Tracks",
+      "tagline": "Lay one track from the entrance to the exit.",
+      "rules": [
+        "Lay a single track that runs from the entrance on the left to the exit on the right.",
+        "The number beside each row and above each column says how many of its squares hold track.",
+        "The track never touches itself, and it goes straight or turns in every square. Squares that start with track cannot be changed.",
+        "Tap a square for track, tap again for a cross that marks where there is none, or drag to lay several pieces. A hint fixes one square."
+      ],
+      "note": "Choose the grid size in the settings. With a keyboard, use the arrow keys to move and Space or Enter to change a square. Less time is better."
+    },
     "simon-says": {
       "title": "Simon Says",
       "tagline": "Watch the pattern. Repeat it back.",
@@ -2033,6 +2044,28 @@
       "prompt": "Tap a cell for a dot, tap again for a king.",
       "conflict": "Some kings share a row, column or color, or touch.",
       "solved": "Every king is in place!",
+      "summary": "{time} and {hints} hints."
+    },
+    "trainTracks": {
+      "sizeLabel": "Grid size",
+      "sizeOption": "{size} × {size}",
+      "boardLabel": "Train Tracks grid",
+      "cell": "Row {row}, column {column}{place}: {state}{fixed}",
+      "state": {
+        "empty": "empty",
+        "track": "track",
+        "cross": "marked, no track"
+      },
+      "fixed": ", fixed",
+      "entrance": ", entrance",
+      "exit": ", exit",
+      "rowClue": "Row {row}: {clue} squares of track, {placed} so far",
+      "columnClue": "Column {column}: {clue} squares of track, {placed} so far",
+      "time": "Time",
+      "track": "Track",
+      "hint": "Hint",
+      "prompt": "Tap a square to lay track. Tap again for a cross, or drag to lay several pieces.",
+      "solved": "The train can ride from the entrance to the exit!",
       "summary": "{time} and {hints} hints."
     },
     "simonSays": {

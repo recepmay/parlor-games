@@ -1,6 +1,7 @@
 @use '@/styles/functions/units' as *;
 
 .board {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(9, minmax(0, 1fr));
   gap: rem(2);
@@ -45,13 +46,44 @@
   border-bottom-right-radius: var(--radius-sm);
 }
 
-/* The thicker lines between the nine boxes. */
-.boxRight {
-  box-shadow: rem(2) 0 0 0 var(--color-border-strong);
-}
+/*
+ * The thicker lines between the nine boxes, drawn over the gaps between cells. The grid has eight
+ * gaps of rem(2), so a box edge sits after a third of the cells plus the gaps before it.
+ */
+.board::after {
+  --box-line-color: color-mix(in srgb, var(--color-you) 65%, var(--color-border-strong));
+  --box-line-width: #{rem(5)};
+  --box-first-edge: calc((100% - #{rem(16)}) / 3 + #{rem(4.5)} - var(--box-line-width) / 2);
+  --box-second-edge: calc((100% - #{rem(16)}) * 2 / 3 + #{rem(9.5)} - var(--box-line-width) / 2);
 
-.boxBottom {
-  margin-bottom: rem(2);
+  content: '';
+  position: absolute;
+  inset: rem(3);
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(
+      90deg,
+      transparent var(--box-first-edge),
+      var(--box-line-color) var(--box-first-edge),
+      var(--box-line-color) calc(var(--box-first-edge) + var(--box-line-width)),
+      transparent calc(var(--box-first-edge) + var(--box-line-width)),
+      transparent var(--box-second-edge),
+      var(--box-line-color) var(--box-second-edge),
+      var(--box-line-color) calc(var(--box-second-edge) + var(--box-line-width)),
+      transparent calc(var(--box-second-edge) + var(--box-line-width))
+    ),
+    linear-gradient(
+      180deg,
+      transparent var(--box-first-edge),
+      var(--box-line-color) var(--box-first-edge),
+      var(--box-line-color) calc(var(--box-first-edge) + var(--box-line-width)),
+      transparent calc(var(--box-first-edge) + var(--box-line-width)),
+      transparent var(--box-second-edge),
+      var(--box-line-color) var(--box-second-edge),
+      var(--box-line-color) calc(var(--box-second-edge) + var(--box-line-width)),
+      transparent calc(var(--box-second-edge) + var(--box-line-width))
+    );
+  pointer-events: none;
 }
 
 .given {

@@ -214,8 +214,6 @@ function Sudoku({ difficulty, onFinish }: GameProps) {
               aria-label={describeCell(index)}
               className={classNames(
                 styles.cell,
-                columnOf(index) % 3 === 2 && columnOf(index) !== SIZE - 1 && styles.boxRight,
-                rowOf(index) % 3 === 2 && rowOf(index) !== SIZE - 1 && styles.boxBottom,
                 selected !== null && peers.includes(index) && styles.peer,
                 selected !== null &&
                   selectedValue !== 0 &&

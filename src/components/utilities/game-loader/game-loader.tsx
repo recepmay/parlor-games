@@ -368,6 +368,10 @@ const registry: Record<Exclude<GameSlug, LevelGameSlug>, ComponentType<GameProps
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
+  'train-tracks': dynamic(() => import('@/components/modules/train-tracks/train-tracks'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
   'vanishing-maze': dynamic(() => import('@/components/modules/vanishing-maze/vanishing-maze'), {
     loading: () => <GameSkeleton />,
     ssr: false,

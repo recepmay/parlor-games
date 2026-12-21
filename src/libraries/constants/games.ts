@@ -72,6 +72,7 @@ export const GAME_SLUGS = [
   'arrows',
   'shikaku',
   'kings',
+  'train-tracks',
   'simon-says',
   'nonogram',
   'number-detective',
@@ -538,6 +539,14 @@ export const GAMES: readonly GameMeta[] = [
     modes: soloOnly,
     shape: 'arch',
     slug: 'kings',
+  },
+  {
+    category: 'brain',
+    hasDifficulty: true,
+    icon: 'train-tracks',
+    modes: soloOnly,
+    shape: 'pill',
+    slug: 'train-tracks',
   },
   {
     category: 'quick',
