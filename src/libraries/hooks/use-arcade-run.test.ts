@@ -70,7 +70,7 @@ describe('useArcadeRun', () => {
     act(() => {
       vi.advanceTimersByTime(800);
     });
-    expect(win.onFinish).toHaveBeenCalledWith({ outcome: 'win', summary: 'best 10' });
+    expect(win.onFinish).toHaveBeenCalledWith({ outcome: 'win', score: 10, summary: 'best 10' });
 
     const loss = setup(10);
     act(() => loss.result.current.start());
@@ -80,7 +80,7 @@ describe('useArcadeRun', () => {
     act(() => {
       vi.advanceTimersByTime(800);
     });
-    expect(loss.onFinish).toHaveBeenCalledWith({ outcome: 'lose', summary: 'best 10' });
+    expect(loss.onFinish).toHaveBeenCalledWith({ outcome: 'lose', score: 3, summary: 'best 10' });
     expect(loss.result.current.phase).toBe('over');
   });
 
@@ -112,7 +112,7 @@ describe('useArcadeRun', () => {
     });
 
     expect(onFinish).toHaveBeenCalledTimes(1);
-    expect(onFinish).toHaveBeenCalledWith({ outcome: 'lose', summary: 'first' });
+    expect(onFinish).toHaveBeenCalledWith({ outcome: 'lose', score: 3, summary: 'first' });
   });
 
   it('lets a game decide the outcome itself', () => {
@@ -126,6 +126,6 @@ describe('useArcadeRun', () => {
       vi.advanceTimersByTime(800);
     });
 
-    expect(onFinish).toHaveBeenCalledWith({ outcome: 'win', summary: 'cleared' });
+    expect(onFinish).toHaveBeenCalledWith({ outcome: 'win', score: 1, summary: 'cleared' });
   });
 });

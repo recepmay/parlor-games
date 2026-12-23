@@ -9,6 +9,7 @@ import {
   findWin,
   isDraw,
   landingRow,
+  parseColumnMove,
   type Player,
   ROWS,
   WINDOWS,
@@ -98,5 +99,18 @@ describe('four in a row rules', () => {
     // Player 1 threatens the bottom row at column 3; player 2 must block.
     const board = play([0, 6, 1, 6, 2]);
     expect(bestColumns(board, 2, 3)).toEqual([3]);
+  });
+});
+
+describe('parseColumnMove', () => {
+  it('accepts a column on the board', () => {
+    expect(parseColumnMove({ column: 3 })).toEqual({ column: 3 });
+  });
+
+  it('rejects anything else', () => {
+    expect(parseColumnMove(null)).toBeNull();
+    expect(parseColumnMove({ column: COLS })).toBeNull();
+    expect(parseColumnMove({ column: 1.5 })).toBeNull();
+    expect(parseColumnMove({ column: '2' })).toBeNull();
   });
 });

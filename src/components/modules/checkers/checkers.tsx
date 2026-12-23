@@ -10,7 +10,9 @@ import StatusLine from '@/components/atoms/status-line/status-line';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useGridNavigation } from '@/libraries/hooks/use-grid-navigation';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
-import { outcomeOf, type Player } from '@/libraries/utilities/two-player';
+import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
+import { parseSquareMove, type SquareMove } from '@/libraries/utilities/online-moves';
+import { outcomeFor, type Player } from '@/libraries/utilities/two-player';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -29,16 +31,28 @@ type Refusal = 'illegalMove' | 'mustCapture' | 'mustContinue' | 'noPiece' | 'stu
 
 const SQUARES = Array.from({ length: BOARD_SIZE * BOARD_SIZE }, (_, square) => square);
 
-function Checkers({ onFinish }: GameProps) {
+const parseSquares = (payload: unknown) => parseSquareMove(payload, BOARD_SIZE * BOARD_SIZE);
+
+function Checkers({ onFinish, online, players }: GameProps) {
   const { t } = useT();
   const [game, setGame] = useState(newGame);
   const [selected, setSelected] = useState<null | number>(null);
   const [refusal, setRefusal] = useState<null | Refusal>(null);
   const navigation = useGridNavigation(BOARD_SIZE, BOARD_SIZE * BOARD_SIZE);
-  const names: Record<Player, string> = { 1: t('common.player1'), 2: t('common.player2') };
+  const { isOnline, localPlayer, sendMove } = useOnlineTurns({
+    online,
+    onRemoteMove: handleRemoteMove,
+    parseMove: parseSquares,
+  });
+  // Online, each person plays from their own device under the name they gave the room.
+  const names: Record<Player, string> = {
+    1: (isOnline && players[0]?.name) || t('common.player1'),
+    2: (isOnline && players[1]?.name) || t('common.player2'),
+  };
   const playing = game.status === 'playing';
+  const isMyTurn = !isOnline || game.turn === localPlayer;
 
-  const moves = useMemo(() => legalMoves(game), [game]);
+  const moves = useMemo(() => (isMyTurn ? legalMoves(game) : []), [game, isMyTurn]);
   const movablePieces = useMemo(() => new Set(moves.map((move) => move.from)), [moves]);
   const destinations = useMemo(
     () => new Set(moves.filter((move) => move.from === selected).map((move) => move.to)),
@@ -54,10 +68,10 @@ function Checkers({ onFinish }: GameProps) {
       quietLimit: t('play.checkers.quietLimit'),
     };
     return {
-      outcome: outcomeOf(game.winner),
+      outcome: outcomeFor(game.winner, localPlayer),
       summary: game.endReason ? summaries[game.endReason] : undefined,
     };
-  }, [game, t]);
+  }, [game, t, localPlayer]);
   useMatchResult(result, onFinish);
 
   const refusalTexts: Record<Refusal, string> = {
@@ -68,13 +82,24 @@ function Checkers({ onFinish }: GameProps) {
     stuck: t('play.checkers.stuck'),
   };
 
+  /** A move another person made on their device. */
+  function handleRemoteMove(move: SquareMove, player: Player) {
+    if (game.turn !== player) return;
+    const played = playMove(game, move.from, move.to);
+    if (!played.ok) return;
+    setGame(played.state);
+    setSelected(null);
+    setRefusal(null);
+  }
+
   const press = (square: number) => {
-    if (!playing) return;
+    if (!playing || !isMyTurn) return;
     const piece = game.board[square];
     if (selected !== null && destinations.has(square)) {
       const move = playMove(game, selected, square);
       if (move.ok) {
         setGame(move.state);
+        if (isOnline) sendMove({ from: selected, to: square });
         setSelected(move.state.mustContinueFrom);
         setRefusal(null);
       } else {

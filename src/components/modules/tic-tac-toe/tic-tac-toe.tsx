@@ -20,6 +20,7 @@ import {
   isFull,
   type Mark,
   other,
+  parseOnlineMessage,
 } from './tic-tac-toe.logic';
 import styles from './tic-tac-toe.module.scss';
 
@@ -42,7 +43,10 @@ function OMark() {
   );
 }
 
-function TicTacToe({ difficulty, mode, onFinish }: GameProps) {
+/** The first seat of a room plays X, the second plays O. */
+const markOfSeat = (seatId: string): Mark => (seatId === 'seat-1' ? 'X' : 'O');
+
+function TicTacToe({ difficulty, mode, onFinish, online, players }: GameProps) {
   const { t } = useT();
   const later = useLater();
   const [board, setBoard] = useState<Board>(emptyBoard);
@@ -51,7 +55,12 @@ function TicTacToe({ difficulty, mode, onFinish }: GameProps) {
   const [scores, setScores] = useState<Record<Mark, number>>({ O: 0, X: 0 });
   const [roundEnd, setRoundEnd] = useState<null | RoundEnd>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
-  const local = mode === 'local';
+  // Two people on one device, or each on their own device: either way there is no computer player.
+  const isOnline = mode === 'online' && online !== undefined;
+  const local = mode === 'local' || isOnline;
+  const localMark: Mark = online ? markOfSeat(online.localSeatId) : 'X';
+  const messagesSent = useRef(0);
+  const latestRound = useRef(0);
 
   const matchWinner: Mark | null =
     scores.X >= ROUNDS_TO_WIN ? 'X' : scores.O >= ROUNDS_TO_WIN ? 'O' : null;
@@ -82,16 +91,37 @@ function TicTacToe({ difficulty, mode, onFinish }: GameProps) {
     return later(() => play(chooseCpuMove(board, 'O', difficulty), 'O'), 450);
   }, [board, turn, roundEnd, matchWinner, local, difficulty, later, play]);
 
+  const goToRound = useCallback((round: number) => {
+    // Both people may press "next round"; the round only starts once.
+    if (round <= latestRound.current) return;
+    latestRound.current = round;
+    setRoundIndex(round);
+    setBoard(emptyBoard());
+    setRoundEnd(null);
+    setTurn(round % 2 === 0 ? 'X' : 'O'); // the starter alternates each round
+  }, []);
+
+  // The other person's moves arrive from their device.
+  useEffect(() => {
+    if (!online) return;
+    return online.subscribe((payload, seatId) => {
+      const message = parseOnlineMessage(payload);
+      if (!message) return;
+      if (message.kind === 'mark') play(message.cell, markOfSeat(seatId));
+      else goToRound(message.round);
+    });
+  }, [online, play, goToRound]);
+
   // Report the match once the final board has been seen for a moment.
   useEffect(() => {
     if (!matchWinner) return;
     return later(() => {
       onFinish({
-        outcome: matchWinner === 'X' ? 'win' : 'lose',
-        summary: t('race.summary', { cpu: scores.O, you: scores.X }),
+        outcome: matchWinner === localMark ? 'win' : 'lose',
+        summary: t('race.summary', { cpu: scores[other(localMark)], you: scores[localMark] }),
       });
     }, 900);
-  }, [matchWinner, scores, onFinish, later, t]);
+  }, [matchWinner, scores, onFinish, later, t, localMark]);
 
   useEffect(() => {
     if (roundEnd && !matchWinner) nextRef.current?.focus();
@@ -99,15 +129,28 @@ function TicTacToe({ difficulty, mode, onFinish }: GameProps) {
 
   const startNextRound = () => {
     const nextIndex = roundIndex + 1;
-    setRoundIndex(nextIndex);
-    setBoard(emptyBoard());
-    setRoundEnd(null);
-    setTurn(nextIndex % 2 === 0 ? 'X' : 'O'); // the starter alternates each round
+    goToRound(nextIndex);
+    online?.send({ kind: 'next', round: nextIndex }, messagesSent.current);
+    messagesSent.current += 1;
+  };
+
+  const markCell = (index: number) => {
+    play(index, turn);
+    online?.send({ cell: index, kind: 'mark' }, messagesSent.current);
+    messagesSent.current += 1;
   };
 
   const names = {
-    O: local ? t('common.player2') : t('common.cpu'),
-    X: local ? t('common.player1') : t('common.you'),
+    O: isOnline
+      ? (players[1]?.name ?? t('common.player2'))
+      : local
+        ? t('common.player2')
+        : t('common.cpu'),
+    X: isOnline
+      ? (players[0]?.name ?? t('common.player1'))
+      : local
+        ? t('common.player1')
+        : t('common.you'),
   };
 
   const status = (() => {
@@ -116,21 +159,22 @@ function TicTacToe({ difficulty, mode, onFinish }: GameProps) {
         return { text: t('play.ticTacToe.drawReplay'), tone: 'neutral' as const };
       return {
         text:
-          roundEnd.winner === 'X' && !local
+          roundEnd.winner === localMark && (!local || isOnline)
             ? t('play.ticTacToe.roundWonYou')
             : t('play.ticTacToe.roundWon', { name: names[roundEnd.winner] }),
-        tone: roundEnd.winner === 'X' ? ('you' as const) : ('cpu' as const),
+        tone: roundEnd.winner === localMark ? ('you' as const) : ('cpu' as const),
       };
     }
     if (!local && turn === 'O')
       return { text: t('play.ticTacToe.cpuThinking'), tone: 'cpu' as const };
     return {
       text: t('play.ticTacToe.turn', { mark: turn, name: names[turn] }),
-      tone: turn === 'X' ? ('you' as const) : ('cpu' as const),
+      tone: turn === localMark ? ('you' as const) : ('cpu' as const),
     };
   })();
 
-  const humanTurn = !roundEnd && !matchWinner && (local || turn === 'X');
+  const humanTurn =
+    !roundEnd && !matchWinner && (isOnline ? turn === localMark : local || turn === 'X');
 
   return (
     <div className={layout.stack}>
@@ -156,7 +200,7 @@ function TicTacToe({ difficulty, mode, onFinish }: GameProps) {
               className={classNames(styles.cell, winning && styles.winning, cell && styles.taken)}
               disabled={!humanTurn || cell !== null}
               key={index}
-              onClick={() => play(index, turn)}
+              onClick={() => markCell(index)}
               type="button"
             >
               {cell === 'X' && <XMark />}

@@ -4,6 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import { I18nProvider } from '@/libraries/contexts/i18n-context';
+import {
+  createOnlineMatchStub,
+  ONLINE_PLAYERS_STUB,
+} from '@/libraries/utilities/online-match.stubs';
 import { GAME_PROPS_STUB } from '@/types/game.stubs';
 
 import WordChain from './word-chain';
@@ -140,5 +144,68 @@ describe('WordChain', () => {
     advanceSeconds(1);
 
     expect(window.localStorage.getItem('parlor:best:word-chain-chain')).toBe('1');
+  });
+
+  describe('online', () => {
+    const renderOnline = (localSeatId: string) => {
+      const stub = createOnlineMatchStub(localSeatId);
+      render(
+        <I18nProvider>
+          <WordChain
+            {...GAME_PROPS_STUB}
+            mode="online"
+            online={stub.online}
+            players={ONLINE_PLAYERS_STUB}
+          />
+        </I18nProvider>
+      );
+      return stub;
+    };
+
+    it('sends the word the first player plays', () => {
+      const { send } = renderOnline('seat-1');
+
+      fireEvent.change(screen.getByLabelText('Ada, your word'), { target: { value: 'apple' } });
+      fireEvent.click(screen.getByRole('button', { name: 'Play word' }));
+
+      expect(send).toHaveBeenCalledWith({ kind: 'word', word: 'apple' }, 0);
+    });
+
+    it('does not let the second player type before the first has played', () => {
+      renderOnline('seat-2');
+
+      expect(screen.getByLabelText('Ada, your word')).toHaveProperty('disabled', true);
+    });
+
+    it('shows the other word and then lets the local player answer', () => {
+      const { deliver } = renderOnline('seat-2');
+
+      act(() => deliver({ kind: 'word', word: 'apple' }, 'seat-1'));
+
+      expect(screen.getByLabelText('Bo, your word')).toHaveProperty('disabled', false);
+    });
+
+    it('ends the match when the other player gives up', () => {
+      const onFinish = vi.fn();
+      vi.useFakeTimers();
+      const stub = createOnlineMatchStub('seat-2');
+      render(
+        <I18nProvider>
+          <WordChain
+            {...GAME_PROPS_STUB}
+            mode="online"
+            onFinish={onFinish}
+            online={stub.online}
+            players={ONLINE_PLAYERS_STUB}
+          />
+        </I18nProvider>
+      );
+
+      act(() => stub.deliver({ kind: 'forfeit', reason: 'gave-up' }, 'seat-1'));
+      act(() => vi.advanceTimersByTime(2000));
+
+      expect(onFinish).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'win' }));
+      vi.useRealTimers();
+    });
   });
 });

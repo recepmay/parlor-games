@@ -1,31 +1,24 @@
 @use '@/styles/functions/units' as *;
+@use '@/styles/mixins/seat-tone' as *;
 
 .root {
+  @include seat-tones;
+
   display: grid;
   gap: var(--space-4);
   justify-items: center;
   padding: var(--space-8) var(--space-5);
-  border: rem(2) solid var(--player-color);
+  border: rem(2) solid var(--seat-color);
   border-radius: var(--radius-lg);
   text-align: center;
   background: var(--color-surface-sunken);
-
-  &[data-tone='you'] {
-    --player-color: var(--color-you);
-    --player-text: var(--color-you-text);
-  }
-
-  &[data-tone='cpu'] {
-    --player-color: var(--color-cpu);
-    --player-text: var(--color-cpu-text);
-  }
 }
 
 .title {
   margin: 0;
   font-size: var(--size-xl);
   font-weight: 800;
-  color: var(--player-text);
+  color: var(--seat-text);
 }
 
 .description {

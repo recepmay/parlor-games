@@ -10,15 +10,20 @@ import StatusLine from '@/components/atoms/status-line/status-line';
 import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
+import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
 import layout from '@/styles/layout.module.scss';
 
 import Hand from './components/hand';
-import { chooseCpuMove, compareMoves, type Move, MOVES } from './rock-paper-scissors.logic';
+import { chooseCpuMove, compareMoves, isMove, type Move, MOVES } from './rock-paper-scissors.logic';
 import styles from './rock-paper-scissors.module.scss';
 
 const ROUNDS_TO_WIN = 2;
 
-type Phase = 'handOver' | 'pickFirst' | 'pickSecond' | 'reveal';
+interface MovePayload {
+  move: Move;
+}
+
+type Phase = 'handOver' | 'pickFirst' | 'pickSecond' | 'reveal' | 'waitForOpponent';
 
 interface Reveal {
   first: Move;
@@ -26,21 +31,45 @@ interface Reveal {
   winner: 'draw' | 'first' | 'second';
 }
 
-function RockPaperScissors({ difficulty, mode, onFinish }: GameProps) {
+/** A pick from the network is only trusted when it names one of the three moves. */
+function parsePick(payload: unknown): MovePayload | null {
+  if (typeof payload !== 'object' || payload === null) return null;
+  const { move } = payload as { move?: unknown };
+  return isMove(move) ? { move } : null;
+}
+
+function RockPaperScissors({ difficulty, mode, onFinish, online, players }: GameProps) {
   const { t } = useT();
   const later = useLater();
+  const { isOnline, localPlayer, sendMove } = useOnlineTurns({
+    online,
+    onRemoteMove: handleRemoteMove,
+    parseMove: parsePick,
+  });
   const local = mode === 'local';
   const [phase, setPhase] = useState<Phase>('pickFirst');
   const [firstPick, setFirstPick] = useState<Move | null>(null);
   const [reveal, setReveal] = useState<null | Reveal>(null);
   const [scores, setScores] = useState({ first: 0, second: 0 });
   const history = useRef<Move[]>([]);
+  // Online, both people choose at the same time, so a pick can arrive before this one is made.
+  const ownPick = useRef<Move | null>(null);
+  const opponentPick = useRef<Move | null>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
 
   const matchOver = scores.first >= ROUNDS_TO_WIN || scores.second >= ROUNDS_TO_WIN;
+  const opponentSeatIndex = localPlayer === 1 ? 1 : 0;
   const names = {
-    first: local ? t('common.player1') : t('common.you'),
-    second: local ? t('common.player2') : t('common.cpu'),
+    first: isOnline
+      ? (players[localPlayer - 1]?.name ?? t('common.you'))
+      : local
+        ? t('common.player1')
+        : t('common.you'),
+    second: isOnline
+      ? (players[opponentSeatIndex]?.name ?? t('common.player2'))
+      : local
+        ? t('common.player2')
+        : t('common.cpu'),
   };
 
   const show = (first: Move, second: Move) => {
@@ -53,7 +82,29 @@ function RockPaperScissors({ difficulty, mode, onFinish }: GameProps) {
     setPhase('reveal');
   };
 
+  /** Shows the round once both people have chosen, and starts the next one clean. */
+  const revealOnlineRound = () => {
+    if (!ownPick.current || !opponentPick.current) return;
+    show(ownPick.current, opponentPick.current);
+    ownPick.current = null;
+    opponentPick.current = null;
+  };
+
+  function handleRemoteMove(payload: MovePayload) {
+    if (opponentPick.current) return;
+    opponentPick.current = payload.move;
+    revealOnlineRound();
+  }
+
   const pick = (move: Move) => {
+    if (isOnline) {
+      if (phase !== 'pickFirst') return;
+      ownPick.current = move;
+      sendMove({ move });
+      setPhase('waitForOpponent');
+      revealOnlineRound();
+      return;
+    }
     if (phase === 'pickFirst') {
       if (local) {
         setFirstPick(move);
@@ -100,6 +151,11 @@ function RockPaperScissors({ difficulty, mode, onFinish }: GameProps) {
         tone: reveal.winner === 'first' ? ('you' as const) : ('cpu' as const),
       };
     }
+    if (phase === 'waitForOpponent')
+      return {
+        text: t('play.rockPaperScissors.waiting', { name: names.second }),
+        tone: 'neutral' as const,
+      };
     if (phase === 'handOver')
       return {
         text: t('play.rockPaperScissors.handOver', { name: names.second }),

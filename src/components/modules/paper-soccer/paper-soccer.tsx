@@ -9,8 +9,10 @@ import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
+import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
-import { opponentOf, outcomeOf, type Player } from '@/libraries/utilities/two-player';
+import { parsePointMove, type PointMove } from '@/libraries/utilities/online-moves';
+import { opponentOf, outcomeFor, type Player } from '@/libraries/utilities/two-player';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -62,18 +64,43 @@ const DIRECTION_STEPS: Record<DirectionName, Point> = {
   upRight: { column: 1, row: -1 },
 };
 
-function PaperSoccer({ onFinish }: GameProps) {
+const parseKick = (payload: unknown) =>
+  parsePointMove(payload, {
+    firstColumn: 0,
+    firstRow: TOP_GOAL_ROW,
+    lastColumn: LAST_COLUMN,
+    lastRow: BOTTOM_GOAL_ROW,
+  });
+
+function PaperSoccer({ onFinish, online, players }: GameProps) {
   const { t } = useT();
   const [game, setGame] = useState(newGame);
   const [refusal, setRefusal] = useState<boolean>(false);
-  const names: Record<Player, string> = { 1: t('common.player1'), 2: t('common.player2') };
+  const { isOnline, localPlayer, sendMove } = useOnlineTurns({
+    online,
+    onRemoteMove: handleRemoteMove,
+    parseMove: parseKick,
+  });
+  // Online, each person plays from their own device under the name they gave the room.
+  const names: Record<Player, string> = {
+    1: (isOnline && players[0]?.name) || t('common.player1'),
+    2: (isOnline && players[1]?.name) || t('common.player2'),
+  };
+  const isMyTurn = !isOnline || game.turn === localPlayer;
   const playing = game.status === 'playing';
-  const destinations = useMemo(() => legalDestinations(game), [game]);
+  const destinations = useMemo(() => (isMyTurn ? legalDestinations(game) : []), [game, isMyTurn]);
+
+  /** A kick another person made on their device. */
+  function handleRemoteMove(move: PointMove, player: Player) {
+    if (game.turn !== player) return;
+    const moved = moveBall(game, move);
+    if (moved.ok) setGame(moved.state);
+  }
 
   const result = useMemo<GameResult | null>(() => {
     if (game.status === 'playing') return null;
     return {
-      outcome: outcomeOf(game.winner),
+      outcome: outcomeFor(game.winner, localPlayer),
       summary: t(
         game.endReason === 'goal'
           ? 'play.paperSoccer.goalSummary'
@@ -83,10 +110,11 @@ function PaperSoccer({ onFinish }: GameProps) {
         }
       ),
     };
-  }, [game, t]);
+  }, [game, t, localPlayer]);
   useMatchResult(result, onFinish);
 
   const kick = (destination: Point) => {
+    if (!isMyTurn) return;
     const moved = moveBall(game, destination);
     if (!moved.ok) {
       setRefusal(true);
@@ -94,6 +122,7 @@ function PaperSoccer({ onFinish }: GameProps) {
     }
     setRefusal(false);
     setGame(moved.state);
+    if (isOnline) sendMove({ column: destination.column, row: destination.row });
   };
 
   useWindowKey(

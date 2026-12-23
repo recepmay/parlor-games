@@ -56,7 +56,7 @@ export function useArcadeRun({ goal, onFinish, storageKey }: ArcadeRunOptions) {
     setPhase('over');
     const isRecord = submit(score);
     const summary = describe(Math.max(best, score));
-    later(() => onFinish({ outcome, summary }), FINISH_DELAY_MS);
+    later(() => onFinish({ outcome, score, summary }), FINISH_DELAY_MS);
     return isRecord;
   };
 

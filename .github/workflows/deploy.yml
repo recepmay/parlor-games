@@ -29,6 +29,8 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          # Optional. A repository variable holding a JSON list of STUN/TURN servers, see ice-servers.ts.
+          NEXT_PUBLIC_ICE_SERVERS: ${{ vars.ICE_SERVERS }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

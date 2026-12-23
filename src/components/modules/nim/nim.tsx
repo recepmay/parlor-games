@@ -12,7 +12,9 @@ import StatusLine from '@/components/atoms/status-line/status-line';
 import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
-import { outcomeOf, type Player } from '@/libraries/utilities/two-player';
+import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
+import { parsePileMove, type PileMove } from '@/libraries/utilities/online-moves';
+import { outcomeFor, type Player } from '@/libraries/utilities/two-player';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -38,31 +40,63 @@ interface Selection {
 
 const DEFAULT_CUSTOM_PILES: readonly number[] = [2, 4, 6];
 
+/** Both devices must start from the same piles, so an online match uses the classic game. */
+const ONLINE_PILES: readonly number[] =
+  PRESETS.find((entry) => entry.id === 'classic')?.piles ?? [];
+
+const parseTake = (payload: unknown) => parsePileMove(payload, MAX_PILES, MAX_PILE_SIZE);
+
+function startingGame(isOnline: boolean): NimState | null {
+  if (!isOnline) return null;
+  const created = createNim(ONLINE_PILES, false);
+  return created.ok ? created.state : null;
+}
+
 const clampPileSize = (size: number) =>
   Math.min(
     MAX_PILE_SIZE,
     Math.max(MIN_PILE_SIZE, Number.isFinite(size) ? Math.round(size) : MIN_PILE_SIZE)
   );
 
-function Nim({ onFinish }: GameProps) {
+function Nim({ onFinish, online, players }: GameProps) {
   const { t } = useT();
   const [preset, setPreset] = useState<PresetChoice>('classic');
   const [rules, setRules] = useState<Rules>('normal');
   const [customPiles, setCustomPiles] = useState<readonly number[]>(DEFAULT_CUSTOM_PILES);
-  const [game, setGame] = useState<NimState | null>(null);
+  const [game, setGame] = useState<NimState | null>(() => startingGame(online !== undefined));
   const [selection, setSelection] = useState<null | Selection>(null);
-  const names: Record<Player, string> = { 1: t('common.player1'), 2: t('common.player2') };
+  const { isOnline, localPlayer, sendMove } = useOnlineTurns({
+    online,
+    onRemoteMove: handleRemoteMove,
+    parseMove: parseTake,
+  });
+  // Online, each person plays from their own device under the name they gave the room.
+  const names: Record<Player, string> = {
+    1: (isOnline && players[0]?.name) || t('common.player1'),
+    2: (isOnline && players[1]?.name) || t('common.player2'),
+  };
+  const isMyTurn = !isOnline || game?.turn === localPlayer;
+
+  /** Objects another person took on their device. */
+  function handleRemoteMove(move: PileMove, player: Player) {
+    if (!game || game.turn !== player) return;
+    const taken = takeObjects(game, move.pileIndex, move.count);
+    if (taken.ok) {
+      setGame(taken.state);
+      setSelection(null);
+    }
+  }
 
   const result = useMemo<GameResult | null>(() => {
     if (!game || game.status !== 'won') return null;
     return {
-      outcome: outcomeOf(game.winner),
+      outcome: outcomeFor(game.winner, localPlayer),
       summary: game.misere
         ? t('play.nim.misereSummary', { name: names[game.turn] })
         : t('play.nim.normalSummary', { name: names[game.turn] }),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the names only change with the language
-  }, [game, t]);
+  }, [game, t, localPlayer]);
   useMatchResult(result, onFinish);
 
   const presetLabels: Record<(typeof PRESETS)[number]['id'], string> = {
@@ -159,7 +193,7 @@ function Nim({ onFinish }: GameProps) {
     );
   }
 
-  const playing = game.status === 'playing';
+  const playing = game.status === 'playing' && isMyTurn;
 
   const choose = (pileIndex: number, objectIndex: number) => {
     if (!playing) return;
@@ -173,6 +207,7 @@ function Nim({ onFinish }: GameProps) {
     if (move.ok) {
       setGame(move.state);
       setSelection(null);
+      if (isOnline) sendMove({ count: selection.count, pileIndex: selection.pileIndex });
     }
   };
 

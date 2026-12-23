@@ -9,7 +9,9 @@ import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
-import { opponentOf, outcomeOf, type Player } from '@/libraries/utilities/two-player';
+import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
+import { type IndexMove, parseIndexMove } from '@/libraries/utilities/online-moves';
+import { opponentOf, outcomeFor, type Player } from '@/libraries/utilities/two-player';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -17,6 +19,7 @@ import {
   firstPitOf,
   newGame,
   PITS_PER_PLAYER,
+  PLACE_COUNT,
   playablePits,
   SECOND_STORE,
   sow,
@@ -31,28 +34,50 @@ const TOP_ROW = Array.from(
 );
 const BOTTOM_ROW = Array.from({ length: PITS_PER_PLAYER }, (_, offset) => firstPitOf(1) + offset);
 
-function Mancala({ onFinish }: GameProps) {
+const parsePit = (payload: unknown) => parseIndexMove(payload, PLACE_COUNT);
+
+function Mancala({ onFinish, online, players }: GameProps) {
   const { t } = useT();
   const [state, setState] = useState(newGame);
-  const names: Record<Player, string> = { 1: t('common.player1'), 2: t('common.player2') };
+  const { isOnline, localPlayer, sendMove } = useOnlineTurns({
+    online,
+    onRemoteMove: handleRemoteMove,
+    parseMove: parsePit,
+  });
+  // Online, each person plays from their own device under the name they gave the room.
+  const names: Record<Player, string> = {
+    1: (isOnline && players[0]?.name) || t('common.player1'),
+    2: (isOnline && players[1]?.name) || t('common.player2'),
+  };
   const playing = state.status === 'playing';
-  const playable = useMemo(() => new Set(playablePits(state)), [state]);
+  const isMyTurn = !isOnline || state.turn === localPlayer;
+  const playable = useMemo(() => new Set(isMyTurn ? playablePits(state) : []), [state, isMyTurn]);
 
   const result = useMemo<GameResult | null>(() => {
     if (state.status === 'playing') return null;
     return {
-      outcome: outcomeOf(state.winner),
+      outcome: outcomeFor(state.winner, localPlayer),
       summary: t('play.mancala.finalScore', {
         first: state.places[FIRST_STORE] ?? 0,
         second: state.places[SECOND_STORE] ?? 0,
       }),
     };
-  }, [state, t]);
+  }, [state, t, localPlayer]);
   useMatchResult(result, onFinish);
 
+  /** A pit another person chose on their device. */
+  function handleRemoteMove(move: IndexMove, player: Player) {
+    if (state.turn !== player) return;
+    const sown = sow(state, move.index);
+    if (sown.ok) setState(sown.state);
+  }
+
   const choose = (place: number) => {
+    if (!isMyTurn) return;
     const move = sow(state, place);
-    if (move.ok) setState(move.state);
+    if (!move.ok) return;
+    setState(move.state);
+    if (isOnline) sendMove({ index: place });
   };
 
   const status = (() => {

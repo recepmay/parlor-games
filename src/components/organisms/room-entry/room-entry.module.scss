@@ -1,0 +1,70 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  display: grid;
+  gap: var(--space-4);
+  width: min(100%, rem(720));
+  margin-inline: auto;
+  padding-block: var(--space-4) var(--space-7);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.option,
+.invitation {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: rem(2) solid var(--color-control-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.invitation {
+  border-color: var(--color-text);
+  background: var(--color-surface-sunken);
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: rem(3) solid var(--color-text);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, rem(260)), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.optionHeading {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.invitedCode {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--size-2xl);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.joinRow {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.codeHint {
+  margin: 0;
+  font-size: var(--size-sm);
+  color: var(--color-text-muted);
+}

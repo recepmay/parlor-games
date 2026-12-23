@@ -1,7 +1,7 @@
 'use client';
 
 import classNames from 'classnames';
-import { type CSSProperties, useCallback, useEffect, useState } from 'react';
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react';
 
 import type { GameProps } from '@/types/game';
 
@@ -21,15 +21,23 @@ import {
   isDraw,
   landingRow,
   other,
+  parseColumnMove,
   type Player,
   ROWS,
 } from './four-in-a-row.logic';
 import styles from './four-in-a-row.module.scss';
 
-function FourInARow({ difficulty, mode, onFinish }: GameProps) {
+/** Player 1 is the first seat of the room, player 2 the second. */
+const playerOfSeat = (seatId: string): Player => (seatId === 'seat-1' ? 1 : 2);
+
+function FourInARow({ difficulty, mode, onFinish, online, players }: GameProps) {
   const { t } = useT();
   const later = useLater();
-  const local = mode === 'local';
+  // Two people on one device, or each on their own device: either way there is no computer player.
+  const isOnline = mode === 'online' && online !== undefined;
+  const local = mode === 'local' || isOnline;
+  const localPlayer: Player = online ? playerOfSeat(online.localSeatId) : 1;
+  const movesMade = useRef(0);
   const [board, setBoard] = useState<Board>(emptyBoard);
   const [turn, setTurn] = useState<Player>(1);
   const [last, setLast] = useState<null | number>(null);
@@ -49,6 +57,23 @@ function FourInARow({ difficulty, mode, onFinish }: GameProps) {
     setTurn(other(player));
   }, []);
 
+  // The other person's moves arrive from their device.
+  useEffect(() => {
+    if (!online) return;
+    return online.subscribe((payload, seatId) => {
+      const move = parseColumnMove(payload);
+      if (!move) return;
+      movesMade.current += 1;
+      play(move.column, playerOfSeat(seatId));
+    });
+  }, [online, play]);
+
+  const dropDisc = (column: number) => {
+    play(column, turn);
+    online?.send({ column }, movesMade.current);
+    movesMade.current += 1;
+  };
+
   useEffect(() => {
     if (local || turn !== 2 || over) return;
     return later(() => play(chooseColumn(board, 2, difficulty), 2), 550);
@@ -57,32 +82,40 @@ function FourInARow({ difficulty, mode, onFinish }: GameProps) {
   useEffect(() => {
     if (!over) return;
     return later(() => {
-      if (win) onFinish({ outcome: win.player === 1 ? 'win' : 'lose' });
+      if (win) onFinish({ outcome: win.player === localPlayer ? 'win' : 'lose' });
       else onFinish({ outcome: 'draw' });
     }, 1100);
-  }, [over, win, onFinish, later]);
+  }, [over, win, onFinish, later, localPlayer]);
 
   const names = {
-    1: local ? t('common.player1') : t('common.you'),
-    2: local ? t('common.player2') : t('common.cpu'),
+    1: isOnline
+      ? (players[0]?.name ?? t('common.player1'))
+      : local
+        ? t('common.player1')
+        : t('common.you'),
+    2: isOnline
+      ? (players[1]?.name ?? t('common.player2'))
+      : local
+        ? t('common.player2')
+        : t('common.cpu'),
   } as const;
-  const humanTurn = !over && (local || turn === 1);
+  const humanTurn = !over && (isOnline ? turn === localPlayer : local || turn === 1);
 
   const status = (() => {
     if (win)
       return {
         text:
-          win.player === 1 && !local
+          win.player === localPlayer && (!local || isOnline)
             ? t('play.fourInARow.wonYou')
             : t('play.fourInARow.won', { name: names[win.player] }),
-        tone: win.player === 1 ? ('you' as const) : ('cpu' as const),
+        tone: win.player === localPlayer ? ('you' as const) : ('cpu' as const),
       };
     if (draw) return { text: t('play.fourInARow.draw'), tone: 'neutral' as const };
     if (!local && turn === 2)
       return { text: t('play.fourInARow.cpuThinking'), tone: 'cpu' as const };
     return {
       text: t('play.fourInARow.turn', { name: names[turn] }),
-      tone: turn === 1 ? ('you' as const) : ('cpu' as const),
+      tone: turn === localPlayer ? ('you' as const) : ('cpu' as const),
     };
   })();
 
@@ -114,7 +147,7 @@ function FourInARow({ difficulty, mode, onFinish }: GameProps) {
               disabled={!humanTurn || full}
               key={col}
               onBlur={() => setHoverCol(null)}
-              onClick={() => play(col, turn)}
+              onClick={() => dropDisc(col)}
               onFocus={() => setHoverCol(col)}
               onPointerEnter={() => setHoverCol(col)}
               onPointerLeave={() => setHoverCol(null)}

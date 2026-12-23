@@ -5,6 +5,9 @@ import { chance, pick, weightedPick } from '@/libraries/utilities/random';
 export const MOVES = ['rock', 'paper', 'scissors'] as const;
 export type Move = (typeof MOVES)[number];
 
+export const isMove = (value: unknown): value is Move =>
+  typeof value === 'string' && (MOVES as readonly string[]).includes(value);
+
 const BEATS: Record<Move, Move> = { paper: 'rock', rock: 'scissors', scissors: 'paper' };
 
 /** The move that beats `move`. */

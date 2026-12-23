@@ -8,6 +8,7 @@ import {
   getWinner,
   isFull,
   legalMoves,
+  parseOnlineMessage,
 } from './tic-tac-toe.logic';
 
 const boardFromRows = (rows: string): Board =>
@@ -59,5 +60,20 @@ describe('tic-tac-toe rules', () => {
       turn = turn === 'X' ? 'O' : 'X';
     }
     expect(getWinner(board)).toBeNull();
+  });
+});
+
+describe('parseOnlineMessage', () => {
+  it('accepts a mark on a cell and the start of the next round', () => {
+    expect(parseOnlineMessage({ cell: 4, kind: 'mark' })).toEqual({ cell: 4, kind: 'mark' });
+    expect(parseOnlineMessage({ kind: 'next', round: 2 })).toEqual({ kind: 'next', round: 2 });
+  });
+
+  it('rejects cells off the board and anything of another shape', () => {
+    expect(parseOnlineMessage({ cell: 9, kind: 'mark' })).toBeNull();
+    expect(parseOnlineMessage({ cell: -1, kind: 'mark' })).toBeNull();
+    expect(parseOnlineMessage({ kind: 'next', round: 0 })).toBeNull();
+    expect(parseOnlineMessage('mark')).toBeNull();
+    expect(parseOnlineMessage(null)).toBeNull();
   });
 });

@@ -9,6 +9,9 @@ import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
+import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
+import { type IndexMove, parseIndexMove } from '@/libraries/utilities/online-moves';
+import { outcomeFor } from '@/libraries/utilities/two-player';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -16,6 +19,7 @@ import {
   chooseCpuEdge,
   DOTS,
   drawEdge,
+  EDGE_COUNT,
   emptyGame,
   type Game,
   horizontalEdge,
@@ -32,20 +36,35 @@ const FINISH_DELAY_MS = 900;
 /** The board is a grid that alternates dots and edges, so it is 2 × DOTS − 1 cells wide. */
 const GRID_CELLS = DOTS * 2 - 1;
 
-function DotsAndBoxes({ difficulty, mode, onFinish }: GameProps) {
+const parseEdge = (payload: unknown) => parseIndexMove(payload, EDGE_COUNT);
+
+function DotsAndBoxes({ difficulty, mode, onFinish, online, players }: GameProps) {
   const { t } = useT();
   const later = useLater();
-  const local = mode === 'local';
+  const { isOnline, localPlayer, sendMove } = useOnlineTurns({
+    online,
+    onRemoteMove: handleRemoteMove,
+    parseMove: parseEdge,
+  });
+  // Two people, on one device or each on their own: either way there is no computer player.
+  const local = mode === 'local' || isOnline;
   const [game, setGame] = useState<Game>(emptyGame);
   const [turn, setTurn] = useState<Player>(1);
   const [lastEdge, setLastEdge] = useState<null | number>(null);
   const over = isOver(game);
   const points = scores(game);
-  const names = {
-    1: local ? t('common.player1') : t('common.you'),
-    2: local ? t('common.player2') : t('common.cpu'),
-  };
-  const humanTurn = !over && (local || turn === 1);
+  const firstName = isOnline
+    ? (players[0]?.name ?? t('common.player1'))
+    : local
+      ? t('common.player1')
+      : t('common.you');
+  const secondName = isOnline
+    ? (players[1]?.name ?? t('common.player2'))
+    : local
+      ? t('common.player2')
+      : t('common.cpu');
+  const names = { 1: firstName, 2: secondName };
+  const humanTurn = !over && (isOnline ? turn === localPlayer : local || turn === 1);
 
   const draw = useCallback(
     (edge: number) => {
@@ -58,6 +77,12 @@ function DotsAndBoxes({ difficulty, mode, onFinish }: GameProps) {
     [game, turn]
   );
 
+  /** An edge another person drew on their device. */
+  function handleRemoteMove(move: IndexMove, player: Player) {
+    if (over || turn !== player || game.edges[move.index] !== 0) return;
+    draw(move.index);
+  }
+
   useEffect(() => {
     if (local || over || turn !== 2) return;
     return later(() => draw(chooseCpuEdge(game, difficulty)), CPU_DELAY_MS);
@@ -69,13 +94,13 @@ function DotsAndBoxes({ difficulty, mode, onFinish }: GameProps) {
       const summary = t('play.dotsAndBoxes.summary', {
         boxesOne: points[1],
         boxesTwo: points[2],
-        nameOne: local ? t('common.player1') : t('common.you'),
-        nameTwo: local ? t('common.player2') : t('common.cpu'),
+        nameOne: firstName,
+        nameTwo: secondName,
       });
-      if (points[1] === points[2]) onFinish({ outcome: 'draw', summary });
-      else onFinish({ outcome: points[1] > points[2] ? 'win' : 'lose', summary });
+      const winner = points[1] === points[2] ? null : points[1] > points[2] ? 1 : 2;
+      onFinish({ outcome: outcomeFor(winner, localPlayer), summary });
     }, FINISH_DELAY_MS);
-  }, [over, points, local, onFinish, later, t]);
+  }, [over, points, firstName, secondName, localPlayer, onFinish, later, t]);
 
   const status = (() => {
     if (over) {
@@ -144,7 +169,10 @@ function DotsAndBoxes({ difficulty, mode, onFinish }: GameProps) {
         )}
         disabled={owner !== 0 || !humanTurn}
         key={index}
-        onClick={() => draw(edge)}
+        onClick={() => {
+          draw(edge);
+          if (isOnline) sendMove({ index: edge });
+        }}
         type="button"
       />
     );

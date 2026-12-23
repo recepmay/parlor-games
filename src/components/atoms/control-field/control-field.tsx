@@ -9,6 +9,8 @@ export interface ControlFieldProps {
   /** The id of the form control this label names. Leave out for a group, which uses `labelId`. */
   htmlFor?: string;
   label: string;
+  /** Keeps the label for screen readers only, when the control explains itself. */
+  labelHidden?: boolean;
   /** The id a group refers to through `aria-labelledby`. */
   labelId?: string;
   layout?: ControlLayout;
@@ -22,13 +24,17 @@ function ControlField({
   children,
   htmlFor,
   label,
+  labelHidden = false,
   labelId,
   layout = 'stacked',
 }: ControlFieldProps) {
   return (
     <div className={classNames(styles.root, layout === 'inline' && styles.inline)}>
       {htmlFor ? (
-        <label className={styles.label} htmlFor={htmlFor}>
+        <label
+          className={classNames(styles.label, labelHidden && 'visuallyHidden')}
+          htmlFor={htmlFor}
+        >
           {label}
         </label>
       ) : (

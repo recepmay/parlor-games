@@ -44,7 +44,13 @@
   gap: var(--space-1);
 }
 
+.standings {
+  flex: 1 1 100%;
+  order: 3;
+}
+
 .actions {
+  order: 4;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);

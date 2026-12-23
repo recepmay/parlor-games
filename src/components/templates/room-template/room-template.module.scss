@@ -1,0 +1,15 @@
+@use '@/styles/functions/units' as *;
+
+.notice {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  width: min(100%, rem(560));
+  margin-inline: auto;
+  padding-block: var(--space-7);
+}
+
+/* Takes focus when the step changes, so the focus ring is not wanted around the whole screen. */
+.stage:focus {
+  outline: none;
+}

@@ -9,6 +9,9 @@ import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
+import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
+import { type IndexMove, parseIndexMove } from '@/libraries/utilities/online-moves';
+import { outcomeFor } from '@/libraries/utilities/two-player';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -32,10 +35,18 @@ interface Move {
   player: Player;
 }
 
-function Reversi({ difficulty, mode, onFinish }: GameProps) {
+const parseCell = (payload: unknown) => parseIndexMove(payload, SIZE * SIZE);
+
+function Reversi({ difficulty, mode, onFinish, online, players }: GameProps) {
   const { t } = useT();
   const later = useLater();
-  const local = mode === 'local';
+  const { isOnline, localPlayer, sendMove } = useOnlineTurns({
+    online,
+    onRemoteMove: handleRemoteMove,
+    parseMove: parseCell,
+  });
+  // Two people, on one device or each on their own: either way there is no computer player.
+  const local = mode === 'local' || isOnline;
   const [board, setBoard] = useState<Board>(emptyBoard);
   const [turn, setTurn] = useState<null | Player>(1);
   const [lastMove, setLastMove] = useState<Move | null>(null);
@@ -44,10 +55,18 @@ function Reversi({ difficulty, mode, onFinish }: GameProps) {
   const counts = countDiscs(board);
   const legal = useMemo(() => (turn ? legalMoves(board, turn) : []), [board, turn]);
   const names = {
-    1: local ? t('common.player1') : t('common.you'),
-    2: local ? t('common.player2') : t('common.cpu'),
+    1: isOnline
+      ? (players[0]?.name ?? t('common.player1'))
+      : local
+        ? t('common.player1')
+        : t('common.you'),
+    2: isOnline
+      ? (players[1]?.name ?? t('common.player2'))
+      : local
+        ? t('common.player2')
+        : t('common.cpu'),
   };
-  const humanTurn = turn !== null && (local || turn === 1);
+  const humanTurn = turn !== null && (isOnline ? turn === localPlayer : local || turn === 1);
 
   const play = useCallback((index: number, player: Player) => {
     setBoard((current) => {
@@ -60,6 +79,12 @@ function Reversi({ difficulty, mode, onFinish }: GameProps) {
     });
   }, []);
 
+  /** A disc another person placed on their device. */
+  function handleRemoteMove(move: IndexMove, player: Player) {
+    if (turn !== player || !legalMoves(board, player).includes(move.index)) return;
+    play(move.index, player);
+  }
+
   // The CPU plays white.
   useEffect(() => {
     if (local || turn !== 2) return;
@@ -71,10 +96,10 @@ function Reversi({ difficulty, mode, onFinish }: GameProps) {
     if (turn !== null) return;
     return later(() => {
       const summary = t('play.reversi.finalCount', { black: counts.black, white: counts.white });
-      if (counts.black === counts.white) onFinish({ outcome: 'draw', summary });
-      else onFinish({ outcome: counts.black > counts.white ? 'win' : 'lose', summary });
+      const winner = counts.black === counts.white ? null : counts.black > counts.white ? 1 : 2;
+      onFinish({ outcome: outcomeFor(winner, localPlayer), summary });
     }, FINISH_DELAY_MS);
-  }, [turn, counts.black, counts.white, onFinish, later, t]);
+  }, [turn, counts.black, counts.white, localPlayer, onFinish, later, t]);
 
   const status = (() => {
     if (turn === null) {
@@ -135,7 +160,10 @@ function Reversi({ difficulty, mode, onFinish }: GameProps) {
               )}
               disabled={!playable}
               key={index}
-              onClick={() => play(index, turn as Player)}
+              onClick={() => {
+                play(index, turn as Player);
+                if (isOnline) sendMove({ index });
+              }}
               type="button"
             >
               {disc !== 0 && (

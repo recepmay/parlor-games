@@ -1,0 +1,8 @@
+@use '@/styles/functions/units' as *;
+
+.message {
+  display: grid;
+  place-items: center;
+  min-height: rem(240);
+  padding: var(--space-6);
+}

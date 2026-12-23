@@ -151,6 +151,11 @@ function search(
 const DEPTH: Record<Difficulty, number> = { easy: 2, hard: 7, medium: 4 };
 const BLUNDER_CHANCE: Record<Difficulty, number> = { easy: 0.35, hard: 0, medium: 0.08 };
 
+/** What one online move looks like on the wire: the column a disc was dropped in. */
+export interface ColumnMove {
+  column: number;
+}
+
 export function chooseColumn(
   board: Board,
   evaluatingPlayer: Player,
@@ -158,4 +163,13 @@ export function chooseColumn(
 ): number {
   if (chance(BLUNDER_CHANCE[difficulty])) return pick(legalColumns(board));
   return pick(bestColumns(board, evaluatingPlayer, DEPTH[difficulty]));
+}
+
+/** A move from another device is not trusted: it must name a column that exists. */
+export function parseColumnMove(payload: unknown): ColumnMove | null {
+  if (typeof payload !== 'object' || payload === null) return null;
+  const { column } = payload as { column?: unknown };
+  return typeof column === 'number' && Number.isInteger(column) && column >= 0 && column < COLS
+    ? { column }
+    : null;
 }

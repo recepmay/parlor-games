@@ -68,8 +68,30 @@ function score(board: Board, turn: Mark, evaluatingPlayer: Mark, depth: number):
 
 const PERFECT_CHANCE: Record<Difficulty, number> = { easy: 0.25, hard: 1, medium: 0.7 };
 
+/** What one online message looks like on the wire: a cell that was marked, or the next round starting. */
+export type OnlineMessage = { cell: number; kind: 'mark' } | { kind: 'next'; round: number };
+
 export function chooseCpuMove(board: Board, cpu: Mark, difficulty: Difficulty): number {
   const moves = legalMoves(board);
   if (chance(PERFECT_CHANCE[difficulty])) return pick(bestMoves(board, cpu));
   return pick(moves);
+}
+
+/** A message from another device is not trusted: it must be one of the two shapes, with sensible numbers. */
+export function parseOnlineMessage(payload: unknown): null | OnlineMessage {
+  if (typeof payload !== 'object' || payload === null) return null;
+  const { cell, kind, round } = payload as { cell?: unknown; kind?: unknown; round?: unknown };
+  if (
+    kind === 'mark' &&
+    typeof cell === 'number' &&
+    Number.isInteger(cell) &&
+    cell >= 0 &&
+    cell < 9
+  ) {
+    return { cell, kind };
+  }
+  if (kind === 'next' && typeof round === 'number' && Number.isInteger(round) && round > 0) {
+    return { kind, round };
+  }
+  return null;
 }

@@ -4,6 +4,11 @@
   padding-block: var(--space-4);
 }
 
+.inner nav {
+  display: flex;
+  gap: var(--space-1);
+}
+
 .inner {
   display: flex;
   align-items: center;

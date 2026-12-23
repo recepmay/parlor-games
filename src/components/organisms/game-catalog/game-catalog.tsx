@@ -2,16 +2,25 @@
 
 import { useMemo, useState, useSyncExternalStore } from 'react';
 
+import type { PlayMode } from '@/types/game';
+
 import Chip from '@/components/atoms/chip/chip';
+import Icon from '@/components/atoms/icon/icon';
+import Select from '@/components/atoms/select/select';
+import Button from '@/components/molecules/button/button';
 import GameTile from '@/components/molecules/game-tile/game-tile';
 import { CATEGORIES, type Category, type GameMeta, GAMES } from '@/libraries/constants/games';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useRecord } from '@/libraries/hooks/use-record';
 import { orderForCatalog } from '@/libraries/utilities/catalog-order';
+import { matchesSearch } from '@/libraries/utilities/game-search';
 
 import styles from './game-catalog.module.scss';
 
 type Filter = 'all' | Category;
+type ModeFilter = 'all' | PlayMode;
+
+const MODE_FILTERS: readonly PlayMode[] = ['solo', 'cpu', 'local', 'party', 'online'];
 
 function CatalogTile({ game }: { game: GameMeta }) {
   const { maybe, t } = useT();
@@ -31,7 +40,9 @@ function CatalogTile({ game }: { game: GameMeta }) {
 }
 
 function GameCatalog() {
-  const { t } = useT();
+  const { maybe, t } = useT();
+  const [search, setSearch] = useState('');
+  const [modeFilter, setModeFilter] = useState<ModeFilter>('all');
   const [chosenFilter, setFilter] = useState<Filter | null>(null);
 
   // The game page's category tag links here as `/?category=<name>#games`. Until the visitor picks a
@@ -45,8 +56,27 @@ function GameCatalog() {
 
   // Shown together: the best-known games first, with the colours scattered so none cluster.
   const orderedGames = useMemo(() => orderForCatalog(GAMES), []);
-  const visible =
-    filter === 'all' ? orderedGames : GAMES.filter((game) => game.category === filter);
+  const visible = orderedGames.filter(
+    (game) =>
+      (filter === 'all' || game.category === filter) &&
+      (modeFilter === 'all' || game.modes.includes(modeFilter)) &&
+      matchesSearch(
+        {
+          aka: maybe(`games.${game.slug}.aka`),
+          categoryLabel: t(`categories.${game.category}`),
+          modes: game.modes,
+          tagline: t(`games.${game.slug}.tagline`),
+          title: t(`games.${game.slug}.title`),
+        },
+        search
+      )
+  );
+  const isFiltered = filter !== 'all' || modeFilter !== 'all' || search.trim() !== '';
+  const clearFilters = () => {
+    setSearch('');
+    setModeFilter('all');
+    setFilter('all');
+  };
 
   return (
     <section aria-labelledby="catalog-heading" className={styles.root} id="games">
@@ -54,6 +84,32 @@ function GameCatalog() {
         <h2 className="visuallyHidden" id="catalog-heading">
           {t('home.catalogHeading')}
         </h2>
+        <div className={styles.searchRow}>
+          <div className={styles.search} role="search">
+            <Icon className={styles.searchIcon} name="search" size={20} />
+            <input
+              aria-label={t('home.searchLabel')}
+              autoComplete="off"
+              className={styles.searchInput}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder={t('home.searchPlaceholder')}
+              type="search"
+              value={search}
+            />
+          </div>
+          <div className={styles.mode}>
+            <Select
+              label={t('home.modeFilterLabel')}
+              labelHidden
+              onChange={setModeFilter}
+              options={[
+                { label: t('home.filterAnyMode'), value: 'all' },
+                ...MODE_FILTERS.map((mode) => ({ label: t(`modes.${mode}`), value: mode })),
+              ]}
+              value={modeFilter}
+            />
+          </div>
+        </div>
         <div aria-label={t('home.filterLabel')} className={styles.filters} role="group">
           <Chip onClick={() => setFilter('all')} selected={filter === 'all'}>
             {t('home.filterAll')}
@@ -73,6 +129,21 @@ function GameCatalog() {
           {t('home.count', { count: visible.length })}
         </p>
       </div>
+      {visible.length === 0 && (
+        <div className={styles.empty}>
+          <p>{t('home.noResults')}</p>
+          <Button onClick={clearFilters} variant="secondary">
+            {t('home.clearFilters')}
+          </Button>
+        </div>
+      )}
+      {isFiltered && visible.length > 0 && (
+        <p className={styles.clearRow}>
+          <Button onClick={clearFilters} size="sm" variant="ghost">
+            {t('home.clearFilters')}
+          </Button>
+        </p>
+      )}
       <ul className={styles.grid}>
         {visible.map((game) => (
           <li key={game.slug}>

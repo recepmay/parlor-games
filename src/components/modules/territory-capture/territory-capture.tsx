@@ -13,7 +13,9 @@ import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useGridNavigation } from '@/libraries/hooks/use-grid-navigation';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
-import { opponentOf, outcomeOf, type Player } from '@/libraries/utilities/two-player';
+import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
+import { type IndexMove, parseIndexMove } from '@/libraries/utilities/online-moves';
+import { opponentOf, outcomeFor, type Player } from '@/libraries/utilities/two-player';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -33,25 +35,56 @@ import styles from './territory-capture.module.scss';
 
 type Notice = null | { name: string; next: string };
 
-function TerritoryCapture({ onFinish }: GameProps) {
+/** Both devices must start from the same board, so an online match uses the standard one. */
+const ONLINE_BOARD_SIZE = 8;
+const ONLINE_TURNS_PER_PLAYER = 12;
+const LARGEST_BOARD_CELL_COUNT = Math.max(...BOARD_SIZES) ** 2;
+
+const parseCell = (payload: unknown) => parseIndexMove(payload, LARGEST_BOARD_CELL_COUNT);
+
+function startingGame(isOnline: boolean): null | TerritoryState {
+  if (!isOnline) return null;
+  const created = createTerritory(ONLINE_BOARD_SIZE, ONLINE_TURNS_PER_PLAYER);
+  return created.ok ? created.state : null;
+}
+
+function TerritoryCapture({ onFinish, online, players }: GameProps) {
   const { t } = useT();
   const [size, setSize] = useState<BoardSize>(8);
   const [turnsPerPlayer, setTurnsPerPlayer] = useState<number>(12);
-  const [game, setGame] = useState<null | TerritoryState>(null);
+  const [game, setGame] = useState<null | TerritoryState>(() => startingGame(online !== undefined));
   const [refusal, setRefusal] = useState<null | string>(null);
   const [notice, setNotice] = useState<Notice>(null);
   const navigation = useGridNavigation(game?.size ?? size, (game?.size ?? size) ** 2);
-  const names: Record<Player, string> = { 1: t('common.player1'), 2: t('common.player2') };
+  const { isOnline, localPlayer, sendMove } = useOnlineTurns({
+    online,
+    onRemoteMove: handleRemoteMove,
+    parseMove: parseCell,
+  });
+  // Online, each person plays from their own device under the name they gave the room.
+  const names: Record<Player, string> = {
+    1: (isOnline && players[0]?.name) || t('common.player1'),
+    2: (isOnline && players[1]?.name) || t('common.player2'),
+  };
+  const isMyTurn = !isOnline || game?.turn === localPlayer;
 
   const claimable = useMemo(
-    () => new Set(game && game.status === 'playing' ? claimableCells(game, game.turn) : []),
-    [game]
+    () =>
+      new Set(game && game.status === 'playing' && isMyTurn ? claimableCells(game, game.turn) : []),
+    [game, isMyTurn]
   );
+
+  /** A cell another person claimed on their device. */
+  function handleRemoteMove(move: IndexMove, player: Player) {
+    if (!game || game.turn !== player) return;
+    const claimed = claimCell(game, move.index);
+    if (claimed.ok) setGame(claimed.state);
+  }
 
   const result = useMemo<GameResult | null>(() => {
     if (!game || game.status === 'playing') return null;
     return {
-      outcome: outcomeOf(game.winner),
+      outcome: outcomeFor(game.winner, localPlayer),
       summary: t(
         game.endReason === 'turnLimit'
           ? 'play.territory.endedByTurns'
@@ -62,7 +95,7 @@ function TerritoryCapture({ onFinish }: GameProps) {
         }
       ),
     };
-  }, [game, t]);
+  }, [game, t, localPlayer]);
   useMatchResult(result, onFinish);
 
   if (!game) {
@@ -106,7 +139,7 @@ function TerritoryCapture({ onFinish }: GameProps) {
   const playing = game.status === 'playing';
 
   const press = (cell: number) => {
-    if (!playing) return;
+    if (!playing || !isMyTurn) return;
     const move = claimCell(game, cell);
     if (!move.ok) {
       setRefusal(
@@ -121,6 +154,7 @@ function TerritoryCapture({ onFinish }: GameProps) {
         : null
     );
     setGame(move.state);
+    if (isOnline) sendMove({ index: cell });
   };
 
   const status = (() => {

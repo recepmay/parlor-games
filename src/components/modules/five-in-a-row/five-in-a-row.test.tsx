@@ -4,6 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import { I18nProvider } from '@/libraries/contexts/i18n-context';
+import {
+  createOnlineMatchStub,
+  ONLINE_PLAYERS_STUB,
+} from '@/libraries/utilities/online-match.stubs';
 import { GAME_PROPS_STUB } from '@/types/game.stubs';
 
 import FiveInARow from './five-in-a-row';
@@ -97,5 +101,57 @@ describe('FiveInARow', () => {
       vi.advanceTimersByTime(1000);
     });
     expect(onFinish).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'lose' }));
+  });
+
+  describe('online', () => {
+    const renderOnline = (localSeatId: string) => {
+      vi.useRealTimers();
+      const stub = createOnlineMatchStub(localSeatId);
+      render(
+        <I18nProvider>
+          <FiveInARow
+            {...GAME_PROPS_STUB}
+            mode="online"
+            online={stub.online}
+            players={ONLINE_PLAYERS_STUB}
+          />
+        </I18nProvider>
+      );
+      return stub;
+    };
+
+    it('sends the stone the first player places', () => {
+      const { send } = renderOnline('seat-1');
+
+      fireEvent.click(point(1, 1));
+
+      expect(send).toHaveBeenCalledWith({ index: 0 }, 0);
+    });
+
+    it('does not let the second player place a stone on the first turn', () => {
+      const { send } = renderOnline('seat-2');
+
+      fireEvent.click(point(1, 1));
+
+      expect(send).not.toHaveBeenCalled();
+    });
+
+    it('shows the other player stone when it arrives, then lets the local player move', () => {
+      const { deliver, send } = renderOnline('seat-2');
+
+      act(() => deliver({ index: 0 }, 'seat-1'));
+      fireEvent.click(point(1, 2));
+
+      expect(send).toHaveBeenCalledWith({ index: 1 }, 1);
+    });
+
+    it('ignores a stone sent out of turn', () => {
+      const { deliver, send } = renderOnline('seat-2');
+
+      act(() => deliver({ index: 0 }, 'seat-2'));
+      fireEvent.click(point(1, 2));
+
+      expect(send).not.toHaveBeenCalled();
+    });
   });
 });

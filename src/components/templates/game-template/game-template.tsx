@@ -4,6 +4,8 @@ import classNames from 'classnames';
 import Link from 'next/link';
 import { useCallback, useId, useRef, useState } from 'react';
 
+import type { RoomController, RoomState } from '@/libraries/hooks/use-room-session';
+
 import Badge from '@/components/atoms/badge/badge';
 import ControlField from '@/components/atoms/control-field/control-field';
 import Heading from '@/components/atoms/heading/heading';
@@ -12,8 +14,14 @@ import Text from '@/components/atoms/text/text';
 import ButtonLink from '@/components/molecules/button-link/button-link';
 import Button from '@/components/molecules/button/button';
 import OutcomeToast from '@/components/molecules/outcome-toast/outcome-toast';
+import PlayerModePicker from '@/components/molecules/player-mode-picker/player-mode-picker';
 import ResultPanel from '@/components/molecules/result-panel/result-panel';
+import RosterSettings from '@/components/molecules/roster-settings/roster-settings';
+import SeatList from '@/components/molecules/seat-list/seat-list';
 import GameRules from '@/components/organisms/game-rules/game-rules';
+import OnlineStage from '@/components/organisms/online-stage/online-stage';
+import RelayMatch from '@/components/organisms/relay-match/relay-match';
+import RoomChat from '@/components/organisms/room-chat/room-chat';
 import GameLoader from '@/components/utilities/game-loader/game-loader';
 import { type GameSlug, getGame } from '@/libraries/constants/games';
 import { hasFiveLevels } from '@/libraries/constants/level-games';
@@ -21,7 +29,16 @@ import { useT } from '@/libraries/contexts/i18n-context';
 import { ScorePanelContext } from '@/libraries/contexts/score-panel-context';
 import { SettingsPanelContext } from '@/libraries/contexts/settings-panel-context';
 import { StatusPanelContext } from '@/libraries/contexts/status-panel-context';
+import { usePlayerNames } from '@/libraries/hooks/use-player-names';
 import { useRecord } from '@/libraries/hooks/use-record';
+import { buildChatLines } from '@/libraries/utilities/chat-lines';
+import { onlineRoomHref } from '@/libraries/utilities/room-link';
+import {
+  clampPartySize,
+  createRoster,
+  MAX_PARTY_PLAYERS,
+  MIN_PARTY_PLAYERS,
+} from '@/libraries/utilities/roster';
 import { DIFFICULTIES, type GameResult, type Level, LEVELS, type PlayMode } from '@/types/game';
 
 import styles from './game-template.module.scss';
@@ -31,48 +48,94 @@ import styles from './game-template.module.scss';
  * the end-of-match panel, and the rules. Games only report `onFinish`.
  */
 export interface GameTemplateProps {
+  /** Set when the game is played in an online room: the room page owns the room and passes it in. */
+  room?: RoomController;
   slug: GameSlug;
 }
 
-function GameTemplate({ slug }: GameTemplateProps) {
+const NO_ROOM_STATE: RoomState = { phase: 'idle' };
+
+function GameTemplate({ room, slug }: GameTemplateProps) {
   const { list, maybe, t } = useT();
   const meta = getGame(slug);
   const { add, record } = useRecord(slug);
   const [difficulty, setDifficulty] = useState<Level>('medium');
   // A game starts in the first mode it lists, which is `cpu` for every game that has a CPU opponent.
-  const [mode, setMode] = useState<PlayMode>(meta?.modes[0] ?? 'cpu');
+  // Inside an online room the mode is always `online`, and the room page has already chosen the game.
+  const [chosenMode, setChosenMode] = useState<null | PlayMode>(null);
+  const mode: PlayMode = room ? 'online' : (chosenMode ?? meta?.modes[0] ?? 'cpu');
+  const [partySize, setPartySize] = useState(MIN_PARTY_PLAYERS);
+  const { names, setName } = usePlayerNames();
   const [runId, setRunId] = useState(0);
-  const [result, setResult] = useState<GameResult | null>(null);
+  const [finishedRound, setFinishedRound] = useState<null | {
+    result: GameResult;
+    roundKey: string;
+  }>(null);
   const [infoTarget, setInfoTarget] = useState<HTMLElement | null>(null);
   const [settingsTarget, setSettingsTarget] = useState<HTMLElement | null>(null);
   const [scoreTarget, setScoreTarget] = useState<HTMLElement | null>(null);
-  const finished = useRef(false);
+  const finishedRoundKey = useRef<null | string>(null);
   const stageHeadingId = useId();
 
   const restart = useCallback(() => {
-    finished.current = false;
-    setResult(null);
     setRunId((id) => id + 1);
   }, []);
 
+  // People who share a device have no personal record: only a match against the game itself counts.
+  const isShared = mode === 'local' || mode === 'party';
+  const isOnline = mode === 'online';
+  const onlineState = room?.state ?? NO_ROOM_STATE;
+  const onlineMatch = onlineState.phase === 'ready' ? onlineState.match : null;
+  // Every run of a game, and every match of an online room, is a round with its own result.
+  const roundKey = `${runId}:${onlineMatch?.matchId ?? 0}`;
+  const finishedResult = finishedRound?.roundKey === roundKey ? finishedRound.result : null;
+  const localSeatId = onlineState.phase === 'ready' ? onlineState.localSeatId : '';
+  // A match between two ends when the other person leaves it: the one who stayed wins.
+  const hasOpponentLeft =
+    onlineState.phase === 'ready' &&
+    meta?.scoreRanking === undefined &&
+    onlineMatch !== null &&
+    onlineState.room.seats.some((seat) => seat.id !== localSeatId && !seat.isConnected);
+  const forfeitResult: GameResult | null = hasOpponentLeft
+    ? { outcome: 'win', summary: t('room.opponentLeft') }
+    : null;
+  const result = finishedResult ?? forfeitResult;
+
   const handleFinish = useCallback(
     (next: GameResult) => {
-      if (finished.current) return;
-      finished.current = true;
-      setResult(next);
-      if (mode !== 'local') add(next.outcome);
+      if (finishedRoundKey.current === roundKey) return;
+      finishedRoundKey.current = roundKey;
+      setFinishedRound({ result: next, roundKey });
+      if (!isShared) add(next.outcome);
     },
-    [add, mode]
+    [add, isShared, roundKey]
   );
+
+  const defaultName = (position: number) =>
+    position < 0 ? t('common.cpu') : t('players.defaultName', { number: position + 1 });
+  const maxPlayers = meta?.maxPlayers ?? MAX_PARTY_PLAYERS;
+  const roster = createRoster({
+    humanCount: clampPartySize(partySize, maxPlayers),
+    mode,
+    nameFor: defaultName,
+    names,
+  });
+  // A game played for a score can be played by turns by any number of people, on one device, and
+  // by any number of people at once, each on their own.
+  const isRelay = (isShared || isOnline) && meta?.scoreRanking !== undefined;
+  // Online, the host chose the difficulty when making the room, and everybody plays that one.
+  const activeDifficulty = onlineState.phase === 'ready' ? onlineState.room.difficulty : difficulty;
 
   if (!meta) return null;
 
   // Optional alternate name. Add `games.<slug>.aka` to a locale to show it again.
   const aka = maybe(`games.${slug}.aka`);
+  // Playing online is started from the room page, so it is not one of the modes picked here.
+  const localModes = meta.modes.filter((value) => value !== 'online');
 
   const headline = result
     ? (result.headline ??
-      (mode === 'local' ? t(`result.local.${result.outcome}`) : t(`result.${result.outcome}`)))
+      (isShared ? t(`result.local.${result.outcome}`) : t(`result.${result.outcome}`)))
     : '';
 
   const changeAndRestart =
@@ -81,6 +144,11 @@ function GameTemplate({ slug }: GameTemplateProps) {
       setter(value);
       restart();
     };
+
+  const changeMode = (next: PlayMode) => {
+    setChosenMode(next);
+    restart();
+  };
 
   // Opens the catalog with this category's filter already selected.
   const categoryBadge = (
@@ -141,15 +209,58 @@ function GameTemplate({ slug }: GameTemplateProps) {
   const toolbar = (
     <div className={styles.toolbar}>
       <ControlField label={t('game.category')}>{categoryBadge}</ControlField>
-      {meta.modes.length > 1 && (
-        <SegmentedControl
+      {!room && localModes.length > 1 && (
+        <PlayerModePicker
           label={t('game.mode')}
-          onChange={changeAndRestart(setMode)}
-          options={meta.modes.map((value) => ({ label: t(`modes.${value}`), value }))}
+          onChange={changeMode}
+          options={localModes.map((value) => ({
+            hint: t(`modeHints.${value}`),
+            label: t(`modes.${value}`),
+            mode: value,
+          }))}
           value={mode}
         />
       )}
-      {meta.hasDifficulty && (mode !== 'local' || meta.difficultyInLocal) && (
+      {room && onlineState.phase === 'ready' && (
+        <ControlField label={t('room.players')} labelId="room-players-label">
+          <SeatList
+            hostLabel={t('room.host')}
+            hostSeatId={onlineState.room.hostSeatId}
+            label={t('room.players')}
+            leftLabel={t('room.left')}
+            localSeatId={onlineState.localSeatId}
+            seats={onlineState.room.seats}
+            youLabel={t('room.you')}
+          />
+        </ControlField>
+      )}
+      {!room && meta.modes.includes('online') && (
+        <ButtonLink
+          fullWidth
+          href={onlineRoomHref(slug)}
+          icon="mode-online"
+          size="sm"
+          variant="accent"
+        >
+          {t('room.playOnline')}
+        </ButtonLink>
+      )}
+      {isShared && (
+        <RosterSettings
+          count={roster.length}
+          countLabel={t('players.count')}
+          isCountEditable={mode === 'party'}
+          maximum={Math.max(maxPlayers, MIN_PARTY_PLAYERS)}
+          minimum={MIN_PARTY_PLAYERS}
+          nameFieldLabel={(position) => t('players.nameField', { number: position + 1 })}
+          nameFor={defaultName}
+          names={names}
+          namesLabel={t('players.names')}
+          onCountChange={changeAndRestart(setPartySize)}
+          onNameChange={setName}
+        />
+      )}
+      {meta.hasDifficulty && !isOnline && (!isShared || isRelay || meta.difficultyInLocal) && (
         <SegmentedControl
           label={t('game.difficulty')}
           onChange={changeAndRestart(setDifficulty)}
@@ -171,13 +282,36 @@ function GameTemplate({ slug }: GameTemplateProps) {
       {/* The game's score board is moved in here: a header band across the top of the card. */}
       <div className={styles.scorePanel} ref={setScoreTarget} />
       <div className={styles.stageBody}>
-        <GameLoader
-          difficulty={difficulty}
-          key={runId}
-          mode={mode}
-          onFinish={handleFinish}
-          slug={slug}
-        />
+        {room ? (
+          <OnlineStage
+            difficulty={activeDifficulty}
+            key={roundKey}
+            onFinish={handleFinish}
+            online={room.online}
+            ranking={meta.scoreRanking}
+            reportScore={room.reportScore}
+            slug={slug}
+            state={room.state}
+          />
+        ) : isRelay && meta.scoreRanking ? (
+          <RelayMatch
+            difficulty={difficulty}
+            key={runId}
+            onFinish={handleFinish}
+            ranking={meta.scoreRanking}
+            roster={roster}
+            slug={slug}
+          />
+        ) : (
+          <GameLoader
+            difficulty={difficulty}
+            key={runId}
+            mode={mode}
+            onFinish={handleFinish}
+            players={roster}
+            slug={slug}
+          />
+        )}
       </div>
     </section>
   );
@@ -194,14 +328,42 @@ function GameTemplate({ slug }: GameTemplateProps) {
     </aside>
   );
 
+  // Online, only the host starts the next match, and only with enough people still in the room.
+  const connectedSeatCount =
+    onlineState.phase === 'ready'
+      ? onlineState.room.seats.filter((seat) => seat.isConnected).length
+      : 0;
+  const rematchWaitingLabel =
+    isOnline && onlineState.phase === 'ready'
+      ? onlineState.isHost
+        ? connectedSeatCount < onlineState.room.minSeats
+          ? t('room.waitingForPlayers', {
+              joined: connectedSeatCount,
+              needed: onlineState.room.minSeats,
+            })
+          : undefined
+        : t('room.waitingForRematch')
+      : undefined;
+
+  // In a room, the way out of a finished match is back to the lobby (host) or out of the room.
+  const onlineBackAction =
+    room && onlineState.phase === 'ready'
+      ? onlineState.isHost
+        ? { label: t('room.backToLobby'), onClick: room.returnToLobby }
+        : { label: t('room.leave'), onClick: room.leave }
+      : undefined;
+
   const resultPanel = result && (
     <ResultPanel
+      backAction={room && onlineBackAction}
       backLabel={t('game.backToGames')}
       headline={headline}
-      onPlayAgain={restart}
+      onPlayAgain={room ? room.start : restart}
       outcome={result.outcome}
       playAgainLabel={t('game.playAgain')}
+      standings={result.standings && { label: t('players.standings'), rows: result.standings }}
       summary={result.summary}
+      waitingLabel={rematchWaitingLabel}
     />
   );
 
@@ -221,18 +383,35 @@ function GameTemplate({ slug }: GameTemplateProps) {
         <ScorePanelContext value={scoreTarget}>
           <div className={styles.split}>
             <div className={styles.splitControls}>
-              {backRow}
+              {!room && backRow}
               {header}
               {toolbar}
               {/* The game's own settings (maze size, category, ...) are moved in here. */}
               <div className={styles.gameSettings} ref={setSettingsTarget} />
-              {restartButton}
+              {!isOnline && restartButton}
+              {room && (
+                <Button fullWidth icon="leave" onClick={room.leave} variant="secondary">
+                  {t('room.leave')}
+                </Button>
+              )}
               {stats}
               {infoPanel}
             </div>
             <div className={styles.splitStage}>{stage}</div>
             <div className={styles.splitAfter}>
               {resultPanel}
+              {room && onlineState.phase === 'ready' && (
+                <RoomChat
+                  isOpenAtStart={false}
+                  lines={buildChatLines(
+                    room.chat,
+                    onlineState.room.seats,
+                    onlineState.localSeatId,
+                    t('room.chatSomeone')
+                  )}
+                  onSend={room.sendChat}
+                />
+              )}
               {rules}
             </div>
           </div>
@@ -241,8 +420,8 @@ function GameTemplate({ slug }: GameTemplateProps) {
       {result && result.outcome !== 'draw' && (
         <OutcomeToast
           key={runId}
-          subtitle={mode === 'local' ? result.summary : result.headline}
-          title={mode === 'local' ? headline : t(`result.banner.${result.outcome}`)}
+          subtitle={isShared ? result.summary : result.headline}
+          title={isShared ? headline : t(`result.banner.${result.outcome}`)}
           tone={result.outcome}
         />
       )}

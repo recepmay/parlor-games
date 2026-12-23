@@ -1,0 +1,77 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-block-end: var(--space-2);
+  padding: 0;
+  font-size: var(--size-sm);
+  font-weight: 650;
+  color: var(--color-text-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(rem(132), 1fr));
+  gap: var(--space-2);
+}
+
+.card {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+  min-height: rem(44);
+  padding: var(--space-3);
+  border: rem(2) solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.card:hover {
+  border-color: var(--color-text-muted);
+}
+
+.card:has(.input:checked) {
+  border-color: var(--color-text);
+  background: var(--color-surface-sunken);
+}
+
+.card:has(.input:focus-visible) {
+  outline: rem(3) solid var(--color-text);
+  outline-offset: rem(2);
+}
+
+.card:has(.input:disabled) {
+  cursor: default;
+}
+
+.unavailable {
+  opacity: 0.5;
+}
+
+/* The radio is the card itself, so the circle stays out of sight and the card shows the state. */
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.title {
+  font-weight: 700;
+}
+
+.hint {
+  font-size: var(--size-sm);
+  color: var(--color-text-muted);
+}

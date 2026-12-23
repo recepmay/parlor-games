@@ -1,0 +1,9 @@
+@use '@/styles/functions/units' as *;
+
+/* A QR code is always black on white, whatever the theme, so every scanner can read it. */
+.root {
+  display: block;
+  inline-size: rem(176);
+  block-size: rem(176);
+  border-radius: var(--radius-sm);
+}

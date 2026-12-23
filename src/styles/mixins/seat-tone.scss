@@ -1,0 +1,33 @@
+/// Sets `--seat-color` (fills and borders) and `--seat-text` (text on the dark surface) from the
+/// `data-tone` attribute that a player seat carries, so every screen draws a seat the same way.
+@mixin seat-tones {
+  &[data-tone='you'] {
+    --seat-color: var(--color-you);
+    --seat-text: var(--color-you-text);
+  }
+
+  &[data-tone='cpu'] {
+    --seat-color: var(--color-cpu);
+    --seat-text: var(--color-cpu-text);
+  }
+
+  &[data-tone='mint'] {
+    --seat-color: var(--mint-500);
+    --seat-text: var(--mint-500);
+  }
+
+  &[data-tone='sun'] {
+    --seat-color: var(--sun-500);
+    --seat-text: var(--sun-300);
+  }
+
+  &[data-tone='flame'] {
+    --seat-color: var(--flame-500);
+    --seat-text: var(--flame-500);
+  }
+
+  &[data-tone='grape'] {
+    --seat-color: var(--grape-500);
+    --seat-text: var(--grape-500);
+  }
+}

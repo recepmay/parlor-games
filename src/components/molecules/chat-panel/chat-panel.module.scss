@@ -1,0 +1,168 @@
+@use '@/styles/functions/units' as *;
+@use '@/styles/mixins/seat-tone' as *;
+
+.root {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: rem(2) solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--size-sm);
+  font-weight: 650;
+}
+
+.toggle {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  inline-size: 100%;
+  min-height: rem(44);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.chevron {
+  transform: rotate(-90deg);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.chevronOpen {
+  transform: none;
+}
+
+.badge {
+  padding: rem(2) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-text);
+  color: var(--color-surface);
+  font-size: var(--size-sm);
+  font-weight: 700;
+}
+
+.body {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.body[hidden] {
+  display: none;
+}
+
+.reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.reaction {
+  min-inline-size: rem(44);
+  min-block-size: rem(44);
+  border: rem(2) solid var(--color-control-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--size-lg);
+  cursor: pointer;
+}
+
+.reaction:hover {
+  border-color: var(--color-text-muted);
+}
+
+.refused {
+  margin: 0;
+  font-size: var(--size-sm);
+  color: var(--color-text-muted);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  min-height: rem(96);
+  max-height: rem(200);
+  overflow-y: auto;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+}
+
+.list:focus-visible {
+  outline: rem(3) solid var(--color-text);
+  outline-offset: rem(2);
+}
+
+.empty {
+  margin: 0;
+  font-size: var(--size-sm);
+  color: var(--color-text-muted);
+}
+
+.line {
+  @include seat-tones;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--size-sm);
+  overflow-wrap: anywhere;
+}
+
+.author {
+  font-weight: 700;
+  color: var(--seat-text);
+}
+
+.text {
+  min-width: 0;
+  color: var(--color-text);
+}
+
+.form {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: rem(44);
+  padding: var(--space-2) var(--space-3);
+  border: rem(2) solid var(--color-control-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  inline-size: rem(44);
+  block-size: rem(44);
+  border: rem(2) solid var(--color-control-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.send:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.send:not(:disabled):hover {
+  border-color: var(--color-text-muted);
+}

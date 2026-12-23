@@ -43,6 +43,9 @@ function SiteHeader({ width = 'wide' }: SiteHeaderProps) {
           <Link className={styles.link} href="/#games">
             {t('site.allGames')}
           </Link>
+          <Link className={styles.link} href="/room/">
+            {t('site.playOnline')}
+          </Link>
         </nav>
       </div>
     </header>

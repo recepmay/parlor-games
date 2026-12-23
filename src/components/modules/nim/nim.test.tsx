@@ -4,6 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import { I18nProvider } from '@/libraries/contexts/i18n-context';
+import {
+  createOnlineMatchStub,
+  ONLINE_PLAYERS_STUB,
+} from '@/libraries/utilities/online-match.stubs';
 import { GAME_PROPS_STUB } from '@/types/game.stubs';
 
 import Nim from './nim';
@@ -117,5 +121,57 @@ describe('Nim', () => {
     });
     expect(onFinish).toHaveBeenCalledTimes(1);
     expect(onFinish).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'win' }));
+  });
+
+  describe('online', () => {
+    const renderOnline = (localSeatId: string) => {
+      const stub = createOnlineMatchStub(localSeatId);
+      render(
+        <I18nProvider>
+          <Nim
+            {...GAME_PROPS_STUB}
+            mode="online"
+            online={stub.online}
+            players={ONLINE_PLAYERS_STUB}
+          />
+        </I18nProvider>
+      );
+      return stub;
+    };
+
+    it('starts at once with the classic piles and sends the objects the first player takes', () => {
+      const { send } = renderOnline('seat-1');
+
+      pickObject(2, 3);
+      fireEvent.click(screen.getByRole('button', { name: 'Take 3' }));
+
+      expect(send).toHaveBeenCalledWith({ count: 3, pileIndex: 1 }, 0);
+    });
+
+    it('keeps the piles locked for the second player until the first has taken', () => {
+      const { deliver } = renderOnline('seat-2');
+      expect(screen.getByRole('button', { name: 'Pile 1: take 1' })).toHaveProperty(
+        'disabled',
+        true
+      );
+
+      act(() => deliver({ count: 3, pileIndex: 1 }, 'seat-1'));
+
+      expect(screen.getByRole('button', { name: 'Pile 1: take 1' })).toHaveProperty(
+        'disabled',
+        false
+      );
+    });
+
+    it('ignores a take that is not possible', () => {
+      const { deliver } = renderOnline('seat-2');
+
+      act(() => deliver({ count: 9, pileIndex: 0 }, 'seat-1'));
+
+      expect(screen.getByRole('button', { name: 'Pile 1: take 1' })).toHaveProperty(
+        'disabled',
+        true
+      );
+    });
   });
 });

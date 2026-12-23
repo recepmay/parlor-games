@@ -1,5 +1,6 @@
 import Heading from '@/components/atoms/heading/heading';
 import Text from '@/components/atoms/text/text';
+import ButtonLink from '@/components/molecules/button-link/button-link';
 import GameCatalog from '@/components/organisms/game-catalog/game-catalog';
 import PageTemplate from '@/components/templates/page-template/page-template';
 import { GAMES } from '@/libraries/constants/games';
@@ -18,6 +19,11 @@ export default function HomePage() {
         <Text className={styles.lead} size="lg" tone="muted">
           {t('home.lead')}
         </Text>
+        <div className={styles.actions}>
+          <ButtonLink href="/room/" icon="mode-online" variant="start">
+            {t('home.playOnline')}
+          </ButtonLink>
+        </div>
       </section>
       <GameCatalog />
     </PageTemplate>

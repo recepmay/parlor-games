@@ -1,0 +1,92 @@
+'use client';
+
+import type { GameSlug } from '@/libraries/constants/games';
+import type { RoomState } from '@/libraries/hooks/use-room-session';
+import type { GameResult, Level, OnlineMatch } from '@/types/game';
+import type { ScoreRanking } from '@/types/players';
+
+import Text from '@/components/atoms/text/text';
+import OnlineRelay from '@/components/organisms/online-relay/online-relay';
+import GameLoader from '@/components/utilities/game-loader/game-loader';
+import { useT } from '@/libraries/contexts/i18n-context';
+
+import styles from './online-stage.module.scss';
+
+export interface OnlineStageProps {
+  difficulty: Level;
+  onFinish: (result: GameResult) => void;
+  /** The line to the other seats, once a match has started. */
+  online: null | OnlineMatch;
+  /** Set for a game played for a score, which everybody plays at once. Turn games leave it out. */
+  ranking?: ScoreRanking;
+  reportScore: (score: number) => void;
+  slug: GameSlug;
+  state: RoomState;
+}
+
+/**
+ * The game area of an online room. Until a match starts it says what is going on; then it shows the
+ * game, played the way that game is played online: all at once for score games, move by move for
+ * turn games.
+ */
+function OnlineStage({
+  difficulty,
+  onFinish,
+  online,
+  ranking,
+  reportScore,
+  slug,
+  state,
+}: OnlineStageProps) {
+  const { t } = useT();
+
+  if (state.phase !== 'ready' || !state.match || !online) {
+    const message =
+      state.phase === 'ready'
+        ? t('room.stageLobby')
+        : state.phase === 'connecting'
+          ? t('room.connecting')
+          : t('room.stageIdle');
+    return (
+      <div className={styles.message}>
+        <Text align="center" tone="muted">
+          {message}
+        </Text>
+      </div>
+    );
+  }
+
+  const { match } = state;
+  if (ranking) {
+    return (
+      <OnlineRelay
+        connectedSeatIds={
+          new Set(state.room.seats.filter((seat) => seat.isConnected).map((seat) => seat.id))
+        }
+        difficulty={difficulty}
+        localSeatId={state.localSeatId}
+        onFinish={onFinish}
+        ranking={ranking}
+        reportScore={reportScore}
+        roster={match.roster}
+        scores={state.scores}
+        slug={slug}
+      />
+    );
+  }
+
+  return (
+    <GameLoader
+      difficulty={difficulty}
+      mode="online"
+      onFinish={onFinish}
+      online={online}
+      players={match.roster}
+      slug={slug}
+    />
+  );
+}
+
+OnlineStage.displayName = 'OnlineStage';
+
+export default OnlineStage;

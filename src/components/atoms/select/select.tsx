@@ -15,6 +15,7 @@ export interface SelectOption<T extends string> {
 export interface SelectProps<T extends string> {
   disabled?: boolean;
   label: string;
+  labelHidden?: boolean;
   layout?: ControlLayout;
   onChange: (value: T) => void;
   options: readonly SelectOption<T>[];
@@ -25,6 +26,7 @@ export interface SelectProps<T extends string> {
 function Select<T extends string>({
   disabled,
   label,
+  labelHidden,
   layout,
   onChange,
   options,
@@ -38,7 +40,7 @@ function Select<T extends string>({
   };
 
   return (
-    <ControlField htmlFor={selectId} label={label} layout={layout}>
+    <ControlField htmlFor={selectId} label={label} labelHidden={labelHidden} layout={layout}>
       <div className={styles.field}>
         <select
           className={styles.select}

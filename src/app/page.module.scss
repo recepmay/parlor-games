@@ -11,3 +11,9 @@
 .lead {
   max-width: 34ch;
 }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

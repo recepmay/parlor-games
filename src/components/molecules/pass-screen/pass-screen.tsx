@@ -1,3 +1,5 @@
+import type { SeatTone } from '@/types/players';
+
 import Button from '@/components/molecules/button/button';
 import { focusOnMount } from '@/libraries/utilities/focus';
 
@@ -12,7 +14,7 @@ export interface PassScreenProps {
   /** The heading. */
   title: string;
   /** The colour of the player who is about to play. */
-  tone: 'cpu' | 'you';
+  tone: SeatTone;
 }
 
 /**
