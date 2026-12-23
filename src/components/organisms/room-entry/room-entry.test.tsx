@@ -52,22 +52,36 @@ describe('RoomEntry', () => {
     const onCreate = vi.fn();
     renderEntry({ onCreate });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Create room' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Create a room' }));
 
     expect(onCreate).toHaveBeenCalledTimes(1);
   });
 
-  it('joins only with a valid code', () => {
+  it('joins with a code, and explains a wrong one only once it is sent', () => {
     const onJoin = vi.fn();
     renderEntry({ onJoin });
-    const joinButton = screen.getByRole('button', { name: 'Join room' });
+    const codeField = screen.getByLabelText('Room code');
+    const joinButton = screen.getByRole('button', { name: 'Join' });
 
-    fireEvent.change(screen.getByLabelText('Room code'), { target: { value: 'nope' } });
-    expect(joinButton).toBeDisabled();
-    expect(screen.getByText(/Room codes have 6 letters/)).toBeInTheDocument();
-
-    fireEvent.change(screen.getByLabelText('Room code'), { target: { value: 'k7mq2x' } });
+    fireEvent.change(codeField, { target: { value: 'nope' } });
+    expect(screen.queryByRole('alert')).toBeNull();
     fireEvent.click(joinButton);
+    expect(screen.getByRole('alert')).toHaveTextContent('That is not a room code');
+    expect(onJoin).not.toHaveBeenCalled();
+
+    fireEvent.change(codeField, { target: { value: 'k7mq2x' } });
+    fireEvent.click(joinButton);
+    expect(onJoin).toHaveBeenCalledWith('K7MQ2X');
+  });
+
+  it('joins with a pasted invite link', () => {
+    const onJoin = vi.fn();
+    renderEntry({ onJoin });
+
+    fireEvent.change(screen.getByLabelText('Room code'), {
+      target: { value: 'https://example.com/room/?code=K7MQ2X' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Join' }));
 
     expect(onJoin).toHaveBeenCalledWith('K7MQ2X');
   });
@@ -81,9 +95,21 @@ describe('RoomEntry', () => {
     expect(onJoin).toHaveBeenCalledWith('K7MQ2X');
   });
 
-  it('has no accessibility violations', async () => {
-    const { container } = renderEntry({ inviteCode: 'K7MQ2X' });
+  it('shows an invited person the invitation first, and the other ways on request', () => {
+    renderEntry({ inviteCode: 'K7MQ2X' });
+    expect(screen.queryByRole('button', { name: 'Find an opponent' })).toBeNull();
 
+    fireEvent.click(screen.getByRole('button', { name: 'Other ways to play online' }));
+
+    expect(screen.getByRole('button', { name: 'Find an opponent' })).toBeInTheDocument();
+  });
+
+  it('has no accessibility violations', async () => {
+    const invited = renderEntry({ inviteCode: 'K7MQ2X' });
+    expect(await axe(invited.container)).toHaveNoViolations();
+    invited.unmount();
+
+    const { container } = renderEntry();
     expect(await axe(container)).toHaveNoViolations();
   });
 });

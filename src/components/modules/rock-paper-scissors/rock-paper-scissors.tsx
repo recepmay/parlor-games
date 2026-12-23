@@ -3,6 +3,7 @@
 import classNames from 'classnames';
 import { useEffect, useRef, useState } from 'react';
 
+import type { Player } from '@/libraries/utilities/two-player';
 import type { GameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
@@ -11,6 +12,7 @@ import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
 import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
+import { useTurnCue } from '@/libraries/hooks/use-turn-cue';
 import layout from '@/styles/layout.module.scss';
 
 import Hand from './components/hand';
@@ -58,6 +60,7 @@ function RockPaperScissors({ difficulty, mode, onFinish, online, players }: Game
   const nextRef = useRef<HTMLButtonElement>(null);
 
   const matchOver = scores.first >= ROUNDS_TO_WIN || scores.second >= ROUNDS_TO_WIN;
+  useTurnCue(isOnline && phase === 'reveal' && !matchOver);
   const opponentSeatIndex = localPlayer === 1 ? 1 : 0;
   const names = {
     first: isOnline
@@ -90,7 +93,15 @@ function RockPaperScissors({ difficulty, mode, onFinish, online, players }: Game
     opponentPick.current = null;
   };
 
-  function handleRemoteMove(payload: MovePayload) {
+  /** The other person's pick, or, after a refresh, one this person made before it. */
+  function handleRemoteMove(payload: MovePayload, player: Player) {
+    if (player === localPlayer) {
+      ownPick.current = payload.move;
+      setReveal(null);
+      setPhase('waitForOpponent');
+      revealOnlineRound();
+      return;
+    }
     if (opponentPick.current) return;
     opponentPick.current = payload.move;
     revealOnlineRound();

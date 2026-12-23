@@ -148,7 +148,7 @@ function DeadStop({ difficulty, onFinish }: GameProps) {
             ? t('play.deadStop.cutAt', { percent: round.target })
             : t('play.deadStop.fillGap')}
         </h3>
-        <p className={layout.hint}>
+        <p className={classNames(layout.hint, styles.help)}>
           {round.kind === 'cut' ? t('play.deadStop.cutHelp') : t('play.deadStop.fillHelp')}
         </p>
       </div>
@@ -221,7 +221,7 @@ function DeadStop({ difficulty, onFinish }: GameProps) {
             {round.kind === 'cut' ? t('play.deadStop.cutButton') : t('play.deadStop.dropButton')}
           </Button>
         ) : (
-          <Button icon="next" iconAfter onClick={next} ref={nextRef} variant="accent">
+          <Button icon="next" iconAfter onClick={next} ref={nextRef} size="lg" variant="accent">
             {index + 1 >= ROUND_COUNT ? t('race.seeResult') : t('race.next')}
           </Button>
         )}

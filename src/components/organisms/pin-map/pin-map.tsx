@@ -271,7 +271,12 @@ function PinMap({ fitPoints, labels, markers, onPlace, resetKey }: PinMapProps) 
           >
             {labels.zoomOut}
           </Button>
-          <Button icon="restart" onClick={() => setView(WHOLE_WORLD)} size="sm" variant="secondary">
+          <Button
+            icon="mode-online"
+            onClick={() => setView(WHOLE_WORLD)}
+            size="sm"
+            variant="secondary"
+          >
             {labels.reset}
           </Button>
         </div>

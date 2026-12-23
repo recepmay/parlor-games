@@ -1,10 +1,12 @@
 'use client';
 
+import classNames from 'classnames';
 import { useEffect, useRef, useState } from 'react';
 
 import type { GameProps } from '@/types/game';
 
 import GameSettings from '@/components/atoms/game-settings/game-settings';
+import Icon from '@/components/atoms/icon/icon';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import SegmentedControl from '@/components/atoms/segmented-control/segmented-control';
 import StatusLine from '@/components/atoms/status-line/status-line';
@@ -246,7 +248,7 @@ function MazeRace({ onFinish }: GameProps) {
   const pad = (player: Player) => (
     <div
       aria-label={t('play.mazeRace.padLabel', { name: names[player] })}
-      className={styles.pad}
+      className={classNames(styles.pad, player === 1 ? styles.padFirst : styles.padSecond)}
       role="group"
     >
       {PAD_DIRECTIONS.map((entry) => (
@@ -255,9 +257,8 @@ function MazeRace({ onFinish }: GameProps) {
             direction: directionNames[entry.direction],
             name: names[player],
           })}
-          className={styles[entry.direction]}
+          className={classNames(styles.padButton, styles[entry.direction])}
           disabled={phase !== 'running'}
-          icon={entry.icon}
           key={entry.direction}
           onPointerCancel={stopHolding}
           onPointerDown={() => startHolding(player, entry.direction)}
@@ -265,7 +266,7 @@ function MazeRace({ onFinish }: GameProps) {
           onPointerUp={stopHolding}
           variant={player === 1 ? 'primary' : 'secondary'}
         >
-          {directionNames[entry.direction]}
+          <Icon name={entry.icon} />
         </Button>
       ))}
     </div>
@@ -294,18 +295,18 @@ function MazeRace({ onFinish }: GameProps) {
           />
         </GameSettings>
       )}
-      <ArcadeCanvas
-        canvasRef={canvas.canvasRef}
-        fieldHeight={MAZE_CELLS[size] * CELL_SIZE}
-        fieldWidth={MAZE_CELLS[size] * CELL_SIZE}
-        label={t('play.mazeRace.fieldLabel')}
-        onPause={run.pause}
-        onResume={run.resume}
-        onStart={run.start}
-        phase={phase}
-        scale={CANVAS_SCALE}
-      />
-      <div className={styles.pads}>
+      <div className={styles.field}>
+        <ArcadeCanvas
+          canvasRef={canvas.canvasRef}
+          fieldHeight={MAZE_CELLS[size] * CELL_SIZE}
+          fieldWidth={MAZE_CELLS[size] * CELL_SIZE}
+          label={t('play.mazeRace.fieldLabel')}
+          onPause={run.pause}
+          onResume={run.resume}
+          onStart={run.start}
+          phase={phase}
+          scale={CANVAS_SCALE}
+        />
         {pad(1)}
         {pad(2)}
       </div>

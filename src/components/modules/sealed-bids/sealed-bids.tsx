@@ -120,12 +120,12 @@ function SealedBids({ difficulty, onFinish }: GameProps) {
     <div className={layout.stack}>
       <ScoreBoard
         cpu={{
-          label: t('play.sealedBids.worth', { name: t('common.cpu') }),
+          label: t('play.sealedBids.cpuWorthLabel'),
           score: worth(standing.cpuChips, standing.cpuHaul),
         }}
         middle={t('race.round', { current: index + 1, total: LOT_COUNT })}
         you={{
-          label: t('play.sealedBids.worth', { name: t('common.you') }),
+          label: t('play.sealedBids.yourWorthLabel'),
           score: worth(standing.youChips, standing.youHaul),
         }}
       />
@@ -197,12 +197,15 @@ function SealedBids({ difficulty, onFinish }: GameProps) {
           }}
           value={Math.min(bidLimit, Number(bid) || 0)}
         />
-        {error && (
-          <p className={styles.error} id={errorId} role="alert">
-            {t('play.sealedBids.invalid', { max: bidLimit })}
-          </p>
-        )}
-        {!result && (
+        <p className={styles.error} id={errorId} role="alert">
+          {error ? t('play.sealedBids.invalid', { max: bidLimit }) : ''}
+        </p>
+        {/* The next button takes the place of the bid button, so the form keeps its height. */}
+        {result ? (
+          <Button icon="next" iconAfter onClick={next} ref={focusOnMount} variant="accent">
+            {last ? t('race.seeResult') : t('race.next')}
+          </Button>
+        ) : (
           <Button type="submit" variant="accent">
             {t('play.sealedBids.lockIn')}
           </Button>
@@ -210,14 +213,6 @@ function SealedBids({ difficulty, onFinish }: GameProps) {
       </form>
 
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
-
-      <div className={layout.actionSlot}>
-        {result && (
-          <Button icon="next" iconAfter onClick={next} ref={focusOnMount} variant="accent">
-            {last ? t('race.seeResult') : t('race.next')}
-          </Button>
-        )}
-      </div>
 
       {history.length > 0 && (
         <table className={styles.history}>

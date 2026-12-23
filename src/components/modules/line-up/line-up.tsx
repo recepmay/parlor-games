@@ -9,9 +9,10 @@ import Icon from '@/components/atoms/icon/icon';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import Button from '@/components/molecules/button/button';
-import { useContent, useT } from '@/libraries/contexts/i18n-context';
+import { useLocalized, useT } from '@/libraries/contexts/i18n-context';
 import { focusOnMount } from '@/libraries/utilities/focus';
 import { shuffle } from '@/libraries/utilities/random';
+import englishContent from '@/locales/en/content/line-up.json';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -27,6 +28,9 @@ import {
 } from './line-up.logic';
 import styles from './line-up.module.scss';
 
+/** One entry for every language. Only this game downloads it. */
+const CONTENT = { en: englishContent };
+
 interface Played {
   cpu: number;
   you: number;
@@ -34,7 +38,7 @@ interface Played {
 
 function LineUp({ difficulty, onFinish }: GameProps) {
   const { locale, t } = useT();
-  const { lineUp } = useContent();
+  const lineUp = useLocalized(CONTENT);
   const challenges = useMemo(() => buildChallenges(lineUp.sets), [lineUp.sets]);
   const [index, setIndex] = useState(0);
   const [order, setOrder] = useState<string[]>(() =>
@@ -209,17 +213,6 @@ function LineUp({ difficulty, onFinish }: GameProps) {
         {liveMessage}
       </p>
 
-      {played && (
-        <div className={styles.answer}>
-          <p className={styles.answerTitle}>{t('play.lineUp.correctOrder')}</p>
-          <ol className={styles.answerList}>
-            {correct.map((id) => (
-              <li key={id}>{(byId.get(id) as Item).label}</li>
-            ))}
-          </ol>
-        </div>
-      )}
-
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
 
       <div className={layout.actionSlot}>
@@ -233,6 +226,18 @@ function LineUp({ difficulty, onFinish }: GameProps) {
           </Button>
         )}
       </div>
+
+      {/* Last, so that the button above it stays where it was. */}
+      {played && (
+        <div className={styles.answer}>
+          <p className={styles.answerTitle}>{t('play.lineUp.correctOrder')}</p>
+          <ol className={styles.answerList}>
+            {correct.map((id) => (
+              <li key={id}>{(byId.get(id) as Item).label}</li>
+            ))}
+          </ol>
+        </div>
+      )}
     </div>
   );
 }

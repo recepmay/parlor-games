@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import { I18nProvider } from '@/libraries/contexts/i18n-context';
+import { toggleFavourite } from '@/libraries/utilities/favourite-games';
 import { rememberRecentGame } from '@/libraries/utilities/recent-games';
 
 import RecentGames from './recent-games';
@@ -19,9 +20,10 @@ const renderRecentGames = () =>
 
 describe('RecentGames', () => {
   it('shows nothing before any game was opened', () => {
-    const { container } = renderRecentGames();
+    renderRecentGames();
 
-    expect(container).toBeEmptyDOMElement();
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
   });
 
   it('links to the games opened last, newest first, without accessibility violations', async () => {
@@ -35,5 +37,18 @@ describe('RecentGames', () => {
       'Sudoku',
     ]);
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('puts the favourite games first, and lists each game once', () => {
+    rememberRecentGame('sudoku');
+    rememberRecentGame('nim');
+    toggleFavourite('sudoku');
+
+    renderRecentGames();
+
+    expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual([
+      'SudokuFavourite',
+      'Nim',
+    ]);
   });
 });

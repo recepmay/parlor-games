@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  chooseCpuTake,
   createNim,
   MAX_PILE_SIZE,
   MAX_PILES,
   type NimState,
   objectsTakenBy,
   remainingObjects,
+  takenFrom,
   takeObjects,
 } from './nim.logic';
 
@@ -21,6 +23,15 @@ function take(state: NimState, pileIndex: number, count: number): NimState {
   if (!result.ok) throw new Error(result.reason);
   return result.state;
 }
+
+describe('takenFrom', () => {
+  it('counts what both players took from one pile', () => {
+    const state = take(take(take(start([5, 4]), 0, 2), 1, 1), 0, 1);
+
+    expect(takenFrom(state, 0)).toBe(3);
+    expect(takenFrom(state, 1)).toBe(1);
+  });
+});
 
 describe('setting up', () => {
   it('starts with the piles as given and player 1 to move', () => {
@@ -126,5 +137,28 @@ describe('winning', () => {
 
     expect(state.status).toBe('playing');
     expect(state.winner).toBeNull();
+  });
+});
+
+describe('chooseCpuTake', () => {
+  const WITHOUT_A_SLIP = () => 0.99;
+  const start = (piles: readonly number[], misere: boolean) => {
+    const created = createNim(piles, misere);
+    if (!created.ok) throw new Error('invalid piles');
+    return created.state;
+  };
+
+  it('leaves piles that cancel out', () => {
+    expect(chooseCpuTake(start([3, 4, 5], false), 'hard', WITHOUT_A_SLIP)).toEqual({
+      count: 2,
+      pileIndex: 0,
+    });
+  });
+
+  it('leaves one object behind in misère play', () => {
+    expect(chooseCpuTake(start([4, 1], true), 'hard', WITHOUT_A_SLIP)).toEqual({
+      count: 4,
+      pileIndex: 0,
+    });
   });
 });

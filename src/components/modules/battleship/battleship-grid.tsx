@@ -2,6 +2,8 @@
 
 import classNames from 'classnames';
 
+import type { ShipJoin } from '@/libraries/utilities/ship-joins';
+
 import { useGridNavigation } from '@/libraries/hooks/use-grid-navigation';
 
 import styles from './battleship-grid.module.scss';
@@ -20,6 +22,8 @@ export interface BattleshipGridProps {
 }
 
 export interface GridCell {
+  /** Which way the ship goes on from here, so that its cells are drawn as one piece. */
+  join?: ShipJoin;
   mark: CellMark;
   /** True where this board's owner has a ship, which is only ever drawn on a board its owner may see. */
   ship: boolean;
@@ -39,6 +43,8 @@ function BattleshipGrid({
     classNames(
       styles.cell,
       cell.ship && styles.ship,
+      cell.join === 'right' && styles.joinsRight,
+      cell.join === 'down' && styles.joinsDown,
       cell.mark === 'miss' && styles.miss,
       cell.mark === 'hit' && styles.hit,
       cell.mark === 'sunk' && styles.sunk
@@ -65,7 +71,10 @@ function BattleshipGrid({
           {...navigation.cellProps(index)}
           aria-disabled={!pressable}
           aria-label={describeCell(index)}
-          className={classNames(classesFor(cell), pressable && styles.pressable)}
+          className={classNames(
+            classesFor(cell),
+            pressable && cell.mark === null && styles.pressable
+          )}
           key={index}
           onClick={() => onPress(index)}
           type="button"

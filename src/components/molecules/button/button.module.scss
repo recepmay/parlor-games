@@ -30,6 +30,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* An icon never gives up its width to a long label. */
+.root > svg {
+  flex: none;
+}
+
 .root:hover:not(:disabled) {
   filter: brightness(1.08);
 }

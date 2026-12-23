@@ -2,18 +2,33 @@ import type { GameSlug } from '@/libraries/constants/games';
 import type { Difficulty, Level } from '@/types/game';
 
 /**
- * Games whose difficulty is about their content (questions, words, countries), so they offer five
- * levels, from very easy to very hard. Every other game with a difficulty keeps easy, medium and hard.
+ * Games with five levels, from very easy to very hard: the ones whose difficulty is about their
+ * content (questions, words, countries), and the arcade games, where it is about speed and room.
+ * Every other game with a difficulty has a computer opponent or a puzzle, and keeps three.
  */
 export const LEVEL_GAME_SLUGS = [
+  'brick-breaker',
   'capitals',
+  'catch-it',
+  'color-switch',
+  'cross-the-road',
+  'dino-runner',
   'emoji-cinema',
+  'endless-jumper',
+  'falling-colors',
   'fill-the-word',
   'flag-quiz',
+  'flappy-bird',
   'hangman',
+  'helicopter-escape',
   'landmark-pin',
   'map-hunt',
+  'pac-man',
+  'piano-tiles',
   'scramble',
+  'snake-run',
+  'space-invaders',
+  'target-hunter',
   'trivia-quiz',
   'true-or-false',
 ] as const satisfies readonly GameSlug[];

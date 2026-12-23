@@ -124,7 +124,7 @@ describe('playing SpotIt alone', () => {
     fireEvent.click(shared);
 
     expect(screen.getByText('You found the match!')).toBeInTheDocument();
-    expect(screen.getByText('1 points')).toBeInTheDocument();
+    expect(screen.getByText('1 point')).toBeInTheDocument();
   });
 
   it('shows two different cards that always share exactly one symbol, round after round', () => {

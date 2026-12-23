@@ -10,12 +10,13 @@ import TimerBar from '@/components/atoms/timer-bar/timer-bar';
 import AnswerForm from '@/components/molecules/answer-form/answer-form';
 import Button from '@/components/molecules/button/button';
 import PassScreen from '@/components/molecules/pass-screen/pass-screen';
-import { useContent, useT } from '@/libraries/contexts/i18n-context';
+import { useLocalized, useT } from '@/libraries/contexts/i18n-context';
 import { useCountdown } from '@/libraries/hooks/use-countdown';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
 import { focusOnMount } from '@/libraries/utilities/focus';
 import { drawFresh } from '@/libraries/utilities/fresh-picks';
 import { outcomeOf, type Player } from '@/libraries/utilities/two-player';
+import englishContent from '@/locales/en/content/quick-draw.json';
 import layout from '@/styles/layout.module.scss';
 
 import QuickDrawBoard from './quick-draw-board';
@@ -35,9 +36,12 @@ import {
 } from './quick-draw.logic';
 import styles from './quick-draw.module.scss';
 
+/** One entry for every language. Only this game downloads it. */
+const CONTENT = { en: englishContent };
+
 function QuickDraw({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
-  const { quickDraw } = useContent();
+  const quickDraw = useLocalized(CONTENT);
   const [game, setGame] = useState(() =>
     createQuickDraw(
       drawFresh(
@@ -206,12 +210,6 @@ function QuickDraw({ difficulty, onFinish }: GameProps) {
 
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
 
-      {game.guesses.length > 0 && (
-        <p className={layout.hint}>
-          {t('play.quickDraw.wrongGuesses', { guesses: game.guesses.join(', ') })}
-        </p>
-      )}
-
       <div className={layout.actionSlot}>
         {game.phase === 'roundOver' && (
           <Button
@@ -224,6 +222,12 @@ function QuickDraw({ difficulty, onFinish }: GameProps) {
           </Button>
         )}
       </div>
+
+      {game.guesses.length > 0 && (
+        <p className={layout.hint}>
+          {t('play.quickDraw.wrongGuesses', { guesses: game.guesses.join(', ') })}
+        </p>
+      )}
     </div>
   );
 }

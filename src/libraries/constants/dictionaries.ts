@@ -1,11 +1,14 @@
-import type { Content, Locale, Messages } from '@/types/i18n';
+import type { Locale, Messages } from '@/types/i18n';
 
-import { content } from '@/locales/en/content';
 import ui from '@/locales/en/ui.json';
 
 export const DEFAULT_LOCALE: Locale = 'en';
 
-/** Register new languages here: one ui.json plus one content/ folder per locale. */
-export const dictionaries: Record<Locale, { content: Content; messages: Messages }> = {
-  en: { content, messages: ui },
+/**
+ * Register new languages here, with their ui.json. The questions and word lists of the games are not
+ * here but in `locales/<code>/content/`, imported by the game that uses them, because everything in
+ * here is downloaded by every page.
+ */
+export const dictionaries: Record<Locale, { messages: Messages }> = {
+  en: { messages: ui },
 };

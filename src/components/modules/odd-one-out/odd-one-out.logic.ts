@@ -17,7 +17,7 @@ export type NumberRule =
 export interface OddAnswer {
   isCorrect: boolean;
   points: number;
-  /** How many whole seconds the player took. A timeout counts as the full time. */
+  /** How many whole seconds the player took, at least one. A timeout counts as the full time. */
   responseSeconds: number;
   /** The option that was picked, or null when time ran out. */
   selectedIndex: null | number;
@@ -151,7 +151,7 @@ export function answerQuestion(
 
   const isCorrect = selectedIndex === question.oddIndex;
   const responseSeconds =
-    selectedIndex === null ? durationSeconds : Math.max(0, durationSeconds - secondsLeft);
+    selectedIndex === null ? durationSeconds : Math.max(1, durationSeconds - secondsLeft);
   const points = isCorrect ? BASE_POINTS + Math.max(0, Math.floor(secondsLeft)) : 0;
   return {
     ...state,

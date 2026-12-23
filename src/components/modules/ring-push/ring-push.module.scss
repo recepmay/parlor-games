@@ -2,7 +2,7 @@
 
 .arena {
   display: block;
-  width: min(100%, rem(608), 70vh);
+  width: min(100%, rem(608), max(rem(400), calc(100dvh - rem(340))));
   margin-inline: auto;
   aspect-ratio: 1;
   user-select: none;

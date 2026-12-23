@@ -1,6 +1,7 @@
 import { opponentOf, type Player } from '@/libraries/utilities/two-player';
 
 export const BOARD_SIZE = 10;
+export const BOARD_CELL_COUNT = BOARD_SIZE * BOARD_SIZE;
 
 export interface ShipDesign {
   id: ShipId;
@@ -24,6 +25,11 @@ export interface BattleshipState {
   phase: 'battle' | 'finished' | 'placing';
   /** Who is placing a fleet, while the phase is `placing`. */
   placing: Player;
+  /**
+   * Hits on a fleet this device cannot see, as told by the device of its owner. Empty when both
+   * fleets are known, because then the hits follow from them.
+   */
+  reportedHits: Readonly<Record<Player, readonly number[]>>;
   /** The cells that have been fired at on each player's board, in order. */
   shotsReceived: Readonly<Record<Player, readonly number[]>>;
   turn: Player;
@@ -47,6 +53,10 @@ export type PlacementResult =
     }
   | { ok: true; state: BattleshipState };
 
+export type ReportResult =
+  | { ok: false; reason: 'alreadyShot' | 'impossible' | 'notInBattle' }
+  | { ok: true; state: BattleshipState };
+
 export interface Shot {
   by: Player;
   cell: number;
@@ -57,6 +67,13 @@ export interface Shot {
 
 export type ShotOutcome = 'hit' | 'miss' | 'sunk';
 
+/** What the owner of a hidden fleet says about a shot at it. A ship is only named once it is sunk. */
+export interface ShotReport {
+  cell: number;
+  outcome: ShotOutcome;
+  ship: null | PlacedShip;
+}
+
 export type ShotResult =
   | { ok: false; reason: 'alreadyShot' | 'notInBattle' | 'outside' }
   | { ok: true; state: BattleshipState };
@@ -64,12 +81,14 @@ export type ShotResult =
 export const rowOf = (cell: number) => Math.floor(cell / BOARD_SIZE);
 export const columnOf = (cell: number) => cell % BOARD_SIZE;
 
-export function newGame(): BattleshipState {
+/** A new game. On two devices each person places only their own fleet, so `placing` can be either. */
+export function newGame(placing: Player = 1): BattleshipState {
   return {
     fleets: { 1: [], 2: [] },
     lastShot: null,
     phase: 'placing',
-    placing: 1,
+    placing,
+    reportedHits: { 1: [], 2: [] },
     shotsReceived: { 1: [], 2: [] },
     turn: 1,
     winner: null,
@@ -174,12 +193,18 @@ export function confirmFleet(state: BattleshipState): ConfirmResult {
   return { ok: true, state: { ...state, phase: 'battle', turn: 1 } };
 }
 
+/** On two devices each person confirms their own fleet, and the battle starts when both have. */
+export const beginBattle = (state: BattleshipState): BattleshipState =>
+  state.phase === 'placing' ? { ...state, phase: 'battle', turn: 1 } : state;
+
 export function isShipSunk(ship: PlacedShip, shotsReceived: readonly number[]) {
   return ship.cells.every((cell) => shotsReceived.includes(cell));
 }
 
+/** Counted from the ships known to be sunk, so that it also works for a fleet that is hidden. */
 export const shipsAfloat = (state: BattleshipState, player: Player) =>
-  state.fleets[player].filter((ship) => !isShipSunk(ship, state.shotsReceived[player])).length;
+  FLEET.length -
+  state.fleets[player].filter((ship) => isShipSunk(ship, state.shotsReceived[player])).length;
 
 export type CellMark = 'hit' | 'miss' | 'sunk' | null;
 
@@ -222,10 +247,60 @@ export function marksOnBoardOf(state: BattleshipState, defender: Player): CellMa
   const marks: CellMark[] = Array<CellMark>(BOARD_SIZE * BOARD_SIZE).fill(null);
   const shots = state.shotsReceived[defender];
   for (const cell of shots) marks[cell] = 'miss';
+  for (const cell of state.reportedHits[defender]) marks[cell] = 'hit';
   for (const ship of state.fleets[defender]) {
     for (const cell of ship.cells) {
       if (shots.includes(cell)) marks[cell] = isShipSunk(ship, shots) ? 'sunk' : 'hit';
     }
   }
   return marks;
+}
+
+/**
+ * Fires at a fleet that is on another device: applies what its owner said about the shot. An answer
+ * that contradicts what is already known is refused.
+ */
+export function receiveReport(state: BattleshipState, report: ShotReport): ReportResult {
+  if (state.phase !== 'battle') return { ok: false, reason: 'notInBattle' };
+  const { cell, outcome, ship } = report;
+  const attacker = state.turn;
+  const defender = opponentOf(attacker);
+  if (state.shotsReceived[defender].includes(cell)) return { ok: false, reason: 'alreadyShot' };
+
+  const hits =
+    outcome === 'miss' ? state.reportedHits[defender] : [...state.reportedHits[defender], cell];
+  const isNewShip =
+    ship !== null &&
+    ship.cells.includes(cell) &&
+    ship.cells.every((shipCell) => hits.includes(shipCell)) &&
+    !state.fleets[defender].some((known) => known.id === ship.id);
+  if (outcome === 'sunk' ? !isNewShip : ship !== null) return { ok: false, reason: 'impossible' };
+
+  const fleet = ship ? [...state.fleets[defender], ship] : state.fleets[defender];
+  const isFleetDestroyed = isFleetComplete(fleet);
+  return {
+    ok: true,
+    state: {
+      ...state,
+      fleets: { ...state.fleets, [defender]: fleet },
+      lastShot: { by: attacker, cell, outcome, shipId: ship?.id ?? null },
+      phase: isFleetDestroyed ? 'finished' : 'battle',
+      reportedHits: { ...state.reportedHits, [defender]: hits },
+      shotsReceived: {
+        ...state.shotsReceived,
+        [defender]: [...state.shotsReceived[defender], cell],
+      },
+      turn: isFleetDestroyed ? attacker : defender,
+      winner: isFleetDestroyed ? attacker : null,
+    },
+  };
+}
+
+/** After the battle the winner shows where their ships were, so the other person can see them too. */
+export function revealFleet(
+  state: BattleshipState,
+  player: Player,
+  fleet: readonly PlacedShip[]
+): BattleshipState {
+  return state.phase === 'finished' ? withFleet(state, player, fleet) : state;
 }

@@ -6,7 +6,7 @@
   display: grid;
   grid-template-columns: var(--dot) repeat(calc((var(--cells) - 1) / 2), minmax(0, 1fr) var(--dot));
   grid-template-rows: var(--dot) repeat(calc((var(--cells) - 1) / 2), minmax(0, 1fr) var(--dot));
-  width: min(100%, rem(608), 70vh);
+  width: min(100%, rem(608), var(--board-height));
   aspect-ratio: 1;
   margin-inline: auto;
 }

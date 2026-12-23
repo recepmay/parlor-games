@@ -4,7 +4,7 @@
   display: grid;
   justify-items: center;
   gap: var(--space-4);
-  width: min(100%, rem(608), 70vh);
+  width: min(100%, rem(608), var(--board-height));
   margin-inline: auto;
   padding: var(--space-8) var(--space-6);
   border-radius: var(--radius-xl);
@@ -34,6 +34,10 @@
   display: flex;
   gap: var(--space-6);
   margin: 0;
+}
+
+.readoutHidden {
+  visibility: hidden;
 }
 
 .readout div {

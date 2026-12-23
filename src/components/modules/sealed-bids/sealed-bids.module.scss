@@ -15,6 +15,8 @@
   }
 
   .item {
+    --item-padding: var(--space-3);
+
     grid-column: 1 / -1;
     grid-row: 1;
     justify-self: center;
@@ -58,7 +60,7 @@
   justify-items: center;
   gap: var(--space-1);
   width: min(100%, rem(288));
-  padding: var(--space-6) var(--space-4);
+  padding: var(--item-padding, var(--space-6)) var(--space-4);
   border-radius: 42% 42% 36% 36% / 30% 30% 26% 26%;
   background: var(--cat-bluff);
   color: var(--cat-bluff-ink);
@@ -86,6 +88,10 @@
 }
 
 .itemHint {
+  /* Room for two lines, so every lot is as tall as the next one. */
+  display: grid;
+  min-height: 3em;
+  place-content: center;
   font-size: var(--size-sm);
   font-weight: 500;
   text-wrap: balance;
@@ -120,6 +126,7 @@
 }
 
 .error {
+  min-height: 1.5em;
   margin: 0;
   color: var(--red-300);
   font-size: var(--size-sm);

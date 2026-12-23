@@ -2,7 +2,7 @@
 
 .field {
   position: relative;
-  width: min(100%, rem(544), calc(70vh * 9.5 / 13.5));
+  width: min(100%, rem(544), calc(var(--board-height) * 9.5 / 13.5));
   margin-inline: auto;
   aspect-ratio: 9.5 / 13.5;
 }

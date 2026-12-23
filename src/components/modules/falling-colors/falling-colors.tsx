@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import type { GameProps } from '@/types/game';
+import type { LevelGameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
@@ -71,12 +71,12 @@ const COLORS = {
 
 type Palette = ReturnType<typeof readCssColors<typeof COLORS>>;
 
-function FallingColors({ difficulty, onFinish }: GameProps) {
+function FallingColors({ difficulty, onFinish, seed }: LevelGameProps) {
   const { t } = useT();
   const rules = RULES[difficulty];
   const reducedMotion = useReducedMotion();
   const canvas = useCanvasDrawing(COLORS, CANVAS_SCALE);
-  const [firstPlay] = useState(() => newPlay(freshSeed(), rules));
+  const [firstPlay] = useState(() => newPlay(seed ?? freshSeed(), rules));
   const play = useRef<Play>(firstPlay);
   const isSoftDropping = useRef(false);
   const swipeStart = useRef<null | { x: number; y: number }>(null);

@@ -13,6 +13,7 @@ import { useMatchResult } from '@/libraries/hooks/use-match-result';
 import { formatClock } from '@/libraries/utilities/clock';
 import { arrowKeySteps } from '@/libraries/utilities/keyboard';
 import { freshSeed } from '@/libraries/utilities/seeded-random';
+import { startVisibleInterval } from '@/libraries/utilities/visible-interval';
 import layout from '@/styles/layout.module.scss';
 
 import type { Polygon } from './tangram.geometry';
@@ -70,8 +71,10 @@ function Tangram({ difficulty, onFinish }: GameProps) {
 
   useEffect(() => {
     if (isFinished) return;
-    const timer = setInterval(() => setSeconds((current) => current + 1), ONE_SECOND_MILLISECONDS);
-    return () => clearInterval(timer);
+    return startVisibleInterval(
+      () => setSeconds((current) => current + 1),
+      ONE_SECOND_MILLISECONDS
+    );
   }, [isFinished]);
 
   const result = useMemo<GameResult | null>(
@@ -310,29 +313,30 @@ function Tangram({ difficulty, onFinish }: GameProps) {
         </Button>
       </div>
       <div className={styles.actions}>
-        <Button
-          disabled={isSolvedNow}
-          onClick={() => {
-            setGame((current) => placeHint(current, Math.random()).state);
-            setMessage('hint');
-          }}
-          variant="secondary"
-        >
-          {t('play.tangram.hint')}
-        </Button>
-        {/* Always in the row, hidden until the puzzle is solved, so the other buttons do not shift. */}
-        <Button
-          className={isSolvedNow && !isLastTarget ? undefined : layout.hintHidden}
-          onClick={() => {
-            setGame((current) => nextTarget(current));
-            setSelected(null);
-            setMessage('none');
-          }}
-          variant="accent"
-        >
-          {t('play.tangram.nextTarget')}
-        </Button>
-
+        {/* One place for both, because a solved puzzle has no use for another hint. */}
+        {isSolvedNow && !isLastTarget ? (
+          <Button
+            onClick={() => {
+              setGame((current) => nextTarget(current));
+              setSelected(null);
+              setMessage('none');
+            }}
+            variant="accent"
+          >
+            {t('play.tangram.nextTarget')}
+          </Button>
+        ) : (
+          <Button
+            disabled={isSolvedNow}
+            onClick={() => {
+              setGame((current) => placeHint(current, Math.random()).state);
+              setMessage('hint');
+            }}
+            variant="secondary"
+          >
+            {t('play.tangram.hint')}
+          </Button>
+        )}
         <Button icon="restart" onClick={restart} variant="restart">
           {t('play.tangram.restart')}
         </Button>

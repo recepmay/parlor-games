@@ -1,3 +1,5 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
 @use '@/styles/functions/units' as *;
 
 .workspace {
@@ -11,7 +13,7 @@
   grid-template-columns: repeat(var(--board-size), minmax(0, 1fr));
   gap: var(--space-1);
   width: 100%;
-  max-width: min(rem(608), 70vh);
+  max-width: min(rem(608), max(rem(304), calc(100dvh - rem(490))));
 }
 
 .cell {
@@ -110,10 +112,12 @@
 }
 
 .actions {
+  /* The three tools and the next button take turns here. The tools need two rows on a phone. */
+  min-height: rem(44);
+  place-content: start center;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  justify-content: center;
 }
 
 .piece1 {
@@ -142,4 +146,10 @@
 
 .piece7 {
   --piece-colour: var(--rose-500);
+}
+
+@include media-query-below($breakpoint-extraSmall) {
+  .actions {
+    min-height: rem(100);
+  }
 }

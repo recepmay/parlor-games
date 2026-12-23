@@ -1,4 +1,4 @@
-import type { Difficulty } from '@/types/game';
+import type { Level } from '@/types/game';
 
 import { circleHitsRectangle } from '@/libraries/utilities/collision';
 
@@ -79,10 +79,12 @@ export interface StepResult {
   play: Play;
 }
 
-export const RULES: Record<Difficulty, Rules> = {
+export const RULES: Record<Level, Rules> = {
   easy: { goal: 5, turnSpeed: 1.1 },
   hard: { goal: 15, turnSpeed: 1.9 },
   medium: { goal: 10, turnSpeed: 1.5 },
+  veryEasy: { goal: 3, turnSpeed: 0.8 },
+  veryHard: { goal: 20, turnSpeed: 2.2 },
 };
 
 const modulo = (value: number, divisor: number) => ((value % divisor) + divisor) % divisor;

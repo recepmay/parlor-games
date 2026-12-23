@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   type CheckersState,
+  chooseCpuMove,
   countPieces,
   legalMoves,
   newGame,
@@ -391,5 +392,19 @@ describe('the end of the game', () => {
 
     expect(play(state, squareAt(6, 1), squareAt(5, 0)).quietMoves).toBe(0);
     expect(play(state, squareAt(7, 2), squareAt(6, 3)).quietMoves).toBe(11);
+  });
+});
+
+describe('chooseCpuMove', () => {
+  it('always plays a legal move and finishes the game', () => {
+    let state = newGame();
+    for (let step = 0; step < 400 && state.status === 'playing'; step += 1) {
+      const move = chooseCpuMove(state, 'easy');
+      const played = move && playMove(state, move.from, move.to);
+      if (!played?.ok) throw new Error('illegal move');
+      state = played.state;
+    }
+
+    expect(state.status).not.toBe('playing');
   });
 });

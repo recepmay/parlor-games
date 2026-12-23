@@ -56,34 +56,56 @@ function OnlineStage({
     );
   }
 
-  const { match } = state;
+  const { match, room } = state;
+  const awayNames = room.seats.filter((seat) => seat.isAway).map((seat) => seat.name);
+  const connectionProblem = state.isReconnecting
+    ? t('room.reconnecting')
+    : awayNames.length > 0
+      ? t('room.waitingForReturn', { names: awayNames.join(', ') })
+      : null;
+  // Always there, so that a screen reader hears it when it fills.
+  const connectionNotice = (
+    <div className={styles.connection} role="status">
+      {connectionProblem}
+    </div>
+  );
+
   if (ranking) {
     return (
-      <OnlineRelay
-        connectedSeatIds={
-          new Set(state.room.seats.filter((seat) => seat.isConnected).map((seat) => seat.id))
-        }
-        difficulty={difficulty}
-        localSeatId={state.localSeatId}
-        onFinish={onFinish}
-        ranking={ranking}
-        reportScore={reportScore}
-        roster={match.roster}
-        scores={state.scores}
-        slug={slug}
-      />
+      <>
+        {connectionNotice}
+        <OnlineRelay
+          connectedSeatIds={
+            new Set(room.seats.filter((seat) => seat.isConnected).map((seat) => seat.id))
+          }
+          difficulty={difficulty}
+          localSeatId={state.localSeatId}
+          onFinish={onFinish}
+          ranking={ranking}
+          reportScore={reportScore}
+          roster={match.roster}
+          scores={state.scores}
+          seed={match.seed}
+          slug={slug}
+        />
+      </>
     );
   }
 
   return (
-    <GameLoader
-      difficulty={difficulty}
-      mode="online"
-      onFinish={onFinish}
-      online={online}
-      players={match.roster}
-      slug={slug}
-    />
+    <>
+      {connectionNotice}
+      <GameLoader
+        difficulty={difficulty}
+        // Played back from its start after a lost connection, a turn game begins anew.
+        key={match.playback}
+        mode="online"
+        onFinish={onFinish}
+        online={online}
+        players={match.roster}
+        slug={slug}
+      />
+    </>
   );
 }
 

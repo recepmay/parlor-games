@@ -1,6 +1,7 @@
 @use '@/styles/functions/units' as *;
 
 .plate {
+  min-height: rem(88);
   display: flex;
   align-items: stretch;
   overflow: hidden;
@@ -25,6 +26,10 @@
 }
 
 .provinceName {
+  /* As tall as a plate, so both kinds of question put the answers in the same place. */
+  display: grid;
+  min-height: rem(88);
+  place-content: center;
   font-family: var(--font-display);
   font-size: var(--size-3xl);
   font-weight: 800;

@@ -94,7 +94,7 @@ describe('PianoTiles', () => {
       vi.advanceTimersByTime(800);
     });
 
-    expect(screen.getByText('That was a white tile. 1 tiles.')).toBeInTheDocument();
+    expect(screen.getByText('That was a white tile. 1 tile.')).toBeInTheDocument();
     expect(onFinish).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'lose' }));
   });
 

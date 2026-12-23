@@ -7,8 +7,9 @@ import atlas from 'world-atlas/countries-110m.json';
 
 import type { Level } from '@/types/game';
 
-import { COUNTRIES, type Region } from '@/libraries/constants/countries';
+import { COUNTRIES, type Region, tierOf } from '@/libraries/constants/countries';
 import provinces from '@/libraries/constants/turkey-provinces.json';
+import { sampleForLevel } from '@/libraries/utilities/levels';
 
 export const MAP_SET_IDS = [
   'turkey',
@@ -92,10 +93,25 @@ function projectionFor(config: WorldSetConfig): GeoProjection {
 const inside = (lat: number, lng: number, [west, south, east, north]: WorldSetConfig['bounds']) =>
   lng >= west && lng <= east && lat >= south && lat <= north;
 
+/** The provinces by how well people can place them on the map, by plate code. All others are medium. */
+const PROVINCE_LEVELS: readonly { level: Level; plates: readonly number[] }[] = [
+  { level: 'veryEasy', plates: [1, 6, 7, 16, 34, 35, 42, 61] },
+  {
+    level: 'easy',
+    plates: [9, 10, 17, 20, 21, 22, 25, 26, 27, 31, 33, 38, 41, 48, 52, 55, 65],
+  },
+  { level: 'hard', plates: [2, 4, 8, 11, 15, 18, 40, 49, 50, 51, 56, 68, 70, 71, 72, 74, 78, 80] },
+  { level: 'veryHard', plates: [12, 13, 29, 30, 62, 69, 73, 75, 76, 79] },
+];
+
+const levelOfProvince = (plate: number): Level =>
+  PROVINCE_LEVELS.find((entry) => entry.plates.includes(plate))?.level ?? 'medium';
+
 function buildTurkey(): MapData {
   return {
     regions: provinces.provinces.map((point) => ({
       id: point.id,
+      level: levelOfProvince(point.plate),
       name: point.name,
       path: point.path,
       target: true,
@@ -225,6 +241,21 @@ export function getMapData(id: MapSetId): MapData {
     cache.set(id, data);
   }
   return data;
+}
+
+/**
+ * The regions to ask about. Very easy asks for the best known, very hard for the most obscure. A small
+ * set may not have enough of one level, so the nearest levels fill in.
+ */
+export function pickTargets(data: MapData, count: number, level: Level): MapRegion[] {
+  const leveled = targetsOf(data).map((mapRegion) => ({
+    level: mapRegion.level ?? tierOf(mapRegion.id) ?? 'medium',
+    mapRegion,
+  }));
+  return sampleForLevel(leveled, count, level, {
+    keyOf: (entry) => entry.mapRegion.id,
+    scope: 'map-hunt',
+  }).map((entry) => entry.mapRegion);
 }
 
 export const targetsOf = (data: MapData): MapRegion[] =>

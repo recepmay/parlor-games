@@ -7,7 +7,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--gap);
-  width: min(100%, rem(608), 70vh);
+  width: min(100%, rem(608), var(--board-height));
   margin-inline: auto;
   padding: var(--gap);
   border-radius: var(--radius-lg);

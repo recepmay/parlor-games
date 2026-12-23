@@ -16,10 +16,11 @@ import type { GameProps } from '@/types/game';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import TimerBar from '@/components/atoms/timer-bar/timer-bar';
-import { useContent, useT } from '@/libraries/contexts/i18n-context';
+import { useLocalized, useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
 import { wordsForLevel } from '@/libraries/utilities/levels';
 import { shuffle } from '@/libraries/utilities/random';
+import englishContent from '@/locales/en/content/catapult.json';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -32,11 +33,14 @@ import {
 } from './catapult.logic';
 import styles from './catapult.module.scss';
 
+/** One entry for every language. Only this game downloads it. */
+const CONTENT = { en: englishContent };
+
 type Winner = 'cpu' | 'none' | 'you';
 
 function Catapult({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
-  const { catapult } = useContent();
+  const catapult = useLocalized(CONTENT);
   const later = useLater();
   const [words] = useState(() => shuffle(wordsForLevel(catapult.words, difficulty, 5, 7)));
   const [wordIndex, setWordIndex] = useState(0);

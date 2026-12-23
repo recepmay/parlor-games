@@ -1,4 +1,4 @@
-import type { MatchMessage, Room, RoomSeat } from '@/types/room';
+import type { MatchMessage, RefusalReason, Room, RoomSeat } from '@/types/room';
 
 import { parseRoomCode } from './room-code';
 import { stripUnsafeCharacters } from './text-safety';
@@ -7,7 +7,13 @@ const SEAT_KINDS = ['cpu', 'human'];
 const SEAT_TONES = ['cpu', 'flame', 'grape', 'mint', 'sun', 'you'];
 const LEVELS = ['easy', 'hard', 'medium', 'veryEasy', 'veryHard'];
 const ROOM_STATUSES = ['lobby', 'playing'];
-const REFUSAL_REASONS = ['full', 'started'];
+const REFUSAL_REASONS: readonly RefusalReason[] = ['full', 'other-game', 'started'];
+
+/** Longer than any game's name. */
+const MAX_GAME_SLUG_LENGTH = 40;
+
+/** Longer than any token the host hands out. */
+const MAX_TOKEN_LENGTH = 64;
 
 /** The longest name a player can give themselves. A longer one is cut, not refused. */
 export const MAX_NAME_LENGTH = 16;
@@ -19,6 +25,9 @@ export const MAX_CHAT_LENGTH = 200;
 export const CHAT_LINES_PER_WINDOW = 6;
 export const CHAT_WINDOW_MILLISECONDS = 10_000;
 
+const readToken = (value: unknown): string | undefined =>
+  isText(value) && value.length <= MAX_TOKEN_LENGTH ? value : undefined;
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
@@ -29,10 +38,11 @@ const isSeat = (value: unknown): value is RoomSeat =>
   isText(value.id) &&
   isText(value.name) &&
   typeof value.isConnected === 'boolean' &&
+  (value.isAway === undefined || typeof value.isAway === 'boolean') &&
   SEAT_KINDS.includes(String(value.kind)) &&
   SEAT_TONES.includes(String(value.tone));
 
-const isRoom = (value: unknown): value is Room =>
+export const isRoom = (value: unknown): value is Room =>
   isRecord(value) &&
   parseRoomCode(String(value.code)) !== null &&
   (value.gameSlug === null || isText(value.gameSlug)) &&
@@ -64,16 +74,29 @@ export function parseMatchMessage(data: unknown): MatchMessage | null {
         : '';
       return isText(data.seatId) && text ? { kind: 'chat', seatId: data.seatId, text } : null;
     }
+    case 'closed':
+      return { kind: 'closed' };
     case 'join':
-      return isText(data.name) ? { kind: 'join', name: cleanName(data.name) } : null;
+      return isText(data.name)
+        ? {
+            kind: 'join',
+            name: cleanName(data.name),
+            token: readToken(data.token),
+            wantedGame: isText(data.wantedGame)
+              ? data.wantedGame.slice(0, MAX_GAME_SLUG_LENGTH)
+              : null,
+          }
+        : null;
+    case 'leave':
+      return { kind: 'leave' };
     case 'move':
       return isText(data.seatId) && Number.isInteger(data.turn)
         ? { kind: 'move', payload: data.payload, seatId: data.seatId, turn: Number(data.turn) }
         : null;
-    case 'refused':
-      return REFUSAL_REASONS.includes(String(data.reason))
-        ? { kind: 'refused', reason: data.reason as 'full' | 'started' }
-        : null;
+    case 'refused': {
+      const reason = REFUSAL_REASONS.find((candidate) => candidate === data.reason);
+      return reason ? { kind: 'refused', reason } : null;
+    }
     case 'room':
       return isRoom(data.room) ? { kind: 'room', room: data.room } : null;
     case 'score':
@@ -81,7 +104,9 @@ export function parseMatchMessage(data: unknown): MatchMessage | null {
         ? { kind: 'score', score: Number(data.score), seatId: data.seatId }
         : null;
     case 'seated':
-      return isText(data.seatId) ? { kind: 'seated', seatId: data.seatId } : null;
+      return isText(data.seatId)
+        ? { kind: 'seated', seatId: data.seatId, token: readToken(data.token) }
+        : null;
     case 'start':
       return Number.isInteger(data.matchId) &&
         Number.isFinite(data.seed) &&

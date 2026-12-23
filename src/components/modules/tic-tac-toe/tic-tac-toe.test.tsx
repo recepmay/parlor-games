@@ -1,11 +1,10 @@
 // @vitest-environment jsdom
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import type { OnlineMatch } from '@/types/game';
-
 import { I18nProvider } from '@/libraries/contexts/i18n-context';
+import { createOnlineMatchStub } from '@/libraries/utilities/online-match.stubs';
 import { GAME_PROPS_STUB } from '@/types/game.stubs';
 
 import TicTacToe from './tic-tac-toe';
@@ -28,16 +27,7 @@ describe('TicTacToe', () => {
     ] as const;
 
     const renderOnline = (localSeatId: string) => {
-      const send = vi.fn();
-      let deliver: (payload: unknown, seatId: string) => void = () => undefined;
-      const online: OnlineMatch = {
-        localSeatId,
-        send,
-        subscribe: (listener) => {
-          deliver = listener;
-          return () => undefined;
-        },
-      };
+      const { deliver, online, send } = createOnlineMatchStub(localSeatId);
       render(
         <I18nProvider>
           <TicTacToe {...GAME_PROPS_STUB} mode="online" online={online} players={ONLINE_PLAYERS} />
@@ -51,6 +41,25 @@ describe('TicTacToe', () => {
 
     const cell = (row: number, column: number) =>
       screen.getByRole('button', { name: new RegExp(`row ${row}, column ${column}`, 'i') });
+
+    it('takes no notice of a mark out of turn', () => {
+      const { deliver } = renderOnline('seat-1');
+
+      deliver({ cell: 0, kind: 'mark' }, 'seat-2');
+
+      expect(cell(1, 1)).toHaveAccessibleName(/empty/i);
+    });
+
+    it('plays a round back after a refresh, with the marks of both people', () => {
+      const { deliver } = renderOnline('seat-1');
+
+      deliver({ cell: 0, kind: 'mark' }, 'seat-1');
+      deliver({ cell: 4, kind: 'mark' }, 'seat-2');
+
+      expect(cell(1, 1)).toHaveAccessibleName(/X/);
+      expect(cell(2, 2)).toHaveAccessibleName(/O/);
+      expect(cell(3, 3)).toHaveProperty('disabled', false);
+    });
 
     it('sends the mark the player makes, and only on their own turn', () => {
       const { send } = renderOnline('seat-1');

@@ -2,7 +2,7 @@
 
 import { type PointerEvent, useEffect, useRef, useState } from 'react';
 
-import type { GameProps } from '@/types/game';
+import type { LevelGameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
@@ -13,6 +13,7 @@ import { useArcadeRun } from '@/libraries/hooks/use-arcade-run';
 import { useCanvasDrawing } from '@/libraries/hooks/use-canvas-drawing';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
 import { useReducedMotion } from '@/libraries/hooks/use-reduced-motion';
+import { useRunRandom } from '@/libraries/hooks/use-run-random';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
 import layout from '@/styles/layout.module.scss';
 
@@ -81,12 +82,13 @@ const viewOf = (play: Play): View => ({
   frogX: play.frogX,
 });
 
-function CrossTheRoad({ difficulty, onFinish }: GameProps) {
+function CrossTheRoad({ difficulty, onFinish, seed }: LevelGameProps) {
   const { t } = useT();
+  const random = useRunRandom(seed);
   const rules = RULES[difficulty];
   const reducedMotion = useReducedMotion();
   const canvas = useCanvasDrawing(COLORS, CANVAS_SCALE);
-  const [firstPlay] = useState(() => newPlay(rules));
+  const [firstPlay] = useState(() => newPlay(rules, random));
   const play = useRef<Play>(firstPlay);
   const view = useRef<View>(viewOf(firstPlay));
   const swipeStart = useRef<null | { x: number; y: number }>(null);
@@ -150,7 +152,7 @@ function CrossTheRoad({ difficulty, onFinish }: GameProps) {
 
   useGameLoop((deltaMs) => {
     const seconds = deltaMs / 1000;
-    const result = advance(play.current, seconds, rules);
+    const result = advance(play.current, seconds, rules, random);
     play.current = result.play;
     const target = viewOf(result.play);
     const follow = reducedMotion ? 1 : 1 - Math.exp(-EASE_RATE * seconds);

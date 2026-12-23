@@ -14,6 +14,8 @@ export interface GuestHandlers {
 
 export interface HostEndpoint {
   close: () => void;
+  /** Gives the code up and opens the room under another one. Whoever is here stays connected. */
+  moveTo: (code: RoomCode) => void;
   sendTo: (guestId: string, message: MatchMessage) => void;
 }
 
@@ -25,6 +27,8 @@ export interface HostHandlers {
 }
 
 export interface RoomNetwork {
+  /** Tells which of these codes have a room open right now. Rejects with a `RoomNetworkError`. */
+  findOpen: (codes: readonly RoomCode[]) => Promise<RoomCode[]>;
   /** Rejects with a `RoomNetworkError`. */
   host: (code: RoomCode, handlers: HostHandlers) => Promise<HostEndpoint>;
   /** Rejects with a `RoomNetworkError`. */
@@ -44,6 +48,8 @@ export type RoomNetworkErrorReason =
   /** A guest was turned away because the match has already begun. */
   | 'not-found'
   /** No room is open under this code. */
+  | 'other-game'
+  /** The person waiting there is looking for a different game. */
   | 'room-full'
   /** The connection could not be made, for example because there is no internet. */
   | 'unavailable';

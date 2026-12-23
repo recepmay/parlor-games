@@ -13,6 +13,12 @@
   margin-inline: auto;
 }
 
+/* Only the arrow is shown, right in the middle of the button. */
+.pad > * {
+  gap: 0;
+  padding-inline: 0;
+}
+
 .north {
   grid-area: north;
 }

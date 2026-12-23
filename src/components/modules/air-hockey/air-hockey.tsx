@@ -1,5 +1,6 @@
 'use client';
 
+import classNames from 'classnames';
 import { useEffect, useRef, useState } from 'react';
 
 import type { GameProps } from '@/types/game';
@@ -31,6 +32,7 @@ import {
   SCORE_LIMIT,
   targetControl,
 } from './air-hockey.logic';
+import styles from './air-hockey.module.scss';
 
 const CANVAS_SCALE = 2;
 /** A long pause in the browser must not let the puck jump across the table. */
@@ -192,7 +194,7 @@ function AirHockey({ onFinish }: GameProps) {
   })();
 
   return (
-    <div className={layout.stack}>
+    <div className={classNames(layout.stack, styles.root)}>
       <ScoreBoard
         cpu={{ label: names[2], score: scores[2] }}
         middle={t('play.airHockey.firstTo', { limit: SCORE_LIMIT })}

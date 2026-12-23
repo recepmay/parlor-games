@@ -34,6 +34,14 @@ export function onlineRoomHref(gameSlug?: string): string {
   return gameSlug ? `/room/?${GAME_PARAMETER}=${encodeURIComponent(gameSlug)}` : '/room/';
 }
 
+/** What a person typed or pasted to join a room: the code itself, or the whole invite link. */
+export function parseInvite(input: string): null | RoomCode {
+  const searchStart = input.indexOf('?');
+  return searchStart === -1
+    ? parseRoomCode(input)
+    : readInviteCode(input.slice(searchStart).trim());
+}
+
 /** The room code in a page's address, or null when there is none or it is not a valid code. */
 export function readInviteCode(search: string): null | RoomCode {
   const value = new URLSearchParams(search).get(CODE_PARAMETER);

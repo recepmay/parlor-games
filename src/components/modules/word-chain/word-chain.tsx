@@ -16,6 +16,7 @@ import { useCountdown } from '@/libraries/hooks/use-countdown';
 import { useLater } from '@/libraries/hooks/use-later';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
 import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
+import { useTurnCue } from '@/libraries/hooks/use-turn-cue';
 import { focusOnMount } from '@/libraries/utilities/focus';
 import { opponentOf, outcomeFor, type Player } from '@/libraries/utilities/two-player';
 import layout from '@/styles/layout.module.scss';
@@ -95,6 +96,7 @@ function WordChain({ difficulty, mode, onFinish, online, players }: GameProps) {
   const isComputerTurn = isAgainstComputer && game.current === 2;
   // Online, the other person's turn is waited out the same way as the computer's.
   const isWaiting = isComputerTurn || (isOnline && game.current !== localPlayer);
+  useTurnCue(isOnline && isPlaying && !isWaiting);
   const secondsPerTurn = SECONDS_BY_DIFFICULTY[difficulty];
   const runKey = `turn-${game.chain.length}`;
 

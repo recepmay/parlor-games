@@ -130,6 +130,8 @@ function InnerClock({ difficulty, onFinish }: GameProps) {
     return { text: t('play.innerClock.tied'), tone: 'neutral' as const };
   })();
 
+  const times = stage === 'stopped' ? last : undefined;
+
   return (
     <div className={layout.stack}>
       <ScoreBoard
@@ -157,22 +159,21 @@ function InnerClock({ difficulty, onFinish }: GameProps) {
           <span aria-hidden={hidden} className={styles.digits}>
             {stage === 'ready' ? '0.00' : hidden ? '?.??' : formatSeconds(elapsed)}
           </span>
-          {stage === 'stopped' && last && (
-            <dl className={styles.readout}>
-              <div>
-                <dt>{t('common.you')}</dt>
-                <dd>{formatSeconds(last.youMs)}</dd>
-              </div>
-              <div>
-                <dt>{t('common.cpu')}</dt>
-                <dd>{formatSeconds(last.cpuMs)}</dd>
-              </div>
-              <div>
-                <dt>{t('play.innerClock.targetLabel')}</dt>
-                <dd>{target.toFixed(2)}</dd>
-              </div>
-            </dl>
-          )}
+          {/* Always takes its place, so the clock does not grow when the times appear. */}
+          <dl className={classNames(styles.readout, !times && styles.readoutHidden)}>
+            <div>
+              <dt>{t('common.you')}</dt>
+              <dd>{formatSeconds(times?.youMs ?? 0)}</dd>
+            </div>
+            <div>
+              <dt>{t('common.cpu')}</dt>
+              <dd>{formatSeconds(times?.cpuMs ?? 0)}</dd>
+            </div>
+            <div>
+              <dt>{t('play.innerClock.targetLabel')}</dt>
+              <dd>{target.toFixed(2)}</dd>
+            </div>
+          </dl>
         </div>
       </StartGate>
 

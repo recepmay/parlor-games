@@ -6,18 +6,22 @@ import type { LevelGameProps } from '@/types/game';
 
 import Heading from '@/components/atoms/heading/heading';
 import TypedRace, { type TypedItem } from '@/components/organisms/typed-race/typed-race';
-import { useContent, useT } from '@/libraries/contexts/i18n-context';
+import { useLocalized, useT } from '@/libraries/contexts/i18n-context';
 import { drawFresh } from '@/libraries/utilities/fresh-picks';
 import { wordsForTier } from '@/libraries/utilities/levels';
+import englishContent from '@/locales/en/content/hangman.json';
 
 import { scrambleWord } from './scramble.logic';
 import styles from './scramble.module.scss';
+
+/** One entry for every language. Only this game downloads it. */
+const CONTENT = { en: englishContent };
 
 const ROUNDS = 8;
 
 function Scramble({ difficulty, onFinish }: LevelGameProps) {
   const { t } = useT();
-  const { hangman } = useContent();
+  const hangman = useLocalized(CONTENT);
   const items = useMemo<TypedItem[]>(() => {
     const words = hangman.categories.flatMap((category) => category.words);
     const candidates = wordsForTier(

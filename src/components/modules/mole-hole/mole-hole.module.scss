@@ -3,6 +3,10 @@
 
 .lawn {
   display: grid;
+
+  /* Three rows of holes and the buttons fit on the screen together. */
+  width: min(100%, max(rem(420), calc((100dvh - rem(400)) * 1.1)));
+  margin-inline: auto;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3);
   padding: var(--space-4);

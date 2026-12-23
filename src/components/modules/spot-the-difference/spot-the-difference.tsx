@@ -1,5 +1,6 @@
 'use client';
 
+import classNames from 'classnames';
 import { type KeyboardEvent, type PointerEvent, useEffect, useId, useMemo, useState } from 'react';
 
 import type { GameProps, GameResult } from '@/types/game';
@@ -12,6 +13,7 @@ import { useBestScore } from '@/libraries/hooks/use-best-score';
 import { useLater } from '@/libraries/hooks/use-later';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
 import { focusOnMount } from '@/libraries/utilities/focus';
+import { startVisibleInterval } from '@/libraries/utilities/visible-interval';
 import layout from '@/styles/layout.module.scss';
 
 import { polygonPoints } from './scene-geometry';
@@ -168,8 +170,7 @@ function SpotTheDifference({ difficulty, onFinish }: GameProps) {
 
   useEffect(() => {
     if (!isPlaying) return;
-    const timer = setInterval(() => setGame((current) => tick(current)), ONE_SECOND_MILLISECONDS);
-    return () => clearInterval(timer);
+    return startVisibleInterval(() => setGame((current) => tick(current)), ONE_SECOND_MILLISECONDS);
   }, [game.levelNumber, isPlaying]);
 
   const result = useMemo<GameResult | null>(() => {
@@ -299,31 +300,32 @@ function SpotTheDifference({ difficulty, onFinish }: GameProps) {
         ))}
       </div>
       {/* eslint-enable jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex */}
-      <p className={layout.hint} id={keyboardHelpId}>
+      <p className={classNames(layout.hint, layout.keyboardHint)} id={keyboardHelpId}>
         {t('play.spotTheDifference.keyboardHelp')}
       </p>
 
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
 
       <div className={styles.actions}>
-        <Button disabled={!isPlaying} onClick={askForHint} variant="secondary">
-          {t('play.spotTheDifference.hint', { seconds: HINT_PENALTY_SECONDS })}
-        </Button>
-        {/* Always in the row, hidden until the level is won, so the other buttons do not shift. */}
-        <Button
-          className={game.phase === 'levelWon' ? undefined : layout.hintHidden}
-          onClick={() => {
-            setCursor(null);
-            setLastFound(null);
-            setGame((current) => nextLevel(current, Math.random));
-          }}
-          ref={focusOnMount}
-          variant="accent"
-        >
-          {game.levelNumber >= LEVELS
-            ? t('play.spotTheDifference.seeResult')
-            : t('play.spotTheDifference.nextLevel')}
-        </Button>
+        {game.phase === 'levelWon' ? (
+          <Button
+            onClick={() => {
+              setCursor(null);
+              setLastFound(null);
+              setGame((current) => nextLevel(current, Math.random));
+            }}
+            ref={focusOnMount}
+            variant="accent"
+          >
+            {game.levelNumber >= LEVELS
+              ? t('play.spotTheDifference.seeResult')
+              : t('play.spotTheDifference.nextLevel')}
+          </Button>
+        ) : (
+          <Button disabled={!isPlaying} onClick={askForHint} variant="secondary">
+            {t('play.spotTheDifference.hint', { seconds: HINT_PENALTY_SECONDS })}
+          </Button>
+        )}
       </div>
       <p className={layout.hint}>{t('play.spotTheDifference.best', { best: bestScore.best })}</p>
     </div>

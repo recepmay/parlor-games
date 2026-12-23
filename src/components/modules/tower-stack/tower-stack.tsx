@@ -13,6 +13,7 @@ import { useT } from '@/libraries/contexts/i18n-context';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
 import { useLater } from '@/libraries/hooks/use-later';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
+import { startVisibleInterval } from '@/libraries/utilities/visible-interval';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -95,11 +96,10 @@ function TowerStack({ difficulty, onFinish }: GameProps) {
 
   useEffect(() => {
     if (stage !== 'playing') return;
-    const timer = setInterval(() => {
+    return startVisibleInterval(() => {
       const top = towersRef.current.cpu.floors.at(-1) as Floor;
       drop('cpu', cpuDropLeft(top, difficulty));
     }, CPU_DROP_INTERVAL_MS[difficulty]);
-    return () => clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- one timer per running match
   }, [stage]);
 

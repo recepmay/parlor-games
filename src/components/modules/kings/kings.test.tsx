@@ -70,7 +70,7 @@ describe('Kings', () => {
     placeKing(1, 2);
     placeKing(3, 2);
 
-    expect(screen.getByText(/share a row, column or color/)).toBeInTheDocument();
+    expect(screen.getByText(/share a row, column or colour/)).toBeInTheDocument();
   });
 
   it('wins when every king is placed without a conflict', () => {

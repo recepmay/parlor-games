@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   type Cell,
+  chooseCpuCell,
   claimableCells,
   claimCell,
   countCells,
@@ -185,5 +186,14 @@ describe('passing and the end of the game', () => {
     expect(after.status).toBe('playing');
     expect(after.turn).toBe(1);
     expect(hasPassed(state, after)).toBe(true);
+  });
+});
+
+describe('chooseCpuCell', () => {
+  it('claims a cell next to its own territory', () => {
+    const created = createTerritory(6, 8);
+    if (!created.ok) throw new Error(created.reason);
+
+    expect(claimableCells(created.state, 1)).toContain(chooseCpuCell(created.state, 'medium'));
   });
 });

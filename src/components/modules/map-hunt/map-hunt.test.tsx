@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 
@@ -17,5 +17,17 @@ describe('MapHunt', () => {
     );
 
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('starts a match on the map of Turkey', () => {
+    render(
+      <I18nProvider>
+        <MapHunt {...GAME_PROPS_STUB} />
+      </I18nProvider>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Turk|Türk/ }));
+
+    expect(screen.getByRole('heading', { name: /^Find / })).toBeInTheDocument();
   });
 });

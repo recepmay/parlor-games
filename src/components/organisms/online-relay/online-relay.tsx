@@ -26,6 +26,8 @@ export interface OnlineRelayProps {
   roster: Roster;
   /** The final scores that have come in so far, by seat, including this device's own. */
   scores: Readonly<Record<string, number>>;
+  /** The number everybody's run is made from, so that all runs are alike. */
+  seed: number;
   slug: GameSlug;
 }
 
@@ -42,10 +44,13 @@ function OnlineRelay({
   reportScore,
   roster,
   scores,
+  seed,
   slug,
 }: OnlineRelayProps) {
   const { t } = useT();
-  const [hasPlayed, setHasPlayed] = useState(false);
+  const [hasFinishedRun, setHasFinishedRun] = useState(false);
+  // After a refresh the run is only gone if its score was already told to the others.
+  const hasPlayed = hasFinishedRun || scores[localSeatId] !== undefined;
   const hasReported = useRef(false);
   const localSeat = roster.find((seat) => seat.id === localSeatId);
 
@@ -89,9 +94,10 @@ function OnlineRelay({
       mode="solo"
       onFinish={(result) => {
         reportScore(result.score ?? 0);
-        setHasPlayed(true);
+        setHasFinishedRun(true);
       }}
       players={[localSeat]}
+      seed={seed}
       slug={slug}
     />
   );

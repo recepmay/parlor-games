@@ -4,16 +4,16 @@ import type { ReactNode } from 'react';
 import '@fontsource-variable/bricolage-grotesque/wdth.css';
 import '@fontsource-variable/instrument-sans';
 
+import OfflineSupport from '@/components/utilities/offline-support/offline-support';
 import { DEFAULT_LOCALE } from '@/libraries/constants/dictionaries';
 import { GAMES } from '@/libraries/constants/games';
+import { SITE_ORIGIN } from '@/libraries/constants/site-address';
 import { I18nProvider } from '@/libraries/contexts/i18n-context';
 import { getTranslator } from '@/libraries/getters/get-translator';
+import { RECENT_GAMES_SCRIPT } from '@/libraries/utilities/recent-games';
 import '@/styles/app.scss';
 
 const { t } = getTranslator();
-
-// Link previews in chat apps need full addresses. The deploy workflow sets the real one.
-const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_ORIGIN || 'http://localhost:3000';
 
 export const metadata: Metadata = {
   description: t('site.metaDescription'),
@@ -34,9 +34,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang={DEFAULT_LOCALE}>
+    // The script adds a mark to this element, which React would otherwise report as a difference.
+    <html lang={DEFAULT_LOCALE} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: RECENT_GAMES_SCRIPT }} />
         <I18nProvider locale={DEFAULT_LOCALE}>{children}</I18nProvider>
+        <OfflineSupport />
       </body>
     </html>
   );

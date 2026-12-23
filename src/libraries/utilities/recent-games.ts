@@ -1,6 +1,13 @@
 import { type GameMeta, getGame } from '@/libraries/constants/games';
 
 const STORAGE_KEY = 'parlor:recent-games';
+
+/**
+ * Runs while the page is still being read, before anything is drawn. It marks the page when there is
+ * a list of recent games, so that their row has its space from the start and nothing moves later.
+ */
+export const RECENT_GAMES_SCRIPT = `try{if(localStorage.getItem('${STORAGE_KEY}'))document.documentElement.dataset.recentGames=''}catch{}`;
+
 /** One row on a desktop screen. */
 export const MAX_RECENT_GAMES = 5;
 

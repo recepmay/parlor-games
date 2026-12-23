@@ -1,5 +1,6 @@
 'use client';
 
+import classNames from 'classnames';
 import { useCallback, useMemo, useState } from 'react';
 
 import type { GameResult, LevelGameProps } from '@/types/game';
@@ -11,11 +12,12 @@ import SegmentedControl from '@/components/atoms/segmented-control/segmented-con
 import StatusLine from '@/components/atoms/status-line/status-line';
 import TimerBar from '@/components/atoms/timer-bar/timer-bar';
 import Button from '@/components/molecules/button/button';
-import { useContent, useT } from '@/libraries/contexts/i18n-context';
+import { useLocalized, useT } from '@/libraries/contexts/i18n-context';
 import { useCountdown } from '@/libraries/hooks/use-countdown';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
 import { focusOnMount } from '@/libraries/utilities/focus';
 import { outcomeOf, type Player } from '@/libraries/utilities/two-player';
+import englishContent from '@/locales/en/content/trivia-quiz.json';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -35,9 +37,12 @@ import {
   winnerOf,
 } from './trivia-quiz.logic';
 
+/** One entry for every language. Only this game downloads it. */
+const CONTENT = { en: englishContent };
+
 function TriviaQuiz({ difficulty, mode, onFinish }: LevelGameProps) {
   const { t } = useT();
-  const { triviaQuiz } = useContent();
+  const triviaQuiz = useLocalized(CONTENT);
   const questionSet = useMemo(() => parseQuestions(triviaQuiz.questions), [triviaQuiz.questions]);
   const [category, setCategory] = useState<CategoryChoice>('all');
   const [game, setGame] = useState<null | TriviaState>(null);
@@ -204,7 +209,7 @@ function TriviaQuiz({ difficulty, mode, onFinish }: LevelGameProps) {
 
       {question && (
         <>
-          <div className={layout.prompt}>
+          <div className={classNames(layout.prompt, layout.promptRoom)}>
             <p className={layout.hint}>
               {t('play.triviaQuiz.progress', {
                 category: categoryNames[question.category],

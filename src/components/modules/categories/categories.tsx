@@ -10,11 +10,12 @@ import TimerBar from '@/components/atoms/timer-bar/timer-bar';
 import AnswerForm from '@/components/molecules/answer-form/answer-form';
 import Button from '@/components/molecules/button/button';
 import { COUNTRIES } from '@/libraries/constants/countries';
-import { useContent, useT } from '@/libraries/contexts/i18n-context';
+import { useLocalized, useT } from '@/libraries/contexts/i18n-context';
 import { useCountdown } from '@/libraries/hooks/use-countdown';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
 import { focusOnMount } from '@/libraries/utilities/focus';
 import { outcomeOf, type Player } from '@/libraries/utilities/two-player';
+import englishContent from '@/locales/en/content/categories.json';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -34,9 +35,12 @@ import {
   winnerOf,
 } from './categories.logic';
 
+/** One entry for every language. Only this game downloads it. */
+const CONTENT = { en: englishContent };
+
 function Categories({ difficulty, mode, onFinish }: GameProps) {
   const { t } = useT();
-  const { categories } = useContent();
+  const categories = useLocalized(CONTENT);
   const items = useMemo<CategoryItems>(
     () => ({ ...categories, countries: COUNTRIES.map((country) => country.name) }),
     [categories]

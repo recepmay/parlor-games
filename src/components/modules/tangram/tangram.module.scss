@@ -3,7 +3,7 @@
 .board {
   display: block;
   width: 100%;
-  max-width: min(rem(608), 70vh);
+  max-width: min(rem(608), max(rem(400), calc(100dvh - rem(429))));
   margin-inline: auto;
   border-radius: 0;
   background: var(--color-surface-sunken);

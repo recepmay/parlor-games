@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import GameTemplate from '@/components/templates/game-template/game-template';
 import PageTemplate from '@/components/templates/page-template/page-template';
 import { GAME_SLUGS, type GameSlug, getGame } from '@/libraries/constants/games';
+import { canonicalFor } from '@/libraries/constants/site-address';
 import { getTranslator } from '@/libraries/getters/get-translator';
 
 interface GamePageProps {
@@ -33,5 +34,9 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
   const game = getGame(slug);
   if (!game) return {};
   const { t } = getTranslator();
-  return { description: t(`games.${game.slug}.tagline`), title: t(`games.${game.slug}.title`) };
+  return {
+    alternates: canonicalFor(`games/${game.slug}/`),
+    description: t(`games.${game.slug}.tagline`),
+    title: t(`games.${game.slug}.title`),
+  };
 }

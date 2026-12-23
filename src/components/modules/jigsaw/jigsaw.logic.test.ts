@@ -4,7 +4,7 @@ import { randomFromSeed } from '@/libraries/utilities/seeded-random';
 
 import { generatePicture, pictureUrl } from './jigsaw.image';
 import {
-  areaHeight,
+  areaSize,
   clampPosition,
   completionPercent,
   createPuzzle,
@@ -13,10 +13,11 @@ import {
   isComplete,
   isNearPlace,
   movePiece,
+  moveTray,
   placedCount,
   placeHint,
   SNAP_DISTANCE,
-  trayHeight,
+  trayDepth,
 } from './jigsaw.logic';
 
 const puzzle = (difficulty: keyof typeof GRIDS = 'easy', seed = 3) =>
@@ -45,7 +46,7 @@ describe('a new puzzle', () => {
       for (const piece of state.pieces) {
         expect(piece.isPlaced).toBe(false);
         expect(piece.y).toBeGreaterThanOrEqual(state.rows);
-        expect(piece.y + 1).toBeLessThanOrEqual(areaHeight(state));
+        expect(piece.y + 1).toBeLessThanOrEqual(areaSize(state, 'below').height);
         expect(piece.x).toBeGreaterThanOrEqual(0);
         expect(piece.x + 1).toBeLessThanOrEqual(state.columns);
       }
@@ -59,8 +60,21 @@ describe('a new puzzle', () => {
     );
   });
 
-  it('has a tray that holds every piece', () => {
-    expect(trayHeight(GRIDS.hard)).toBeGreaterThanOrEqual(GRIDS.hard.rows);
+  it('lays the pieces out so that every one of them can be seen and picked up', () => {
+    for (const difficulty of ['easy', 'medium', 'hard'] as const) {
+      const { pieces } = puzzle(difficulty, 8);
+      for (const piece of pieces) {
+        for (const other of pieces) {
+          if (other.id === piece.id) continue;
+          const isClear = Math.abs(piece.x - other.x) > 0.4 || Math.abs(piece.y - other.y) > 0.4;
+          expect(isClear, `${difficulty}: ${piece.id} and ${other.id}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('keeps the tray lower than the picture, so that both fit on a phone', () => {
+    expect(trayDepth(GRIDS.medium)).toBeLessThan(GRIDS.medium.rows);
   });
 });
 
@@ -70,13 +84,16 @@ describe('moving pieces', () => {
     const moved = state.pieces.find((piece) => piece.id === 2);
 
     expect(moved?.x).toBe(0);
-    expect(moved?.y).toBe(areaHeight(state) - 1);
+    expect(moved?.y).toBe(areaSize(state, 'below').height - 1);
     expect(state.pieceOrder.at(-1)).toBe(2);
     expect(state.pieceOrder).toHaveLength(9);
   });
 
   it('clamps positions', () => {
-    expect(clampPosition(GRIDS.easy, 10, 10)).toEqual({ x: 2, y: areaHeight(GRIDS.easy) - 1 });
+    expect(clampPosition({ ...GRIDS.easy, tray: 'below' }, 10, 10)).toEqual({
+      x: 2,
+      y: areaSize(GRIDS.easy, 'below').height - 1,
+    });
   });
 
   it('ignores a piece that does not exist', () => {
@@ -183,5 +200,30 @@ describe('the picture', () => {
 
   it('can be used as a background', () => {
     expect(pictureUrl('<svg/>').startsWith('data:image/svg+xml')).toBe(true);
+  });
+});
+
+describe('moveTray', () => {
+  it('lays the loose pieces beside the picture, inside the play area', () => {
+    const grid = GRIDS.medium;
+    const wide = createPuzzle(grid, () => 0.7, 'beside');
+    const { height, width } = areaSize(grid, 'beside');
+
+    expect(width).toBeGreaterThan(height);
+    for (const piece of wide.pieces) {
+      expect(piece.x).toBeGreaterThanOrEqual(grid.columns);
+      expect(piece.x).toBeLessThanOrEqual(width - 1);
+      expect(piece.y).toBeLessThanOrEqual(height - 1);
+    }
+  });
+
+  it('leaves placed pieces where they are when the screen turns', () => {
+    const { id, state } = placeHint(
+      createPuzzle(GRIDS.easy, () => 0.5),
+      0.5
+    );
+    const placed = moveTray(state, 'beside').pieces.find((piece) => piece.id === id);
+
+    expect(placed).toMatchObject({ isPlaced: true, x: placed?.column, y: placed?.row });
   });
 });

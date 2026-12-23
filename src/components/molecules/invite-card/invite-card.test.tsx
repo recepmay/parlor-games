@@ -13,11 +13,19 @@ describe('InviteCard', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it('shows the code and the link', () => {
+  it('shows the code, and the link only when it cannot be copied', async () => {
+    const writeText = vi.fn().mockRejectedValue(new Error('blocked'));
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
     render(<InviteCard {...INVITE_CARD_STUB} />);
-
     expect(screen.getByText('K7MQ2X')).toBeTruthy();
-    expect(screen.getByLabelText('Invite link')).toHaveProperty('value', INVITE_CARD_STUB.link);
+    expect(screen.queryByLabelText('Invite link')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: /Copy link/ }));
+
+    expect(await screen.findByLabelText('Invite link')).toHaveProperty(
+      'value',
+      INVITE_CARD_STUB.link
+    );
   });
 
   it('copies the link and says so', async () => {

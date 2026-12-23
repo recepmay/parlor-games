@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
@@ -61,5 +61,28 @@ describe('TerritoryCapture', () => {
     fireEvent.click(cell(8, 8));
     expect(screen.getByText('That cell is already taken.')).toBeInTheDocument();
     expect(cell(1, 2)).toHaveAccessibleName('Row 1, column 2: can claim');
+  });
+
+  it('lets the computer answer a move, and locks the board while it thinks', () => {
+    vi.useFakeTimers();
+    render(
+      <I18nProvider>
+        <TerritoryCapture {...GAME_PROPS_STUB} mode="cpu" />
+      </I18nProvider>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Start game' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Row 1, column 2:/ }));
+    expect(screen.getByText(/^CPU to /)).toBeInTheDocument();
+
+    // The computer can go again, so it gets the time for several moves.
+    for (let turn = 0; turn < 12; turn += 1) {
+      act(() => {
+        vi.advanceTimersByTime(600);
+      });
+      if (screen.queryByText(/^You to play/)) break;
+    }
+
+    expect(screen.getByText(/^You to play/)).toBeInTheDocument();
+    vi.useRealTimers();
   });
 });

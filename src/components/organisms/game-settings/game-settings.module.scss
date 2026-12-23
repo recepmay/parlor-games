@@ -1,0 +1,29 @@
+@use '@/styles/functions/units' as *;
+
+.toolbar {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.categoryLink {
+  display: inline-flex;
+
+  /* The tag is small; the extra padding makes the link easy to hit without moving the layout. */
+  margin-block: rem(-8);
+  padding-block: rem(8);
+  border-radius: var(--radius-pill, rem(999));
+  text-decoration: none;
+}
+
+.categoryLink:hover {
+  filter: brightness(1.15);
+}
+
+.slot {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.slot:empty {
+  display: none;
+}

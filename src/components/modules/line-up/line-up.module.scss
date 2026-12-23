@@ -30,6 +30,7 @@
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: var(--space-3);
+  min-height: rem(56);
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);
   background: var(--cat-brain-soft);

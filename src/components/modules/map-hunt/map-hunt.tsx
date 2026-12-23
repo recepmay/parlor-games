@@ -7,13 +7,17 @@ import type { GameResult, Level, LevelGameProps } from '@/types/game';
 
 import Button from '@/components/molecules/button/button';
 import RaceFrame from '@/components/organisms/race-frame/race-frame';
-import { tierOf } from '@/libraries/constants/countries';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useRace } from '@/libraries/hooks/use-race';
-import { sampleForLevel } from '@/libraries/utilities/levels';
 import layout from '@/styles/layout.module.scss';
 
-import { getMapData, MAP_SET_IDS, type MapRegion, type MapSetId, targetsOf } from './map-hunt.geo';
+import {
+  getMapData,
+  MAP_SET_IDS,
+  type MapRegion,
+  type MapSetId,
+  pickTargets,
+} from './map-hunt.geo';
 import styles from './map-hunt.module.scss';
 
 const ROUNDS = 10;
@@ -52,19 +56,7 @@ function MapHunt({ difficulty, onFinish }: LevelGameProps) {
 function MapRound({ difficulty, onFinish, setId }: MapRoundProps) {
   const { t } = useT();
   const data = useMemo(() => getMapData(setId), [setId]);
-  const asked = useMemo(() => {
-    const targets = targetsOf(data);
-    // Very easy asks for the best known regions, very hard for the most obscure ones. A small set
-    // may not have enough of one level, so the nearest levels fill in.
-    const leveled = targets.map((mapRegion) => ({
-      level: mapRegion.level ?? tierOf(mapRegion.id),
-      mapRegion,
-    }));
-    return sampleForLevel(leveled, ROUNDS, difficulty, {
-      keyOf: (entry) => entry.mapRegion.id,
-      scope: 'map-hunt',
-    }).map((entry) => entry.mapRegion);
-  }, [data, difficulty]);
+  const asked = useMemo(() => pickTargets(data, ROUNDS, difficulty), [data, difficulty]);
   const race = useRace({ difficulty, roundMs: ROUND_MS, rounds: ROUNDS });
   const [picked, setPicked] = useState<null | { id: string; round: number }>(null);
 

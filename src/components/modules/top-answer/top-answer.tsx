@@ -9,8 +9,9 @@ import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import TextField from '@/components/atoms/text-field/text-field';
 import Button from '@/components/molecules/button/button';
-import { useContent, useT } from '@/libraries/contexts/i18n-context';
+import { useLocalized, useT } from '@/libraries/contexts/i18n-context';
 import { drawFresh } from '@/libraries/utilities/fresh-picks';
+import englishContent from '@/locales/en/content/top-answer.json';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -23,6 +24,9 @@ import {
 } from './top-answer.logic';
 import styles from './top-answer.module.scss';
 
+/** One entry for every language. Only this game downloads it. */
+const CONTENT = { en: englishContent };
+
 interface Played {
   cpu: null | SurveyAnswer;
   typed: string;
@@ -31,7 +35,7 @@ interface Played {
 
 function TopAnswer({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
-  const { topAnswer } = useContent();
+  const topAnswer = useLocalized(CONTENT);
   const questions = useMemo(
     () =>
       drawFresh(
@@ -108,7 +112,7 @@ function TopAnswer({ difficulty, onFinish }: GameProps) {
         you={{ label: t('common.you'), score: totals.you }}
       />
 
-      <div className={layout.prompt}>
+      <div className={classNames(layout.prompt, layout.promptRoom)}>
         <p className={styles.survey}>{t('play.topAnswer.survey')}</p>
         <h3 className={layout.promptTitle}>{question.prompt}</h3>
       </div>
@@ -127,11 +131,9 @@ function TopAnswer({ difficulty, onFinish }: GameProps) {
           value={guess}
           width="compact"
         />
-        {!played && (
-          <Button disabled={guess.trim() === ''} type="submit" variant="accent">
-            {t('play.topAnswer.submit')}
-          </Button>
-        )}
+        <Button disabled={played !== null || guess.trim() === ''} type="submit" variant="accent">
+          {t('play.topAnswer.submit')}
+        </Button>
       </form>
 
       <ol aria-label={t('play.topAnswer.boardLabel')} className={styles.board}>

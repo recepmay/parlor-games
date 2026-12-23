@@ -3,7 +3,7 @@
 .stage {
   position: relative;
   width: 100%;
-  max-width: min(rem(608), 70vh);
+  max-width: min(rem(608), max(rem(304), calc(100dvh - rem(446))));
   margin-inline: auto;
 }
 

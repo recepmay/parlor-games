@@ -53,8 +53,12 @@ src/
 
 Rules in short: kebab-case files and folders, no barrel `index.ts` (import by full `@/` path), default-exported components with an exported `XProps` interface and `displayName`, SCSS modules with camelCase class names, `rem()` for sizes, no abbreviated names. Shared components carry `.stubs.ts` and `.test.tsx` (with a `vitest-axe` check).
 
+## Offline
+
+`npm run build` also writes `out/service-worker.js` from `scripts/service-worker.js`, with the list of built files. It lets opened games, or all of them, work without internet. There is no worker in development.
+
 ## Adding a game
 
 1. Create `src/components/modules/<slug>/` with `<slug>.tsx` (default export, takes `GameProps`), `<slug>.module.scss` and `<slug>.logic.ts` with its test.
 2. Register it in `src/libraries/constants/games.ts` and the loader in `src/components/utilities/game-loader/game-loader.tsx`.
-3. Add its strings under `src/locales/en/content/`.
+3. Add its texts to `src/locales/en/ui.json`. Questions or word lists go in `src/locales/en/content/<slug>.json`, imported by the game itself with `useLocalized`, so that no other page downloads them.

@@ -97,7 +97,7 @@ describe('Ring Sort', () => {
     expect(peg(1)).toHaveAccessibleName('Peg 1: blue, red, red, red, top ring first');
   });
 
-  it('wins when every color has its own peg', () => {
+  it('wins when every colour has its own peg', () => {
     vi.useFakeTimers();
     const onFinish = renderGame();
 

@@ -1,4 +1,5 @@
 @use '@/styles/functions/units' as *;
+@use '@/styles/mixins/ship-join' as *;
 
 .grid {
   display: grid;
@@ -12,7 +13,7 @@
 }
 
 .small {
-  width: min(70%, rem(288));
+  width: min(var(--battleship-small-width, 70%), rem(320));
 }
 
 .cell {
@@ -37,6 +38,8 @@
 .ship {
   background: var(--ink-500);
 }
+
+@include ship-joins(rem(2));
 
 .miss::after {
   content: '';

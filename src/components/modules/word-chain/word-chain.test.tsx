@@ -63,7 +63,7 @@ describe('WordChain', () => {
 
     expect(screen.getByText('Next word starts with E')).toBeInTheDocument();
     expect(screen.getByText('Player 2, play a word that starts with E.')).toBeInTheDocument();
-    expect(screen.getByText('Chain: 1 words.')).toBeInTheDocument();
+    expect(screen.getByText('Chain: 1 word.')).toBeInTheDocument();
   });
 
   it('refuses a wrong first letter, an unknown word and a repeat without ending the turn', () => {

@@ -1,10 +1,27 @@
 @use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
 
-.pads {
-  display: flex;
-  flex-wrap: wrap;
+.field {
+  display: grid;
+  grid-template-areas:
+    'maze maze'
+    'first second';
   gap: var(--space-4);
-  justify-content: space-around;
+  place-items: center center;
+}
+
+.field > :first-child {
+  grid-area: maze;
+  width: 100%;
+}
+
+.padFirst {
+  grid-area: first;
+}
+
+.padSecond {
+  grid-area: second;
 }
 
 .pad {
@@ -12,9 +29,17 @@
   grid-template-areas:
     '. north .'
     'west south east';
-  grid-template-columns: repeat(3, minmax(rem(56), 1fr));
-  gap: var(--space-2);
+  grid-template-columns: repeat(3, rem(46));
+  gap: rem(6);
   min-width: 0;
+}
+
+.pad .padButton {
+  width: 100%;
+  min-width: 0;
+  height: rem(46);
+  padding: 0;
+  font-size: var(--size-lg);
 }
 
 .north {
@@ -31,4 +56,20 @@
 
 .east {
   grid-area: east;
+}
+
+/* Each pad sits on its player's side of the maze, with arrows only, so that all of it is in view. */
+@mixin pads-beside {
+  .field {
+    grid-template-areas: 'first maze second';
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+}
+
+@include media-query-from($breakpoint-large) {
+  @include pads-beside;
+}
+
+@include media-query-phone-sideways {
+  @include pads-beside;
 }

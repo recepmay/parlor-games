@@ -166,6 +166,7 @@ function MoleHole({ difficulty, onFinish }: GameProps) {
                 <span className={styles.mound} />
                 {spawn && claim && (
                   <span
+                    aria-hidden="true"
                     className={classNames(
                       styles.points,
                       spawn.kind === 'bomb' && styles.penalty,

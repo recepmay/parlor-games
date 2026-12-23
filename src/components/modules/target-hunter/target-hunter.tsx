@@ -3,7 +3,7 @@
 import classNames from 'classnames';
 import { type CSSProperties, useRef, useState } from 'react';
 
-import type { GameProps } from '@/types/game';
+import type { LevelGameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
@@ -11,6 +11,7 @@ import ArcadeCanvas from '@/components/molecules/arcade-canvas/arcade-canvas';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useArcadeRun } from '@/libraries/hooks/use-arcade-run';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
+import { useRunRandom } from '@/libraries/hooks/use-run-random';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -30,8 +31,9 @@ import styles from './target-hunter.module.scss';
 
 const PERCENT = 100;
 
-function TargetHunter({ difficulty, onFinish }: GameProps) {
+function TargetHunter({ difficulty, onFinish, seed }: LevelGameProps) {
   const { t } = useT();
+  const random = useRunRandom(seed);
   const rules = RULES[difficulty];
   // The game lives in the ref, so frames do not wait for React. What is shown is a copy that is only replaced when it would look different.
   const play = useRef<Play>(newPlay());
@@ -58,7 +60,7 @@ function TargetHunter({ difficulty, onFinish }: GameProps) {
 
   useGameLoop((deltaMs) => {
     const before = play.current;
-    const { play: after } = advance(before, deltaMs / 1000, rules);
+    const { play: after } = advance(before, deltaMs / 1000, rules, random);
     play.current = after;
     const looksDifferent =
       after.targets !== before.targets ||

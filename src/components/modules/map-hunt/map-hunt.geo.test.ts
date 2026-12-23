@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { getMapData, MAP_SET_IDS, targetsOf } from './map-hunt.geo';
+import { LEVELS } from '@/types/game';
+
+import { getMapData, MAP_SET_IDS, pickTargets, targetsOf } from './map-hunt.geo';
 
 describe('map geometry', () => {
   it('has every set drawable with non-empty paths and unique target names', () => {
@@ -21,8 +23,23 @@ describe('map geometry', () => {
     });
   });
 
-  it('draws all 81 Turkish provinces as targets', () => {
-    expect(targetsOf(getMapData('turkey'))).toHaveLength(81);
+  it('draws all 81 Turkish provinces as targets, with some of each level', () => {
+    const provinces = targetsOf(getMapData('turkey'));
+    expect(provinces).toHaveLength(81);
+    LEVELS.forEach((level) =>
+      expect(
+        provinces.filter((province) => province.level === level).length,
+        level
+      ).toBeGreaterThanOrEqual(8)
+    );
+  });
+
+  it('can deal a full match on every map and at every level', () => {
+    MAP_SET_IDS.forEach((id) =>
+      LEVELS.forEach((level) =>
+        expect(pickTargets(getMapData(id), 10, level), `${id}/${level}`).toHaveLength(10)
+      )
+    );
   });
 
   it('draws exactly the fifty US states as targets, with enough of each level to play', () => {

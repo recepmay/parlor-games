@@ -2,13 +2,12 @@
 
 import { createContext, type ReactNode, useContext, useMemo } from 'react';
 
-import type { Content, Locale } from '@/types/i18n';
+import type { Locale } from '@/types/i18n';
 
 import { DEFAULT_LOCALE, dictionaries } from '@/libraries/constants/dictionaries';
 import { createTranslator, type Translator } from '@/libraries/utilities/translate';
 
 interface I18nValue extends Translator {
-  content: Content;
   locale: Locale;
 }
 
@@ -23,14 +22,14 @@ export function I18nProvider({
 }) {
   const value = useMemo<I18nValue>(() => {
     const dictionary = dictionaries[locale];
-    return { content: dictionary.content, locale, ...createTranslator(dictionary.messages) };
+    return { locale, ...createTranslator(dictionary.messages) };
   }, [locale]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
-/** Game content (questions, word lists, clues) for the active locale. */
-export function useContent(): Content {
-  return useI18n().content;
+/** The version for the active language of something a game keeps per language, such as its questions. */
+export function useLocalized<Value>(versions: Readonly<Record<Locale, Value>>): Value {
+  return versions[useI18n().locale];
 }
 
 /** `const { t, list } = useT()` */

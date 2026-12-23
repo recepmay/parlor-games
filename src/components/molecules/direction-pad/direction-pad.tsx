@@ -57,7 +57,6 @@ function DirectionPad({ disabled = false, label, onStep }: DirectionPadProps) {
     <div aria-label={label} className={styles.pad} role="group">
       {BUTTONS.map((entry) => (
         <Button
-          aria-label={names[entry.direction]}
           className={styles[entry.direction]}
           disabled={disabled}
           icon={entry.icon}
@@ -72,7 +71,7 @@ function DirectionPad({ disabled = false, label, onStep }: DirectionPadProps) {
           onPointerUp={stopHolding}
           variant="secondary"
         >
-          {names[entry.direction]}
+          <span className="visuallyHidden">{names[entry.direction]}</span>
         </Button>
       ))}
     </div>

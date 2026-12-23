@@ -6,13 +6,17 @@ import type { GameProps } from '@/types/game';
 
 import Heading from '@/components/atoms/heading/heading';
 import ChoiceRace, { type ChoiceQuestion } from '@/components/organisms/choice-race/choice-race';
-import { useContent, useT } from '@/libraries/contexts/i18n-context';
+import { useLocalized, useT } from '@/libraries/contexts/i18n-context';
+import englishContent from '@/locales/en/content/which-is-more.json';
 
 import { buildPairs, type Contender, type Pair } from './which-is-more.logic';
 
+/** One entry for every language. Only this game downloads it. */
+const CONTENT = { en: englishContent };
+
 function WhichIsMore({ difficulty, onFinish }: GameProps) {
   const { locale, t } = useT();
-  const { whichIsMore } = useContent();
+  const whichIsMore = useLocalized(CONTENT);
 
   const questions = useMemo<ChoiceQuestion[]>(() => {
     const format = (value: number, unit: string) =>

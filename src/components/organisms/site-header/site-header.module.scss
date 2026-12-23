@@ -4,8 +4,10 @@
   padding-block: var(--space-4);
 }
 
+/* On one line whatever the font, so that the page does not move when the real one arrives. */
 .inner nav {
   display: flex;
+  white-space: nowrap;
   gap: var(--space-1);
 }
 
@@ -281,4 +283,15 @@
 
 .link:hover {
   background: var(--ink-100);
+}
+
+/* On the narrowest screens the three shapes stand for the name, so that the links keep their place. */
+@media (width < rem(376)) {
+  .inner {
+    gap: var(--space-2);
+  }
+
+  .name {
+    display: none;
+  }
 }

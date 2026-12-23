@@ -1,0 +1,10 @@
+@use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+
+@include media-query-from($breakpoint-large) {
+  /* A line of help below the table takes some of its height. */
+  .root {
+    --board-height: min(70dvh, max(#{rem(360)}, 100dvh - #{rem(330)}));
+  }
+}

@@ -67,13 +67,20 @@ function ReactionTest({ difficulty, mode, onFinish }: GameProps) {
         }),
       };
     }
+    // Nobody has a best time after nothing but false starts.
+    const bestTime =
+      summaries[1].bestMilliseconds === null
+        ? t('play.reactionTest.noTime')
+        : t('play.reactionTest.attemptValid', {
+            milliseconds: summaries[1].bestMilliseconds,
+          });
     return {
       headline: t('play.reactionTest.soloHeadline', {
         average: summaries[1].averageMilliseconds ?? 0,
       }),
       outcome: isSoloWin(game, difficulty) ? 'win' : 'lose',
       summary: t('play.reactionTest.soloSummary', {
-        best: summaries[1].bestMilliseconds ?? 0,
+        best: bestTime,
         falseStarts: summaries[1].falseStarts,
       }),
     };
@@ -223,6 +230,19 @@ function ReactionTest({ difficulty, mode, onFinish }: GameProps) {
 
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
 
+      {/* Above the list, so that it stays where it is while the list grows. */}
+      <div className={layout.actionSlot}>
+        {game.phase === 'shown' && (
+          <Button
+            icon="next"
+            onClick={() => setGame(startRound(game, Math.random()))}
+            variant="accent"
+          >
+            {t('play.reactionTest.nextRound')}
+          </Button>
+        )}
+      </div>
+
       {history.length > 0 && (
         <ol aria-label={t('play.reactionTest.historyLabel')} className={styles.history}>
           {history.map(({ attempt, index, player }) => (
@@ -248,16 +268,6 @@ function ReactionTest({ difficulty, mode, onFinish }: GameProps) {
             single: single.best ?? 0,
           })}
         </p>
-      )}
-
-      {game.phase === 'shown' && (
-        <Button
-          icon="next"
-          onClick={() => setGame(startRound(game, Math.random()))}
-          variant="accent"
-        >
-          {t('play.reactionTest.nextRound')}
-        </Button>
       )}
     </div>
   );

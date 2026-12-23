@@ -1,4 +1,4 @@
-import type { Difficulty } from '@/types/game';
+import type { Level } from '@/types/game';
 
 /** The field is 160 × 120 units. The canvas scales it to whatever size is on screen. */
 export const FIELD_WIDTH = 160;
@@ -102,10 +102,12 @@ export interface Rules {
   speed: number;
 }
 
-export const RULES: Record<Difficulty, Rules> = {
+export const RULES: Record<Level, Rules> = {
   easy: { dropChance: 0.14, paddleWidth: 34, speed: 70 },
   hard: { dropChance: 0.08, paddleWidth: 22, speed: 95 },
   medium: { dropChance: 0.1, paddleWidth: 28, speed: 82 },
+  veryEasy: { dropChance: 0.18, paddleWidth: 40, speed: 60 },
+  veryHard: { dropChance: 0.07, paddleWidth: 18, speed: 108 },
 };
 
 export type Event = 'brick' | 'explosion' | 'floor' | 'none' | 'paddle' | 'power-up' | 'wall';

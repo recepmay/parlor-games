@@ -8,6 +8,12 @@
   color: var(--color-text-muted);
 }
 
+.lead {
+  display: grid;
+  align-content: center;
+  min-height: rem(56);
+}
+
 .ask {
   display: flex;
   align-items: center;
@@ -45,7 +51,7 @@
   display: grid;
   grid-template-columns: repeat(var(--grid-columns, 4), minmax(0, 1fr));
   gap: var(--space-2);
-  width: min(100%, rem(608), 70vh);
+  width: min(100%, rem(608), var(--board-height));
   margin-inline: auto;
 }
 

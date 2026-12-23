@@ -1,7 +1,11 @@
 // @vitest-environment jsdom
 import { act, renderHook } from '@testing-library/react';
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
+import type { OnlineMatch } from '@/types/game';
+
+import { createMoveInbox } from '@/libraries/utilities/move-inbox';
 import { createOnlineMatchStub } from '@/libraries/utilities/online-match.stubs';
 import { parseIndexMove } from '@/libraries/utilities/online-moves';
 
@@ -62,5 +66,34 @@ describe('useOnlineTurns', () => {
 
     expect(stub.send).toHaveBeenNthCalledWith(1, { index: 0 }, 0);
     expect(stub.send).toHaveBeenNthCalledWith(2, { index: 2 }, 2);
+  });
+
+  it('applies moves that come in one burst one after the other, each to the position before it', async () => {
+    const inbox = createMoveInbox();
+    for (const index of [1, 2, 3]) inbox.push({ payload: { index }, seatId: 'seat-2' });
+    const online: OnlineMatch = {
+      ...createOnlineMatchStub('seat-1').online,
+      subscribe: inbox.subscribe,
+    };
+    // Like the turn games, this keeps its position in state and reads it from the last render.
+    const useGame = () => {
+      const [moves, setMoves] = useState<readonly number[]>([]);
+      useOnlineTurns({
+        online,
+        onRemoteMove: (move) => setMoves([...moves, move.index]),
+        parseMove,
+      });
+      return moves;
+    };
+
+    const { result } = renderHook(useGame);
+    await act(async () => Promise.resolve());
+    expect(result.current).toEqual([1, 2, 3]);
+
+    act(() => {
+      inbox.push({ payload: { index: 4 }, seatId: 'seat-2' });
+      inbox.push({ payload: { index: 5 }, seatId: 'seat-2' });
+    });
+    expect(result.current).toEqual([1, 2, 3, 4, 5]);
   });
 });

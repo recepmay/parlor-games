@@ -10,6 +10,7 @@ import StatusLine from '@/components/atoms/status-line/status-line';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
 import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
+import { useTurnCue } from '@/libraries/hooks/use-turn-cue';
 import { type IndexMove, parseIndexMove } from '@/libraries/utilities/online-moves';
 import { outcomeFor } from '@/libraries/utilities/two-player';
 import layout from '@/styles/layout.module.scss';
@@ -65,6 +66,7 @@ function DotsAndBoxes({ difficulty, mode, onFinish, online, players }: GameProps
       : t('common.cpu');
   const names = { 1: firstName, 2: secondName };
   const humanTurn = !over && (isOnline ? turn === localPlayer : local || turn === 1);
+  useTurnCue(isOnline && humanTurn);
 
   const draw = useCallback(
     (edge: number) => {

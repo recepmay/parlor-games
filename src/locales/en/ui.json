@@ -8,10 +8,12 @@
     "allGames": "All games",
     "footer": "Parlor is an independent project. Your wins and losses are saved only in this browser.",
     "playOnline": "Play online",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "results": "Your results"
   },
   "home": {
-    "recentHeading": "Recently played",
+    "recentHeading": "Your games",
+    "daily": "Daily game",
     "title": "{count} games, one table.",
     "lead": "Race a CPU at flags, sink its fleet, out-bid it or out-wait it. Pick a game, pick a difficulty and play. Most games also work with a friend on the same screen.",
     "catalogHeading": "Choose a game",
@@ -58,7 +60,6 @@
   },
   "game": {
     "back": "All games",
-    "backToGames": "Back to all games",
     "originalName": "original name",
     "mode": "Mode",
     "difficulty": "Difficulty",
@@ -73,7 +74,61 @@
     "infoEmpty": "What happens each round shows up here.",
     "playAgain": "Play again",
     "howToPlay": "How to play",
-    "settings": "Settings"
+    "settings": "Settings",
+    "favourite": "Favourite",
+    "sound": "Sound"
+  },
+  "daily": {
+    "title": "Daily game",
+    "metaDescription": "One game a day, with the same course for everybody. How far do you get?",
+    "heading": "Daily game {number}",
+    "lead": "Everybody gets the same course today. Play as often as you like: your best score counts.",
+    "best": "Today's best",
+    "notPlayed": "Not played yet",
+    "streak": "Days in a row",
+    "loading": "Getting today's game…",
+    "share": "Share my score",
+    "shared": "Copied",
+    "shareText": "Parlor daily game {number}, {game}: {score}. Can you beat it?"
+  },
+  "results": {
+    "title": "Your results",
+    "metaDescription": "Everything you have played on this device.",
+    "empty": "Nothing here yet. Finish a game and it shows up here.",
+    "emptyAction": "Choose a game",
+    "played": "Games played",
+    "won": "Won",
+    "tried": "Different games",
+    "triedValue": "{count} of {total}",
+    "streak": "Daily games in a row",
+    "tableCaption": "Results by game",
+    "columnGame": "Game",
+    "columnPlayed": "Played",
+    "columnWon": "Won",
+    "columnLost": "Lost",
+    "columnDrawn": "Drawn",
+    "copyTitle": "Take your results with you",
+    "copyText": "Your results are kept in this browser only. Save them as a file to load them in another browser, or to have them back after clearing this one.",
+    "save": "Save a copy",
+    "load": "Load a copy",
+    "loaded": "Your copy is loaded.",
+    "loadFailed": "This file is not a copy of Parlor results.",
+    "offlineTitle": "Play without internet",
+    "offlineText": "Games you have opened work without internet. Save them all to have every game with you, for example on a flight. Playing online still needs a connection.",
+    "offlineSave": "Save all games",
+    "offlineSaving": "Saving, {percent}% done",
+    "offlineDone": "All games are saved on this device.",
+    "offlineFailed": "Not everything could be saved. Check your connection and try again.",
+    "deleteTitle": "Delete everything",
+    "deleteText": "Removes all results, best scores, favourites and choices from this browser.",
+    "delete": "Delete my results",
+    "deleteConfirm": "Yes, delete everything",
+    "deleteCancel": "Keep them",
+    "deleted": "Everything is deleted."
+  },
+  "offline": {
+    "title": "You are offline",
+    "body": "This page has not been saved on this device. Games you have opened before still work."
   },
   "error": {
     "title": "Something went wrong",
@@ -543,7 +598,7 @@
         "Hitting a wall or your own body ends the run.",
         "Eat the CPU's target number of apples to win."
       ],
-      "note": "Easy needs 8 apples at a slow pace, medium 12 and hard 18 at a fast pace."
+      "note": "The difficulty sets how many apples you need, from 5 to 25, and how fast the snake moves."
     },
     "dots-and-boxes": {
       "title": "Dots and Boxes",
@@ -648,14 +703,14 @@
     },
     "ring-sort": {
       "title": "Ring Sort",
-      "tagline": "Put every color on its own peg.",
+      "tagline": "Put every colour on its own peg.",
       "rules": [
         "Tap a peg to lift its top ring, then tap another peg to drop it there.",
         "A peg can only hold so many rings. A full peg cannot take another one.",
-        "Win when every peg holds a single color and no color is split over two pegs.",
-        "Every puzzle is shuffled with real moves, so it can always be solved. Harder levels have more colors and less spare room."
+        "Win when every peg holds a single colour and no colour is split over two pegs.",
+        "Every puzzle is shuffled with real moves, so it can always be solved. Harder levels have more colours and less spare room."
       ],
-      "note": "Each ring also has a shape, so you can tell the colors apart. Undo takes your last move back. Fewer moves is better."
+      "note": "Each ring also has a shape, so you can tell the colours apart. Undo takes your last move back. Fewer moves is better."
     },
     "arrows": {
       "title": "Arrows",
@@ -681,9 +736,9 @@
     },
     "kings": {
       "title": "Kings",
-      "tagline": "One king in every row, column and color.",
+      "tagline": "One king in every row, column and colour.",
       "rules": [
-        "Place one king in every row, every column and every colored region.",
+        "Place one king in every row, every column and every coloured region.",
         "Kings may not touch each other, not even at a corner.",
         "Tap a cell once for a dot that reminds you there is no king there, twice for a king, and a third time to clear it.",
         "Every puzzle has exactly one solution. A hint places one king for you."
@@ -868,7 +923,7 @@
         "A point that is taken cannot be used again. If the board fills with no line, it is a draw.",
         "Use the arrow keys to move between points, and press Enter or Space to place a stone."
       ],
-      "note": "Two players share one device and take turns."
+      "note": "Play the computer, a friend on this device, or somebody online. You move first against the computer."
     },
     "nim": {
       "title": "Nim",
@@ -879,7 +934,7 @@
         "In misère play the player who takes the last object loses.",
         "Choose an object to select it and every object after it in that pile, then confirm with Take."
       ],
-      "note": "Two players share one device and take turns."
+      "note": "Play the computer, a friend on this device, or somebody online. You move first against the computer."
     },
     "mancala": {
       "title": "Mancala",
@@ -890,7 +945,7 @@
         "If your last stone lands in an empty pit on your side and the pit across holds stones, you capture them and your last stone into your store.",
         "The game ends when one side is empty. The other player keeps the stones left on their side. The larger store wins."
       ],
-      "note": "Two players share one device and take turns."
+      "note": "Play the computer, a friend on this device, or somebody online. You move first against the computer."
     },
     "checkers": {
       "title": "Checkers",
@@ -901,7 +956,7 @@
         "A man that reaches the far row is crowned a king. Kings move and capture one square diagonally in any direction. A man crowned during a capture stops there.",
         "Win by capturing every opponent piece or leaving them without a move. The game is drawn after eighty moves in a row with no capture and no man moved."
       ],
-      "note": "Two players share one device and take turns."
+      "note": "Play the computer, a friend on this device, or somebody online. You move first against the computer."
     },
     "territory-capture": {
       "title": "Territory Capture",
@@ -912,7 +967,7 @@
         "An empty pocket that only one player surrounds becomes theirs without using a turn.",
         "The game ends when the turns run out or nobody can claim a cell. The larger territory wins."
       ],
-      "note": "Two players share one device and take turns."
+      "note": "Play the computer, a friend on this device, or somebody online. You move first against the computer."
     },
     "battleship": {
       "title": "Battleship",
@@ -920,10 +975,10 @@
       "rules": [
         "Each player secretly places five ships on a ten by ten sea: lengths 5, 4, 3, 3 and 2. Ships lie in a straight line, across or down, and cannot overlap.",
         "Take turns firing at one cell of the opponent's sea. You are told whether it was a miss, a hit, or a hit that sank a ship.",
-        "Between turns a screen hides the boards, so pass the device only when the next player is ready.",
+        "On one device, a screen hides the boards between turns, so pass it only when the next player is ready.",
         "The first player to sink every ship of the other fleet wins."
       ],
-      "note": "Two players share one device. Never look at the screen while it is the other player's turn."
+      "note": "The CPU never sees your ships. In a room, your ships stay on your own device and it only answers whether a shot hit."
     },
     "paper-soccer": {
       "title": "Paper Soccer",
@@ -934,7 +989,7 @@
         "When the ball reaches the edge, or a point a line already touches, it bounces and the same player kicks again.",
         "Get the ball into the goal at the far end to win. A player with no move left loses. Player 1 attacks the top goal and player 2 the bottom one."
       ],
-      "note": "Two players share one device and take turns. Use the arrow keys, or Q, E, Z and C for diagonals."
+      "note": "Play the computer, a friend on this device, or somebody online. Use the arrow keys, or Q, E, Z and C for diagonals."
     },
     "maze-race": {
       "title": "Maze Race",
@@ -1214,7 +1269,7 @@
         "Any two cards in the deck share exactly one symbol. Find it and tap it before anyone else does, or before the clock runs out.",
         "Pick a mode: Classic Match, Tower, The Well, Hot Potato or The Poisoned Gift. Each mode has its own rules, shown when you choose it.",
         "A wrong tap loses a point or a card, or costs time. A turn that runs out of time counts as wrong.",
-        "Alone you play against the clock. With two or more players you pass the device and take turns. Difficulty sets how many symbols are on a card and how long a turn lasts."
+        "Alone you play against the clock, and ten points win a Classic Match. With two or more players you pass the device and take turns. Difficulty sets how many symbols are on a card and how long a turn lasts."
       ],
       "note": "Symbols are drawn with an icon library, so no artwork is needed. Sound effects are off until you switch them on."
     },
@@ -1246,10 +1301,10 @@
       "boardLabel": "Tic-tac-toe board",
       "cellLabel": "Row {row}, column {col}: {state}",
       "empty": "empty",
-      "firstTo": "First to {count} rounds",
+      "firstTo": "First to {count} {count:round|rounds}",
       "turn": "{name} to play ({mark})",
       "cpuThinking": "The CPU is thinking…",
-      "roundWon": "{name} wins the round.",
+      "roundWon": "{name} {name:win|wins} the round.",
       "roundWonYou": "You win the round.",
       "drawReplay": "A draw. Replaying the round.",
       "nextRound": "Next round"
@@ -1272,7 +1327,7 @@
       "placeholder": "Start typing",
       "wordLabel": "Word to type: {word}",
       "timeLeft": "Time left for this word",
-      "leadNeeded": "Get {count} words ahead",
+      "leadNeeded": "Get {count} {count:word|words} ahead",
       "youPull": "You pulled the see-saw your way.",
       "cpuPulls": "The CPU pulled it back.",
       "tooSlow": "Too slow. Nobody pulled.",
@@ -1308,7 +1363,7 @@
       "backspace": "Del: delete the last letter",
       "backspaceShort": "Del",
       "cpuBoard": "The CPU's board",
-      "cpuGuesses": "CPU: {count} of {max} guesses",
+      "cpuGuesses": "CPU: {count} of {max} {max:guess|guesses}",
       "notAWord": "That isn't in the word list.",
       "tooShort": "Not enough letters.",
       "youSolved": "You solved it first!",
@@ -1365,7 +1420,7 @@
       "figureLabel": "The figure so far: {count} of {total} parts",
       "wordLabel": "Secret word with {length} letters",
       "keyboardLabel": "Letters",
-      "missesLeft": "{left} wrong guesses left",
+      "missesLeft": "{left} wrong {left:guess|guesses} left",
       "won": "You saved the word!",
       "lost": "The figure is complete. You lose.",
       "wordWas": "The word was {word}."
@@ -1374,7 +1429,8 @@
       "prompt": "Guess the value and place your secret bid.",
       "yourChips": "Your coins",
       "cpuChips": "CPU coins",
-      "worth": "{name} worth",
+      "cpuWorthLabel": "CPU worth",
+      "yourWorthLabel": "Your worth",
       "condition": "Condition: {condition}",
       "conditions": {
         "worn": "Worn",
@@ -1382,22 +1438,22 @@
         "pristine": "Pristine"
       },
       "worthHidden": "Worth: ?",
-      "worthReveal": "Worth {value} coins",
+      "worthReveal": "Worth {value} {value:coin|coins}",
       "bidLabel": "Your bid (0 to {max})",
       "sliderLabel": "Bid amount",
       "invalid": "Enter a whole number from 0 to {max}.",
       "lockIn": "Lock in bid",
-      "youWonProfit": "You win the {item} for {you} coins. It was worth {value}: a profit of {delta}.",
-      "youWonLoss": "You win the {item} for {you} coins. It was worth {value}: a loss of {delta}.",
-      "youWonEven": "You win the {item} for {you} coins. It was worth exactly {value}.",
-      "cpuWon": "The CPU wins the {item} for {cpu} coins. It was worth {value}.",
+      "youWonProfit": "You win the {item} for {you} {you:coin|coins}. It was worth {value}: a profit of {delta}.",
+      "youWonLoss": "You win the {item} for {you} {you:coin|coins}. It was worth {value}: a loss of {delta}.",
+      "youWonEven": "You win the {item} for {you} {you:coin|coins}. It was worth exactly {value}.",
+      "cpuWon": "The CPU wins the {item} for {cpu} {cpu:coin|coins}. It was worth {value}.",
       "tied": "Both bid {bid}: a tie, so nobody buys the {item}. It was worth {value}.",
       "historyCaption": "Items so far",
       "colItem": "Item",
       "colWorth": "Worth",
       "colWinner": "Winner",
       "noSale": "No sale",
-      "summary": "Final worth: you {you} coins, CPU {cpu} coins.",
+      "summary": "Final worth: you {you} {you:coin|coins}, CPU {cpu} {cpu:coin|coins}.",
       "items": {
         "dirty-sock": {
           "name": "Dirty sock",
@@ -1475,7 +1531,7 @@
       "cutButton": "Cut",
       "target": "Target",
       "targetDetail": "{small}% / {big}%",
-      "cutDetail": "{small}% / {big}%, {score} points",
+      "cutDetail": "{small}% / {big}%, {score} {score:point|points}",
       "youBetter": "You scored {you}, the CPU {cpu}.",
       "cpuBetter": "The CPU scored {cpu}, you {you}.",
       "level": "Both scored {score}.",
@@ -1548,7 +1604,7 @@
       "keysHint": "Keys 1 to 9 tap the holes, row by row."
     },
     "rockPaperScissors": {
-      "firstTo": "First to {count} rounds",
+      "firstTo": "First to {count} {count:round|rounds}",
       "chooseMove": "Choose your move",
       "versus": "versus",
       "hidden": "Hidden",
@@ -1562,7 +1618,7 @@
       "handOver": "{name}, pass the device. It is {name}'s turn next.",
       "ready": "{name}, press when you are ready.",
       "draw": "A draw. Go again.",
-      "roundWon": "{name} wins the round.",
+      "roundWon": "{name} {name:win|wins} the round.",
       "roundWonYou": "You win the round.",
       "nextRound": "Next round",
       "replay": "Replay the round"
@@ -1626,7 +1682,7 @@
     },
     "highCard": {
       "yourHand": "Your hand",
-      "cpuHand": "CPU hand: {count} cards",
+      "cpuHand": "CPU hand: {count} {count:card|cards}",
       "faceDown": "Face-down card",
       "choose": "Choose a card to play.",
       "playLabel": "Play {card}",
@@ -1666,7 +1722,7 @@
       "gridLabel": "Letter grid",
       "cellLabel": "{letter}, row {row}, column {col}",
       "listLabel": "Words to find",
-      "help": "Find {need} words before the CPU does.",
+      "help": "Find {need} {need:word|words} before the CPU does.",
       "pickEnd": "Now choose the last letter.",
       "miss": "That's not one of the words.",
       "youWon": "You found most of the words!",
@@ -1704,7 +1760,7 @@
       "nextLevel": "Next level",
       "allClear": "Every level cleared!",
       "summaryLost": "You reached level {level} of {total}.",
-      "summaryWon": "You cleared all {total} levels.",
+      "summaryWon": "You cleared all {total} {total:level|levels}.",
       "setupTitle": "Set up your board",
       "setupHint": "A bigger grid is harder to scan. More icons mean more to remember.",
       "gridSize": "Grid size",
@@ -1714,7 +1770,7 @@
         "normal": "Normal",
         "many": "More"
       },
-      "setupSummary": "{levels} levels, from {first} icons up to {last}.",
+      "setupSummary": "{levels} {levels:level|levels}, from {first} {first:icon|icons} up to {last}.",
       "begin": "Start"
     },
     "fillTheWord": {
@@ -1729,7 +1785,7 @@
       "boardLabel": "Connect four board",
       "dropLabel": "Drop a disc in column {col}",
       "turn": "{name} to play",
-      "won": "{name} wins!",
+      "won": "{name} {name:win|wins}!",
       "wonYou": "You win!",
       "draw": "The board is full. It's a draw.",
       "cpuThinking": "The CPU is thinking…",
@@ -1765,7 +1821,7 @@
       "ready": "Press Start to see the sentence.",
       "typing": "Type the sentence.",
       "mistake": "Mistake. Fix it to keep going.",
-      "youFirst": "You finished first at {speed} words per minute.",
+      "youFirst": "You finished first at {speed} {speed:word|words} per minute.",
       "cpuFirst": "The CPU finished first.",
       "inputLabel": "Type the sentence here"
     },
@@ -1790,8 +1846,8 @@
       "ready": "Ready when you are.",
       "playing": "Build!",
       "floors": "Floors",
-      "yourTower": "Your tower, {floors} floors",
-      "cpuTower": "The CPU's tower, {floors} floors",
+      "yourTower": "Your tower, {floors} {floors:floor|floors}",
+      "cpuTower": "The CPU's tower, {floors} {floors:floor|floors}",
       "drop": "Drop",
       "keyHint": "Press the space bar to drop the floor.",
       "youFell": "Your tower fell.",
@@ -1854,9 +1910,9 @@
       "apples": "You",
       "start": "Start",
       "boardLabel": "The snake board.",
-      "hint": "Eat {count} apples. Catch the yellow mouse for two.",
-      "crashed": "You crashed after {count} apples.",
-      "won": "You ate all {count} apples."
+      "hint": "Eat {count} {count:apple|apples}. Catch the yellow mouse for two.",
+      "crashed": "You crashed after {count} {count:apple|apples}.",
+      "won": "You ate all {count} {count:apple|apples}."
     },
     "reversi": {
       "boardLabel": "Reversi board",
@@ -1868,8 +1924,8 @@
       "discs": "Discs",
       "turn": "{name} to play.",
       "cpuThinking": "The CPU is thinking…",
-      "passed": "{name} has no legal move and passes.",
-      "winner": "{name} wins.",
+      "passed": "{name} {name:have|has} no legal move and {name:pass|passes}.",
+      "winner": "{name} {name:win|wins}.",
       "draw": "A draw.",
       "finalCount": "Black {black}, White {white}"
     },
@@ -1888,7 +1944,7 @@
       "emptySlot": "empty",
       "length": "Code length",
       "guesses": "Guesses",
-      "attemptsLeft": "{count} attempts left",
+      "attemptsLeft": "{count} {count:attempt|attempts} left",
       "historyLabel": "Your guesses",
       "rowLabel": "Guess {index}: {colors}. {exact} in the right place, {misplaced} right colour in the wrong place.",
       "secretWas": "The code was",
@@ -1896,8 +1952,8 @@
       "paletteLabel": "Colours",
       "clear": "Clear slot",
       "submit": "Submit guess",
-      "solved": "You cracked the code in {count} guesses.",
-      "failed": "Out of attempts. The code is shown above.",
+      "solved": "You cracked the code in {count} {count:guess|guesses}.",
+      "failed": "Out of attempts. The board shows the code.",
       "feedback": "{exact} in the right place, {misplaced} right colour elsewhere.",
       "prompt": "Fill {count} slots with colours, then submit your guess."
     },
@@ -1910,9 +1966,9 @@
       "cardDown": "Card {index}, face down",
       "match": "A match!",
       "noMatch": "Not a match. Remember them.",
-      "hint": "Find all {count} pairs.",
-      "done": "All pairs found in {moves} moves.",
-      "summary": "{moves} moves, {time}, score {score}"
+      "hint": "Find all {count} {count:pair|pairs}.",
+      "done": "All pairs found in {moves} {moves:move|moves}.",
+      "summary": "{moves} {moves:move|moves}, {time}, score {score}"
     },
     "dotsAndBoxes": {
       "boardLabel": "Dots and boxes board",
@@ -1922,7 +1978,7 @@
       "boxes": "{count} boxes",
       "turn": "{name} to draw a line.",
       "cpuThinking": "The CPU is thinking…",
-      "winner": "{name} wins.",
+      "winner": "{name} {name:win|wins}.",
       "draw": "A draw.",
       "summary": "{nameOne} {boxesOne}, {nameTwo} {boxesTwo}"
     },
@@ -1932,7 +1988,7 @@
       "firstTo": "First to {count}",
       "hint": "Move your paddle with W and S, the arrow keys or by dragging.",
       "hintLocal": "Player 1: W and S. Player 2: arrow keys. Or drag on your side.",
-      "winner": "{name} wins the match.",
+      "winner": "{name} {name:win|wins} the match.",
       "summary": "{nameOne} {pointsOne}, {nameTwo} {pointsTwo}"
     },
     "brickBreaker": {
@@ -1944,8 +2000,8 @@
       "launch": "Launch",
       "launchHint": "Press Space or tap the field to launch the ball.",
       "hint": "Keep the ball in play and catch the falling packages. Arrow keys, A and D, or drag.",
-      "won": "You cleared every level with {score} points.",
-      "lost": "Out of lives with {score} points."
+      "won": "You cleared every level with {score} {score:point|points}.",
+      "lost": "Out of lives with {score} {score:point|points}."
     },
     "sudoku": {
       "boardLabel": "Sudoku board",
@@ -1965,9 +2021,9 @@
       "prompt": "Pick a cell and write a number.",
       "conflict": "A number is repeated in a row, column or box.",
       "solved": "Solved! Every row, column and box is complete.",
-      "failed": "{count} mistakes. The puzzle is over.",
-      "summaryWon": "Solved in {time} with {mistakes} mistakes.",
-      "summaryLost": "{count} mistakes ended the puzzle."
+      "failed": "{count} {count:mistake|mistakes}. The puzzle is over.",
+      "summaryWon": "Solved in {time} with {mistakes} {mistakes:mistake|mistakes}.",
+      "summaryLost": "{count} {count:mistake|mistakes} ended the puzzle."
     },
     "fifteenPuzzle": {
       "boardLabel": "Sliding puzzle board",
@@ -1976,8 +2032,8 @@
       "time": "Time",
       "prompt": "Slide the tiles into order.",
       "keys": "Arrow keys or W, A, S, D slide a tile in that direction.",
-      "solved": "Solved in {moves} moves!",
-      "summary": "{moves} moves in {time}."
+      "solved": "Solved in {moves} {moves:move|moves}!",
+      "summary": "{moves} {moves:move|moves} in {time}."
     },
     "lightsOut": {
       "boardLabel": "Lights Out board",
@@ -1987,9 +2043,9 @@
       "moves": "Moves",
       "lit": "Lights on",
       "hint": "Hint",
-      "prompt": "{count} lights are on. Turn them all off.",
-      "solved": "All lights are off after {moves} moves!",
-      "summary": "{moves} moves and {hints} hints."
+      "prompt": "{count} {count:light is|lights are} on. Turn them all off.",
+      "solved": "All lights are off after {moves} {moves:move|moves}!",
+      "summary": "{moves} {moves:move|moves} and {hints} {hints:hint|hints}."
     },
     "ringSort": {
       "boardLabel": "Ring Sort pegs",
@@ -2009,8 +2065,8 @@
       "prompt": "Tap a peg to lift its top ring.",
       "chooseTarget": "Tap the peg to drop the ring on. Tap the same peg to put it back.",
       "full": "That peg is full. Pick another one.",
-      "solved": "Every color has its own peg after {moves} moves!",
-      "summary": "{moves} moves."
+      "solved": "Every colour has its own peg after {moves} {moves:move|moves}!",
+      "summary": "{moves} {moves:move|moves}."
     },
     "arrows": {
       "sizeLabel": "Grid size",
@@ -2029,7 +2085,7 @@
       "prompt": "Tap an arrow to slide it out.",
       "blocked": "Something is in the way. The arrows blocking it are lit.",
       "solved": "Every arrow is out!",
-      "summary": "{time}, {mistakes} blocked taps and {hints} hints."
+      "summary": "{time}, {mistakes} blocked {mistakes:tap|taps} and {hints} {hints:hint|hints}."
     },
     "shikaku": {
       "sizeLabel": "Grid size",
@@ -2048,7 +2104,7 @@
       "prompt": "Tap a cell, then the opposite corner. You can also drag.",
       "chooseCorner": "Now tap the opposite corner. Tap the same cell to cancel.",
       "solved": "Every cell is in the right rectangle!",
-      "summary": "{time} and {hints} hints."
+      "summary": "{time} and {hints} {hints:hint|hints}."
     },
     "kings": {
       "sizeLabel": "Grid size",
@@ -2064,9 +2120,9 @@
       "placed": "Kings",
       "hint": "Hint",
       "prompt": "Tap a cell for a dot, tap again for a king.",
-      "conflict": "Some kings share a row, column or color, or touch.",
+      "conflict": "Some kings share a row, column or colour, or touch.",
       "solved": "Every king is in place!",
-      "summary": "{time} and {hints} hints."
+      "summary": "{time} and {hints} {hints:hint|hints}."
     },
     "trainTracks": {
       "sizeLabel": "Grid size",
@@ -2081,14 +2137,14 @@
       "fixed": ", fixed",
       "entrance": ", entrance",
       "exit": ", exit",
-      "rowClue": "Row {row}: {clue} squares of track, {placed} so far",
-      "columnClue": "Column {column}: {clue} squares of track, {placed} so far",
+      "rowClue": "Row {row}: {clue} {clue:square|squares} of track, {placed} so far",
+      "columnClue": "Column {column}: {clue} {clue:square|squares} of track, {placed} so far",
       "time": "Time",
       "track": "Track",
       "hint": "Hint",
       "prompt": "Tap a square to lay track. Tap again for a cross, or drag to lay several pieces.",
       "solved": "The train can ride from the entrance to the exit!",
-      "summary": "{time} and {hints} hints."
+      "summary": "{time} and {hints} {hints:hint|hints}."
     },
     "simonSays": {
       "start": "Start",
@@ -2102,16 +2158,14 @@
         "yellow": "Yellow",
         "blue": "Blue"
       },
-      "soundOn": "Sound on",
-      "soundOff": "Sound off",
       "keys": "Keys 1, 2, 3 and 4 press the pads: green, red, yellow and blue.",
       "idle": "Press Start. Reach level {count} to win.",
       "watch": "Watch the pattern.",
       "repeat": "Your turn: {done} of {total}.",
-      "won": "You cleared all {count} levels!",
-      "lost": "Wrong pad. You cleared {count} levels.",
-      "summaryWon": "Cleared all {count} levels.",
-      "summaryLost": "Cleared {count} levels before a wrong pad."
+      "won": "You cleared all {count} {count:level|levels}!",
+      "lost": "Wrong pad. You cleared {count} {count:level|levels}.",
+      "summaryWon": "Cleared all {count} {count:level|levels}.",
+      "summaryLost": "Cleared {count} {count:level|levels} before a wrong pad."
     },
     "nonogram": {
       "boardLabel": "Nonogram board",
@@ -2143,11 +2197,11 @@
       "question": "Question {count} of {total}",
       "prompt": "What number is missing?",
       "invalid": "Enter a whole number.",
-      "right": "Right! +{points} points.",
+      "right": "Right! +{points} {points:point|points}.",
       "wrong": "Not quite. The missing number was {answer}.",
       "failed": "Out of lives after {correct} right answers.",
-      "done": "All ten questions done with {score} points!",
-      "summary": "{correct} of {rounds} right, {score} points.",
+      "done": "All ten questions done with {score} {score:point|points}!",
+      "summary": "{correct} of {rounds} right, {score} {score:point|points}.",
       "hint": {
         "add": "The same number is added each time.",
         "subtract": "The same number is taken away each time.",
@@ -2160,7 +2214,7 @@
     },
     "trafficJam": {
       "boardLabel": "Traffic Jam board",
-      "vehicle": "{car}, {orientation}, {length} cells long, row {row}, column {column}",
+      "vehicle": "{car}, {orientation}, {length} {length:cell|cells} long, row {row}, column {column}",
       "targetName": "Red car",
       "horizontal": "horizontal",
       "vertical": "vertical",
@@ -2175,12 +2229,12 @@
       "prompt": "Pick a car and slide it out of the way.",
       "selected": "{car} selected. Use the arrows to slide it.",
       "hintText": "Hint: slide {car} {direction}.",
-      "solved": "The red car is out after {moves} moves!",
-      "summary": "{moves} moves and {hints} hints.",
+      "solved": "The red car is out after {moves} {moves:move|moves}!",
+      "summary": "{moves} {moves:move|moves} and {hints} {hints:hint|hints}.",
       "carName": "Car {id}"
     },
     "colorFlood": {
-      "boardLabel": "Color Flood board, {flooded} of {total} cells flooded",
+      "boardLabel": "Color Flood board, {flooded} of {total} {total:cell|cells} flooded",
       "pickerLabel": "Colours",
       "pick": "{color}, key {key}",
       "blue": "Blue",
@@ -2190,11 +2244,11 @@
       "purple": "Purple",
       "pink": "Pink",
       "filled": "Flooded",
-      "prompt": "{left} moves left. Pick a colour.",
-      "won": "Flooded in {moves} moves!",
+      "prompt": "{left} {left:move|moves} left. Pick a colour.",
+      "won": "Flooded in {moves} {moves:move|moves}!",
       "lost": "Out of moves.",
-      "winSummary": "{moves} of {limit} moves.",
-      "loseSummary": "{flooded} of {total} cells flooded.",
+      "winSummary": "{moves} of {limit} {limit:move|moves}.",
+      "loseSummary": "{flooded} of {total} {total:cell|cells} flooded.",
       "movesLeft": "Moves left"
     },
     "arcade": {
@@ -2210,8 +2264,8 @@
       "flap": "Flap",
       "ready": "Press Start. Score {goal} to win.",
       "flying": "Flap through the gaps.",
-      "crashed": "Crashed after {score} pipes.",
-      "summary": "{score} pipes. Best: {best}."
+      "crashed": "Crashed after {score} {score:pipe|pipes}.",
+      "summary": "{score} {score:pipe|pipes}. Best: {best}."
     },
     "dinoRunner": {
       "fieldLabel": "Dino Runner play area",
@@ -2232,10 +2286,10 @@
       "fire": "Fire",
       "ready": "Press Start. Clear {waves} waves to win.",
       "playing": "Shoot the invaders and catch the falling packages.",
-      "won": "Every wave cleared with {score} points!",
-      "lost": "The invaders got through. {score} points.",
-      "summaryWon": "All waves cleared, {score} points. Best: {best}.",
-      "summaryLost": "Reached wave {wave} with {score} points. Best: {best}."
+      "won": "Every wave cleared with {score} {score:point|points}!",
+      "lost": "The invaders got through. {score} {score:point|points}.",
+      "summaryWon": "All waves cleared, {score} {score:point|points}. Best: {best}.",
+      "summaryLost": "Reached wave {wave} with {score} {score:point|points}. Best: {best}."
     },
     "pacMan": {
       "fieldLabel": "Pac-Man maze",
@@ -2244,27 +2298,27 @@
       "level": "Maze {count} of {total}",
       "ready": "Press Start. Mazes to clear: {levels}.",
       "playing": "Eat every dot. Avoid the ghosts.",
-      "won": "All mazes cleared with {score} points!",
-      "lost": "Caught by the ghosts. {score} points.",
-      "summaryWon": "Cleared every maze with {score} points. Best: {best}.",
-      "summaryLost": "Caught in maze {level} with {score} points. Best: {best}."
+      "won": "All mazes cleared with {score} {score:point|points}!",
+      "lost": "Caught by the ghosts. {score} {score:point|points}.",
+      "summaryWon": "Cleared every maze with {score} {score:point|points}. Best: {best}.",
+      "summaryLost": "Caught in maze {level} with {score} {score:point|points}. Best: {best}."
     },
     "pianoTiles": {
       "fieldLabel": "Piano Tiles play area",
       "score": "Score",
       "best": "Best",
-      "ready": "Press Start. Tap {goal} tiles to win.",
+      "ready": "Press Start. Tap {goal} {goal:tile|tiles} to win.",
       "playing": "Tap the black tiles.",
-      "wrong": "That was a white tile. {score} tiles.",
-      "missed": "A black tile got away. {score} tiles.",
-      "summary": "{score} tiles. Best: {best}."
+      "wrong": "That was a white tile. {score} {score:tile|tiles}.",
+      "missed": "A black tile got away. {score} {score:tile|tiles}.",
+      "summary": "{score} {score:tile|tiles}. Best: {best}."
     },
     "colorSwitch": {
       "fieldLabel": "Color Switch play area",
       "score": "Score",
       "best": "Best",
       "jump": "Jump",
-      "ready": "Press Start. Pass {goal} obstacles to win.",
+      "ready": "Press Start. Pass {goal} {goal:obstacle|obstacles} to win.",
       "running": "Match your colour.",
       "crashed": "Wrong colour at {score}.",
       "fell": "Fell off the bottom at {score}.",
@@ -2288,11 +2342,11 @@
       "best": "Best",
       "ready": "Press Start. Reach row {goal} to win.",
       "running": "Wait for a gap, then hop.",
-      "crossed": "Made it! {score} rows.",
+      "crossed": "Made it! {score} {score:row|rows}.",
       "crashed": "Run over at row {score}.",
       "drowned": "Fell in the water at row {score}.",
       "carried": "Carried off by a log at row {score}.",
-      "summary": "{score} rows. Best: {best}.",
+      "summary": "{score} {score:row|rows}. Best: {best}.",
       "forward": "Forward",
       "back": "Back"
     },
@@ -2301,21 +2355,21 @@
       "score": "Score",
       "best": "Best",
       "time": "{seconds} s",
-      "targetLabel": "Target, {points} points",
+      "targetLabel": "Target, {points} {points:point|points}",
       "ready": "Press Start. Score {goal} in {seconds} seconds to win.",
       "running": "Accuracy {accuracy}%.",
-      "over": "Time's up! {score} points, {accuracy}% accuracy.",
-      "summary": "{score} points at {accuracy}% accuracy. Best: {best}."
+      "over": "Time's up! {score} {score:point|points}, {accuracy}% accuracy.",
+      "summary": "{score} {score:point|points} at {accuracy}% accuracy. Best: {best}."
     },
     "fiveInARow": {
       "boardLabel": "Five in a Row board",
       "cellLabel": "Row {row}, column {column}: {state}",
       "empty": "empty",
-      "stone": "{name} stone",
+      "stone": "{name}{name:r|} stone",
       "stones": "Stones",
       "turn": "{name} to play.",
       "taken": "That point is taken.",
-      "winner": "{name} wins with five in a row.",
+      "winner": "{name} {name:win|wins} with five in a row.",
       "draw": "The board is full. It is a draw.",
       "winnerSummary": "{name} made five in a row on move {moves}.",
       "drawSummary": "The board filled up with no line of five."
@@ -2337,10 +2391,10 @@
       "take": "Take {count}",
       "takeNone": "Choose objects",
       "turn": "{name} to play. Choose objects to take.",
-      "selected": "{name} takes {count} from pile {pile}.",
-      "winner": "{name} wins.",
+      "selected": "{name} {name:take|takes} {count} from pile {pile}.",
+      "winner": "{name} {name:win|wins}.",
       "normalSummary": "{name} took the last object.",
-      "misereSummary": "{name} was left to take the last object.",
+      "misereSummary": "{name} {name:were|was} left to take the last object.",
       "presetClassic": "Classic",
       "presetLarge": "Large",
       "presetSmall": "Small",
@@ -2348,14 +2402,14 @@
     },
     "mancala": {
       "boardLabel": "Mancala board",
-      "pitLabel": "{name} pit {pit}, stones: {count}",
-      "storeLabel": "{name} store, stones: {count}",
+      "pitLabel": "{name}{name:r|} pit {pit}, stones: {count}",
+      "storeLabel": "{name}{name:r|} store, stones: {count}",
       "stores": "Stores",
       "turn": "{name} to play.",
       "played": "{name} played pit {pit}. {next} to play.",
-      "extraTurn": "{name} played pit {pit} and goes again.",
-      "captured": "{name} captured {count} stones. {next} to play.",
-      "winner": "{name} wins.",
+      "extraTurn": "{name} played pit {pit} and {name:go|goes} again.",
+      "captured": "{name} captured {count} {count:stone|stones}. {next} to play.",
+      "winner": "{name} {name:win|wins}.",
       "draw": "The stores are level. It is a draw.",
       "finalScore": "Final stores: {first} to {second}."
     },
@@ -2365,10 +2419,6 @@
       "cellDetail": "{label}, {detail}",
       "lightSquare": "not used",
       "emptySquare": "empty",
-      "firstMan": "Player 1 man",
-      "firstKing": "Player 1 king",
-      "secondMan": "Player 2 man",
-      "secondKing": "Player 2 king",
       "selected": "selected",
       "canMove": "can move",
       "canMoveHere": "can move here",
@@ -2376,40 +2426,41 @@
       "turn": "{name} to play.",
       "turnWithCapture": "{name} to play. You must capture.",
       "keepCapturing": "{name} must keep capturing with the same piece.",
-      "winner": "{name} wins.",
+      "winner": "{name} {name:win|wins}.",
       "draw": "No progress for too long. It is a draw.",
-      "noPieces": "All of the opponent's pieces were captured.",
-      "blocked": "The opponent has no move left.",
+      "noPieces": "{name} {name:have|has} no pieces left.",
+      "blocked": "{name} {name:have|has} no move left.",
       "quietLimit": "Eighty moves passed with no capture and no man moved.",
       "illegalMove": "That move is not allowed.",
       "mustCapture": "You must capture when you can.",
       "mustContinue": "Keep capturing with the same piece.",
       "noPiece": "Choose one of your own pieces.",
-      "stuck": "That piece cannot move."
+      "stuck": "That piece cannot move.",
+      "man": "{name}{name:r|} man",
+      "king": "{name}{name:r|} king"
     },
     "territory": {
       "sizeLabel": "Board size",
       "sizeOption": "{size} × {size}",
       "turnsLabel": "Turns each",
-      "turnsOption": "{turns} turns",
+      "turnsOption": "{turns} {turns:turn|turns}",
       "setupHint": "Claim cells next to your own. Closing off an empty pocket wins it for you.",
       "start": "Start game",
       "boardLabel": "Territory board",
       "cellLabel": "Row {row}, column {column}: {description}",
       "canClaim": "can claim",
       "unclaimed": "unclaimed",
-      "ownedByFirst": "Player 1 territory",
-      "ownedBySecond": "Player 2 territory",
       "cells": "Cells",
       "turn": "{name} to play. Turns left: {turns}.",
-      "turnsLeft": "Turns left: Player 1 {first}, Player 2 {second}.",
-      "passed": "{name} cannot claim a cell and passes. {next} plays again.",
+      "turnsLeft": "Turns left: {firstName} {first}, {secondName} {second}.",
+      "passed": "{name} cannot claim a cell and {name:pass|passes}. {next} {next:play|plays} again.",
       "occupied": "That cell is already taken.",
       "notAdjacent": "Claim a cell next to your own territory.",
-      "winner": "{name} holds the most territory.",
+      "winner": "{name} {name:hold|holds} the most territory.",
       "draw": "The territories are level. It is a draw.",
       "endedByTurns": "All turns were used. Final cells: {first} to {second}.",
-      "endedByMoves": "Nobody could claim another cell. Final cells: {first} to {second}."
+      "endedByMoves": "Nobody could claim another cell. Final cells: {first} to {second}.",
+      "ownedBy": "{name}{name:r|} territory"
     },
     "battleship": {
       "shipCarrier": "Carrier",
@@ -2425,8 +2476,12 @@
       "passPlacing": "{name} places a fleet in secret. {other}, look away.",
       "passBattle": "{name} fires next. {other}, look away.",
       "placeHeading": "{name}: place your fleet",
-      "placePrompt": "{name}, place your {ship}. It covers {length} cells.",
+      "placeHeadingOwn": "Place your fleet",
+      "placePrompt": "{name}, place your {ship}. It covers {length} {length:cell|cells}.",
+      "placePromptOwn": "Place your {ship}. It covers {length} {length:cell|cells}.",
       "fleetReady": "{name}, your fleet is ready. Press Ready.",
+      "fleetReadyOwn": "Your fleet is in place. Press Ready.",
+      "waitForFleet": "Waiting for {name} to place a fleet.",
       "placeHint": "Press a cell to place the chosen ship. Press a placed ship to pick it up. R rotates.",
       "horizontal": "Horizontal",
       "vertical": "Vertical",
@@ -2444,32 +2499,35 @@
       "cellSunk": "sunk ship",
       "enemyWaters": "Enemy waters",
       "yourFleet": "Your fleet",
-      "fleetPicture": "Your fleet, {count} ships afloat",
-      "revealCaption": "{name}'s fleet",
+      "fleetPicture": "Your fleet, {count} {count:ship|ships} afloat",
+      "revealCaption": "{name}{name:r|'s} fleet",
       "sunkShips": "Ships sunk",
       "fire": "{name}: choose a cell to fire at.",
+      "fireOwn": "Choose a cell to fire at.",
+      "waitForShot": "Waiting for {name} to fire.",
+      "waitForAnswer": "Waiting for {name} to answer.",
       "location": "row {row}, column {column}",
       "shotMiss": "{name} fired at {location}: miss.",
       "shotHit": "{name} fired at {location}: hit!",
       "shotSunk": "{name} fired at {location}: hit! The {ship} is sunk.",
       "endTurn": "End turn and pass the device",
-      "winner": "{name} sank the whole fleet and wins.",
-      "finalSummary": "The fleet went down after {shots} shots."
+      "winner": "{name} sank the whole fleet and {name:win|wins}.",
+      "finalSummary": "The fleet went down after {shots} {shots:shot|shots}."
     },
     "paperSoccer": {
       "kicks": "Kicks",
       "keysHint": "Press a green ring, or use the arrow keys and Q, E, Z, C for diagonals.",
-      "pitchLabel": "Pitch with {moves} kicks drawn",
+      "pitchLabel": "Pitch with {moves} {moves:kick|kicks} drawn",
       "kickTo": "Kick {place}",
       "toPoint": "to column {column}, row {row}",
       "intoGoal": "into the goal",
       "turn": "{name} to kick.",
-      "bounce": "{name} bounced off a line and kicks again.",
+      "bounce": "{name} bounced off a line and {name:kick|kicks} again.",
       "refused": "There is already a line there.",
-      "goal": "Goal! {name} wins.",
-      "stuck": "{other} has no move left. {name} wins.",
-      "goalSummary": "A goal after {moves} kicks.",
-      "stuckSummary": "A player was trapped after {moves} kicks."
+      "goal": "Goal! {name} {name:win|wins}.",
+      "stuck": "{other} {other:have|has} no move left. {name} {name:win|wins}.",
+      "goalSummary": "A goal after {moves} {moves:kick|kicks}.",
+      "stuckSummary": "A player was trapped after {moves} {moves:kick|kicks}."
     },
     "mazeRace": {
       "fieldLabel": "Maze with two runners",
@@ -2494,10 +2552,10 @@
     },
     "airHockey": {
       "fieldLabel": "Air hockey table",
-      "ready": "Press Start. First to {limit} goals wins.",
+      "ready": "Press Start. First to {limit} {limit:goal|goals} wins.",
       "running": "Play! Hit the puck into the other goal.",
       "goal": "Goal for {name}!",
-      "winner": "{name} wins {first} to {second}.",
+      "winner": "{name} {name:win|wins} {first} to {second}.",
       "summary": "Final score {first} to {second}.",
       "firstTo": "First to {limit}",
       "controlsHint": "Player 1: W A S D, or drag on the bottom half. Player 2: arrow keys, or drag on the top half."
@@ -2506,10 +2564,10 @@
       "attempts": "Attempts",
       "between": "The number is between {lowest} and {highest}.",
       "possible": "Possible",
-      "correct": "{value} is right! You found it in {count} attempts.",
+      "correct": "{value} is right! You found it in {count} {count:attempt|attempts}.",
       "guess": "Guess",
       "guessNumber": "Guess {number}:",
-      "headline": "Found in {count} attempts",
+      "headline": "Found in {count} {count:attempt|attempts}",
       "hintCorrect": "Correct",
       "hintHigher": "Go higher",
       "hintLower": "Go lower",
@@ -2519,14 +2577,14 @@
       "outOfRange": "Pick a number from {lowest} to {highest}.",
       "repeated": "You already tried that number.",
       "start": "I am thinking of a number from {lowest} to {highest}.",
-      "summary": "The number was {secret}. The best possible is {best} attempts.",
+      "summary": "The number was {secret}. Halving the range takes {best} at most.",
       "tooHigh": "{value} is too high. Go lower.",
       "tooLow": "{value} is too low. Go higher."
     },
     "mathDuel": {
       "answer": "Answer",
       "correct": "Correct! +{points}",
-      "finalScore": "{name} won, {first} points to {second}.",
+      "finalScore": "{name} won, {first} {first:point|points} to {second}.",
       "getReady": "{name}, get ready",
       "handover": "Give the device to the next player. You have {seconds} seconds once you start.",
       "inputLabel": "{name}, your answer",
@@ -2540,9 +2598,9 @@
       "start": "Start",
       "tie": "The scores are level.",
       "timerLabel": "Time left in this turn",
-      "winner": "{name} wins.",
+      "winner": "{name} {name:win|wins}.",
       "wrong": "Not quite. The answer was {answer}.",
-      "tieScore": "Both players scored {score} points."
+      "tieScore": "Both players scored {score} {score:point|points}."
     },
     "quickDraw": {
       "canvasLabel": "Drawing paper. Draw with a mouse, a finger or a pen.",
@@ -2578,7 +2636,7 @@
       "timeUp": "Time is up. The word was {word}.",
       "timerLabel": "Time left in this round",
       "toolsLabel": "Drawing tools",
-      "winner": "{name} wins.",
+      "winner": "{name} {name:win|wins}.",
       "wrongGuesses": "Not it: {guesses}",
       "yourWord": "Your word: {word}"
     },
@@ -2590,7 +2648,7 @@
       "categoryLabel": "Topic",
       "categoryScience": "Science",
       "categorySport": "Sport",
-      "correct": "Correct! +{points} points.",
+      "correct": "Correct! +{points} {points:point|points}.",
       "correctLabel": "Correct",
       "localSummary": "Final score: {first} to {second}.",
       "next": "Next question",
@@ -2601,21 +2659,21 @@
       "seeResult": "See the result",
       "setupHint": "{count} questions. You have {seconds} seconds for each.",
       "soloHeadline": "{correct} of {total} correct",
-      "soloSummary": "You scored {score} points.",
+      "soloSummary": "You scored {score} {score:point|points}.",
       "start": "Start quiz",
       "tie": "The scores are level.",
       "timeUp": "Time is up.",
       "timerLabel": "Time left for this question",
       "turn": "{name}, it is your question.",
-      "winner": "{name} wins.",
+      "winner": "{name} {name:win|wins}.",
       "wrong": "Not quite.",
       "categoryNature": "Nature",
       "categoryTechnology": "Technology"
     },
     "trueOrFalse": {
       "bestEver": "Your best streak so far: {streak}.",
-      "correct": "Correct! +{points} points.",
-      "correctStreak": "Correct! +{points} points. {streak} in a row.",
+      "correct": "Correct! +{points} {points:point|points}.",
+      "correctStreak": "Correct! +{points} {points:point|points}. {streak} in a row.",
       "false": "False",
       "headline": "{correct} of {total} right",
       "next": "Next statement",
@@ -2627,7 +2685,7 @@
       "setupHint": "{count} statements. You have {seconds} seconds for each.",
       "start": "Start round",
       "streakLabel": "Streak",
-      "summary": "You scored {score} points. Your best streak was {streak}.",
+      "summary": "You scored {score} {score:point|points}. Your best streak was {streak}.",
       "timeUp": "Time is up.",
       "timerLabel": "Time left for this statement",
       "true": "True",
@@ -2637,7 +2695,7 @@
       "anyWord": "Start with any word",
       "bestChain": "Longest chain so far: {count}.",
       "chainLabel": "Words played so far",
-      "chainLength": "Chain: {count} words.",
+      "chainLength": "Chain: {count} {count:word|words}.",
       "computerStuck": "The computer is stuck",
       "endGaveUp": "{name} gave up.",
       "endNoWord": "{name} ran out of words.",
@@ -2649,14 +2707,14 @@
       "repeated": "That word has already been played.",
       "secondsLeft": "{seconds} s left",
       "startsWith": "Next word starts with {letter}",
-      "summary": "The chain reached {count} words.",
+      "summary": "The chain reached {count} {count:word|words}.",
       "thinking": "The computer is thinking.",
       "timerLabel": "Time left for this turn",
       "tooShort": "Words need at least three letters.",
       "turn": "{name}, play a word that starts with {letter}.",
       "turnFirst": "{name}, play any word to start the chain.",
       "unknown": "That word is not in the dictionary.",
-      "winner": "{name} wins.",
+      "winner": "{name} {name:win|wins}.",
       "wrongLetter": "The word must start with {letter}.",
       "youStuck": "You ran out of time"
     },
@@ -2678,7 +2736,7 @@
       "secondsLeft": "{seconds} s left",
       "seeResult": "See the result",
       "soloHeadline": "{count} of {total} answered",
-      "soloSummary": "You scored {score} points.",
+      "soloSummary": "You scored {score} {score:point|points}.",
       "sports": "Sports",
       "startsWith": "Starts with {letter}",
       "tie": "The scores are level.",
@@ -2686,8 +2744,8 @@
       "timerLabel": "Time left for this round",
       "turn": "{name}, it is your round.",
       "unknown": "Not in the lists. Try another answer.",
-      "valid": "{answer} is right! +{points} points.",
-      "winner": "{name} wins.",
+      "valid": "{answer} is right! +{points} {points:point|points}.",
+      "winner": "{name} {name:win|wins}.",
       "wrongLetter": "The answer must start with {letter}."
     },
     "oddOneOut": {
@@ -2696,7 +2754,7 @@
       "colourOrange": "orange",
       "colourPurple": "purple",
       "colourRed": "red",
-      "correct": "Correct! +{points} points. You took {seconds} s.",
+      "correct": "Correct! +{points} {points:point|points}. You took {seconds} s.",
       "correctLabel": "Right",
       "differenceColour": "It was the only one with a different colour.",
       "differenceShape": "It was the only one with a different shape.",
@@ -2729,7 +2787,7 @@
       "shapeSquare": "square",
       "shapeStar": "star",
       "shapeTriangle": "triangle",
-      "summary": "You scored {score} points. Your average response time was {seconds} s.",
+      "summary": "You scored {score} {score:point|points}. Your average response time was {seconds} s.",
       "timeUp": "Time is up.",
       "timerLabel": "Time left for this question",
       "visualName": "{colour} {shape}",
@@ -2745,7 +2803,7 @@
       "higher": "Higher",
       "historyItem": "{guess}: {next}, {outcome}",
       "historyLabel": "Guesses so far",
-      "lives": "{lives} of {total} lives",
+      "lives": "{lives} of {total} {total:life|lives}",
       "localHeadline": "{first} to {second} right guesses",
       "lower": "Lower",
       "odds": "Still in the deck: {higher} higher, {lower} lower, {same} the same.",
@@ -2757,7 +2815,7 @@
       "scoreLabel": "Score",
       "soloGoal": "Guess {made} of {total}. Reach a streak of {goal} to win.",
       "soloHeadline": "Best streak: {streak}",
-      "soloSummary": "{correct} right out of {guesses} guesses. You scored {score} points.",
+      "soloSummary": "{correct} right out of {guesses} {guesses:guess|guesses}. You scored {score} {score:point|points}.",
       "streakLabel": "Streak",
       "suitClubs": "clubs",
       "suitDiamonds": "diamonds",
@@ -2779,6 +2837,7 @@
       "hintNext": "Press for the next round.",
       "hintSignal": "Press now!",
       "hintWaiting": "Do not press yet.",
+      "noTime": "none",
       "localSummary": "Average reaction: {first} ms against {second} ms.",
       "nextRound": "Next round",
       "none": "–",
@@ -2790,7 +2849,7 @@
       "records": "Records on this device: best average {average} ms, best single time {single} ms.",
       "roundOf": "Round {round} of {total}",
       "soloHeadline": "Average: {average} ms",
-      "soloSummary": "Your best time was {best} ms. False starts: {falseStarts}.",
+      "soloSummary": "Best time: {best}. False starts: {falseStarts}.",
       "statusIdle": "Press the pad to start.",
       "statusSignal": "Green! Press now!",
       "statusTurn": "{name}, press the pad to start your round.",
@@ -2804,14 +2863,14 @@
       "panelSignal": "Go!",
       "panelVoid": "Everyone jumped the gun.",
       "panelWaiting": "Wait…",
-      "panelWinner": "{name} wins the round!",
+      "panelWinner": "{name} {name:win|wins} the round!",
       "playerName": "Player {number}",
       "playersLabel": "Number of players",
-      "playersOption": "{count} players",
+      "playersOption": "{count} {count:player|players}",
       "retryRound": "Play the round again",
       "scoreValue": "{score} of {total}",
       "scoresLabel": "Round wins",
-      "setupHint": "The first player to win {rounds} rounds wins the match.",
+      "setupHint": "The first player to win {rounds} {rounds:round|rounds} wins the match.",
       "setupTitle": "Who is playing?",
       "start": "Start match",
       "statusEarly": "Too early: {names}. They are out of this round.",
@@ -2821,7 +2880,7 @@
       "statusWon": "{name} won the round in {milliseconds} ms.",
       "summary": "Round wins: {scores}.",
       "tooEarly": "Too early!",
-      "winnerHeadline": "{name} wins!"
+      "winnerHeadline": "{name} {name:win|wins}!"
     },
     "colorMemoryBlitz": {
       "bestLabel": "Best level",
@@ -2833,7 +2892,7 @@
       "gridLabel": "Memory grid",
       "headline": "Level {level} reached",
       "levelOf": "Level {level} of {goal}",
-      "lives": "{lives} of {total} lives",
+      "lives": "{lives} of {total} {total:life|lives}",
       "nextLevel": "Next level",
       "scoreLabel": "Score",
       "start": "Start",
@@ -2844,7 +2903,7 @@
       "statusMemorise": "Memorise the {count} lit cells. {seconds} s left.",
       "statusRecall": "Tap the lit cells: found {found} of {total}. {seconds} s left.",
       "statusWon": "You cleared every level!",
-      "summary": "You scored {score} points.",
+      "summary": "You scored {score} {score:point|points}.",
       "timerLabel": "Time left in this stage",
       "tryAgain": "Try this level again",
       "statusIdle": "Press Start. Clear level {goal} to win."
@@ -2857,7 +2916,7 @@
       "cellPiece": "piece {piece}",
       "cellTarget": "to fill",
       "finish": "See result",
-      "headline": "{solved} of {total} puzzles solved",
+      "headline": "{solved} of {total} {total:puzzle|puzzles} solved",
       "hint": "Hint (costs points)",
       "nextPuzzle": "Next puzzle",
       "pieceInTray": "Piece {piece}, in the tray",
@@ -2872,7 +2931,7 @@
       "statusSelected": "Piece {piece} is selected. Tap a cell to place it, or use the arrow keys.",
       "statusSolved": "Solved!",
       "statusTimeUp": "Time is up for this puzzle.",
-      "summary": "You scored {score} points.",
+      "summary": "You scored {score} {score:point|points}.",
       "timerLabel": "{seconds} seconds left",
       "trayLabel": "Pieces"
     },
@@ -2901,7 +2960,7 @@
       "summaryLost": "You scored {score}. Your best is {best}.",
       "summaryWon": "You reached the goal with {score}. Your best is {best}.",
       "turn": "Turn",
-      "won": "You reached the goal with {score} points!"
+      "won": "You reached the goal with {score} {score:point|points}!"
     },
     "endlessJumper": {
       "best": "Best height",
@@ -2917,17 +2976,17 @@
       "nextRound": "Next round",
       "pass": "{name}: pass ({key})",
       "potatoBoom": "The potato went off",
-      "potatoHeldBy": "{name} has the potato",
+      "potatoHeldBy": "{name} {name:have|has} the potato",
       "ready": "Ready?",
       "roundOf": "Round {round} of {total}",
       "seeResult": "See result",
       "startRound": "Light the fuse for round {round}",
-      "statusBoom": "Boom! {name} was holding it and loses the round.",
+      "statusBoom": "Boom! {name} {name:were|was} holding it and {name:lose|loses} the round.",
       "statusDraw": "It is a draw.",
       "statusReady": "{name} starts with the potato.",
-      "statusRunning": "{name} has the potato. Pass it on!",
-      "statusWinner": "{name} wins the match!",
-      "winnerHeadline": "{name} wins!"
+      "statusRunning": "{name} {name:have|has} the potato. Pass it on!",
+      "statusWinner": "{name} {name:win|wins} the match!",
+      "winnerHeadline": "{name} {name:win|wins}!"
     },
     "oneMoveAhead": {
       "boardLabel": "Game board",
@@ -2936,14 +2995,14 @@
       "cellMove": "you can move here",
       "cellToken": "{name}, token {number}",
       "cellUsed": "used",
-      "movesMade": "{moves} moves",
+      "movesMade": "{moves} {moves:move|moves}",
       "scoreHint": "The number next to each name is how many moves that token has left.",
       "sizeLabel": "Board size",
       "sizeOption": "{cells} by {cells}",
-      "summary": "The game lasted {moves} moves.",
-      "thinking": "{name} is thinking.",
-      "trapped": "{winner} wins! {name} has nowhere to go.",
-      "winnerHeadline": "{name} wins!",
+      "summary": "The game lasted {moves} {moves:move|moves}.",
+      "thinking": "{name} {name:are|is} thinking.",
+      "trapped": "{winner} {winner:win|wins}! {name} {name:have|has} nowhere to go.",
+      "winnerHeadline": "{name} {name:win|wins}!",
       "yourTurn": "{name}: pick a highlighted cell."
     },
     "wireCutter": {
@@ -2957,8 +3016,10 @@
       "clueOnlyOfColour": "No other wire has its colour.",
       "cluePosition": "It is wire number {position}.",
       "clueRightOf": "A {colour} wire is somewhere to its left.",
-      "clueSolid": "solid",
-      "clueStriped": "striped",
+      "clueSolid": "It has one plain colour.",
+      "clueStriped": "It is striped.",
+      "patternSolid": "solid",
+      "patternStriped": "striped",
       "cluesLabel": "Clues",
       "cluesTitle": "Clues for the safe wire",
       "colourBlack": "black",
@@ -2980,7 +3041,7 @@
       "stateCut": "cut",
       "stateDefused": "cut, defused the bomb",
       "stateIntact": "not cut",
-      "summary": "{defused} of {total} defused, {score} points.",
+      "summary": "{defused} of {total} defused, {score} {score:point|points}.",
       "winHeadline": "Bomb squad!",
       "wireLabel": "Wire {number}, {colour}, {pattern}, {state}",
       "wiresLabel": "Wires",
@@ -2993,7 +3054,7 @@
       "west": "Left"
     },
     "vanishingMaze": {
-      "boardLabel": "Maze, {columns} by {rows} cells",
+      "boardLabel": "Maze, {columns} by {rows} {rows:cell|cells}",
       "bumped": "Bump! That is {bumps} so far. Each one adds 1.5 seconds.",
       "bumps": "Bumps",
       "hint": "Best total time: {best}",
@@ -3011,12 +3072,12 @@
       "winHeadline": "Maze mastered"
     },
     "mazeEscape": {
-      "boardLabel": "Dark maze, {columns} by {rows} cells",
+      "boardLabel": "Dark maze, {columns} by {rows} {rows:cell|cells}",
       "doorOpened": "The door opens.",
       "escaped": "You escaped!",
       "gemFound": "A gem! 100 points.",
       "gems": "Gems",
-      "hint": "You can see {view} cells around you. Best score: {best}",
+      "hint": "You can see {view} {view:cell|cells} around you. Best score: {best}",
       "keyFound": "You picked up a key.",
       "keysHeld": "Keys: {keys}",
       "locked": "Locked. Find the key with the same number.",
@@ -3028,7 +3089,7 @@
       "prompt": "Find the keys and reach the green exit.",
       "restart": "New maze",
       "resume": "Resume",
-      "summary": "{gems} gems, {score} points.",
+      "summary": "{gems} {gems:gem|gems}, {score} {score:point|points}.",
       "time": "Seconds",
       "timeUp": "Time is up. You were caught in the maze.",
       "winHeadline": "Escaped!"
@@ -3051,15 +3112,15 @@
       "score": "Score",
       "secondsLeft": "{seconds} seconds left",
       "seeResult": "See result",
-      "summary": "{score} points.",
+      "summary": "{score} {score:point|points}.",
       "timeUp": "Time is up.",
       "winHeadline": "Sharp eyes!"
     },
     "spotIt": {
-      "bestHint": "Best score: {best}",
+      "soloGoalHint": "Get {goal} points to win. Best score: {best}",
       "cardDescription": "{label}: {symbols}",
       "cardsSummary": "Cards left: {scores}.",
-      "cardsValue": "{cards} cards",
+      "cardsValue": "{cards} {cards:card|cards}",
       "centreCard": "Card in the middle",
       "chooseMode": "Choose a mode",
       "classicName": "Classic Match",
@@ -3078,7 +3139,7 @@
       "poisonedGiftName": "The Poisoned Gift",
       "poisonedGiftRules": "Two to four players. Give the card in the middle to an opponent by tapping the symbol their top card shares with it. Get it wrong and you keep it. After six turns each, the fewest cards wins.",
       "pointsSummary": "Points: {scores}.",
-      "pointsValue": "{points} points",
+      "pointsValue": "{points} {points:point|points}",
       "promptClassic": "{name}: find the symbol both cards share.",
       "promptGift": "{name}: give the gift away. Tap the shared symbol on an opponent's card.",
       "promptHotPotato": "{name}: tap the symbol both top cards share.",
@@ -3095,8 +3156,6 @@
       "soloClearedHeadline": "All cards cleared!",
       "soloStackSummary": "Cards left: {cards}.",
       "soloTimeUpHeadline": "Out of time",
-      "soundOff": "Sound: off",
-      "soundOn": "Sound: on",
       "start": "Start",
       "streakValue": "Best streak {streak}, accuracy {accuracy}%",
       "tieHeadline": "It's a tie!",
@@ -3111,7 +3170,7 @@
       "tutorialTitle": "How to play",
       "wellName": "The Well",
       "wellRules": "Find the symbol your top card shares with the card in the middle. Your card then goes onto the well and becomes the new middle card. A wrong pick gives you an extra card. First to run out of cards wins.",
-      "winnerHeadline": "{name} wins!",
+      "winnerHeadline": "{name} {name:win|wins}!",
       "symbols": {
         "cat": "Cat",
         "dog": "Dog",
@@ -3188,7 +3247,7 @@
       "sourceLabel": "The finished picture",
       "stateLoose": "loose",
       "statePlaced": "placed",
-      "summary": "Finished in {time} with {hints} hints.",
+      "summary": "Finished in {time} with {hints} {hints:hint|hints}.",
       "time": "Time",
       "winHeadline": "Puzzle solved!"
     },
@@ -3216,7 +3275,7 @@
       "snapped": "It fits!",
       "stateLoose": "loose",
       "statePlaced": "placed",
-      "summary": "Finished in {time} with {hints} hints.",
+      "summary": "Finished in {time} with {hints} {hints:hint|hints}.",
       "target": "Shape {number} of {total}",
       "targetDone": "Shape complete!",
       "time": "Time",
@@ -3241,17 +3300,17 @@
     "passTitle": "{name}, you are up",
     "passDescription": "Pass the device to {name}. Everyone plays the same game, one after another, and the best score wins.",
     "passDescriptionAfter": "{previous} scored {score}. Pass the device to {name}.",
-    "ready": "{name} is ready",
+    "ready": "{name} {name:are|is} ready",
     "turn": "{position} of {total}",
-    "winner": "{name} wins!",
+    "winner": "{name} {name:win|wins}!",
     "tie": "It is a tie: {names}"
   },
   "room": {
     "nameLabel": "Your name",
-    "create": "Create room",
+    "create": "Create a room",
     "codeField": "Room code",
-    "codePlaceholder": "For example K7MQ2X",
-    "join": "Join room",
+    "codePlaceholder": "Code or link",
+    "join": "Join",
     "connecting": "Connecting to the room…",
     "cancel": "Cancel",
     "back": "Back",
@@ -3260,6 +3319,7 @@
       "unavailable": "Could not connect. Check your internet connection and try again.",
       "code-taken": "Could not open a room. Please try again.",
       "room-full": "This room is full.",
+      "other-game": "This person is looking for a different game.",
       "already-started": "This match has already started. Ask the host to start another one."
     },
     "closed": "The host closed the room.",
@@ -3271,7 +3331,13 @@
     "host": "Host",
     "you": "You",
     "left": "Left",
-    "emptySeat": "Waiting for a player",
+    "away": "Reconnecting",
+    "reconnecting": "Connection lost. Getting you back into the match…",
+    "waitingForReturn": "{names} lost the connection. Waiting for them to come back.",
+    "returning": "Taking you back to your room…",
+    "lost": "The connection to the room was lost, and it could not be found again.",
+    "yourMove": "Your move",
+    "emptySeat": "Waiting for a friend",
     "start": "Start match",
     "waitingForPlayers": "Waiting for more players ({joined} of {needed} here).",
     "waitingForHost": "Waiting for the host to start the match.",
@@ -3283,41 +3349,47 @@
     "allFinished": "Everyone has finished.",
     "stageLobby": "The match starts when the host presses Start.",
     "stageIdle": "Open the online room page to play with friends.",
-    "namePlaceholder": "Optional. We will pick one for you.",
+    "namePlaceholder": "Optional",
     "title": "Play online",
     "lead": "Play a friend anywhere. No sign-up: make a room, or find someone who is looking for a game.",
     "quickTitle": "Quick match",
-    "quickText": "Get paired with the next person who is looking. Pick a game, or let us pick one.",
+    "quickText": "Play whoever is looking for a game right now.",
     "quickGame": "Game",
-    "anyGame": "Any game (random)",
+    "anyGame": "Any game",
+    "entryText": "No sign-up needed.",
+    "friendsTitle": "Play with friends",
+    "friendsText": "Got a code or a link? Paste it here. Or make a room and invite them.",
+    "otherWays": "Other ways to play online",
+    "searchingFor": "Playing as {name}. Game: {game}.",
+    "waitingForFriend": "You can start when a friend joins.",
+    "pickerLabel": "Choose a game",
+    "playersShort": "Players",
+    "chatClose": "Close chat",
+    "announceJoined": "{name} joined your room",
     "quickAction": "Find an opponent",
-    "createTitle": "Play with friends",
-    "createText": "Make a room and send the link or code. You choose the game together.",
-    "joinTitle": "Join a friend",
-    "codeHint": "Ask your friend for the 6-letter code, or open their link.",
-    "codeInvalid": "Room codes have 6 letters and numbers, like K7MQ2X.",
-    "invitedTitle": "You are invited to a room",
+    "codeInvalid": "That is not a room code. A code looks like K7MQ2X.",
+    "invitedTitle": "You are invited",
     "joinInvited": "Join the room",
     "playOnline": "Play online",
     "lobbyTitle": "Your room",
     "searchingTitle": "Finding an opponent",
-    "searching": "Looking for someone to play with. The match starts as soon as they arrive.",
+    "searching": "The match starts as soon as someone joins.",
     "gameLabel": "Game",
-    "playersExact": "{count} players",
-    "playersRange": "{min} to {max} players",
+    "playersExact": "{count} {count:player|players}",
+    "playersRange": "{min} to {max} {max:player|players}",
     "pickGame": "Pick a game to play.",
     "waitingForGamePick": "Waiting for the host to pick a game.",
-    "readyToStart": "Everybody is here. Press Start when you are ready.",
+    "readyToStart": "Everybody is here.",
     "backToLobby": "Back to lobby",
     "chatLabel": "Chat",
-    "chatEmpty": "Say hello to the room.",
+    "chatEmpty": "Say hello.",
     "chatInput": "Message",
     "chatSend": "Send message",
     "chatSomeone": "Someone",
     "change": "Change game",
     "tooManyPlayers": "Too many people for this game. Pick another game.",
-    "searchingLong": "Still looking. It can take a while when few people are searching. You can keep waiting, or cancel and make a room for friends.",
-    "qrShow": "Show QR code",
+    "searchingLong": "Few people are looking right now. Keep waiting, or invite a friend instead.",
+    "qrShow": "QR code",
     "qrHide": "Hide QR code",
     "qrImage": "QR code for the invite link",
     "share": "Share",

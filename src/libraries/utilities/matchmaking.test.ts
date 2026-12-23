@@ -1,32 +1,38 @@
 import { describe, expect, it } from 'vitest';
 
-import { ANY_GAME_BUCKET, bucketFor, QUEUE_SLOTS, queueCodeFor } from './matchmaking';
+import { agreeOnGame, QUEUE_PLACES, queueCodeFor } from './matchmaking';
+import { ONLINE_GAMES } from './online-games';
 import { parseRoomCode } from './room-code';
 
 describe('queueCodeFor', () => {
-  it('makes valid room codes', () => {
-    for (let slot = 0; slot < QUEUE_SLOTS; slot += 1) {
-      expect(parseRoomCode(queueCodeFor('pac-man', slot))).not.toBeNull();
-    }
+  it('gives every place its own valid room code', () => {
+    const codes = Array.from({ length: QUEUE_PLACES }, (_, place) => queueCodeFor(place));
+
+    expect(codes.every((code) => parseRoomCode(code) === code)).toBe(true);
+    expect(new Set(codes).size).toBe(QUEUE_PLACES);
   });
 
-  it('gives the same code to everybody who looks for the same thing', () => {
-    expect(queueCodeFor('pac-man', 2)).toBe(queueCodeFor('pac-man', 2));
-  });
-
-  it('gives each slot and each game its own code', () => {
-    const codes = new Set<string>();
-    for (const bucket of [ANY_GAME_BUCKET, 'pac-man', 'tic-tac-toe', 'four-in-a-row']) {
-      for (let slot = 0; slot < QUEUE_SLOTS; slot += 1) codes.add(queueCodeFor(bucket, slot));
-    }
-
-    expect(codes.size).toBe(4 * QUEUE_SLOTS);
+  it('has a place for somebody waiting for each game', () => {
+    expect(QUEUE_PLACES).toBeGreaterThan(ONLINE_GAMES.length);
   });
 });
 
-describe('bucketFor', () => {
-  it('waits for any game unless one was picked', () => {
-    expect(bucketFor(null)).toBe(ANY_GAME_BUCKET);
-    expect(bucketFor('pac-man')).toBe('pac-man');
+describe('agreeOnGame', () => {
+  it('plays the game both want', () => {
+    expect(agreeOnGame('pac-man', 'pac-man')?.gameSlug).toBe('pac-man');
+  });
+
+  it('plays the one game that was asked for when the other person wants any game', () => {
+    expect(agreeOnGame(null, 'tic-tac-toe')?.gameSlug).toBe('tic-tac-toe');
+    expect(agreeOnGame('tic-tac-toe', null)?.gameSlug).toBe('tic-tac-toe');
+  });
+
+  it('picks a game when nobody asked for one', () => {
+    expect(agreeOnGame(null, null, () => 0)?.gameSlug).toBeTruthy();
+  });
+
+  it('does not pair people who want different games, or a game that is not there', () => {
+    expect(agreeOnGame('pac-man', 'tic-tac-toe')).toBeNull();
+    expect(agreeOnGame(null, 'no-such-game')).toBeNull();
   });
 });

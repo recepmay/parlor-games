@@ -1,4 +1,4 @@
-import type { Difficulty } from '@/types/game';
+import type { Level } from '@/types/game';
 
 import { randomInt } from '@/libraries/utilities/random';
 
@@ -36,10 +36,12 @@ export const MOUSE_LIFETIME_STEPS = 45;
 export const MOUSE_GROWTH = 2;
 
 /** Apples to eat to win, and how long a step takes in milliseconds. */
-export const LEVELS: Record<Difficulty, { apples: number; stepMs: number }> = {
+export const LEVELS: Record<Level, { apples: number; stepMs: number }> = {
   easy: { apples: 8, stepMs: 190 },
   hard: { apples: 18, stepMs: 105 },
   medium: { apples: 12, stepMs: 140 },
+  veryEasy: { apples: 5, stepMs: 240 },
+  veryHard: { apples: 25, stepMs: 85 },
 };
 
 const OFFSETS: Record<Heading, Point> = {

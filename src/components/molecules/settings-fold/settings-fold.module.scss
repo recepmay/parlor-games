@@ -1,0 +1,53 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+@use '@/styles/functions/units' as *;
+
+.content {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.toggle {
+  display: none;
+}
+
+/* On narrow screens the settings fold away, so the game is in view as soon as the page opens. */
+@include media-query-below($breakpoint-large) {
+  .folded {
+    display: none;
+  }
+
+  .toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: rem(44);
+    padding: rem(8) rem(16);
+    border: rem(1) solid var(--color-control-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    font-size: var(--size-sm);
+    font-weight: 650;
+    text-align: start;
+  }
+
+  .summary {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    text-align: end;
+  }
+
+  .chevron {
+    flex: none;
+    transition: transform var(--duration-fast);
+  }
+
+  .chevronOpen {
+    transform: rotate(180deg);
+  }
+}

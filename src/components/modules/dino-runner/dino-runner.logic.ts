@@ -1,4 +1,4 @@
-import type { Difficulty } from '@/types/game';
+import type { Level } from '@/types/game';
 
 import { type Rectangle, rectanglesOverlap } from '@/libraries/utilities/collision';
 
@@ -54,10 +54,12 @@ export interface StepResult {
   play: Play;
 }
 
-export const RULES: Record<Difficulty, Rules> = {
+export const RULES: Record<Level, Rules> = {
   easy: { goal: 300, startSpeed: 220 },
   hard: { goal: 900, startSpeed: 290 },
   medium: { goal: 600, startSpeed: 255 },
+  veryEasy: { goal: 150, startSpeed: 195 },
+  veryHard: { goal: 1300, startSpeed: 320 },
 };
 
 const SHAPES: Record<ObstacleKind, Pick<Obstacle, 'bottom' | 'height' | 'width'>> = {

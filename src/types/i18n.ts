@@ -1,7 +1,5 @@
-import type { content } from '@/locales/en/content';
 import type ui from '@/locales/en/ui.json';
 
-export type Content = typeof content;
 export type Locale = 'en';
 export type Messages = typeof ui;
 

@@ -1,3 +1,5 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
 @use '@/styles/functions/units' as *;
 
 .custom {
@@ -74,6 +76,13 @@
   }
 }
 
+.taken {
+  width: rem(36);
+  height: rem(36);
+  border: rem(2) dashed var(--color-border-strong);
+  border-radius: 50%;
+}
+
 .selected {
   border-color: var(--color-text);
   background: var(--color-danger);
@@ -84,4 +93,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+}
+
+/* Under each other on a phone, or the second button would jump to a new row as the first one gets wider. */
+@include media-query-below($breakpoint-extraSmall) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }

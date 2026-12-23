@@ -1,4 +1,4 @@
-import type { Difficulty } from '@/types/game';
+import type { Level } from '@/types/game';
 
 import { clamp } from '@/libraries/utilities/collision';
 import { drawFromSeed } from '@/libraries/utilities/seeded-random';
@@ -74,7 +74,7 @@ export interface Step {
   play: Play;
 }
 
-export const RULES: Record<Difficulty, Rules> = {
+export const RULES: Record<Level, Rules> = {
   easy: {
     crumblingChance: 0.15,
     goal: 100,
@@ -98,6 +98,22 @@ export const RULES: Record<Difficulty, Rules> = {
     maximumGapStart: 90,
     movingChance: 0.3,
     platformWidth: 62,
+  },
+  veryEasy: {
+    crumblingChance: 0.05,
+    goal: 50,
+    maximumGapEnd: 100,
+    maximumGapStart: 75,
+    movingChance: 0.1,
+    platformWidth: 82,
+  },
+  veryHard: {
+    crumblingChance: 0.42,
+    goal: 500,
+    maximumGapEnd: 134,
+    maximumGapStart: 100,
+    movingChance: 0.45,
+    platformWidth: 48,
   },
 };
 

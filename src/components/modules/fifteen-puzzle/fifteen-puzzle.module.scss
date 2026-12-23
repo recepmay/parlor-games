@@ -4,7 +4,7 @@
   --gap: #{rem(6)};
 
   position: relative;
-  width: min(100%, rem(608), 70vh);
+  width: min(100%, rem(608), var(--board-height));
   aspect-ratio: 1;
   margin-inline: auto;
   border-radius: var(--radius-lg);

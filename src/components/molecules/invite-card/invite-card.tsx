@@ -1,8 +1,8 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useEffect, useState } from 'react';
 
-import Icon from '@/components/atoms/icon/icon';
+import Button from '@/components/molecules/button/button';
 import QrCode from '@/components/molecules/qr-code/qr-code';
 
 import styles from './invite-card.module.scss';
@@ -22,7 +22,9 @@ export interface InviteCardProps {
   share: { label: string; text: string; title: string };
 }
 
-/** The room code to read out and the link to send, with one button that copies the link. */
+const COPIED_MILLISECONDS = 2500;
+
+/** The room code to read out, with one button that copies the link to send. */
 function InviteCard({
   code,
   codeLabel,
@@ -33,18 +35,24 @@ function InviteCard({
   qr,
   share,
 }: InviteCardProps) {
-  const linkId = useId();
   const [isCopied, setIsCopied] = useState(false);
+  const [isCopyBlocked, setIsCopyBlocked] = useState(false);
   const [isQrShown, setIsQrShown] = useState(false);
   const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+
+  // The button offers to copy again after a moment.
+  useEffect(() => {
+    if (!isCopied) return;
+    const timer = setTimeout(() => setIsCopied(false), COPIED_MILLISECONDS);
+    return () => clearTimeout(timer);
+  }, [isCopied]);
 
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(link);
       setIsCopied(true);
     } catch {
-      // Without clipboard access the link stays selectable in the field below.
-      setIsCopied(false);
+      setIsCopyBlocked(true);
     }
   };
 
@@ -62,37 +70,36 @@ function InviteCard({
       <p aria-label={`${codeLabel}: ${[...code].join(' ')}`} className={styles.code}>
         {code}
       </p>
-      <label className={styles.linkLabel} htmlFor={linkId}>
-        {linkLabel}
-      </label>
-      <div className={styles.linkRow}>
-        <input
-          className={styles.link}
-          id={linkId}
-          onFocus={(event) => event.currentTarget.select()}
-          readOnly
-          value={link}
-        />
-        <button className={styles.copy} onClick={copyLink} type="button">
-          <Icon name={isCopied ? 'check' : 'copy'} size={18} />
+      <div className={styles.actions}>
+        <Button icon={isCopied ? 'check' : 'copy'} onClick={copyLink} variant="primary">
           <span aria-live="polite">{isCopied ? copiedLabel : copyLabel}</span>
-        </button>
+        </Button>
         {canShare && (
-          <button className={styles.copy} onClick={shareLink} type="button">
-            <Icon name="send" size={18} />
-            <span>{share.label}</span>
-          </button>
+          <Button icon="send" onClick={shareLink} variant="secondary">
+            {share.label}
+          </Button>
         )}
+        <Button
+          aria-expanded={isQrShown}
+          onClick={() => setIsQrShown((previous) => !previous)}
+          variant="ghost"
+        >
+          {isQrShown ? qr.hideLabel : qr.showLabel}
+        </Button>
       </div>
-      <button
-        aria-expanded={isQrShown}
-        className={styles.qrToggle}
-        onClick={() => setIsQrShown((previous) => !previous)}
-        type="button"
-      >
-        {isQrShown ? qr.hideLabel : qr.showLabel}
-      </button>
       {isQrShown && <QrCode label={qr.imageLabel} value={link} />}
+      {/* The link itself is only needed when the browser would not copy it. */}
+      {isCopyBlocked && (
+        <label className={styles.linkField}>
+          {linkLabel}
+          <input
+            className={styles.link}
+            onFocus={(event) => event.currentTarget.select()}
+            readOnly
+            value={link}
+          />
+        </label>
+      )}
     </div>
   );
 }

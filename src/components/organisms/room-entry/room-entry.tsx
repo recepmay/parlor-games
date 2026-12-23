@@ -1,15 +1,14 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { type FormEvent, useId, useState } from 'react';
 
 import Heading from '@/components/atoms/heading/heading';
-import Icon from '@/components/atoms/icon/icon';
 import Select, { type SelectOption } from '@/components/atoms/select/select';
 import TextField from '@/components/atoms/text-field/text-field';
 import Text from '@/components/atoms/text/text';
 import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
-import { parseRoomCode } from '@/libraries/utilities/room-code';
+import { parseInvite } from '@/libraries/utilities/room-link';
 import { MAX_NAME_LENGTH } from '@/libraries/utilities/room-protocol';
 
 import styles from './room-entry.module.scss';
@@ -32,9 +31,8 @@ export interface RoomEntryProps {
 }
 
 /**
- * Where online play starts. Three ways in, each its own card: find an opponent now, make a room
- * for friends, or enter a friend's code. Somebody who arrives by an invite link sees only the
- * invitation, with the other ways below it.
+ * Where online play starts: find somebody now, or play with friends. Somebody who arrives by an
+ * invite link sees only the invitation, because joining it is what they came to do.
  */
 function RoomEntry({
   gameOptions,
@@ -47,11 +45,19 @@ function RoomEntry({
   preferredGame,
 }: RoomEntryProps) {
   const { t } = useT();
-  const codeHintId = useId();
+  const codeErrorId = useId();
   const [typedCode, setTypedCode] = useState('');
+  const [isCodeRefused, setIsCodeRefused] = useState(false);
   const [chosenGame, setChosenGame] = useState(preferredGame);
-  const parsedCode = parseRoomCode(typedCode);
-  const hasTypedInvalidCode = typedCode.length > 0 && parsedCode === null;
+  const [isInviteDeclined, setIsInviteDeclined] = useState(false);
+
+  // The code is judged when it is sent, so nobody is told off halfway through typing it.
+  const submitCode = (event: FormEvent) => {
+    event.preventDefault();
+    const code = parseInvite(typedCode);
+    setIsCodeRefused(code === null);
+    if (code) onJoin(code);
+  };
 
   const nameField = (
     <TextField
@@ -61,116 +67,101 @@ function RoomEntry({
       onChange={onNameChange}
       placeholder={t('room.namePlaceholder')}
       value={name}
-      width="fill"
     />
   );
 
-  const invitation = inviteCode && (
-    <section aria-labelledby="room-invited" className={styles.invitation}>
-      <Heading as="h2" id="room-invited" size="lg">
-        {t('room.invitedTitle')}
-      </Heading>
-      <p
-        aria-label={`${t('room.codeLabel')}: ${[...inviteCode].join(' ')}`}
-        className={styles.invitedCode}
-      >
-        {inviteCode}
-      </p>
-      <Button fullWidth icon="next" iconAfter onClick={() => onJoin(inviteCode)} variant="start">
-        {t('room.joinInvited')}
-      </Button>
-    </section>
-  );
+  if (inviteCode && !isInviteDeclined) {
+    return (
+      <div className={styles.invitation}>
+        <Heading as="h1" size="xl">
+          {t('room.invitedTitle')}
+        </Heading>
+        <p
+          aria-label={`${t('room.codeLabel')}: ${[...inviteCode].join(' ')}`}
+          className={styles.invitedCode}
+        >
+          {inviteCode}
+        </p>
+        {nameField}
+        <Button fullWidth onClick={() => onJoin(inviteCode)} size="lg" variant="start">
+          {t('room.joinInvited')}
+        </Button>
+        <Button onClick={() => setIsInviteDeclined(true)} size="sm" variant="ghost">
+          {t('room.otherWays')}
+        </Button>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.root}>
       <header className={styles.header}>
-        <Heading as="h1" size="xl">
-          {t('room.title')}
-        </Heading>
-        <Text size="lg" tone="muted">
-          {t('room.lead')}
-        </Text>
-      </header>
-      {nameField}
-      {invitation}
-      <section aria-labelledby="room-quick" className={styles.hero}>
-        <div className={styles.optionHeading}>
-          <Icon name="shuffle" size={28} />
-          <Heading as="h2" id="room-quick" size="lg">
-            {t('room.quickTitle')}
+        <div className={styles.intro}>
+          <Heading as="h1" size="xl">
+            {t('room.title')}
           </Heading>
+          <Text tone="muted">{t('room.entryText')}</Text>
         </div>
-        <Text tone="muted">{t('room.quickText')}</Text>
-        <Select
-          label={t('room.quickGame')}
-          onChange={setChosenGame}
-          options={gameOptions}
-          value={chosenGame}
-        />
-        <Button
-          fullWidth
-          icon="mode-online"
-          onClick={() => onFindOpponent(chosenGame === ANY_GAME_VALUE ? null : chosenGame)}
-          variant="start"
-        >
-          {t('room.quickAction')}
-        </Button>
-      </section>
-      <div className={styles.tiles}>
-        <section aria-labelledby="room-create" className={styles.option}>
-          <div className={styles.optionHeading}>
-            <Icon name="copy" size={24} />
-            <Heading as="h2" id="room-create" size="md">
-              {t('room.createTitle')}
+        <div className={styles.name}>{nameField}</div>
+      </header>
+      <div className={styles.cards}>
+        <section aria-labelledby="room-quick" className={styles.card}>
+          <div className={styles.cardText}>
+            <Heading as="h2" id="room-quick" size="lg">
+              {t('room.quickTitle')}
             </Heading>
+            <Text tone="muted">{t('room.quickText')}</Text>
           </div>
-          <Text tone="muted">{t('room.createText')}</Text>
-          <Button fullWidth icon="mode-online" onClick={onCreate} variant="accent">
-            {t('room.create')}
+          <Select
+            label={t('room.quickGame')}
+            labelHidden
+            onChange={setChosenGame}
+            options={gameOptions}
+            value={chosenGame}
+          />
+          <Button
+            fullWidth
+            onClick={() => onFindOpponent(chosenGame === ANY_GAME_VALUE ? null : chosenGame)}
+            variant="start"
+          >
+            {t('room.quickAction')}
           </Button>
         </section>
-        <section aria-labelledby="room-join" className={styles.option}>
-          <div className={styles.optionHeading}>
-            <Icon name="next" size={24} />
-            <Heading as="h2" id="room-join" size="md">
-              {t('room.joinTitle')}
+        <section aria-labelledby="room-friends" className={styles.card}>
+          <div className={styles.cardText}>
+            <Heading as="h2" id="room-friends" size="lg">
+              {t('room.friendsTitle')}
             </Heading>
+            <Text tone="muted">{t('room.friendsText')}</Text>
           </div>
-          <form
-            className={styles.joinRow}
-            onSubmit={(event) => {
-              event.preventDefault();
-              if (parsedCode) onJoin(parsedCode);
-            }}
-          >
+          <form className={styles.joinRow} noValidate onSubmit={submitCode}>
             <TextField
-              aria-describedby={codeHintId}
+              aria-describedby={isCodeRefused ? codeErrorId : undefined}
               autoCapitalize="characters"
               autoComplete="off"
-              invalid={hasTypedInvalidCode}
+              hideLabel
+              invalid={isCodeRefused}
               label={t('room.codeField')}
-              maxLength={MAX_NAME_LENGTH}
-              onChange={setTypedCode}
+              onChange={(code) => {
+                setTypedCode(code);
+                setIsCodeRefused(false);
+              }}
               placeholder={t('room.codePlaceholder')}
-              size="large"
               spellCheck={false}
               value={typedCode}
-              width="fill"
             />
-            <Button
-              disabled={parsedCode === null}
-              icon="next"
-              iconAfter
-              type="submit"
-              variant="secondary"
-            >
+            <Button type="submit" variant="secondary">
               {t('room.join')}
             </Button>
           </form>
-          <p className={styles.codeHint} id={codeHintId}>
-            {hasTypedInvalidCode ? t('room.codeInvalid') : t('room.codeHint')}
-          </p>
+          {isCodeRefused && (
+            <p className={styles.codeError} id={codeErrorId} role="alert">
+              {t('room.codeInvalid')}
+            </p>
+          )}
+          <Button fullWidth onClick={onCreate} variant="primary">
+            {t('room.create')}
+          </Button>
         </section>
       </div>
     </div>

@@ -1,3 +1,6 @@
+import type { Difficulty } from '@/types/game';
+
+import { chooseTurnMove, type TurnGame } from '@/libraries/utilities/turn-search';
 import { opponentOf, type Player } from '@/libraries/utilities/two-player';
 
 export const PITS_PER_PLAYER = 6;
@@ -131,3 +134,30 @@ export function sow(state: MancalaState, place: number): MoveResult {
     },
   };
 }
+
+const WIN_VALUE = 1000;
+/** Stones in a store are safe. Stones still in the pits only count a little. */
+const STORE_VALUE = 10;
+
+const TURN_GAME: TurnGame<MancalaState, number> = {
+  listMoves: (state) => playablePits(state),
+  play: (state, place) => {
+    const sown = sow(state, place);
+    return sown.ok ? sown.state : state;
+  },
+  score: (state, player) => {
+    if (state.winner !== null) return state.winner === player ? WIN_VALUE : -WIN_VALUE;
+    const opponent = opponentOf(player);
+    const storeLead = (state.places[storeOf(player)] ?? 0) - (state.places[storeOf(opponent)] ?? 0);
+    const sideLead = sideTotal(state.places, player) - sideTotal(state.places, opponent);
+    return storeLead * STORE_VALUE + sideLead;
+  },
+  turnOf: (state) => state.turn,
+};
+
+/** The pit the computer sows from. It is asked again when it gets another turn. */
+export const chooseCpuPit = (
+  state: MancalaState,
+  difficulty: Difficulty,
+  random?: () => number
+): number | undefined => chooseTurnMove(TURN_GAME, state, difficulty, random);

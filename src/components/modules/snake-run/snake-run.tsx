@@ -3,7 +3,7 @@
 import classNames from 'classnames';
 import { useRef, useState } from 'react';
 
-import type { GameProps } from '@/types/game';
+import type { LevelGameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
@@ -38,7 +38,7 @@ const KEY_HEADINGS: Record<string, Heading> = {
   w: 'up',
 };
 
-function SnakeRun({ difficulty, onFinish }: GameProps) {
+function SnakeRun({ difficulty, onFinish }: LevelGameProps) {
   const { t } = useT();
   const level = LEVELS[difficulty];
   const [state, setState] = useState<SnakeState>(newGame);

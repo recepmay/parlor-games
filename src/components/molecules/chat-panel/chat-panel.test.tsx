@@ -40,7 +40,7 @@ describe('ChatPanel', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
 
     expect(input).toHaveValue('spam');
-    expect(screen.getByRole('status')).toHaveTextContent('Slow down a little.');
+    expect(screen.getByText('Slow down a little.')).toBeInTheDocument();
   });
 
   it('does not send an empty message', () => {
@@ -58,25 +58,52 @@ describe('ChatPanel', () => {
     expect(onSend).toHaveBeenCalledWith('👍');
   });
 
-  it('counts lines from others that arrive while it is folded away', () => {
-    const { rerender } = render(<ChatPanel {...CHAT_PANEL_STUB} isOpenAtStart />);
-    fireEvent.click(screen.getByRole('button', { name: /^Chat/ }));
+  const BORIS_LINE = {
+    authorName: 'Boris',
+    authorTone: 'cpu',
+    id: 3,
+    isOwn: false,
+    text: 'Hello?',
+  } as const;
+
+  it('counts and previews lines from others that arrive while it is closed', () => {
+    const { rerender } = render(<ChatPanel {...CHAT_PANEL_STUB} />);
+    const toggle = screen.getByRole('button', { name: /^Chat/ });
 
     rerender(
       <ChatPanel
         {...CHAT_PANEL_STUB}
-        isOpenAtStart
         lines={[
           ...CHAT_PANEL_STUB.lines,
-          { authorName: 'Boris', authorTone: 'cpu', id: 3, isOwn: false, text: 'Hello?' },
+          BORIS_LINE,
           { authorName: 'Ada', authorTone: 'you', id: 4, isOwn: true, text: 'Mine' },
         ]}
       />
     );
 
-    expect(screen.getByRole('button', { name: /^Chat/ })).toHaveTextContent('1 new');
-    fireEvent.click(screen.getByRole('button', { name: /^Chat/ }));
-    expect(screen.getByRole('button', { name: /^Chat/ })).not.toHaveTextContent('new');
+    expect(toggle).toHaveTextContent('1 new');
+    expect(screen.getByRole('status')).toHaveTextContent('Boris Hello?');
+    fireEvent.click(toggle);
+    expect(toggle).not.toHaveTextContent('new');
+    fireEvent.click(screen.getByRole('button', { name: 'Close chat' }));
+    expect(toggle).not.toHaveTextContent('new');
+    expect(toggle).toHaveFocus();
+  });
+
+  it('closes with Escape and keeps its keys away from the game', () => {
+    const onWindowKey = vi.fn();
+    window.addEventListener('keydown', onWindowKey);
+    render(<ChatPanel {...CHAT_PANEL_STUB} />);
+    const toggle = screen.getByRole('button', { name: /^Chat/ });
+    fireEvent.click(toggle);
+
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Thumbs up' }), { key: ' ' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.keyDown(screen.getByLabelText('Message'), { key: 'Escape' });
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(onWindowKey).not.toHaveBeenCalled();
+    window.removeEventListener('keydown', onWindowKey);
   });
 
   it('has no accessibility violations', async () => {

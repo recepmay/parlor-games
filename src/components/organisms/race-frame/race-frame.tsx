@@ -16,12 +16,10 @@ export interface RaceFrameProps {
   children: ReactNode;
   onFinish: (result: GameResult) => void;
   race: Race;
-  /** Extra content shown only after the round resolves, e.g. the answer. */
-  reveal?: ReactNode;
 }
 
 /** Scoreboard + timer + round outcome + "next" button around any first-to-answer question. */
-function RaceFrame({ children, onFinish, race, reveal }: RaceFrameProps) {
+function RaceFrame({ children, onFinish, race }: RaceFrameProps) {
   const { t } = useT();
   const nextRef = useRef<HTMLButtonElement>(null);
   const { scores, status, winner } = race;
@@ -43,7 +41,7 @@ function RaceFrame({ children, onFinish, race, reveal }: RaceFrameProps) {
       return { text: t('race.nobody'), tone: 'neutral' as const };
     }
     if (race.cpuLocked) return { text: t('race.cpuMissed'), tone: 'cpu' as const };
-    if (race.youLocked) return { text: t('race.youMissed'), tone: 'you' as const };
+    if (race.youLocked) return { text: t('race.youMissed'), tone: 'danger' as const };
     return { text: '', tone: 'neutral' as const };
   })();
 
@@ -62,7 +60,6 @@ function RaceFrame({ children, onFinish, race, reveal }: RaceFrameProps) {
       />
       {children}
       <StatusLine tone={message.tone}>{message.text}</StatusLine>
-      {status === 'resolved' && reveal}
       <div className={styles.actionSlot}>
         {status === 'resolved' && (
           <Button icon="next" iconAfter onClick={race.next} ref={nextRef} variant="accent">

@@ -1,3 +1,5 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
 @use '@/styles/functions/units' as *;
 
 .scores {
@@ -47,7 +49,19 @@
   --player-colour: var(--sun-500);
 }
 
+.keyName {
+  /* A touch screen has no keys. The line keeps its place for "Too early!". */
+  @media (hover: none) and (pointer: coarse) {
+    visibility: hidden;
+  }
+}
+
 .panel {
+  display: grid;
+  place-content: center;
+
+  /* Room for two lines, because the messages differ a lot in length. */
+  min-height: calc(2.2em + 2 * var(--space-5));
   margin: 0;
   padding: var(--space-5) var(--space-4);
   border: rem(3) solid var(--color-control-border);
@@ -126,4 +140,10 @@
 .winner {
   background: var(--color-success-soft);
   box-shadow: 0 0 0 rem(4) var(--color-success-edge);
+}
+
+@include media-query-below($breakpoint-extraSmall) {
+  .panel {
+    font-size: var(--size-xl);
+  }
 }

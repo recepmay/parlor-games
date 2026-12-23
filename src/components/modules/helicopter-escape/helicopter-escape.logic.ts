@@ -1,4 +1,4 @@
-import type { Difficulty } from '@/types/game';
+import type { Level } from '@/types/game';
 
 import { rectanglesOverlap } from '@/libraries/utilities/collision';
 
@@ -79,10 +79,12 @@ export interface StepResult {
   play: Play;
 }
 
-export const RULES: Record<Difficulty, Rules> = {
+export const RULES: Record<Level, Rules> = {
   easy: { goal: 300, minimumGap: 120, startGap: 210, startSpeed: 150 },
   hard: { goal: 800, minimumGap: 96, startGap: 170, startSpeed: 210 },
   medium: { goal: 500, minimumGap: 108, startGap: 190, startSpeed: 180 },
+  veryEasy: { goal: 150, minimumGap: 135, startGap: 230, startSpeed: 125 },
+  veryHard: { goal: 1100, minimumGap: 92, startGap: 155, startSpeed: 235 },
 };
 
 export const distanceOf = (play: Play) => Math.floor(play.scroll / PIXELS_PER_METER);

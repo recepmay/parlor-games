@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import type { GameProps } from '@/types/game';
+import type { LevelGameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
@@ -45,11 +45,11 @@ const COLORS = {
 
 const STAR_POINTS = 5;
 
-function CatchIt({ difficulty, onFinish }: GameProps) {
+function CatchIt({ difficulty, onFinish, seed }: LevelGameProps) {
   const { t } = useT();
   const rules = RULES[difficulty];
   const canvas = useCanvasDrawing(COLORS, CANVAS_SCALE);
-  const [firstPlay] = useState(() => newPlay(freshSeed()));
+  const [firstPlay] = useState(() => newPlay(seed ?? freshSeed()));
   const play = useRef<Play>(firstPlay);
   const [hud, setHud] = useState({ lives: STARTING_LIVES, score: 0 });
   const run = useArcadeRun({

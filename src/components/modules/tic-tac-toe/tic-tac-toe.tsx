@@ -3,6 +3,7 @@
 import classNames from 'classnames';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import type { Player } from '@/libraries/utilities/two-player';
 import type { GameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
@@ -10,6 +11,8 @@ import StatusLine from '@/components/atoms/status-line/status-line';
 import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
+import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
+import { useTurnCue } from '@/libraries/hooks/use-turn-cue';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -19,6 +22,7 @@ import {
   getWinner,
   isFull,
   type Mark,
+  type OnlineMessage,
   other,
   parseOnlineMessage,
 } from './tic-tac-toe.logic';
@@ -43,8 +47,8 @@ function OMark() {
   );
 }
 
-/** The first seat of a room plays X, the second plays O. */
-const markOfSeat = (seatId: string): Mark => (seatId === 'seat-1' ? 'X' : 'O');
+/** The first player of a room plays X, the second plays O. */
+const markOfPlayer = (player: Player): Mark => (player === 1 ? 'X' : 'O');
 
 function TicTacToe({ difficulty, mode, onFinish, online, players }: GameProps) {
   const { t } = useT();
@@ -56,10 +60,13 @@ function TicTacToe({ difficulty, mode, onFinish, online, players }: GameProps) {
   const [roundEnd, setRoundEnd] = useState<null | RoundEnd>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
   // Two people on one device, or each on their own device: either way there is no computer player.
-  const isOnline = mode === 'online' && online !== undefined;
+  const { isOnline, localPlayer, sendMove } = useOnlineTurns({
+    online,
+    onRemoteMove: handleRemoteMessage,
+    parseMove: parseOnlineMessage,
+  });
   const local = mode === 'local' || isOnline;
-  const localMark: Mark = online ? markOfSeat(online.localSeatId) : 'X';
-  const messagesSent = useRef(0);
+  const localMark = markOfPlayer(localPlayer);
   const latestRound = useRef(0);
 
   const matchWinner: Mark | null =
@@ -101,16 +108,16 @@ function TicTacToe({ difficulty, mode, onFinish, online, players }: GameProps) {
     setTurn(round % 2 === 0 ? 'X' : 'O'); // the starter alternates each round
   }, []);
 
-  // The other person's moves arrive from their device.
-  useEffect(() => {
-    if (!online) return;
-    return online.subscribe((payload, seatId) => {
-      const message = parseOnlineMessage(payload);
-      if (!message) return;
-      if (message.kind === 'mark') play(message.cell, markOfSeat(seatId));
-      else goToRound(message.round);
-    });
-  }, [online, play, goToRound]);
+  /** A mark another person made on their device, or their press of "next round". */
+  function handleRemoteMessage(message: OnlineMessage, player: Player) {
+    if (message.kind === 'next') {
+      if (roundEnd) goToRound(message.round);
+      return;
+    }
+    const mark = markOfPlayer(player);
+    if (roundEnd || turn !== mark || board[message.cell] !== null) return;
+    play(message.cell, mark);
+  }
 
   // Report the match once the final board has been seen for a moment.
   useEffect(() => {
@@ -130,14 +137,12 @@ function TicTacToe({ difficulty, mode, onFinish, online, players }: GameProps) {
   const startNextRound = () => {
     const nextIndex = roundIndex + 1;
     goToRound(nextIndex);
-    online?.send({ kind: 'next', round: nextIndex }, messagesSent.current);
-    messagesSent.current += 1;
+    if (isOnline) sendMove({ kind: 'next', round: nextIndex });
   };
 
   const markCell = (index: number) => {
     play(index, turn);
-    online?.send({ cell: index, kind: 'mark' }, messagesSent.current);
-    messagesSent.current += 1;
+    if (isOnline) sendMove({ cell: index, kind: 'mark' });
   };
 
   const names = {
@@ -175,6 +180,7 @@ function TicTacToe({ difficulty, mode, onFinish, online, players }: GameProps) {
 
   const humanTurn =
     !roundEnd && !matchWinner && (isOnline ? turn === localMark : local || turn === 'X');
+  useTurnCue(isOnline && humanTurn);
 
   return (
     <div className={layout.stack}>

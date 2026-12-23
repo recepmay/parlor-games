@@ -1,8 +1,15 @@
 @use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+
+/* As high as the row itself, see `RECENT_GAMES_SCRIPT`. */
+html[data-recent-games] .space {
+  height: rem(36);
+  margin-block-end: var(--space-5);
+}
 
 .root {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2) var(--space-4);
   margin-block-end: var(--space-5);
@@ -10,16 +17,20 @@
 
 .heading {
   color: var(--color-text-muted);
+  flex: none;
   font-size: var(--size-sm);
   font-weight: 600;
 }
 
+/* One line that can be swiped, instead of a block that pushes the catalog down. */
 .list {
   display: flex;
-  flex-wrap: wrap;
   gap: var(--space-2);
+  min-width: 0;
   padding: 0;
+  overflow-x: auto;
   list-style: none;
+  scrollbar-width: none;
 }
 
 .link {
@@ -31,10 +42,31 @@
   background: var(--color-surface);
   font-size: var(--size-sm);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: rem(20);
+  white-space: nowrap;
   text-decoration: none;
+}
+
+.favourite {
+  fill: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .link:hover {
   background: var(--ink-100);
+}
+
+@include media-query-below($breakpoint-medium) {
+  html[data-recent-games] .space {
+    height: rem(64);
+  }
+
+  .root {
+    display: block;
+  }
+
+  .heading {
+    margin-block-end: var(--space-2);
+    line-height: rem(20);
+  }
 }

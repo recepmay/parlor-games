@@ -11,6 +11,7 @@ import StatusLine from '@/components/atoms/status-line/status-line';
 import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
+import { type ShipJoin, shipJoins } from '@/libraries/utilities/ship-joins';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -32,6 +33,12 @@ import {
 import styles from './sink-the-fleet.module.scss';
 
 type Phase = 'battle' | 'over' | 'place';
+
+/** Draws the cells of one ship as one piece. */
+const joinClass = (joins: ReadonlyMap<number, ShipJoin>, cell: number) => {
+  const join = joins.get(cell);
+  return join && (join === 'right' ? styles.joinsRight : styles.joinsDown);
+};
 
 function SinkTheFleet({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
@@ -146,9 +153,10 @@ function SinkTheFleet({ difficulty, onFinish }: GameProps) {
 
   if (phase === 'place') {
     const myCells = new Set(myShips.flatMap((ship) => ship.cells));
+    const myJoins = shipJoins(myShips, SIZE);
     return (
       <div className={layout.stack}>
-        <Heading as="h2" size="md">
+        <Heading as="h2" className={styles.boardTitle} size="md">
           {nextLength === undefined
             ? t('play.sinkTheFleet.fleetReady')
             : t('play.sinkTheFleet.placeShip', { length: nextLength })}
@@ -170,6 +178,7 @@ function SinkTheFleet({ difficulty, onFinish }: GameProps) {
                 className={classNames(
                   styles.cell,
                   myCells.has(index) && styles.ship,
+                  joinClass(myJoins, index),
                   inPreview && (previewValid ? styles.previewOk : styles.previewBad)
                 )}
                 disabled={nextLength === undefined}
@@ -220,6 +229,7 @@ function SinkTheFleet({ difficulty, onFinish }: GameProps) {
   );
   const enemyCells = new Set(enemyShips.flatMap((ship) => ship.cells));
   const myCells = new Set(myShips.flatMap((ship) => ship.cells));
+  const myJoins = shipJoins(myShips, SIZE);
 
   return (
     <div className={layout.stack}>
@@ -285,6 +295,7 @@ function SinkTheFleet({ difficulty, onFinish }: GameProps) {
                   className={classNames(
                     styles.cell,
                     myCells.has(index) && styles.ship,
+                    joinClass(myJoins, index),
                     shot === 'hit' && styles.hit,
                     shot === 'miss' && styles.miss
                   )}

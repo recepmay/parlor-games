@@ -1,6 +1,7 @@
 import type { SeatListProps } from './seat-list';
 
 export const SEAT_LIST_STUB: SeatListProps = {
+  awayLabel: 'Reconnecting',
   hostLabel: 'Host',
   hostSeatId: 'seat-1',
   label: 'Players in the room',

@@ -1,3 +1,5 @@
+import type { Difficulty } from '@/types/game';
+
 import { opponentOf, type Player } from '@/libraries/utilities/two-player';
 
 export const MIN_PILES = 2;
@@ -81,7 +83,45 @@ export function takeObjects(state: NimState, pileIndex: number, count: number): 
   return { ok: true, state: { ...state, history, piles, status: 'won', winner } };
 }
 
+/** How many objects have been taken from one pile so far. */
+export const takenFrom = (state: NimState, pileIndex: number) =>
+  state.history
+    .filter((move) => move.pileIndex === pileIndex)
+    .reduce((total, move) => total + move.count, 0);
+
 export const objectsTakenBy = (state: NimState, player: Player) =>
   state.history
     .filter((move) => move.player === player)
     .reduce((total, move) => total + move.count, 0);
+
+/**
+ * How often the computer plays a random take instead of the winning one. Nim is solved, so without
+ * the odd slip nobody could win the classic piles, where the player who moves first is lost.
+ */
+const SLIP_CHANCE: Readonly<Record<Difficulty, number>> = { easy: 0.7, hard: 0.12, medium: 0.35 };
+
+/** The objects the computer takes, by the known winning strategy with a slip now and then. */
+export function chooseCpuTake(
+  state: NimState,
+  difficulty: Difficulty,
+  random: () => number = Math.random
+): Pick<NimMove, 'count' | 'pileIndex'> | undefined {
+  const takes = state.piles.flatMap((size, pileIndex) =>
+    Array.from({ length: size }, (_, index) => ({ count: index + 1, pileIndex }))
+  );
+  const winningTake = takes.find((take) =>
+    isLostForNextPlayer(
+      state.piles.map((size, index) => (index === take.pileIndex ? size - take.count : size)),
+      state.misere
+    )
+  );
+  if (winningTake && random() >= SLIP_CHANCE[difficulty]) return winningTake;
+  return takes[Math.floor(random() * takes.length)];
+}
+
+/** Whether the player who has to move from these piles loses against perfect play. */
+function isLostForNextPlayer(piles: readonly number[], misere: boolean): boolean {
+  const hasLargePile = piles.some((size) => size > 1);
+  if (misere && !hasLargePile) return piles.filter((size) => size === 1).length % 2 === 1;
+  return piles.reduce((combined, size) => combined ^ size, 0) === 0;
+}

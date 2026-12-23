@@ -1,12 +1,12 @@
 import type { MetadataRoute } from 'next';
 
 import { GAMES } from '@/libraries/constants/games';
+import { BASE_PATH } from '@/libraries/constants/site-address';
 import { getTranslator } from '@/libraries/getters/get-translator';
 
 // The site is exported to static files, so the manifest is written at build time.
 export const dynamic = 'force-static';
 
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const BACKGROUND_COLOR = '#131030';
 
 /** Lets people add Parlor to their home screen, where it opens like an app. */

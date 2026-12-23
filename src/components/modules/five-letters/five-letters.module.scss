@@ -129,13 +129,11 @@
     align-items: center;
   }
 
-  .mini {
-    grid-auto-flow: column;
-    gap: rem(6);
-  }
-
-  .miniRow {
-    grid-template-columns: 1fr;
+  /* The same board as on wide screens, only smaller. */
+  .miniTile {
+    width: rem(10);
+    height: rem(10);
+    border-radius: rem(2);
   }
 }
 

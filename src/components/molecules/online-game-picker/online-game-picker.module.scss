@@ -17,7 +17,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(rem(132), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(rem(140), 1fr));
   gap: var(--space-2);
 }
 
@@ -28,9 +28,9 @@
   justify-items: start;
   min-height: rem(44);
   padding: var(--space-3);
-  border: rem(2) solid var(--color-control-border);
+  border: rem(2) solid transparent;
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  background: var(--ink-100);
   color: var(--color-text);
   cursor: pointer;
   transition: border-color var(--duration-fast) var(--ease-out);

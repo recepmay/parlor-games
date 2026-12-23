@@ -8,8 +8,11 @@ import type { GameProps, GameResult } from '@/types/game';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import { useT } from '@/libraries/contexts/i18n-context';
+import { useCpuTurn } from '@/libraries/hooks/use-cpu-turn';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
 import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
+import { useSideNames } from '@/libraries/hooks/use-side-names';
+import { useTurnCue } from '@/libraries/hooks/use-turn-cue';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
 import { parsePointMove, type PointMove } from '@/libraries/utilities/online-moves';
 import { opponentOf, outcomeFor, type Player } from '@/libraries/utilities/two-player';
@@ -17,6 +20,7 @@ import layout from '@/styles/layout.module.scss';
 
 import {
   BOTTOM_GOAL_ROW,
+  chooseCpuKick,
   type DirectionName,
   GOAL_FIRST_COLUMN,
   GOAL_LAST_COLUMN,
@@ -72,7 +76,7 @@ const parseKick = (payload: unknown) =>
     lastRow: BOTTOM_GOAL_ROW,
   });
 
-function PaperSoccer({ onFinish, online, players }: GameProps) {
+function PaperSoccer({ difficulty, mode, onFinish, online, players }: GameProps) {
   const { t } = useT();
   const [game, setGame] = useState(newGame);
   const [refusal, setRefusal] = useState<boolean>(false);
@@ -81,13 +85,11 @@ function PaperSoccer({ onFinish, online, players }: GameProps) {
     onRemoteMove: handleRemoteMove,
     parseMove: parseKick,
   });
-  // Online, each person plays from their own device under the name they gave the room.
-  const names: Record<Player, string> = {
-    1: (isOnline && players[0]?.name) || t('common.player1'),
-    2: (isOnline && players[1]?.name) || t('common.player2'),
-  };
-  const isMyTurn = !isOnline || game.turn === localPlayer;
+  const isAgainstCpu = mode === 'cpu';
+  const names = useSideNames({ isAgainstCpu, isOnline, players });
+  const isMyTurn = (!isOnline && !isAgainstCpu) || game.turn === localPlayer;
   const playing = game.status === 'playing';
+  useTurnCue(isOnline && playing && isMyTurn);
   const destinations = useMemo(() => (isMyTurn ? legalDestinations(game) : []), [game, isMyTurn]);
 
   /** A kick another person made on their device. */
@@ -95,6 +97,18 @@ function PaperSoccer({ onFinish, online, players }: GameProps) {
     if (game.turn !== player) return;
     const moved = moveBall(game, move);
     if (moved.ok) setGame(moved.state);
+  }
+
+  useCpuTurn({
+    isCpuTurn: isAgainstCpu && game.status === 'playing' && game.turn === 2,
+    onTurn: playCpuTurn,
+    position: game,
+  });
+
+  function playCpuTurn() {
+    const destination = chooseCpuKick(game, difficulty);
+    const moved = destination && moveBall(game, destination);
+    if (moved?.ok) setGame(moved.state);
   }
 
   const result = useMemo<GameResult | null>(() => {

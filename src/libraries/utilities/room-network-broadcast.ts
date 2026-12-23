@@ -19,6 +19,8 @@ type Envelope =
   | { from: string; kind: 'closed' }
   | { from: string; kind: 'data'; payload: unknown; to: string }
   | { from: string; kind: 'hello' }
+  | { from: string; kind: 'here'; to: string }
+  | { from: string; kind: 'look' }
   | { from: string; kind: 'probe' }
   | { from: string; kind: 'taken'; to: string }
   | { from: string; kind: 'welcome'; to: string };
@@ -40,10 +42,34 @@ const createId = () => `tab-${Math.random().toString(36).slice(2, 10)}`;
  * and tested, and it is the fallback for a person on their own computer with two windows open.
  */
 export const broadcastRoomNetwork: RoomNetwork = {
+  async findOpen(codes) {
+    const lookerId = createId();
+    const answers = codes.map(
+      (code) =>
+        new Promise<boolean>((resolve) => {
+          const channel = new BroadcastChannel(`${CHANNEL_PREFIX}${code}`);
+          const finish = (isOpen: boolean) => {
+            clearTimeout(timer);
+            channel.close();
+            resolve(isOpen);
+          };
+          const timer = setTimeout(() => finish(false), ANSWER_TIMEOUT_MS);
+          channel.addEventListener('message', (event: MessageEvent<Envelope>) => {
+            if (event.data.kind === 'here' && event.data.to === lookerId) finish(true);
+          });
+          channel.postMessage({ from: lookerId, kind: 'look' } satisfies Envelope);
+        })
+    );
+    const isOpen = await Promise.all(answers);
+    return codes.filter((_, position) => isOpen[position]);
+  },
+
   async host(code, handlers: HostHandlers): Promise<HostEndpoint> {
     const channel = new BroadcastChannel(`${CHANNEL_PREFIX}${code}`);
     const hostId = createId();
-    const guests = new Set<string>();
+    const channels = [channel];
+    /** The channel each guest joined on. */
+    const guests = new Map<string, BroadcastChannel>();
     let isClosed = false;
 
     const isTaken = await new Promise<boolean>((resolve) => {
@@ -69,41 +95,51 @@ export const broadcastRoomNetwork: RoomNetwork = {
       throw new RoomNetworkError('code-taken');
     }
 
-    channel.addEventListener('message', (event: MessageEvent<Envelope>) => {
-      const envelope = event.data;
-      if (envelope.kind === 'probe') {
-        channel.postMessage({ from: hostId, kind: 'taken', to: envelope.from } satisfies Envelope);
-      } else if (envelope.kind === 'hello') {
-        guests.add(envelope.from);
-        channel.postMessage({
-          from: hostId,
-          kind: 'welcome',
-          to: envelope.from,
-        } satisfies Envelope);
-        handlers.onGuestJoined(envelope.from);
-      } else if (envelope.kind === 'bye') {
-        if (guests.delete(envelope.from)) handlers.onGuestLeft(envelope.from);
-      } else if (envelope.kind === 'data' && envelope.to === hostId) {
-        const message = parseMatchMessage(envelope.payload);
-        if (message) handlers.onMessage(envelope.from, message);
-      }
-    });
+    const listenOn = (listeningChannel: BroadcastChannel, isListed: () => boolean) => {
+      const reply = (envelope: Envelope) => listeningChannel.postMessage(envelope);
+      listeningChannel.addEventListener('message', (event: MessageEvent<Envelope>) => {
+        const envelope = event.data;
+        const isAskingForRoom = ['hello', 'look', 'probe'].includes(envelope.kind);
+        if (isAskingForRoom && !isListed()) return;
+        if (envelope.kind === 'probe') {
+          reply({ from: hostId, kind: 'taken', to: envelope.from });
+        } else if (envelope.kind === 'look') {
+          reply({ from: hostId, kind: 'here', to: envelope.from });
+        } else if (envelope.kind === 'hello') {
+          guests.set(envelope.from, listeningChannel);
+          reply({ from: hostId, kind: 'welcome', to: envelope.from });
+          handlers.onGuestJoined(envelope.from);
+        } else if (envelope.kind === 'bye') {
+          if (guests.delete(envelope.from)) handlers.onGuestLeft(envelope.from);
+        } else if (envelope.kind === 'data' && envelope.to === hostId) {
+          const message = parseMatchMessage(envelope.payload);
+          if (message) handlers.onMessage(envelope.from, message);
+        }
+      });
+    };
+    listenOn(channel, () => channels.length === 1);
 
     const close = () => {
       if (isClosed) return;
       isClosed = true;
-      channel.postMessage({ from: hostId, kind: 'closed' } satisfies Envelope);
-      channel.close();
+      for (const openChannel of channels) {
+        openChannel.postMessage({ from: hostId, kind: 'closed' } satisfies Envelope);
+        openChannel.close();
+      }
     };
     return {
       close: closeWhenPageCloses(close),
-      sendTo: (guestId, message) =>
-        channel.postMessage({
-          from: hostId,
-          kind: 'data',
-          payload: message,
-          to: guestId,
-        } satisfies Envelope),
+      // The first channel stays open for whoever joined on it, but no longer answers newcomers.
+      moveTo: (nextCode) => {
+        const nextChannel = new BroadcastChannel(`${CHANNEL_PREFIX}${nextCode}`);
+        channels.push(nextChannel);
+        listenOn(nextChannel, () => true);
+      },
+      sendTo: (guestId, message) => {
+        if (isClosed) return;
+        const envelope: Envelope = { from: hostId, kind: 'data', payload: message, to: guestId };
+        guests.get(guestId)?.postMessage(envelope);
+      },
     };
   },
 
@@ -147,13 +183,16 @@ export const broadcastRoomNetwork: RoomNetwork = {
     };
     return {
       close: closeWhenPageCloses(close),
-      send: (message: MatchMessage) =>
-        channel.postMessage({
+      send: (message: MatchMessage) => {
+        if (isClosed) return;
+        const envelope: Envelope = {
           from: guestId,
           kind: 'data',
           payload: message,
           to: hostIdentity,
-        } satisfies Envelope),
+        };
+        channel.postMessage(envelope);
+      },
     };
   },
 };

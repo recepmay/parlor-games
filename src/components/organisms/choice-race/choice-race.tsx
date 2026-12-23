@@ -33,6 +33,9 @@ export interface ChoiceRaceProps {
   roundMs?: number;
 }
 
+/** Holds the place of a detail that is still secret, so the buttons keep their height. */
+const EMPTY_DETAIL = '\u00A0';
+
 /** A multiple-choice race: first correct answer wins the round. A wrong pick locks you out of the round. */
 function ChoiceRace({ difficulty, onFinish, questions, roundMs = 15000 }: ChoiceRaceProps) {
   const race = useRace({ difficulty, roundMs, rounds: questions.length });
@@ -54,11 +57,11 @@ function ChoiceRace({ difficulty, onFinish, questions, roundMs = 15000 }: Choice
 
   return (
     <RaceFrame onFinish={onFinish} race={race}>
-      <div className={layout.prompt}>{question.prompt}</div>
+      <div className={classNames(layout.prompt, layout.promptRoom)}>{question.prompt}</div>
       <div className={classNames(layout.options, question.stacked && layout.optionsStack)}>
         {question.options.map((option) => (
           <OptionButton
-            detail={over ? option.detail : undefined}
+            detail={over || option.detail === undefined ? option.detail : EMPTY_DETAIL}
             disabled={over || race.youLocked}
             key={option.id}
             onClick={() => choose(option.id)}

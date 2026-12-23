@@ -10,6 +10,7 @@ import StatusLine from '@/components/atoms/status-line/status-line';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
 import { formatClock } from '@/libraries/utilities/clock';
+import { startVisibleInterval } from '@/libraries/utilities/visible-interval';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -46,8 +47,7 @@ function MemoryMatch({ difficulty, onFinish }: GameProps) {
   // The clock starts with the first flip and stops when the last pair is found.
   useEffect(() => {
     if (!started || finished) return;
-    const interval = setInterval(() => setSeconds((current) => current + 1), 1000);
-    return () => clearInterval(interval);
+    return startVisibleInterval(() => setSeconds((current) => current + 1), 1000);
   }, [started, finished]);
 
   // A revealed pair is judged after a short pause so the player can see both cards.

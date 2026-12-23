@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
@@ -86,5 +86,28 @@ describe('Checkers', () => {
     expect(screen.getByText('Player 1 to play. You must capture.')).toBeInTheDocument();
     fireEvent.click(square(6, 1));
     expect(screen.getByText('You must capture when you can.')).toBeInTheDocument();
+  });
+
+  it('lets the computer answer a move, and locks the board while it thinks', () => {
+    vi.useFakeTimers();
+    render(
+      <I18nProvider>
+        <Checkers {...GAME_PROPS_STUB} mode="cpu" />
+      </I18nProvider>
+    );
+    fireEvent.click(screen.getByRole('button', { name: /^Row 6, column 1:/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Row 5, column 2:/ }));
+    expect(screen.getByText(/^CPU to /)).toBeInTheDocument();
+
+    // The computer can go again, so it gets the time for several moves.
+    for (let turn = 0; turn < 12; turn += 1) {
+      act(() => {
+        vi.advanceTimersByTime(600);
+      });
+      if (screen.queryByText(/^You to play/)) break;
+    }
+
+    expect(screen.getByText(/^You to play/)).toBeInTheDocument();
+    vi.useRealTimers();
   });
 });

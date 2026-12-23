@@ -93,8 +93,26 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* Always one row, so a longer score does not make the board taller in the middle of a match. */
   .side {
+    flex-wrap: nowrap;
+    gap: var(--space-2);
     padding-inline: var(--space-3);
+  }
+
+  .label {
+    overflow: hidden;
+    font-size: var(--size-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .score {
+    font-size: var(--size-lg);
+  }
+
+  .longScore {
+    font-size: var(--size-md);
   }
 
   .middle {

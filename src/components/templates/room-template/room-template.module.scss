@@ -3,7 +3,8 @@
 .notice {
   display: grid;
   gap: var(--space-4);
-  justify-items: start;
+  justify-items: center;
+  text-align: center;
   width: min(100%, rem(560));
   margin-inline: auto;
   padding-block: var(--space-7);

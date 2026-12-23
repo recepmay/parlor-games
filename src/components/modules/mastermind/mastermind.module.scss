@@ -143,6 +143,9 @@
 }
 
 .reveal {
+  /* As tall as the workbench it replaces. */
+  min-height: rem(156);
+  align-content: center;
   display: grid;
   gap: var(--space-2);
   justify-items: center;

@@ -1,3 +1,5 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
 @use '@/styles/functions/units' as *;
 
 /*
@@ -5,6 +7,9 @@
  * These describe *purpose*, not appearance. Components use only these.
  */
 :root {
+  /* How high a board can be. On a wide screen the buttons under it have to fit as well. */
+  --board-height: 70dvh;
+
   /* Surfaces (dark theme) */
   --color-bg: var(--mist-100);
   --color-surface: var(--mist-0);
@@ -99,4 +104,16 @@
   --edge-sm: 0 #{rem(3)} 0 0 var(--color-border-strong);
   --edge-md: 0 #{rem(5)} 0 0 var(--color-border-strong);
   --lift: 0 #{rem(12)} #{rem(30)} #{rem(-12)} rgb(0 0 0 / 55%);
+}
+
+@include media-query-from($breakpoint-large) {
+  :root {
+    --board-height: min(70dvh, max(#{rem(400)}, 100dvh - #{rem(288)}));
+  }
+}
+
+@include media-query-phone-sideways {
+  :root {
+    --board-height: max(#{rem(224)}, 100dvh - #{rem(112)});
+  }
 }

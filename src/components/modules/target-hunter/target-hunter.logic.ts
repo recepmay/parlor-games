@@ -1,4 +1,4 @@
-import type { Difficulty } from '@/types/game';
+import type { Level } from '@/types/game';
 
 /** The field is measured in units, 100 wide, so that sizes are the same share of the field on every screen. */
 export const FIELD_WIDTH = 100;
@@ -72,10 +72,12 @@ export interface Target {
   y: number;
 }
 
-export const RULES: Record<Difficulty, Rules> = {
+export const RULES: Record<Level, Rules> = {
   easy: { duration: 40, goal: 250, lifetime: 2.6, spawnInterval: 0.75 },
   hard: { duration: 25, goal: 550, lifetime: 1.5, spawnInterval: 0.5 },
   medium: { duration: 30, goal: 400, lifetime: 2, spawnInterval: 0.6 },
+  veryEasy: { duration: 45, goal: 150, lifetime: 3.2, spawnInterval: 0.9 },
+  veryHard: { duration: 25, goal: 650, lifetime: 1.25, spawnInterval: 0.44 },
 };
 
 export const newPlay = (): Play => ({

@@ -5,7 +5,7 @@
   display: grid;
   grid-template-columns: repeat(9, minmax(0, 1fr));
   gap: rem(2);
-  width: min(100%, rem(608), 70vh);
+  width: min(100%, rem(608), max(rem(400), calc(100dvh - rem(385))));
   margin-inline: auto;
   padding: rem(3);
   border-radius: calc(var(--radius-sm) + rem(3));

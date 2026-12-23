@@ -1,4 +1,4 @@
-import type { Difficulty } from '@/types/game';
+import type { Level } from '@/types/game';
 
 export type Cell = 'dot' | 'empty' | 'pellet' | 'wall';
 export type Direction = 'down' | 'left' | 'right' | 'up';
@@ -89,10 +89,12 @@ export interface Tile {
   row: number;
 }
 
-export const RULES: Record<Difficulty, Rules> = {
+export const RULES: Record<Level, Rules> = {
   easy: { frightenedSeconds: 8, ghostCount: 2, ghostSpeed: 4, levels: 1 },
   hard: { frightenedSeconds: 4, ghostCount: 4, ghostSpeed: 5, levels: 2 },
   medium: { frightenedSeconds: 6, ghostCount: 3, ghostSpeed: 4.5, levels: 2 },
+  veryEasy: { frightenedSeconds: 10, ghostCount: 1, ghostSpeed: 3.5, levels: 1 },
+  veryHard: { frightenedSeconds: 3, ghostCount: 4, ghostSpeed: 5.2, levels: 2 },
 };
 
 export const DIRECTIONS: readonly Direction[] = ['up', 'left', 'down', 'right'];

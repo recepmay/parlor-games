@@ -108,6 +108,9 @@
 }
 
 .table {
+  /* Stacked on a phone, both cards have to be in view to be compared. */
+  --spot-card-size: min(#{rem(288)}, max(#{rem(208)}, calc((100dvh - #{rem(392)}) / 2)));
+
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
@@ -124,4 +127,10 @@
   flex: 1 1 rem(208);
   min-width: 0;
   max-width: rem(320);
+}
+
+@media (width >= rem(640)) {
+  .table {
+    --spot-card-size: #{rem(288)};
+  }
 }

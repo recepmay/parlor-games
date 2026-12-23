@@ -1,4 +1,5 @@
 import classNames from 'classnames';
+import Link from 'next/link';
 
 import type { PageWidth } from '@/types/page-width';
 
@@ -21,6 +22,9 @@ function SiteFooter({ width = 'wide' }: SiteFooterProps) {
         <Text size="sm" tone="muted">
           {t('site.footer')}
         </Text>
+        <Link className={styles.link} href="/results/">
+          {t('site.results')}
+        </Link>
       </div>
     </footer>
   );

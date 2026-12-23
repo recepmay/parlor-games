@@ -187,29 +187,32 @@ function MemoryGrid({ onFinish }: GameProps) {
         {t('play.memoryGrid.level', { current: levelIndex + 1, total: sizes.length })}
       </p>
 
-      {phase === 'recall' && target && (
-        <div aria-live="polite" className={styles.ask}>
-          <span className={styles.askIcon}>
-            <Icon name={target} size={setup.gridSize > 4 ? 26 : 34} />
-          </span>
-          <span>
-            {t('play.memoryGrid.whereWas', { icon: t(`play.memoryGrid.icons.${target}`) })}
-          </span>
-        </div>
-      )}
+      {/* The timer and the question take turns in one place. */}
+      <div className={styles.lead}>
+        {phase === 'recall' && target && (
+          <div aria-live="polite" className={styles.ask}>
+            <span className={styles.askIcon}>
+              <Icon name={target} size={setup.gridSize > 4 ? 26 : 34} />
+            </span>
+            <span>
+              {t('play.memoryGrid.whereWas', { icon: t(`play.memoryGrid.icons.${target}`) })}
+            </span>
+          </div>
+        )}
 
-      {phase === 'memorise' && (
-        <div
-          aria-label={t('play.memoryGrid.timerLabel')}
-          aria-valuemax={MEMORISE_SECONDS}
-          aria-valuemin={0}
-          aria-valuenow={Math.ceil(timeLeft / 1000)}
-          className={styles.timer}
-          role="progressbar"
-        >
-          <span style={{ width: `${(timeLeft / (MEMORISE_SECONDS * 1000)) * 100}%` }} />
-        </div>
-      )}
+        {phase === 'memorise' && (
+          <div
+            aria-label={t('play.memoryGrid.timerLabel')}
+            aria-valuemax={MEMORISE_SECONDS}
+            aria-valuemin={0}
+            aria-valuenow={Math.ceil(timeLeft / 1000)}
+            className={styles.timer}
+            role="progressbar"
+          >
+            <span style={{ width: `${(timeLeft / (MEMORISE_SECONDS * 1000)) * 100}%` }} />
+          </div>
+        )}
+      </div>
 
       <div
         aria-label={t('play.memoryGrid.gridLabel')}

@@ -1,3 +1,6 @@
+import type { Difficulty } from '@/types/game';
+
+import { chooseTurnMove, type TurnGame } from '@/libraries/utilities/turn-search';
 import { opponentOf, type Player } from '@/libraries/utilities/two-player';
 
 /** The pitch is nine points wide and eleven points long, with a goal mouth three points wide at each end. */
@@ -161,3 +164,30 @@ export function moveBall(state: PaperSoccerState, destination: Point): MoveResul
 
 export const movesBy = (state: PaperSoccerState, player: Player) =>
   state.history.filter((move) => move.player === player).length;
+
+const WIN_VALUE = 1000;
+const ROW_VALUE = 10;
+
+const TURN_GAME: TurnGame<PaperSoccerState, Point> = {
+  listMoves: legalDestinations,
+  play: (state, destination) => {
+    const moved = moveBall(state, destination);
+    return moved.ok ? moved.state : state;
+  },
+  score: (state, player) => {
+    if (state.winner !== null) return state.winner === player ? WIN_VALUE : -WIN_VALUE;
+    // Player 1 attacks upwards. Being near the middle column matters as the goal comes closer.
+    const rowsTowardsTop = LAST_ROW / 2 - state.ball.row;
+    const progress = player === 1 ? rowsTowardsTop : -rowsTowardsTop;
+    const distanceFromMiddle = Math.abs(state.ball.column - LAST_COLUMN / 2);
+    return progress * ROW_VALUE - Math.sign(progress) * distanceFromMiddle;
+  },
+  turnOf: (state) => state.turn,
+};
+
+/** Where the computer kicks the ball. It is asked again after a bounce. */
+export const chooseCpuKick = (
+  state: PaperSoccerState,
+  difficulty: Difficulty,
+  random?: () => number
+): Point | undefined => chooseTurnMove(TURN_GAME, state, difficulty, random);

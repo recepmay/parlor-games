@@ -1,7 +1,7 @@
 'use client';
 
 import classNames from 'classnames';
-import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, useCallback, useEffect, useState } from 'react';
 
 import type { GameProps } from '@/types/game';
 
@@ -9,12 +9,15 @@ import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
+import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
+import { useTurnCue } from '@/libraries/hooks/use-turn-cue';
 import layout from '@/styles/layout.module.scss';
 
 import {
   type Board,
   chooseColumn,
   COLS,
+  type ColumnMove,
   drop,
   emptyBoard,
   findWin,
@@ -27,17 +30,16 @@ import {
 } from './four-in-a-row.logic';
 import styles from './four-in-a-row.module.scss';
 
-/** Player 1 is the first seat of the room, player 2 the second. */
-const playerOfSeat = (seatId: string): Player => (seatId === 'seat-1' ? 1 : 2);
-
 function FourInARow({ difficulty, mode, onFinish, online, players }: GameProps) {
   const { t } = useT();
   const later = useLater();
   // Two people on one device, or each on their own device: either way there is no computer player.
-  const isOnline = mode === 'online' && online !== undefined;
+  const { isOnline, localPlayer, sendMove } = useOnlineTurns({
+    online,
+    onRemoteMove: handleRemoteMove,
+    parseMove: parseColumnMove,
+  });
   const local = mode === 'local' || isOnline;
-  const localPlayer: Player = online ? playerOfSeat(online.localSeatId) : 1;
-  const movesMade = useRef(0);
   const [board, setBoard] = useState<Board>(emptyBoard);
   const [turn, setTurn] = useState<Player>(1);
   const [last, setLast] = useState<null | number>(null);
@@ -57,21 +59,15 @@ function FourInARow({ difficulty, mode, onFinish, online, players }: GameProps) 
     setTurn(other(player));
   }, []);
 
-  // The other person's moves arrive from their device.
-  useEffect(() => {
-    if (!online) return;
-    return online.subscribe((payload, seatId) => {
-      const move = parseColumnMove(payload);
-      if (!move) return;
-      movesMade.current += 1;
-      play(move.column, playerOfSeat(seatId));
-    });
-  }, [online, play]);
+  /** A move another person made on their device. */
+  function handleRemoteMove(move: ColumnMove, player: Player) {
+    if (over || turn !== player || landingRow(board, move.column) < 0) return;
+    play(move.column, player);
+  }
 
   const dropDisc = (column: number) => {
     play(column, turn);
-    online?.send({ column }, movesMade.current);
-    movesMade.current += 1;
+    if (isOnline) sendMove({ column });
   };
 
   useEffect(() => {
@@ -100,6 +96,7 @@ function FourInARow({ difficulty, mode, onFinish, online, players }: GameProps) 
         : t('common.cpu'),
   } as const;
   const humanTurn = !over && (isOnline ? turn === localPlayer : local || turn === 1);
+  useTurnCue(isOnline && humanTurn);
 
   const status = (() => {
     if (win)

@@ -9,10 +9,15 @@ import Icon from '@/components/atoms/icon/icon';
 import Select from '@/components/atoms/select/select';
 import Button from '@/components/molecules/button/button';
 import GameTile from '@/components/molecules/game-tile/game-tile';
-import { CATEGORIES, type Category, type GameMeta, GAMES } from '@/libraries/constants/games';
+import {
+  CATEGORIES,
+  type Category,
+  type GameMeta,
+  type GameSlug,
+  getGame,
+} from '@/libraries/constants/games';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useRecord } from '@/libraries/hooks/use-record';
-import { orderForCatalog } from '@/libraries/utilities/catalog-order';
 import { matchesSearch } from '@/libraries/utilities/game-search';
 
 import styles from './game-catalog.module.scss';
@@ -21,6 +26,14 @@ type Filter = 'all' | Category;
 type ModeFilter = 'all' | PlayMode;
 
 const MODE_FILTERS: readonly PlayMode[] = ['solo', 'cpu', 'local', 'party', 'online'];
+
+export interface GameCatalogProps {
+  /**
+   * Every game, in the order to show them. Working out that order takes a noticeable while, so it is
+   * done once when the site is built, see `orderForCatalog`.
+   */
+  slugs: readonly GameSlug[];
+}
 
 function CatalogTile({ game }: { game: GameMeta }) {
   const { maybe, t } = useT();
@@ -39,7 +52,7 @@ function CatalogTile({ game }: { game: GameMeta }) {
   );
 }
 
-function GameCatalog() {
+function GameCatalog({ slugs }: GameCatalogProps) {
   const { maybe, t } = useT();
   const [search, setSearch] = useState('');
   const [modeFilter, setModeFilter] = useState<ModeFilter>('all');
@@ -54,8 +67,10 @@ function GameCatalog() {
   );
   const filter: Filter = chosenFilter ?? requestedCategory ?? 'all';
 
-  // Shown together: the best-known games first, with the colours scattered so none cluster.
-  const orderedGames = useMemo(() => orderForCatalog(GAMES), []);
+  const orderedGames = useMemo(
+    () => slugs.map((slug) => getGame(slug)).filter((game) => game !== undefined),
+    [slugs]
+  );
   const visible = orderedGames.filter(
     (game) =>
       (filter === 'all' || game.category === filter) &&

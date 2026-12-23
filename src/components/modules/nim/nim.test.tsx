@@ -174,4 +174,28 @@ describe('Nim', () => {
       );
     });
   });
+
+  it('lets the computer answer a move, and locks the board while it thinks', () => {
+    vi.useFakeTimers();
+    render(
+      <I18nProvider>
+        <Nim {...GAME_PROPS_STUB} mode="cpu" />
+      </I18nProvider>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Start game' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Pile 4: take 1' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Take 1' }));
+    expect(screen.getByText(/^CPU to /)).toBeInTheDocument();
+
+    // The computer can go again, so it gets the time for several moves.
+    for (let turn = 0; turn < 12; turn += 1) {
+      act(() => {
+        vi.advanceTimersByTime(600);
+      });
+      if (screen.queryByText(/^You to play/)) break;
+    }
+
+    expect(screen.getByText(/^You to play/)).toBeInTheDocument();
+    vi.useRealTimers();
+  });
 });

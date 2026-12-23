@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import type { GameProps } from '@/types/game';
+import type { LevelGameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
@@ -13,6 +13,7 @@ import { useArcadeRun } from '@/libraries/hooks/use-arcade-run';
 import { useCanvasDrawing } from '@/libraries/hooks/use-canvas-drawing';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
 import { useReducedMotion } from '@/libraries/hooks/use-reduced-motion';
+import { useRunRandom } from '@/libraries/hooks/use-run-random';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
 import { capturePointer } from '@/libraries/utilities/canvas';
 import layout from '@/styles/layout.module.scss';
@@ -99,12 +100,13 @@ function drawHelicopter(
   context.stroke();
 }
 
-function HelicopterEscape({ difficulty, onFinish }: GameProps) {
+function HelicopterEscape({ difficulty, onFinish, seed }: LevelGameProps) {
   const { t } = useT();
+  const random = useRunRandom(seed);
   const rules = RULES[difficulty];
   const reducedMotion = useReducedMotion();
   const canvas = useCanvasDrawing(COLORS, CANVAS_SCALE);
-  const [firstPlay] = useState(() => newPlay(rules));
+  const [firstPlay] = useState(() => newPlay(rules, random));
   const play = useRef<Play>(firstPlay);
   const clock = useRef(0);
   const [distance, setDistance] = useState(0);
@@ -160,7 +162,7 @@ function HelicopterEscape({ difficulty, onFinish }: GameProps) {
 
   useGameLoop((deltaMs) => {
     clock.current += deltaMs / 1000;
-    const result = advance(play.current, deltaMs / 1000, rules);
+    const result = advance(play.current, deltaMs / 1000, rules, random);
     play.current = result.play;
     const metres = distanceOf(result.play);
     setDistance(metres);

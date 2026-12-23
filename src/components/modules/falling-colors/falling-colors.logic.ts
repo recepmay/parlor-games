@@ -1,4 +1,4 @@
-import type { Difficulty } from '@/types/game';
+import type { Level } from '@/types/game';
 
 import { drawIntegerFromSeed } from '@/libraries/utilities/seeded-random';
 
@@ -62,10 +62,16 @@ export interface Rules {
 
 export type Status = 'lost' | 'playing' | 'won';
 
-export const RULES: Record<Difficulty, Rules> = {
+export const RULES: Record<Level, Rules> = {
   easy: { colours: ['red', 'blue', 'green', 'yellow'], goal: 300, startInterval: 0.9 },
   hard: { colours: ['red', 'blue', 'green', 'yellow', 'purple'], goal: 1000, startInterval: 0.6 },
   medium: { colours: ['red', 'blue', 'green', 'yellow'], goal: 600, startInterval: 0.75 },
+  veryEasy: { colours: ['red', 'blue', 'green'], goal: 150, startInterval: 1.1 },
+  veryHard: {
+    colours: ['red', 'blue', 'green', 'yellow', 'purple'],
+    goal: 1500,
+    startInterval: 0.48,
+  },
 };
 
 const OFFSETS: Readonly<Record<Orientation, Position>> = {

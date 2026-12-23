@@ -4,7 +4,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
-  width: min(100%, rem(608), 70vh);
+  width: min(100%, rem(608), max(rem(400), calc(100dvh - rem(358))));
   margin-inline: auto;
 }
 

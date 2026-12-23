@@ -10,10 +10,11 @@ import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import TimerBar from '@/components/atoms/timer-bar/timer-bar';
 import Button from '@/components/molecules/button/button';
-import { useContent, useT } from '@/libraries/contexts/i18n-context';
+import { useLocalized, useT } from '@/libraries/contexts/i18n-context';
 import { useCountdown } from '@/libraries/hooks/use-countdown';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
 import { focusOnMount } from '@/libraries/utilities/focus';
+import englishContent from '@/locales/en/content/odd-one-out.json';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -37,9 +38,12 @@ import {
 import styles from './odd-one-out.module.scss';
 import OddShape from './odd-shape';
 
+/** One entry for every language. Only this game downloads it. */
+const CONTENT = { en: englishContent };
+
 function OddOneOut({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
-  const { oddOneOut } = useContent();
+  const oddOneOut = useLocalized(CONTENT);
   const groups = useMemo(() => parseGroups(oddOneOut.groups), [oddOneOut.groups]);
   const [game, setGame] = useState<RunState>(() => createRun(buildQuestions(groups, difficulty)));
   const secondsPerQuestion = SECONDS_BY_DIFFICULTY[difficulty];
@@ -190,7 +194,7 @@ function OddOneOut({ difficulty, onFinish }: GameProps) {
 
       <div
         aria-label={t('play.oddOneOut.optionsLabel')}
-        className={question.kind === 'visual' ? styles.visualGrid : layout.options}
+        className={question.kind === 'visual' ? styles.visualGrid : styles.wordGrid}
         role="group"
       >
         {question.options.map((option, index) =>

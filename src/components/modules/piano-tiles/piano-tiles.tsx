@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import type { GameProps } from '@/types/game';
+import type { LevelGameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
@@ -11,6 +11,7 @@ import { useT } from '@/libraries/contexts/i18n-context';
 import { useArcadeRun } from '@/libraries/hooks/use-arcade-run';
 import { useCanvasDrawing } from '@/libraries/hooks/use-canvas-drawing';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
+import { useRunRandom } from '@/libraries/hooks/use-run-random';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
 import { pointerToField } from '@/libraries/utilities/canvas';
 import layout from '@/styles/layout.module.scss';
@@ -41,11 +42,12 @@ const COLORS = {
   tile: ['--mist-100', '#131030'],
 } as const;
 
-function PianoTiles({ difficulty, onFinish }: GameProps) {
+function PianoTiles({ difficulty, onFinish, seed }: LevelGameProps) {
   const { t } = useT();
+  const random = useRunRandom(seed);
   const rules = RULES[difficulty];
   const canvas = useCanvasDrawing(COLORS, CANVAS_SCALE);
-  const [firstPlay] = useState(() => newPlay());
+  const [firstPlay] = useState(() => newPlay(random));
   const play = useRef<Play>(firstPlay);
   const [score, setScore] = useState(0);
   const [failure, setFailure] = useState<'missed' | 'wrong' | null>(null);
@@ -115,7 +117,7 @@ function PianoTiles({ difficulty, onFinish }: GameProps) {
   );
 
   useGameLoop((deltaMs) => {
-    const result = advance(play.current, deltaMs / 1000, rules);
+    const result = advance(play.current, deltaMs / 1000, rules, random);
     play.current = result.play;
     draw();
     endIfLost(result.play);

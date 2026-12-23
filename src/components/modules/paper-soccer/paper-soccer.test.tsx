@@ -90,4 +90,26 @@ describe('PaperSoccer', () => {
     expect(onFinish).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'win' }));
     expect(screen.queryAllByRole('button', { name: /^Kick/ })).toHaveLength(0);
   });
+
+  it('lets the computer answer a move, and locks the board while it thinks', () => {
+    vi.useFakeTimers();
+    render(
+      <I18nProvider>
+        <PaperSoccer {...GAME_PROPS_STUB} mode="cpu" />
+      </I18nProvider>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Kick to column 5, row 5' }));
+    expect(screen.getByText(/^CPU to /)).toBeInTheDocument();
+
+    // The computer can go again, so it gets the time for several moves.
+    for (let turn = 0; turn < 12; turn += 1) {
+      act(() => {
+        vi.advanceTimersByTime(600);
+      });
+      if (screen.queryByText(/^You to kick/)) break;
+    }
+
+    expect(screen.getByText(/^You to kick/)).toBeInTheDocument();
+    vi.useRealTimers();
+  });
 });

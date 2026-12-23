@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import type { GameProps } from '@/types/game';
+import type { LevelGameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
@@ -13,6 +13,7 @@ import { useArcadeRun } from '@/libraries/hooks/use-arcade-run';
 import { useCanvasDrawing } from '@/libraries/hooks/use-canvas-drawing';
 import { useGameLoop } from '@/libraries/hooks/use-game-loop';
 import { useReducedMotion } from '@/libraries/hooks/use-reduced-motion';
+import { useRunRandom } from '@/libraries/hooks/use-run-random';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
 import layout from '@/styles/layout.module.scss';
 
@@ -50,8 +51,9 @@ const COLORS = {
 
 type Palette = Record<keyof typeof COLORS, string>;
 
-function DinoRunner({ difficulty, onFinish }: GameProps) {
+function DinoRunner({ difficulty, onFinish, seed }: LevelGameProps) {
   const { t } = useT();
+  const random = useRunRandom(seed);
   const rules = RULES[difficulty];
   const reducedMotion = useReducedMotion();
   const canvas = useCanvasDrawing(COLORS, CANVAS_SCALE);
@@ -150,7 +152,7 @@ function DinoRunner({ difficulty, onFinish }: GameProps) {
   useGameLoop((deltaMs) => {
     const seconds = deltaMs / 1000;
     clock.current += seconds;
-    const result = advance(play.current, seconds, rules);
+    const result = advance(play.current, seconds, rules, random);
     play.current = result.play;
     const current = scoreOf(result.play);
     if (current !== score) setScore(current);

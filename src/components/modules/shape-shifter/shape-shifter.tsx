@@ -16,6 +16,7 @@ import { useMatchResult } from '@/libraries/hooks/use-match-result';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
 import { focusOnMount } from '@/libraries/utilities/focus';
 import { freshSeed } from '@/libraries/utilities/seeded-random';
+import { startVisibleInterval } from '@/libraries/utilities/visible-interval';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -125,8 +126,7 @@ function ShapeShifter({ difficulty, onFinish }: GameProps) {
   // The clock of a puzzle: one tick a second while the puzzle is being played.
   useEffect(() => {
     if (!hasStarted || !isPlaying) return;
-    const timerId = window.setInterval(() => setGame((current) => tick(current)), 1000);
-    return () => window.clearInterval(timerId);
+    return startVisibleInterval(() => setGame((current) => tick(current)), 1000);
   }, [hasStarted, isPlaying, game.puzzleNumber]);
 
   const apply = useCallback(
@@ -305,7 +305,7 @@ function ShapeShifter({ difficulty, onFinish }: GameProps) {
 
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
 
-      {isPlaying && (
+      {isPlaying ? (
         <div className={styles.actions}>
           <Button
             disabled={game.selectedId === null}
@@ -325,17 +325,17 @@ function ShapeShifter({ difficulty, onFinish }: GameProps) {
             {t('play.shapeShifter.hint')}
           </Button>
         </div>
+      ) : (
+        <div className={styles.actions}>
+          {(game.phase === 'solved' || game.phase === 'timeUp') && (
+            <Button icon="next" onClick={goToNext} ref={focusOnMount} variant="accent">
+              {game.puzzleNumber >= PUZZLES_PER_GAME
+                ? t('play.shapeShifter.finish')
+                : t('play.shapeShifter.nextPuzzle')}
+            </Button>
+          )}
+        </div>
       )}
-
-      <div className={layout.actionSlot}>
-        {(game.phase === 'solved' || game.phase === 'timeUp') && (
-          <Button icon="next" onClick={goToNext} ref={focusOnMount} variant="accent">
-            {game.puzzleNumber >= PUZZLES_PER_GAME
-              ? t('play.shapeShifter.finish')
-              : t('play.shapeShifter.nextPuzzle')}
-          </Button>
-        )}
-      </div>
     </div>
   );
 }

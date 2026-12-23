@@ -101,3 +101,27 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * High-contrast modes replace every background with one colour. Controls get an outline there, since
+ * most of them are told apart by their background. A board is nothing but coloured fields, so an
+ * element with `data-keeps-colours` is left as it was drawn: light on dark, with strong contrast.
+ */
+@media (forced-colors: active) {
+  [data-keeps-colours] {
+    forced-color-adjust: none;
+  }
+
+  button:not([data-keeps-colours] *, :focus-visible) {
+    outline: rem(1) solid ButtonText;
+    outline-offset: rem(-1);
+  }
+
+  button:is([aria-pressed='true'], [aria-checked='true']):not(
+      [data-keeps-colours] *,
+      :focus-visible
+    ) {
+    outline: rem(4) solid Highlight;
+    outline-offset: rem(-4);
+  }
+}

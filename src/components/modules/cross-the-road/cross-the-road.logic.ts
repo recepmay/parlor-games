@@ -1,4 +1,4 @@
-import type { Difficulty } from '@/types/game';
+import type { Level } from '@/types/game';
 
 export const COLUMNS = 9;
 export const VISIBLE_ROWS = 11;
@@ -83,10 +83,12 @@ export interface Zone {
   remaining: number;
 }
 
-export const RULES: Record<Difficulty, Rules> = {
+export const RULES: Record<Level, Rules> = {
   easy: { goal: 15, riverChance: 0, roadGap: 3.6, speedScale: 0.85 },
   hard: { goal: 40, riverChance: 0.3, roadGap: 2.5, speedScale: 1.2 },
   medium: { goal: 25, riverChance: 0.2, roadGap: 3, speedScale: 1 },
+  veryEasy: { goal: 8, riverChance: 0, roadGap: 4.4, speedScale: 0.7 },
+  veryHard: { goal: 55, riverChance: 0.35, roadGap: 2.2, speedScale: 1.35 },
 };
 
 export const scoreOf = (play: Play) => play.furthestRow - START_ROW;

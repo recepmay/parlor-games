@@ -1,4 +1,4 @@
-import type { Difficulty } from '@/types/game';
+import type { Level } from '@/types/game';
 
 import { circleHitsRectangle, clamp } from '@/libraries/utilities/collision';
 import { drawFromSeed } from '@/libraries/utilities/seeded-random';
@@ -56,7 +56,7 @@ export interface Step {
 
 export const POINTS: Readonly<Record<Exclude<ItemKind, 'bomb'>, number>> = { apple: 1, star: 3 };
 
-export const RULES: Record<Difficulty, Rules> = {
+export const RULES: Record<Level, Rules> = {
   easy: {
     accelerationPerSecond: 3,
     bombChance: 0.18,
@@ -80,6 +80,22 @@ export const RULES: Record<Difficulty, Rules> = {
     maximumSpawnGap: 0.95,
     minimumSpawnGap: 0.48,
     startSpeed: 140,
+  },
+  veryEasy: {
+    accelerationPerSecond: 2,
+    bombChance: 0.12,
+    goal: 8,
+    maximumSpawnGap: 1.3,
+    minimumSpawnGap: 0.75,
+    startSpeed: 85,
+  },
+  veryHard: {
+    accelerationPerSecond: 6,
+    bombChance: 0.38,
+    goal: 55,
+    maximumSpawnGap: 0.68,
+    minimumSpawnGap: 0.32,
+    startSpeed: 190,
   },
 };
 

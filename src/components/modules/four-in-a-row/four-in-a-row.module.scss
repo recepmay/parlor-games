@@ -4,7 +4,7 @@
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 0;
-  width: min(100%, rem(608), 70vh);
+  width: min(100%, rem(608), var(--board-height));
 
   /* Room above the board for the disc that hovers over the chosen column. */
   margin: rem(48) auto 0;

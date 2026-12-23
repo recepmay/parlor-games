@@ -22,13 +22,22 @@
 .picture {
   display: block;
   width: 100%;
-  max-width: rem(352);
+
+  /* One above the other on a phone, both have to be in view to be compared. */
+  max-width: min(rem(352), max(rem(208), calc((100dvh - rem(376)) / 2)));
   margin-inline: auto;
   border: rem(2) solid var(--color-control-border);
   border-radius: 0;
   cursor: crosshair;
   touch-action: manipulation;
   user-select: none;
+}
+
+/* Side by side, each picture can use the full height that is left. */
+@media (width >= rem(640)) {
+  .picture {
+    max-width: min(rem(440), max(rem(240), calc(100dvh - rem(376))));
+  }
 }
 
 .clock {

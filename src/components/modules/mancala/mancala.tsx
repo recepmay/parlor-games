@@ -8,13 +8,17 @@ import type { GameProps, GameResult } from '@/types/game';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import { useT } from '@/libraries/contexts/i18n-context';
+import { useCpuTurn } from '@/libraries/hooks/use-cpu-turn';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
 import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
+import { useSideNames } from '@/libraries/hooks/use-side-names';
+import { useTurnCue } from '@/libraries/hooks/use-turn-cue';
 import { type IndexMove, parseIndexMove } from '@/libraries/utilities/online-moves';
 import { opponentOf, outcomeFor, type Player } from '@/libraries/utilities/two-player';
 import layout from '@/styles/layout.module.scss';
 
 import {
+  chooseCpuPit,
   FIRST_STORE,
   firstPitOf,
   newGame,
@@ -36,7 +40,7 @@ const BOTTOM_ROW = Array.from({ length: PITS_PER_PLAYER }, (_, offset) => firstP
 
 const parsePit = (payload: unknown) => parseIndexMove(payload, PLACE_COUNT);
 
-function Mancala({ onFinish, online, players }: GameProps) {
+function Mancala({ difficulty, mode, onFinish, online, players }: GameProps) {
   const { t } = useT();
   const [state, setState] = useState(newGame);
   const { isOnline, localPlayer, sendMove } = useOnlineTurns({
@@ -44,14 +48,24 @@ function Mancala({ onFinish, online, players }: GameProps) {
     onRemoteMove: handleRemoteMove,
     parseMove: parsePit,
   });
-  // Online, each person plays from their own device under the name they gave the room.
-  const names: Record<Player, string> = {
-    1: (isOnline && players[0]?.name) || t('common.player1'),
-    2: (isOnline && players[1]?.name) || t('common.player2'),
-  };
+  const isAgainstCpu = mode === 'cpu';
+  const names = useSideNames({ isAgainstCpu, isOnline, players });
   const playing = state.status === 'playing';
-  const isMyTurn = !isOnline || state.turn === localPlayer;
+  const isMyTurn = (!isOnline && !isAgainstCpu) || state.turn === localPlayer;
+  useTurnCue(isOnline && playing && isMyTurn);
   const playable = useMemo(() => new Set(isMyTurn ? playablePits(state) : []), [state, isMyTurn]);
+
+  useCpuTurn({
+    isCpuTurn: isAgainstCpu && state.status === 'playing' && state.turn === 2,
+    onTurn: playCpuTurn,
+    position: state,
+  });
+
+  function playCpuTurn() {
+    const pit = chooseCpuPit(state, difficulty);
+    const sown = pit === undefined ? undefined : sow(state, pit);
+    if (sown?.ok) setState(sown.state);
+  }
 
   const result = useMemo<GameResult | null>(() => {
     if (state.status === 'playing') return null;
@@ -174,8 +188,8 @@ function Mancala({ onFinish, online, players }: GameProps) {
 
       <div aria-label={t('play.mancala.boardLabel')} className={styles.board} role="group">
         <div className={styles.leftStore}>{renderStore(2)}</div>
-        <div className={styles.row}>{TOP_ROW.map(renderPit)}</div>
-        <div className={styles.row}>{BOTTOM_ROW.map(renderPit)}</div>
+        <div className={classNames(styles.row, styles.topRow)}>{TOP_ROW.map(renderPit)}</div>
+        <div className={classNames(styles.row, styles.bottomRow)}>{BOTTOM_ROW.map(renderPit)}</div>
         <div className={styles.rightStore}>{renderStore(1)}</div>
       </div>
 

@@ -223,7 +223,7 @@ function FastestFinger({ onFinish }: GameProps) {
               type="button"
             >
               <span className={styles.buttonName}>{playerName(player)}</span>{' '}
-              <span className={styles.buttonKey}>
+              <span className={classNames(styles.buttonKey, !isLockedOut && styles.keyName)}>
                 {isLockedOut
                   ? t('play.fastestFinger.tooEarly')
                   : t('play.fastestFinger.keyHint', { key: keyOf(player) })}
@@ -235,13 +235,15 @@ function FastestFinger({ onFinish }: GameProps) {
 
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
 
-      {isRoundOver && (
-        <Button icon="next" onClick={nextRound} ref={focusOnMount} variant="accent">
-          {outcome?.winner === null
-            ? t('play.fastestFinger.retryRound')
-            : t('play.fastestFinger.nextRound')}
-        </Button>
-      )}
+      <div className={layout.actionSlot}>
+        {isRoundOver && (
+          <Button icon="next" onClick={nextRound} ref={focusOnMount} variant="accent">
+            {outcome?.winner === null
+              ? t('play.fastestFinger.retryRound')
+              : t('play.fastestFinger.nextRound')}
+          </Button>
+        )}
+      </div>
     </div>
   );
 }

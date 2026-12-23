@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   BOTTOM_GOAL_ROW,
+  chooseCpuKick,
   directionBetween,
   edgeKey,
   legalDestinations,
@@ -200,5 +201,13 @@ describe('being trapped', () => {
     expect(after.status).toBe('won');
     expect(after.endReason).toBe('stuck');
     expect(after.winner).toBe(1);
+  });
+});
+
+describe('chooseCpuKick', () => {
+  it('scores when the goal is one kick away', () => {
+    const nearGoal = { ...newGame(), ball: { column: 4, row: 10 }, turn: 2 as const };
+
+    expect(chooseCpuKick(nearGoal, 'easy', () => 0.99)?.row).toBe(BOTTOM_GOAL_ROW);
   });
 });

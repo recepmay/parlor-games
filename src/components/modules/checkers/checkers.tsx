@@ -8,15 +8,19 @@ import type { GameProps, GameResult } from '@/types/game';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import { useT } from '@/libraries/contexts/i18n-context';
+import { useCpuTurn } from '@/libraries/hooks/use-cpu-turn';
 import { useGridNavigation } from '@/libraries/hooks/use-grid-navigation';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
 import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
+import { useSideNames } from '@/libraries/hooks/use-side-names';
+import { useTurnCue } from '@/libraries/hooks/use-turn-cue';
 import { parseSquareMove, type SquareMove } from '@/libraries/utilities/online-moves';
 import { outcomeFor, type Player } from '@/libraries/utilities/two-player';
 import layout from '@/styles/layout.module.scss';
 
 import {
   BOARD_SIZE,
+  chooseCpuMove,
   columnOf,
   countPieces,
   isDarkSquare,
@@ -33,7 +37,7 @@ const SQUARES = Array.from({ length: BOARD_SIZE * BOARD_SIZE }, (_, square) => s
 
 const parseSquares = (payload: unknown) => parseSquareMove(payload, BOARD_SIZE * BOARD_SIZE);
 
-function Checkers({ onFinish, online, players }: GameProps) {
+function Checkers({ difficulty, mode, onFinish, online, players }: GameProps) {
   const { t } = useT();
   const [game, setGame] = useState(newGame);
   const [selected, setSelected] = useState<null | number>(null);
@@ -44,13 +48,12 @@ function Checkers({ onFinish, online, players }: GameProps) {
     onRemoteMove: handleRemoteMove,
     parseMove: parseSquares,
   });
-  // Online, each person plays from their own device under the name they gave the room.
-  const names: Record<Player, string> = {
-    1: (isOnline && players[0]?.name) || t('common.player1'),
-    2: (isOnline && players[1]?.name) || t('common.player2'),
-  };
+  const isAgainstCpu = mode === 'cpu';
+  const names = useSideNames({ isAgainstCpu, isOnline, players });
+  const { 1: firstName, 2: secondName } = names;
   const playing = game.status === 'playing';
-  const isMyTurn = !isOnline || game.turn === localPlayer;
+  const isMyTurn = (!isOnline && !isAgainstCpu) || game.turn === localPlayer;
+  useTurnCue(isOnline && playing && isMyTurn);
 
   const moves = useMemo(() => (isMyTurn ? legalMoves(game) : []), [game, isMyTurn]);
   const movablePieces = useMemo(() => new Set(moves.map((move) => move.from)), [moves]);
@@ -60,18 +63,31 @@ function Checkers({ onFinish, online, players }: GameProps) {
   );
   const captureIsCompulsory = moves.some((move) => move.captured !== null);
 
+  useCpuTurn({
+    isCpuTurn: isAgainstCpu && game.status === 'playing' && game.turn === 2,
+    onTurn: playCpuTurn,
+    position: game,
+  });
+
+  function playCpuTurn() {
+    const move = chooseCpuMove(game, difficulty);
+    const played = move && playMove(game, move.from, move.to);
+    if (played?.ok) setGame(played.state);
+  }
+
   const result = useMemo<GameResult | null>(() => {
     if (game.status === 'playing') return null;
+    const loser = game.winner === 1 ? secondName : firstName;
     const summaries = {
-      blocked: t('play.checkers.blocked'),
-      noPieces: t('play.checkers.noPieces'),
+      blocked: t('play.checkers.blocked', { name: loser }),
+      noPieces: t('play.checkers.noPieces', { name: loser }),
       quietLimit: t('play.checkers.quietLimit'),
     };
     return {
       outcome: outcomeFor(game.winner, localPlayer),
       summary: game.endReason ? summaries[game.endReason] : undefined,
     };
-  }, [game, t, localPlayer]);
+  }, [game, t, firstName, secondName, localPlayer]);
   useMatchResult(result, onFinish);
 
   const refusalTexts: Record<Refusal, string> = {
@@ -144,13 +160,10 @@ function Checkers({ onFinish, online, players }: GameProps) {
     if (!isDarkSquare(square)) return t('play.checkers.lightSquare');
     const piece = game.board[square];
     if (!piece) return t('play.checkers.emptySquare');
-    const pieceNames = {
-      '1-king': t('play.checkers.firstKing'),
-      '1-man': t('play.checkers.firstMan'),
-      '2-king': t('play.checkers.secondKing'),
-      '2-man': t('play.checkers.secondMan'),
-    } as const;
-    return pieceNames[`${piece.owner}-${piece.kind}`];
+    const name = names[piece.owner];
+    return piece.kind === 'king'
+      ? t('play.checkers.king', { name })
+      : t('play.checkers.man', { name });
   };
 
   return (

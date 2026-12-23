@@ -4,7 +4,7 @@
   "description": "Parlor: 100 pocket games to play alone, on one device or online",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/build-offline-worker.mjs",
     "start": "next start",
     "lint": "eslint .",
     "stylelint": "stylelint \"src/**/*.scss\"",

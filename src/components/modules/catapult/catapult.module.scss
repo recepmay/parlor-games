@@ -1,6 +1,9 @@
 @use '@/styles/functions/units' as *;
 
 .scene {
+  /* The scene is a little more than twice as wide as it is high. */
+  width: min(100%, max(rem(480), calc((100dvh - rem(448)) * 2.1)));
+  margin-inline: auto;
   border-radius: 0;
   background: var(--cobalt-100);
   overflow: hidden;

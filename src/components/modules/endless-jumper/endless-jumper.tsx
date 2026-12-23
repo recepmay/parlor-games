@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import type { GameProps } from '@/types/game';
+import type { LevelGameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
@@ -44,12 +44,12 @@ const COLORS = {
   sky: ['--color-surface-sunken', '#181536'],
 } as const;
 
-function EndlessJumper({ difficulty, onFinish }: GameProps) {
+function EndlessJumper({ difficulty, onFinish, seed }: LevelGameProps) {
   const { t } = useT();
   const rules = RULES[difficulty];
   const reducedMotion = useReducedMotion();
   const canvas = useCanvasDrawing(COLORS, CANVAS_SCALE);
-  const [firstPlay] = useState(() => newPlay(freshSeed(), rules));
+  const [firstPlay] = useState(() => newPlay(seed ?? freshSeed(), rules));
   const play = useRef<Play>(firstPlay);
   const touchDirection = useRef<Direction>(0);
   const [height, setHeight] = useState(0);

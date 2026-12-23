@@ -1,3 +1,6 @@
+import type { Difficulty } from '@/types/game';
+
+import { chooseTurnMove, type TurnGame } from '@/libraries/utilities/turn-search';
 import { opponentOf, type Player, PLAYERS } from '@/libraries/utilities/two-player';
 
 export const BOARD_SIZES = [6, 8, 10] as const;
@@ -180,3 +183,30 @@ function finish(state: TerritoryState, endReason: 'noMoves' | 'turnLimit'): Terr
 /** True when the player to move has to pass because they cannot claim anything. */
 export const hasPassed = (before: TerritoryState, after: TerritoryState) =>
   after.status === 'playing' && before.turn === after.turn;
+
+const WIN_VALUE = 100_000;
+const CELL_VALUE = 10;
+
+const TURN_GAME: TurnGame<TerritoryState, number> = {
+  listMoves: (state) => (state.status === 'playing' ? claimableCells(state, state.turn) : []),
+  play: (state, cell) => {
+    const claimed = claimCell(state, cell);
+    return claimed.ok ? claimed.state : state;
+  },
+  score: (state, player) => {
+    if (state.winner !== null) return state.winner === player ? WIN_VALUE : -WIN_VALUE;
+    const opponent = opponentOf(player);
+    const cellLead = countCells(state, player) - countCells(state, opponent);
+    // Room to grow decides who can still close off a pocket.
+    const roomLead = claimableCells(state, player).length - claimableCells(state, opponent).length;
+    return cellLead * CELL_VALUE + roomLead;
+  },
+  turnOf: (state) => state.turn,
+};
+
+/** The cell the computer claims. */
+export const chooseCpuCell = (
+  state: TerritoryState,
+  difficulty: Difficulty,
+  random?: () => number
+): number | undefined => chooseTurnMove(TURN_GAME, state, difficulty, random);

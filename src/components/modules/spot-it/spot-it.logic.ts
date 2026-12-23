@@ -38,6 +38,8 @@ export const HOT_POTATO_START_CARDS = 3;
 export const HOT_POTATO_TURNS_PER_PLAYER = 6;
 export const GIFT_START_CARDS = 2;
 export const GIFT_TURNS_PER_PLAYER = 6;
+/** The points that win a Classic Match played alone. */
+export const SOLO_CLASSIC_GOAL = 10;
 export const SOLO_MISS_PENALTY_SECONDS = 5;
 export const SOLO_TOWER_EXTRA_SECONDS = 30;
 

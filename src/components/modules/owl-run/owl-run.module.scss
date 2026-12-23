@@ -78,8 +78,8 @@
   bottom: var(--space-3);
   right: rem(99.2);
   width: rem(9.6);
-  background: repeating-conic-gradient(var(--ink-900) 0 25%, var(--mist-0) 0 50%) 0 0 / rem(9.6)
-    rem(9.6);
+  background-image: repeating-conic-gradient(var(--ink-900) 0 25%, var(--mist-0) 0 50%);
+  background-size: rem(9.6) rem(9.6);
   border-radius: rem(2);
 }
 

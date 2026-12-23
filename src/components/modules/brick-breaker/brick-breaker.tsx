@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import type { GameProps } from '@/types/game';
+import type { LevelGameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
@@ -75,7 +75,7 @@ interface Palette {
   rows: string[];
 }
 
-function BrickBreaker({ difficulty, onFinish }: GameProps) {
+function BrickBreaker({ difficulty, onFinish }: LevelGameProps) {
   const { t } = useT();
   const later = useLater();
   const rules = RULES[difficulty];
@@ -295,13 +295,13 @@ function BrickBreaker({ difficulty, onFinish }: GameProps) {
         </div>
       </StartGate>
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
-      {running && !launched && (
-        <div className={layout.center}>
+      <div className={layout.actionSlot}>
+        {running && !launched && (
           <Button icon="play" onClick={startPlay} size="sm" variant="start">
             {t('play.brickBreaker.launch')}
           </Button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

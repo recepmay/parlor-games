@@ -108,13 +108,14 @@ function TypedRace({
   };
 
   const letterCount = letterIndexes.length;
+  // One line for both messages: the answer takes the place of the wrong guesses.
+  const note = (() => {
+    if (over) return t('race.typed.answerWas', { answer: item.answer });
+    return race.wrongGuesses > 0 ? t('race.typed.wrong', { count: race.wrongGuesses }) : '';
+  })();
 
   return (
-    <RaceFrame
-      onFinish={onFinish}
-      race={race}
-      reveal={<p className={styles.answer}>{t('race.typed.answerWas', { answer: item.answer })}</p>}
-    >
+    <RaceFrame onFinish={onFinish} race={race}>
       <div className={layout.prompt}>{item.prompt}</div>
       <LetterSlots
         answer={item.answer}
@@ -145,8 +146,8 @@ function TypedRace({
           {t('race.typed.submit')}
         </Button>
       </form>
-      <p aria-live="polite" className={styles.note}>
-        {!over && race.wrongGuesses > 0 ? t('race.typed.wrong', { count: race.wrongGuesses }) : ''}
+      <p aria-live="polite" className={classNames(styles.note, over && styles.answer)}>
+        {note}
       </p>
     </RaceFrame>
   );

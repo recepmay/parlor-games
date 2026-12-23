@@ -22,6 +22,13 @@ describe('SeatList', () => {
     expect(rows.map((row) => row.textContent)).toEqual(['AdaHost', 'BoYou', 'CemLeft']);
   });
 
+  it('marks a player whose connection dropped', () => {
+    const [ada] = SEAT_LIST_STUB.seats;
+    render(<SeatList {...SEAT_LIST_STUB} seats={ada ? [{ ...ada, isAway: true }] : []} />);
+
+    expect(screen.getByRole('listitem')).toHaveTextContent('Reconnecting');
+  });
+
   it('shows how many seats are still empty', () => {
     render(
       <SeatList {...SEAT_LIST_STUB} emptySeats={{ count: 2, label: 'Waiting for a player' }} />

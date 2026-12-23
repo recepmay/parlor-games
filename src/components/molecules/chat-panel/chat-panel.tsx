@@ -19,10 +19,9 @@ export interface ChatLine {
 }
 
 export interface ChatPanelProps {
+  closeLabel: string;
   emptyLabel: string;
   inputLabel: string;
-  /** Starts open. A chat that can be closed shows how many lines came in while it was. */
-  isOpenAtStart?: boolean;
   /** Names the whole panel, for example "Chat". */
   label: string;
   lines: readonly ChatLine[];
@@ -48,15 +47,18 @@ export interface ChatReaction {
 /** How close to the end of the list, in pixels, still counts as "reading the newest lines". */
 const NEAR_BOTTOM_DISTANCE = 24;
 
+/** How long the note about sending too fast stays. */
+const REFUSED_MILLISECONDS = 4000;
+
 /**
- * A small chat for the people in a room. It can be folded away, and then shows a count of the lines
- * written by others since it was last open. New lines are announced politely to screen readers,
- * and the list stays pinned to the newest line unless the reader has scrolled up to read.
+ * The chat of a match. Its size never depends on how much has been said: the lines scroll inside.
+ * On wide screens it is always open beside the game. On narrow ones it is a button in the corner
+ * that opens a sheet, and a line that arrives while it is closed shows for a moment above the button.
  */
 function ChatPanel({
+  closeLabel,
   emptyLabel,
   inputLabel,
-  isOpenAtStart = true,
   label,
   lines,
   onSend,
@@ -67,29 +69,64 @@ function ChatPanel({
   unreadLabel,
 }: ChatPanelProps) {
   const [draft, setDraft] = useState('');
-  const [isOpen, setIsOpen] = useState(isOpenAtStart);
-  // Lines already there when the panel first appears were seen elsewhere, for example in the lobby.
+  const [isOpen, setIsOpen] = useState(false);
   const [seenLineId, setSeenLineId] = useState(lines.at(-1)?.id ?? 0);
   const [isRefused, setIsRefused] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const isPinnedToBottom = useRef(true);
-  const bodyId = useId();
+  const panelId = useId();
 
-  const newestLineId = lines.at(-1)?.id ?? 0;
-  const unreadCount = isOpen
-    ? 0
-    : lines.filter((line) => !line.isOwn && line.id > seenLineId).length;
+  const unreadLines = isOpen ? [] : lines.filter((line) => !line.isOwn && line.id > seenLineId);
+  const newestUnreadLine = unreadLines.at(-1);
 
-  // Everything in the chat counts as read up to the moment it is folded away.
-  const toggle = () => {
-    if (isOpen) setSeenLineId(newestLineId);
-    setIsOpen(!isOpen);
+  const open = () => {
+    isPinnedToBottom.current = true;
+    setIsOpen(true);
   };
+  // Everything in the chat counts as read up to the moment it is closed.
+  const close = () => {
+    setSeenLineId(lines.at(-1)?.id ?? 0);
+    setIsOpen(false);
+    toggleRef.current?.focus({ preventScroll: true });
+  };
+  const latestClose = useRef(close);
+  useEffect(() => {
+    latestClose.current = close;
+  });
+
+  useEffect(() => {
+    if (isOpen) listRef.current?.focus({ preventScroll: true });
+  }, [isOpen]);
 
   useEffect(() => {
     const list = listRef.current;
-    if (list && isOpen && isPinnedToBottom.current) list.scrollTop = list.scrollHeight;
-  }, [isOpen, lines]);
+    if (list && isPinnedToBottom.current) list.scrollTop = list.scrollHeight;
+    // The note about sending too fast takes room from the list, which must not hide the newest line.
+  }, [isOpen, isRefused, lines]);
+
+  useEffect(() => {
+    if (!isRefused) return;
+    const timer = setTimeout(() => setIsRefused(false), REFUSED_MILLISECONDS);
+    return () => clearTimeout(timer);
+  }, [isRefused]);
+
+  // Games listen for keys on the whole window. A key pressed in the chat is for the chat only.
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    const keepKey = (event: KeyboardEvent) => {
+      event.stopPropagation();
+      if (event.type === 'keydown' && event.key === 'Escape' && isOpen) latestClose.current();
+    };
+    panel.addEventListener('keydown', keepKey);
+    panel.addEventListener('keyup', keepKey);
+    return () => {
+      panel.removeEventListener('keydown', keepKey);
+      panel.removeEventListener('keyup', keepKey);
+    };
+  }, [isOpen]);
 
   const rememberScrollPosition = () => {
     const list = listRef.current;
@@ -112,24 +149,43 @@ function ChatPanel({
 
   return (
     <section aria-label={label} className={styles.root}>
-      <h2 className={styles.title}>
+      <div className={classNames(styles.dock, isOpen && styles.dockHidden)}>
+        <div className={styles.previewArea} role="status">
+          {newestUnreadLine && (
+            <p className={styles.preview} key={newestUnreadLine.id}>
+              <strong>{newestUnreadLine.authorName}</strong> {newestUnreadLine.text}
+            </p>
+          )}
+        </div>
         <button
-          aria-controls={bodyId}
+          aria-controls={panelId}
           aria-expanded={isOpen}
           className={styles.toggle}
-          onClick={toggle}
+          onClick={open}
+          ref={toggleRef}
           type="button"
         >
-          <Icon
-            className={classNames(styles.chevron, isOpen && styles.chevronOpen)}
-            name="chevron"
-            size={16}
-          />
-          <span>{label}</span>
-          {unreadCount > 0 && <span className={styles.badge}>{unreadLabel(unreadCount)}</span>}
+          <Icon name="chat" />
+          <span className="visuallyHidden">{label}</span>
+          {unreadLines.length > 0 && (
+            <span className={styles.badge}>
+              <span aria-hidden="true">{unreadLines.length}</span>
+              <span className="visuallyHidden">{unreadLabel(unreadLines.length)}</span>
+            </span>
+          )}
         </button>
-      </h2>
-      <div className={styles.body} hidden={!isOpen} id={bodyId}>
+      </div>
+      <div
+        className={classNames(styles.panel, isOpen && styles.panelOpen)}
+        id={panelId}
+        ref={panelRef}
+      >
+        <div className={styles.head}>
+          <h2 className={styles.title}>{label}</h2>
+          <button aria-label={closeLabel} className={styles.close} onClick={close} type="button">
+            <Icon name="close" />
+          </button>
+        </div>
         <div
           aria-live="polite"
           className={styles.list}
@@ -141,18 +197,31 @@ function ChatPanel({
           tabIndex={0}
         >
           {lines.length === 0 && <p className={styles.empty}>{emptyLabel}</p>}
-          {lines.map((line) => (
-            <p
-              className={styles.line}
-              data-own={line.isOwn}
-              data-tone={line.authorTone}
-              key={line.id}
-            >
-              <span className={styles.author}>{line.authorName}</span>
-              <span className={styles.text}>{line.text}</span>
-            </p>
-          ))}
+          {lines.map((line, position) => {
+            const previousLine = lines[position - 1];
+            const isSameAuthor =
+              previousLine?.authorName === line.authorName && previousLine.isOwn === line.isOwn;
+            return (
+              <p
+                className={styles.line}
+                data-own={line.isOwn}
+                data-tone={line.authorTone}
+                key={line.id}
+              >
+                {/* The colour and side say who is talking; the name is written once per turn. */}
+                <span className={line.isOwn || isSameAuthor ? 'visuallyHidden' : styles.author}>
+                  {line.authorName}
+                </span>
+                <span className={styles.text}>{line.text}</span>
+              </p>
+            );
+          })}
         </div>
+        {isRefused && (
+          <p className={styles.refused} role="status">
+            {rateLimitLabel}
+          </p>
+        )}
         <div aria-label={reactionsLabel} className={styles.reactions} role="group">
           {reactions.map((reaction) => (
             <button
@@ -174,6 +243,7 @@ function ChatPanel({
             enterKeyHint="send"
             maxLength={MAX_CHAT_LENGTH}
             onChange={(event) => setDraft(event.target.value)}
+            placeholder={inputLabel}
             value={draft}
           />
           <button
@@ -185,11 +255,6 @@ function ChatPanel({
             <Icon name="send" size={18} />
           </button>
         </form>
-        {isRefused && (
-          <p className={styles.refused} role="status">
-            {rateLimitLabel}
-          </p>
-        )}
       </div>
     </section>
   );

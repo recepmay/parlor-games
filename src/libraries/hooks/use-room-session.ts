@@ -4,19 +4,22 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import type { OnlineMatch } from '@/types/game';
 import type { Roster } from '@/types/players';
-import type { Room, RoomCode } from '@/types/room';
+import type { MatchMessage, Room, RoomCode } from '@/types/room';
 
 import { findOpponent } from '@/libraries/utilities/find-opponent';
-import { bucketFor } from '@/libraries/utilities/matchmaking';
 import { createMoveInbox, type MoveInbox } from '@/libraries/utilities/move-inbox';
-import {
-  ONLINE_GAMES,
-  pickRandomOnlineGame,
-  ROOM_CAPACITY,
-  seatRangeOf,
-} from '@/libraries/utilities/online-games';
+import { ONLINE_GAMES, ROOM_CAPACITY, seatRangeOf } from '@/libraries/utilities/online-games';
 import { createRateLimiter, type RateLimiter } from '@/libraries/utilities/rate-limiter';
+import { returnToRoom } from '@/libraries/utilities/return-to-room';
 import { createRoomCode } from '@/libraries/utilities/room-code';
+import {
+  forgetRoom,
+  matchName,
+  readPrivateNote,
+  rememberRoom,
+  type RoomMemory,
+  writePrivateNote,
+} from '@/libraries/utilities/room-memory';
 import {
   type RoomNetwork,
   RoomNetworkError,
@@ -30,8 +33,10 @@ import {
   MAX_CHAT_LENGTH,
 } from '@/libraries/utilities/room-protocol';
 import {
+  type ClosedCause,
   type GameChoice,
   hostRoom,
+  type HostSnapshot,
   joinRoom,
   type RoomSession,
 } from '@/libraries/utilities/room-session';
@@ -42,7 +47,17 @@ const CODE_ATTEMPTS = 4;
 
 /** The match that is being played right now. */
 export interface ActiveMatch {
+  /**
+   * The moves of this playback of the match. It belongs to the match, so that a game that is about
+   * to be replaced can never take the moves meant for the one after it.
+   */
+  inbox: MoveInbox;
   matchId: number;
+  /**
+   * Goes up each time the match is played from its start, which is also what happens after the
+   * connection was lost and found again.
+   */
+  playback: number;
   roster: Roster;
   seed: number;
 }
@@ -53,6 +68,9 @@ export interface ChatEntry {
   seatId: string;
   text: string;
 }
+
+/** A new room has a game from the start, so the host can press Start as soon as a friend arrives. */
+const DEFAULT_ROOM_GAME = 'four-in-a-row';
 
 /** Older lines are dropped, so a long evening does not grow the page without end. */
 const MAX_CHAT_ENTRIES = 100;
@@ -65,11 +83,16 @@ export type RoomRequest =
   /** Opens a room, with a game already picked if one is given. */
   | { gameSlug: null | string; name: string; role: 'match' }
   /** Looks for an opponent, for a particular game or for any game (`gameSlug` null). */
-  | { gameSlug?: string; name: string; role: 'host' };
+  | { gameSlug?: string; name: string; role: 'host' }
+  /** Goes back to the room this tab was in before the page was refreshed. */
+  | { memory: RoomMemory; role: 'return' };
 
 export type RoomState =
+  | { cause: ClosedCause; phase: 'closed' }
   | {
       isHost: boolean;
+      /** True while this device has lost the host and is trying to get back. */
+      isReconnecting: boolean;
       localSeatId: string;
       match: ActiveMatch | null;
       phase: 'ready';
@@ -77,13 +100,12 @@ export type RoomState =
       /** The scores reported so far in the current match, by seat. */
       scores: Readonly<Record<string, number>>;
     }
-  | { phase: 'closed' }
   | { phase: 'connecting' }
   | { phase: 'failed'; reason: RoomNetworkErrorReason }
   | { phase: 'idle' };
 
 type Connection =
-  | { outcome: 'closed'; request: RoomRequest }
+  | { cause: ClosedCause; outcome: 'closed'; request: RoomRequest }
   | { outcome: 'failed'; reason: RoomNetworkErrorReason; request: RoomRequest }
   | { outcome: 'open'; request: RoomRequest; room: Room; session: RoomSession };
 
@@ -107,7 +129,11 @@ export function useRoomSession() {
   const [match, setMatch] = useState<ActiveMatch | null>(null);
   const [scores, setScores] = useState<Readonly<Record<string, number>>>({});
   const [chat, setChat] = useState<readonly ChatEntry[]>([]);
+  const [isReconnecting, setIsReconnecting] = useState(false);
   const inbox = useRef<MoveInbox>(createMoveInbox());
+  const playbackCount = useRef(0);
+  /** The score this device reached, kept in case the connection was down when it was sent. */
+  const ownScoreRef = useRef<null | { matchId: number; score: number }>(null);
   const nextChatId = useRef(0);
   const chatLimiter = useRef<null | RateLimiter>(null);
 
@@ -120,74 +146,136 @@ export function useRoomSession() {
   useEffect(() => {
     if (!request) return;
     let isCancelled = false;
-    const stops: Array<() => void> = [];
+    let hasAutoStarted = false;
     let opened: RoomSession | undefined;
+    let stops: Array<() => void> = [];
     const network = chooseRoomNetwork(window.location.search);
+    const name = request.role === 'return' ? request.memory.name : request.name;
 
-    openSession(request, network)
-      .then((session) => {
-        if (isCancelled) {
-          session.leave();
-          return;
-        }
-        opened = session;
-        chooseOpeningGame(request, session);
-        let hasAutoStarted = false;
-        stops.push(
-          session.onRoom((room) => {
-            if (isCancelled) return;
-            setConnection({ outcome: 'open', request, room, session });
-            // Back in the lobby, the last match is over.
-            if (room.status === 'lobby') {
-              setMatch(null);
-              setScores({});
-            }
-            // Whoever the opponent was has left, so the next person to arrive starts a new match.
-            if (room.seats.length < 2) hasAutoStarted = false;
-            // Somebody who asked for an opponent plays as soon as one arrives.
-            const isReadyToAutoStart =
-              request.role === 'match' &&
-              session.isHost &&
-              room.status === 'lobby' &&
-              room.seats.length >= 2;
-            if (isReadyToAutoStart && !hasAutoStarted) {
-              hasAutoStarted = true;
-              session.start();
-            }
-          }),
-          session.onClosed(() => {
-            if (!isCancelled) setConnection({ outcome: 'closed', request });
-          }),
-          session.onMessage((message) => {
-            if (message.kind === 'start') {
-              inbox.current = createMoveInbox();
-              setScores({});
-              setMatch({ matchId: message.matchId, roster: message.roster, seed: message.seed });
-            } else if (message.kind === 'move') {
-              inbox.current.push({ payload: message.payload, seatId: message.seatId });
-            } else if (message.kind === 'chat') {
-              addChat(message.seatId, message.text);
-            } else if (message.kind === 'score') {
-              setScores((previous) => ({ ...previous, [message.seatId]: message.score }));
-            }
-          })
-        );
-      })
+    const saveSnapshot = (snapshot: HostSnapshot) => {
+      // Nobody returns to a waiting place: a search that is refreshed simply starts again.
+      if (isCancelled || (request.role === 'match' && !hasAutoStarted)) return;
+      rememberRoom({ name, role: 'host', snapshot });
+    };
+
+    const handleRoom = (session: RoomSession, room: Room) => {
+      if (isCancelled) return;
+      setConnection({ outcome: 'open', request, room, session });
+      if (!session.isHost) {
+        rememberRoom({ code: room.code, name, role: 'guest', token: session.token });
+      }
+      // Back in the lobby, the last match is over.
+      if (room.status === 'lobby') {
+        setMatch(null);
+        setScores({});
+      }
+      if (request.role !== 'match') return;
+      // The opponent has left and the waiting place was given up when they came, so the search
+      // starts again from the beginning.
+      if (hasAutoStarted && room.seats.length < 2) {
+        setChat([]);
+        setRequest({ ...request });
+        return;
+      }
+      // Somebody who asked for an opponent plays as soon as one arrives.
+      const isPaired = session.isHost && room.status === 'lobby' && room.seats.length >= 2;
+      if (isPaired && !hasAutoStarted) {
+        hasAutoStarted = true;
+        session.start();
+      }
+    };
+
+    const handleMessage = (session: RoomSession, message: MatchMessage) => {
+      if (message.kind === 'start') {
+        const { matchId, roster, seed } = message;
+        const ownScore = ownScoreRef.current?.matchId === matchId ? ownScoreRef.current : null;
+        inbox.current = createMoveInbox();
+        playbackCount.current += 1;
+        setMatch({ inbox: inbox.current, matchId, playback: playbackCount.current, roster, seed });
+        // A score that was reached while the connection was down has not been heard by anybody.
+        setScores(ownScore ? { [session.localSeatId]: ownScore.score } : {});
+        if (ownScore) session.send({ kind: 'score', score: ownScore.score });
+      } else if (message.kind === 'move') {
+        inbox.current.push({ payload: message.payload, seatId: message.seatId });
+      } else if (message.kind === 'chat') {
+        addChat(message.seatId, message.text);
+      } else if (message.kind === 'score') {
+        setScores((previous) => ({ ...previous, [message.seatId]: message.score }));
+      }
+    };
+
+    const end = (next: Connection) => {
+      forgetRoom();
+      setIsReconnecting(false);
+      setConnection(next);
+    };
+
+    const attach = (session: RoomSession) => {
+      if (isCancelled) {
+        session.leave();
+        return;
+      }
+      opened = session;
+      setIsReconnecting(false);
+      chooseOpeningGame(request, session);
+      stops = [
+        session.onRoom((room) => handleRoom(session, room)),
+        session.onClosed((cause) => {
+          if (isCancelled) return;
+          if (cause === 'closed') end({ cause, outcome: 'closed', request });
+          else reconnect(session);
+        }),
+        session.onMessage((message) => handleMessage(session, message)),
+      ];
+    };
+
+    /** The connection dropped, but the host may still be there. The game stays on screen meanwhile. */
+    const reconnect = (lost: RoomSession) => {
+      for (const stop of stops.splice(0)) stop();
+      opened = undefined;
+      setIsReconnecting(true);
+      const memory: RoomMemory = {
+        code: lost.room().code,
+        name,
+        role: 'guest',
+        token: lost.token,
+      };
+      returnToRoom({ isCancelled: () => isCancelled, memory, network })
+        .then((session) => {
+          // The host repeats the chat along with the match.
+          if (!isCancelled) setChat([]);
+          attach(session);
+        })
+        .catch(() => {
+          if (!isCancelled) end({ cause: 'lost', outcome: 'closed', request });
+        });
+    };
+
+    openSession(request, network, saveSnapshot, () => isCancelled)
+      .then(attach)
       .catch((error: unknown) => {
         if (isCancelled) return;
+        if (request.role === 'return') {
+          end({ cause: 'lost', outcome: 'closed', request });
+          return;
+        }
         const reason = error instanceof RoomNetworkError ? error.reason : 'unavailable';
-        setConnection({ outcome: 'failed', reason, request });
+        end({ outcome: 'failed', reason, request });
       });
 
     return () => {
       isCancelled = true;
       for (const stop of stops) stop();
+      // This only runs when the person goes elsewhere. A refresh ends the page without it.
+      forgetRoom();
       opened?.leave();
     };
   }, [addChat, request]);
 
   const open = useCallback((next: RoomRequest) => {
     chatLimiter.current = null;
+    ownScoreRef.current = null;
+    setIsReconnecting(false);
     setChat([]);
     setConnection(null);
     setMatch(null);
@@ -196,6 +284,8 @@ export function useRoomSession() {
   }, []);
 
   const leave = useCallback(() => {
+    forgetRoom();
+    setIsReconnecting(false);
     setChat([]);
     setRequest(null);
     setConnection(null);
@@ -206,6 +296,7 @@ export function useRoomSession() {
   const current = connection && connection.request === request ? connection : null;
   const session = current?.outcome === 'open' ? current.session : null;
   const matchId = match?.matchId;
+  const matchInbox = match?.inbox;
 
   const sendChat = useCallback(
     (text: string): boolean => {
@@ -227,32 +318,37 @@ export function useRoomSession() {
 
   const reportScore = useCallback(
     (score: number) => {
-      if (!session) return;
+      if (!session || matchId === undefined) return;
+      ownScoreRef.current = { matchId, score };
       session.send({ kind: 'score', score });
       setScores((previous) => ({ ...previous, [session.localSeatId]: score }));
     },
-    [session]
+    [matchId, session]
   );
 
   const online: null | OnlineMatch = useMemo(
     () =>
-      session && matchId !== undefined
+      session && matchId !== undefined && matchInbox
         ? {
             localSeatId: session.localSeatId,
+            readPrivateNote: () => readPrivateNote(matchName(session.room().code, matchId)),
             send: (payload, turn) => session.send({ kind: 'move', payload, turn }),
-            subscribe: (listener) => inbox.current.subscribe(listener),
+            subscribe: (listener) => matchInbox.subscribe(listener),
+            writePrivateNote: (note) =>
+              writePrivateNote(matchName(session.room().code, matchId), note),
           }
         : null,
-    [matchId, session]
+    [matchId, matchInbox, session]
   );
 
   const state: RoomState = (() => {
     if (!request) return { phase: 'idle' };
     if (!current) return { phase: 'connecting' };
     if (current.outcome === 'failed') return { phase: 'failed', reason: current.reason };
-    if (current.outcome === 'closed') return { phase: 'closed' };
+    if (current.outcome === 'closed') return { cause: current.cause, phase: 'closed' };
     return {
       isHost: current.session.isHost,
+      isReconnecting,
       localSeatId: current.session.localSeatId,
       match,
       phase: 'ready',
@@ -275,26 +371,35 @@ export function useRoomSession() {
   };
 }
 
-/** The room's host picks a game on arrival when the request names one, or when a match was asked for. */
+/** A new room starts with the game asked for, or the default. An opponent's game is agreed when they come. */
 function chooseOpeningGame(request: RoomRequest, session: RoomSession) {
-  if (!session.isHost || request.role === 'guest') return;
-  const game =
-    request.gameSlug !== null && request.gameSlug !== undefined
-      ? ONLINE_GAMES.find((candidate) => candidate.slug === request.gameSlug)
-      : request.role === 'match'
-        ? pickRandomOnlineGame()
-        : undefined;
+  if (request.role !== 'host') return;
+  const gameSlug = request.gameSlug ?? DEFAULT_ROOM_GAME;
+  const game = ONLINE_GAMES.find((candidate) => candidate.slug === gameSlug);
   if (game) session.chooseGame({ difficulty: 'medium', gameSlug: game.slug, ...seatRangeOf(game) });
 }
 
-async function openSession(request: RoomRequest, network: RoomNetwork): Promise<RoomSession> {
+async function openSession(
+  request: RoomRequest,
+  network: RoomNetwork,
+  onSnapshot: (snapshot: HostSnapshot) => void,
+  isCancelled: () => boolean
+): Promise<RoomSession> {
   // Without a connection nothing can work, so say so at once instead of after a long wait.
   if (!navigator.onLine && network === peerRoomNetwork) throw new RoomNetworkError('unavailable');
+  if (request.role === 'return') {
+    return returnToRoom({ isCancelled, memory: request.memory, network, onSnapshot });
+  }
   if (request.role === 'guest') {
     return joinRoom({ code: request.code, name: request.name, network });
   }
   if (request.role === 'match') {
-    return findOpponent({ bucket: bucketFor(request.gameSlug), name: request.name, network });
+    return findOpponent({
+      name: request.name,
+      network,
+      onSnapshot,
+      wantedGame: request.gameSlug,
+    });
   }
   for (let attempt = 1; ; attempt += 1) {
     try {
@@ -303,6 +408,7 @@ async function openSession(request: RoomRequest, network: RoomNetwork): Promise<
         code: createRoomCode(),
         name: request.name,
         network,
+        onSnapshot,
       });
     } catch (error) {
       const isCodeTaken = error instanceof RoomNetworkError && error.reason === 'code-taken';

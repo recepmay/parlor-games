@@ -7,10 +7,11 @@ import type { GameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
-import { useContent, useT } from '@/libraries/contexts/i18n-context';
+import { useLocalized, useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
 import { drawFresh } from '@/libraries/utilities/fresh-picks';
 import { pick } from '@/libraries/utilities/random';
+import englishContent from '@/locales/en/content/word-hunt.json';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -26,6 +27,9 @@ import {
 } from './word-hunt.logic';
 import styles from './word-hunt.module.scss';
 
+/** One entry for every language. Only this game downloads it. */
+const CONTENT = { en: englishContent };
+
 type Finder = 'cpu' | 'you';
 
 const key = (cell: Cell) => `${cell.row}-${cell.col}`;
@@ -39,7 +43,7 @@ function cellAt(x: number, y: number): Cell | null {
 function WordHunt({ difficulty, onFinish }: GameProps) {
   const { t } = useT();
   const later = useLater();
-  const { wordHunt } = useContent();
+  const wordHunt = useLocalized(CONTENT);
   const theme = useMemo(
     () =>
       drawFresh(

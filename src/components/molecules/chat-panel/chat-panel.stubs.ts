@@ -1,6 +1,7 @@
 import type { ChatPanelProps } from './chat-panel';
 
 export const CHAT_PANEL_STUB: ChatPanelProps = {
+  closeLabel: 'Close chat',
   emptyLabel: 'No messages yet.',
   inputLabel: 'Message',
   label: 'Chat',

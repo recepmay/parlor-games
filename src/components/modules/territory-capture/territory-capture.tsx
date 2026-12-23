@@ -11,9 +11,12 @@ import SegmentedControl from '@/components/atoms/segmented-control/segmented-con
 import StatusLine from '@/components/atoms/status-line/status-line';
 import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
+import { useCpuTurn } from '@/libraries/hooks/use-cpu-turn';
 import { useGridNavigation } from '@/libraries/hooks/use-grid-navigation';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
 import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
+import { useSideNames } from '@/libraries/hooks/use-side-names';
+import { useTurnCue } from '@/libraries/hooks/use-turn-cue';
 import { type IndexMove, parseIndexMove } from '@/libraries/utilities/online-moves';
 import { opponentOf, outcomeFor, type Player } from '@/libraries/utilities/two-player';
 import layout from '@/styles/layout.module.scss';
@@ -21,6 +24,7 @@ import layout from '@/styles/layout.module.scss';
 import {
   BOARD_SIZES,
   type BoardSize,
+  chooseCpuCell,
   claimableCells,
   claimCell,
   countCells,
@@ -48,7 +52,7 @@ function startingGame(isOnline: boolean): null | TerritoryState {
   return created.ok ? created.state : null;
 }
 
-function TerritoryCapture({ onFinish, online, players }: GameProps) {
+function TerritoryCapture({ difficulty, mode, onFinish, online, players }: GameProps) {
   const { t } = useT();
   const [size, setSize] = useState<BoardSize>(8);
   const [turnsPerPlayer, setTurnsPerPlayer] = useState<number>(12);
@@ -61,12 +65,10 @@ function TerritoryCapture({ onFinish, online, players }: GameProps) {
     onRemoteMove: handleRemoteMove,
     parseMove: parseCell,
   });
-  // Online, each person plays from their own device under the name they gave the room.
-  const names: Record<Player, string> = {
-    1: (isOnline && players[0]?.name) || t('common.player1'),
-    2: (isOnline && players[1]?.name) || t('common.player2'),
-  };
-  const isMyTurn = !isOnline || game?.turn === localPlayer;
+  const isAgainstCpu = mode === 'cpu';
+  const names = useSideNames({ isAgainstCpu, isOnline, players });
+  const isMyTurn = (!isOnline && !isAgainstCpu) || game?.turn === localPlayer;
+  useTurnCue(isOnline && game?.status === 'playing' && isMyTurn);
 
   const claimable = useMemo(
     () =>
@@ -76,9 +78,32 @@ function TerritoryCapture({ onFinish, online, players }: GameProps) {
 
   /** A cell another person claimed on their device. */
   function handleRemoteMove(move: IndexMove, player: Player) {
-    if (!game || game.turn !== player) return;
-    const claimed = claimCell(game, move.index);
-    if (claimed.ok) setGame(claimed.state);
+    if (game?.turn === player) claim(move.index);
+  }
+
+  /** Claims a cell for whoever is to move, and says so when the other side has to pass. */
+  function claim(cell: number) {
+    if (!game) return;
+    const claimed = claimCell(game, cell);
+    if (!claimed.ok) return;
+    setRefusal(null);
+    setNotice(
+      hasPassed(game, claimed.state)
+        ? { name: names[opponentOf(game.turn)], next: names[game.turn] }
+        : null
+    );
+    setGame(claimed.state);
+  }
+
+  useCpuTurn({
+    isCpuTurn: isAgainstCpu && game?.status === 'playing' && game.turn === 2,
+    onTurn: playCpuTurn,
+    position: game,
+  });
+
+  function playCpuTurn() {
+    const cell = game ? chooseCpuCell(game, difficulty) : undefined;
+    if (cell !== undefined) claim(cell);
   }
 
   const result = useMemo<GameResult | null>(() => {
@@ -147,13 +172,7 @@ function TerritoryCapture({ onFinish, online, players }: GameProps) {
       );
       return;
     }
-    setRefusal(null);
-    setNotice(
-      hasPassed(game, move.state)
-        ? { name: names[opponentOf(game.turn)], next: names[game.turn] }
-        : null
-    );
-    setGame(move.state);
+    claim(cell);
     if (isOnline) sendMove({ index: cell });
   };
 
@@ -179,8 +198,8 @@ function TerritoryCapture({ onFinish, online, players }: GameProps) {
   const cellLabel = (cell: number, owner: 0 | Player) => {
     const description = {
       0: claimable.has(cell) ? t('play.territory.canClaim') : t('play.territory.unclaimed'),
-      1: t('play.territory.ownedByFirst'),
-      2: t('play.territory.ownedBySecond'),
+      1: t('play.territory.ownedBy', { name: names[1] }),
+      2: t('play.territory.ownedBy', { name: names[2] }),
     }[owner];
     return t('play.territory.cellLabel', {
       column: (cell % game.size) + 1,
@@ -239,7 +258,9 @@ function TerritoryCapture({ onFinish, online, players }: GameProps) {
       <p className={layout.hint}>
         {t('play.territory.turnsLeft', {
           first: turnsLeft(game, 1),
+          firstName: names[1],
           second: turnsLeft(game, 2),
+          secondName: names[2],
         })}
       </p>
       <StatusLine tone={status.tone}>{status.text}</StatusLine>

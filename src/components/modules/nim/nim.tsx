@@ -11,13 +11,17 @@ import SegmentedControl from '@/components/atoms/segmented-control/segmented-con
 import StatusLine from '@/components/atoms/status-line/status-line';
 import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
+import { useCpuTurn } from '@/libraries/hooks/use-cpu-turn';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
 import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
+import { useSideNames } from '@/libraries/hooks/use-side-names';
+import { useTurnCue } from '@/libraries/hooks/use-turn-cue';
 import { parsePileMove, type PileMove } from '@/libraries/utilities/online-moves';
 import { outcomeFor, type Player } from '@/libraries/utilities/two-player';
 import layout from '@/styles/layout.module.scss';
 
 import {
+  chooseCpuTake,
   createNim,
   MAX_PILE_SIZE,
   MAX_PILES,
@@ -26,6 +30,7 @@ import {
   type NimState,
   objectsTakenBy,
   PRESETS,
+  takenFrom,
   takeObjects,
 } from './nim.logic';
 import styles from './nim.module.scss';
@@ -58,7 +63,7 @@ const clampPileSize = (size: number) =>
     Math.max(MIN_PILE_SIZE, Number.isFinite(size) ? Math.round(size) : MIN_PILE_SIZE)
   );
 
-function Nim({ onFinish, online, players }: GameProps) {
+function Nim({ difficulty, mode, onFinish, online, players }: GameProps) {
   const { t } = useT();
   const [preset, setPreset] = useState<PresetChoice>('classic');
   const [rules, setRules] = useState<Rules>('normal');
@@ -70,12 +75,10 @@ function Nim({ onFinish, online, players }: GameProps) {
     onRemoteMove: handleRemoteMove,
     parseMove: parseTake,
   });
-  // Online, each person plays from their own device under the name they gave the room.
-  const names: Record<Player, string> = {
-    1: (isOnline && players[0]?.name) || t('common.player1'),
-    2: (isOnline && players[1]?.name) || t('common.player2'),
-  };
-  const isMyTurn = !isOnline || game?.turn === localPlayer;
+  const isAgainstCpu = mode === 'cpu';
+  const names = useSideNames({ isAgainstCpu, isOnline, players });
+  const isMyTurn = (!isOnline && !isAgainstCpu) || game?.turn === localPlayer;
+  useTurnCue(isOnline && game?.status === 'playing' && isMyTurn);
 
   /** Objects another person took on their device. */
   function handleRemoteMove(move: PileMove, player: Player) {
@@ -85,6 +88,18 @@ function Nim({ onFinish, online, players }: GameProps) {
       setGame(taken.state);
       setSelection(null);
     }
+  }
+
+  useCpuTurn({
+    isCpuTurn: isAgainstCpu && game?.status === 'playing' && game.turn === 2,
+    onTurn: playCpuTurn,
+    position: game,
+  });
+
+  function playCpuTurn() {
+    const take = game && chooseCpuTake(game, difficulty);
+    const taken = game && take && takeObjects(game, take.pileIndex, take.count);
+    if (taken?.ok) setGame(taken.state);
   }
 
   const result = useMemo<GameResult | null>(() => {
@@ -276,6 +291,10 @@ function Nim({ onFinish, online, players }: GameProps) {
                   />
                 );
               })}
+              {/* What was taken leaves an empty place, so a pile never gets shorter or narrower. */}
+              {Array.from({ length: takenFrom(game, pileIndex) }, (_, takenIndex) => (
+                <span aria-hidden="true" className={styles.taken} key={`taken-${takenIndex}`} />
+              ))}
             </div>
           </div>
         ))}

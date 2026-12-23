@@ -3,7 +3,9 @@
 .area {
   position: relative;
   width: 100%;
-  max-width: min(rem(608), 70vh);
+
+  /* The tray is below the picture, so together they are 1.8 times as high as they are wide. */
+  max-width: min(rem(608), max(rem(256), calc((100dvh - rem(364)) / 1.8)));
   margin-inline: auto;
   border-radius: 0;
   background: var(--color-surface-sunken);
@@ -11,11 +13,16 @@
   user-select: none;
 }
 
+/* The tray beside the picture: almost twice as wide as it is high. */
+.area[data-tray='beside'] {
+  max-width: max(rem(640), calc((100dvh - rem(400)) * 1.8));
+}
+
 /* The faint picture shows where the pieces go. */
 .frame {
   position: absolute;
   inset-block-start: 0;
-  inset-inline: 0;
+  inset-inline-start: 0;
   border: rem(2) dashed var(--color-control-border);
   border-radius: var(--radius-sm);
   background-size: 100% 100%;
@@ -58,8 +65,8 @@
 }
 
 .source {
-  width: rem(72);
-  height: rem(72);
+  width: rem(56);
+  height: rem(56);
   border: rem(2) solid var(--color-control-border);
   border-radius: var(--radius-sm);
   background-size: 100% 100%;

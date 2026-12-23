@@ -8,12 +8,13 @@ import type { LevelGameProps } from '@/types/game';
 import Keycap from '@/components/atoms/keycap/keycap';
 import LetterSlots from '@/components/atoms/letter-slots/letter-slots';
 import StatusLine from '@/components/atoms/status-line/status-line';
-import { useContent, useT } from '@/libraries/contexts/i18n-context';
+import { useLocalized, useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
 import { drawFresh } from '@/libraries/utilities/fresh-picks';
 import { wordsForTier } from '@/libraries/utilities/levels';
 import { pick } from '@/libraries/utilities/random';
+import englishContent from '@/locales/en/content/hangman.json';
 import layout from '@/styles/layout.module.scss';
 
 import HangmanFigure from './components/hangman-figure';
@@ -31,6 +32,9 @@ import {
 } from './hangman.logic';
 import styles from './hangman.module.scss';
 
+/** One entry for every language. Only this game downloads it. */
+const CONTENT = { en: englishContent };
+
 const ROWS = ['abcdefghi', 'jklmnopqr', 'stuvwxyz'];
 
 /** How long the figure celebrates before the result panel takes over. */
@@ -39,7 +43,7 @@ const LOSS_PAUSE_MS = 3200;
 
 function Hangman({ difficulty, onFinish }: LevelGameProps) {
   const { t } = useT();
-  const { hangman } = useContent();
+  const hangman = useLocalized(CONTENT);
   const later = useLater();
   const round = useMemo(() => {
     const category = pick(hangman.categories);

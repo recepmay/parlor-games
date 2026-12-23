@@ -1,3 +1,8 @@
+/** The first letter of a name, for a round picture. Counts an emoji as one letter. */
+export function initialOf(name: string): string {
+  return ([...name.trim()][0] ?? '?').toUpperCase();
+}
+
 export function levenshtein(firstText: string, secondText: string): number {
   if (firstText === secondText) return 0;
   if (!firstText.length) return secondText.length;

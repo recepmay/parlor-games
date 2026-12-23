@@ -8,10 +8,10 @@
 
 .gate {
   /*
-   * Wide fields use the room they are given. The height never passes 66% of the screen, so a tall
+   * Wide fields use the room they are given. The height never passes that of a board, so a tall
    * field stays a moderate frame instead of a long strip.
    */
-  width: min(100%, rem(960), calc(72dvh * var(--aspect, 1)));
+  width: min(100%, rem(960), calc(var(--board-height) * var(--aspect, 1)));
   border-radius: 0;
 }
 

@@ -70,6 +70,7 @@ function MathDuel({ difficulty, onFinish }: GameProps) {
       <div className={layout.stack}>
         <ScoreBoard
           cpu={{ label: names[2], score: duel.scores[2] }}
+          middle={t('play.mathDuel.secondsLeft', { seconds: TURN_SECONDS })}
           you={{ label: names[1], score: duel.scores[1] }}
         />
         <PassScreen

@@ -71,4 +71,28 @@ describe('GameTemplate', () => {
 
     expect(screen.getByRole('radio', { name: 'Hard' })).toBeChecked();
   });
+
+  it('shows the result in the place of the round info, so that nothing on the page moves', async () => {
+    render(
+      <I18nProvider>
+        <GameTemplate slug="guess-the-number" />
+      </I18nProvider>
+    );
+    const info = screen.getByLabelText('Round info');
+    await screen.findByText(/^The number is between/);
+
+    // Halving the range finds any number from 1 to 100 in seven guesses.
+    for (let guess = 0; guess < 7 && !screen.queryByText(/^Found in/); guess++) {
+      const [lowest = 0, highest = 0] = (
+        screen.getByText(/^The number is between/).textContent.match(/\d+/g) ?? []
+      ).map(Number);
+      const field = screen.getByRole('textbox');
+      fireEvent.change(field, { target: { value: String(Math.floor((lowest + highest) / 2)) } });
+      fireEvent.submit(field);
+    }
+
+    const playAgain = await screen.findByRole('button', { name: 'Play again' });
+    expect(info.parentElement).toContainElement(playAgain);
+    expect(info).toBeInTheDocument();
+  });
 });

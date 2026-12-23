@@ -18,14 +18,16 @@ import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useBestTime } from '@/libraries/hooks/use-best-time';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
+import { useWideScreen } from '@/libraries/hooks/use-wide-screen';
 import { formatClock } from '@/libraries/utilities/clock';
 import { arrowKeySteps } from '@/libraries/utilities/keyboard';
 import { freshSeed, randomFromSeed } from '@/libraries/utilities/seeded-random';
+import { startVisibleInterval } from '@/libraries/utilities/visible-interval';
 import layout from '@/styles/layout.module.scss';
 
 import { generatePicture, pictureUrl } from './jigsaw.image';
 import {
-  areaHeight,
+  areaSize,
   completionPercent,
   createPuzzle,
   dropPiece,
@@ -33,6 +35,7 @@ import {
   isComplete,
   type JigsawState,
   movePiece,
+  moveTray,
   type Piece,
   placedCount,
   placeHint,
@@ -56,18 +59,25 @@ function Jigsaw({ difficulty, onFinish }: GameProps) {
   const bestTime = useBestTime(`jigsaw-${difficulty}`);
   const [seed, setSeed] = useState(() => freshSeed());
   const picture = useMemo(() => pictureUrl(generatePicture(randomFromSeed(seed))), [seed]);
-  const [game, setGame] = useState<JigsawState>(() => createPuzzle(grid, randomFromSeed(seed + 1)));
+  // Beside the picture on a wide screen, so picture, pieces and buttons are in view together.
+  const tray = useWideScreen() ? 'beside' : 'below';
+  const [game, setGame] = useState<JigsawState>(() =>
+    createPuzzle(grid, randomFromSeed(seed + 1), tray)
+  );
+  if (game.tray !== tray) setGame(moveTray(game, tray));
   const [seconds, setSeconds] = useState(0);
   const [lastSnap, setLastSnap] = useState<'hint' | 'snap' | null>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
   const area = useRef<HTMLDivElement>(null);
   const isFinished = isComplete(game);
-  const height = areaHeight(grid);
+  const { height, width } = areaSize(grid, game.tray);
 
   useEffect(() => {
     if (isFinished) return;
-    const timer = setInterval(() => setSeconds((current) => current + 1), ONE_SECOND_MILLISECONDS);
-    return () => clearInterval(timer);
+    return startVisibleInterval(
+      () => setSeconds((current) => current + 1),
+      ONE_SECOND_MILLISECONDS
+    );
   }, [isFinished, seed]);
 
   const result = useMemo<GameResult | null>(
@@ -93,7 +103,7 @@ function Jigsaw({ difficulty, onFinish }: GameProps) {
   const restart = () => {
     const next = freshSeed();
     setSeed(next);
-    setGame(createPuzzle(grid, randomFromSeed(next + 1)));
+    setGame(createPuzzle(grid, randomFromSeed(next + 1), tray));
     setSeconds(0);
     setLastSnap(null);
     setDrag(null);
@@ -104,7 +114,7 @@ function Jigsaw({ difficulty, onFinish }: GameProps) {
     const box = area.current?.getBoundingClientRect();
     if (!box || box.width === 0) return { x: 0, y: 0 };
     return {
-      x: ((event.clientX - box.left) / box.width) * grid.columns,
+      x: ((event.clientX - box.left) / box.width) * width,
       y: ((event.clientY - box.top) / box.height) * height,
     };
   };
@@ -175,14 +185,19 @@ function Jigsaw({ difficulty, onFinish }: GameProps) {
       <div
         aria-label={t('play.jigsaw.boardLabel')}
         className={styles.area}
+        data-tray={game.tray}
         ref={area}
         role="group"
-        style={{ aspectRatio: `${grid.columns} / ${height}` }}
+        style={{ aspectRatio: `${width} / ${height}` }}
       >
         <div
           aria-hidden
           className={styles.frame}
-          style={{ backgroundImage: `url("${picture}")`, height: `${(grid.rows / height) * 100}%` }}
+          style={{
+            backgroundImage: `url("${picture}")`,
+            height: `${(grid.rows / height) * 100}%`,
+            width: `${(grid.columns / width) * 100}%`,
+          }}
         />
         {game.pieces.map((piece) => (
           <button
@@ -205,9 +220,9 @@ function Jigsaw({ difficulty, onFinish }: GameProps) {
                 backgroundPosition: `${(piece.column / (grid.columns - 1)) * 100}% ${(piece.row / (grid.rows - 1)) * 100}%`,
                 backgroundSize: `${grid.columns * 100}% ${grid.rows * 100}%`,
                 height: `${(1 / height) * 100}%`,
-                left: `${(piece.x / grid.columns) * 100}%`,
+                left: `${(piece.x / width) * 100}%`,
                 top: `${(piece.y / height) * 100}%`,
-                width: `${(1 / grid.columns) * 100}%`,
+                width: `${(1 / width) * 100}%`,
                 zIndex: game.pieceOrder.indexOf(piece.id) + 1,
               } as CSSProperties
             }
@@ -225,10 +240,10 @@ function Jigsaw({ difficulty, onFinish }: GameProps) {
           role="img"
           style={{ backgroundImage: `url("${picture}")` }}
         />
-        <Button disabled={isFinished} onClick={hint} variant="secondary">
+        <Button disabled={isFinished} onClick={hint} size="sm" variant="secondary">
           {t('play.jigsaw.hint')}
         </Button>
-        <Button icon="restart" onClick={restart} variant="restart">
+        <Button icon="restart" onClick={restart} size="sm" variant="restart">
           {t('play.jigsaw.restart')}
         </Button>
       </div>

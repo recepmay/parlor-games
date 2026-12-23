@@ -3,7 +3,7 @@
 .grid {
   display: grid;
   gap: rem(2);
-  width: min(100%, rem(608), 70vh);
+  width: min(100%, rem(608), var(--board-height));
   margin-inline: auto;
   padding: var(--space-2);
   border-radius: var(--radius-lg);

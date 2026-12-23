@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
@@ -26,13 +26,10 @@ const ROOM: Room = {
 };
 
 const PROPS: RoomLobbyProps = {
-  chatLines: [],
   isHost: true,
-  isLookingForOpponent: false,
   localSeatId: 'seat-1',
   onChooseGame: () => undefined,
   onLeave: () => undefined,
-  onSendChat: () => true,
   onStart: () => undefined,
   room: ROOM,
 };
@@ -121,23 +118,25 @@ describe('RoomLobby', () => {
     expect(screen.getByRole('button', { name: 'Start match' })).toBeDisabled();
   });
 
-  it('warns that finding an opponent can take a while', () => {
-    vi.useFakeTimers();
-    renderLobby({ isLookingForOpponent: true });
+  it('asks for a difficulty only where it changes the match', () => {
+    const versus = renderLobby({ room: { ...ROOM, gameSlug: 'four-in-a-row', maxSeats: 2 } });
+    expect(screen.queryByRole('radiogroup', { name: 'Difficulty' })).toBeNull();
+    versus.unmount();
 
-    act(() => {
-      vi.advanceTimersByTime(21_000);
-    });
-
-    expect(screen.getByText(/Still looking/)).toBeInTheDocument();
-    vi.useRealTimers();
+    renderLobby({ room: { ...ROOM, gameSlug: 'flappy-bird' } });
+    expect(screen.getByRole('radiogroup', { name: 'Difficulty' })).toBeInTheDocument();
   });
 
-  it('says it is looking for an opponent, with nothing to pick or share', () => {
-    renderLobby({ isLookingForOpponent: true });
+  it('has no chat: talking starts with the match', () => {
+    renderLobby();
 
-    expect(screen.getByText(/Looking for someone to play with/)).toBeInTheDocument();
-    expect(screen.queryByRole('radio')).toBeNull();
+    expect(screen.queryByRole('log')).toBeNull();
+  });
+
+  it('stops inviting once the room is full', () => {
+    renderLobby({ room: { ...ROOM, capacity: 2 } });
+
+    expect(screen.queryByLabelText(/Room code/)).toBeNull();
   });
 
   it('has no accessibility violations', async () => {

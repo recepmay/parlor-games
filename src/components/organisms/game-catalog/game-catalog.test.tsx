@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 
+import { GAME_SLUGS } from '@/libraries/constants/games';
 import { I18nProvider } from '@/libraries/contexts/i18n-context';
 
 import GameCatalog from './game-catalog';
@@ -11,7 +12,7 @@ describe('GameCatalog', () => {
   it('has no accessibility violations', async () => {
     const { container } = render(
       <I18nProvider>
-        <GameCatalog />
+        <GameCatalog slugs={GAME_SLUGS} />
       </I18nProvider>
     );
 
@@ -21,7 +22,7 @@ describe('GameCatalog', () => {
   it('lists the games', () => {
     render(
       <I18nProvider>
-        <GameCatalog />
+        <GameCatalog slugs={GAME_SLUGS} />
       </I18nProvider>
     );
 
@@ -31,7 +32,7 @@ describe('GameCatalog', () => {
   it('narrows the games by what is typed', () => {
     render(
       <I18nProvider>
-        <GameCatalog />
+        <GameCatalog slugs={GAME_SLUGS} />
       </I18nProvider>
     );
     const before = screen.getAllByRole('listitem').length;
@@ -48,7 +49,7 @@ describe('GameCatalog', () => {
   it('finds multiplayer games by the word multiplayer', () => {
     render(
       <I18nProvider>
-        <GameCatalog />
+        <GameCatalog slugs={GAME_SLUGS} />
       </I18nProvider>
     );
 
@@ -62,7 +63,7 @@ describe('GameCatalog', () => {
   it('filters by how you play', () => {
     render(
       <I18nProvider>
-        <GameCatalog />
+        <GameCatalog slugs={GAME_SLUGS} />
       </I18nProvider>
     );
 
@@ -77,7 +78,7 @@ describe('GameCatalog', () => {
   it('says so, and offers to clear, when nothing matches', () => {
     render(
       <I18nProvider>
-        <GameCatalog />
+        <GameCatalog slugs={GAME_SLUGS} />
       </I18nProvider>
     );
 

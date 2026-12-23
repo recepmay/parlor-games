@@ -1,70 +1,96 @@
 @use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
 
 .root {
   display: grid;
-  gap: var(--space-4);
-  width: min(100%, rem(720));
+  gap: var(--space-6);
+  width: min(100%, rem(880));
   margin-inline: auto;
-  padding-block: var(--space-4) var(--space-7);
+  padding-block: var(--space-5) var(--space-7);
 }
 
 .header {
   display: grid;
+  gap: var(--space-4);
+}
+
+.intro,
+.cardText {
+  display: grid;
+  align-content: start;
   gap: var(--space-2);
 }
 
-.option,
-.invitation {
+.cards {
   display: grid;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: rem(2) solid var(--color-control-border);
-  border-radius: var(--radius-lg);
+  gap: var(--space-4);
+}
+
+/* Surface alone separates the cards. An outline around each made everything look equally urgent. */
+.card {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
   background: var(--color-surface);
 }
 
-.invitation {
-  border-color: var(--color-text);
-  background: var(--color-surface-sunken);
-}
-
-.hero {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-5);
-  border: rem(3) solid var(--color-text);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-sunken);
-}
-
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, rem(260)), 1fr));
-  gap: var(--space-4);
-  align-items: start;
-}
-
-.optionHeading {
+.joinRow {
   display: flex;
   gap: var(--space-2);
-  align-items: center;
+}
+
+.joinRow label {
+  flex: 1 1 0;
+}
+
+.codeError {
+  margin-block-start: calc(var(--space-2) * -1);
+  color: var(--crimson-300);
+  font-size: var(--size-sm);
+}
+
+.invitation {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  width: min(100%, rem(400));
+  margin-inline: auto;
+  padding-block: var(--space-6) var(--space-7);
+  text-align: center;
+}
+
+.invitation label {
+  width: 100%;
+  text-align: start;
 }
 
 .invitedCode {
-  margin: 0;
   font-family: var(--font-display);
   font-size: var(--size-2xl);
   font-weight: 800;
   letter-spacing: 0.18em;
+  text-indent: 0.18em;
 }
 
-.joinRow {
-  display: grid;
-  gap: var(--space-2);
-}
+@include media-query-from($breakpoint-medium) {
+  .header {
+    grid-template-columns: minmax(0, 1fr) rem(260);
+    align-items: end;
+  }
 
-.codeHint {
-  margin: 0;
-  font-size: var(--size-sm);
-  color: var(--color-text-muted);
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The last button of each card sits on the same line. */
+  .card {
+    grid-template-rows: 1fr auto auto;
+  }
+
+  .card:has(.codeError) {
+    grid-template-rows: 1fr auto auto auto;
+  }
 }

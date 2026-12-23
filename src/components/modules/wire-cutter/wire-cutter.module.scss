@@ -25,6 +25,9 @@
 }
 
 .clueList {
+  /* Room for three clues, so the wires stay in place from bomb to bomb. */
+  min-height: calc(3 * 1.5em + 2 * var(--space-1));
+  align-content: start;
   display: grid;
   gap: var(--space-1);
   margin: 0;
@@ -36,7 +39,7 @@
   grid-template-columns: repeat(var(--wire-count), minmax(0, 1fr));
   gap: var(--space-3);
   width: 100%;
-  max-width: min(rem(608), 70vh);
+  max-width: min(rem(608), var(--board-height));
   margin-inline: auto;
 }
 

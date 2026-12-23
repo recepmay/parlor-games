@@ -1,4 +1,4 @@
-import type { Difficulty } from '@/types/game';
+import type { Level } from '@/types/game';
 
 export const COLUMNS = 4;
 export const COLUMN_WIDTH = 80;
@@ -44,10 +44,12 @@ export interface StepResult {
   play: Play;
 }
 
-export const RULES: Record<Difficulty, Rules> = {
+export const RULES: Record<Level, Rules> = {
   easy: { goal: 30, startSpeed: 160 },
   hard: { goal: 80, startSpeed: 250 },
   medium: { goal: 50, startSpeed: 200 },
+  veryEasy: { goal: 20, startSpeed: 125 },
+  veryHard: { goal: 110, startSpeed: 295 },
 };
 
 export const columnOfKey = (key: string): null | number => {

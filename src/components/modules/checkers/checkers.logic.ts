@@ -1,3 +1,6 @@
+import type { Difficulty } from '@/types/game';
+
+import { chooseTurnMove, type TurnGame } from '@/libraries/utilities/turn-search';
 import { opponentOf, type Player } from '@/libraries/utilities/two-player';
 
 /**
@@ -189,3 +192,39 @@ export function playMove(state: CheckersState, from: number, to: number): MoveRe
   }
   return { ok: true, state: next };
 }
+
+const MAN_VALUE = 100;
+const KING_VALUE = 170;
+/** A man is worth a little more with every row it has advanced towards its crown. */
+const ADVANCE_VALUE = 4;
+const WIN_VALUE = 100_000;
+
+const pieceValue = (piece: Piece, square: number) => {
+  if (piece.kind === 'king') return KING_VALUE;
+  const rowsAdvanced = Math.abs(rowOf(square) - crownRowOf(opponentOf(piece.owner)));
+  return MAN_VALUE + rowsAdvanced * ADVANCE_VALUE;
+};
+
+const TURN_GAME: TurnGame<CheckersState, CheckersMove> = {
+  listMoves: legalMoves,
+  play: (state, move) => {
+    const played = playMove(state, move.from, move.to);
+    return played.ok ? played.state : state;
+  },
+  score: (state, player) => {
+    if (state.winner !== null) return state.winner === player ? WIN_VALUE : -WIN_VALUE;
+    return state.board.reduce((total, piece, square) => {
+      if (!piece) return total;
+      const value = pieceValue(piece, square);
+      return total + (piece.owner === player ? value : -value);
+    }, 0);
+  },
+  turnOf: (state) => state.turn,
+};
+
+/** The computer's next step or jump. It is asked again when it has to keep capturing. */
+export const chooseCpuMove = (
+  state: CheckersState,
+  difficulty: Difficulty,
+  random?: () => number
+): CheckersMove | undefined => chooseTurnMove(TURN_GAME, state, difficulty, random);

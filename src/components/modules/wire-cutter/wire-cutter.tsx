@@ -13,6 +13,7 @@ import { useBestScore } from '@/libraries/hooks/use-best-score';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
 import { focusOnMount } from '@/libraries/utilities/focus';
 import { freshSeed } from '@/libraries/utilities/seeded-random';
+import { startVisibleInterval } from '@/libraries/utilities/visible-interval';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -43,8 +44,7 @@ function WireCutter({ difficulty, onFinish }: GameProps) {
   // One tick a second while a bomb is live.
   useEffect(() => {
     if (!isPlaying) return;
-    const timer = setInterval(() => setGame((current) => tick(current)), ONE_SECOND_MILLISECONDS);
-    return () => clearInterval(timer);
+    return startVisibleInterval(() => setGame((current) => tick(current)), ONE_SECOND_MILLISECONDS);
   }, [game.puzzleNumber, isPlaying]);
 
   const result = useMemo<GameResult | null>(() => {
@@ -173,8 +173,8 @@ function WireCutter({ difficulty, onFinish }: GameProps) {
                 number: position + 1,
                 pattern:
                   wire.pattern === 'striped'
-                    ? t('play.wireCutter.clueStriped')
-                    : t('play.wireCutter.clueSolid'),
+                    ? t('play.wireCutter.patternStriped')
+                    : t('play.wireCutter.patternSolid'),
                 state: isCut
                   ? isAnswer
                     ? t('play.wireCutter.stateDefused')

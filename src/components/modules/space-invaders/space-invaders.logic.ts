@@ -1,4 +1,4 @@
-import type { Difficulty } from '@/types/game';
+import type { Level } from '@/types/game';
 
 import { clamp, type Rectangle, rectanglesOverlap } from '@/libraries/utilities/collision';
 
@@ -123,10 +123,12 @@ function waveProgress(rules: Rules, wave: number): number {
   return rules.waves <= 1 ? 1 : Math.min(1, (wave - 1) / (rules.waves - 1));
 }
 
-export const RULES: Record<Difficulty, Rules> = {
+export const RULES: Record<Level, Rules> = {
   easy: { columns: 6, dropChance: 0.22, fireInterval: 1.5, rows: 4, speed: 26, waves: 2 },
   hard: { columns: 9, dropChance: 0.14, fireInterval: 0.75, rows: 5, speed: 44, waves: 4 },
   medium: { columns: 8, dropChance: 0.18, fireInterval: 1.1, rows: 5, speed: 34, waves: 3 },
+  veryEasy: { columns: 5, dropChance: 0.26, fireInterval: 2, rows: 3, speed: 20, waves: 1 },
+  veryHard: { columns: 9, dropChance: 0.11, fireInterval: 0.6, rows: 5, speed: 52, waves: 5 },
 };
 
 export type Event =

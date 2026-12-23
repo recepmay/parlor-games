@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
@@ -63,5 +63,27 @@ describe('Mancala', () => {
     expect(screen.getByText('Player 1 played pit 3 and goes again.')).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Player 1 store, stones: 1' })).toBeInTheDocument();
     expect(pit(1, 1)).toBeEnabled();
+  });
+
+  it('lets the computer answer a move, and locks the board while it thinks', () => {
+    vi.useFakeTimers();
+    render(
+      <I18nProvider>
+        <Mancala {...GAME_PROPS_STUB} mode="cpu" />
+      </I18nProvider>
+    );
+    fireEvent.click(screen.getByRole('button', { name: /^Your pit 1,/ }));
+    expect(screen.getByText(/CPU to play/)).toBeInTheDocument();
+
+    // The computer can go again, so it gets the time for several moves.
+    for (let turn = 0; turn < 12; turn += 1) {
+      act(() => {
+        vi.advanceTimersByTime(600);
+      });
+      if (screen.queryByText(/You to play/)) break;
+    }
+
+    expect(screen.getByText(/You to play/)).toBeInTheDocument();
+    vi.useRealTimers();
   });
 });

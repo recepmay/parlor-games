@@ -1,4 +1,4 @@
-import type { Difficulty } from '@/types/game';
+import type { Level } from '@/types/game';
 
 import { circleHitsRectangle } from '@/libraries/utilities/collision';
 
@@ -50,10 +50,12 @@ export interface StepResult {
   play: Play;
 }
 
-export const RULES: Record<Difficulty, Rules> = {
+export const RULES: Record<Level, Rules> = {
   easy: { goal: 5, minimumGap: 120, startGap: 150, startSpeed: 90 },
   hard: { goal: 15, minimumGap: 95, startGap: 115, startSpeed: 120 },
   medium: { goal: 10, minimumGap: 105, startGap: 130, startSpeed: 105 },
+  veryEasy: { goal: 3, minimumGap: 135, startGap: 170, startSpeed: 78 },
+  veryHard: { goal: 20, minimumGap: 90, startGap: 105, startSpeed: 132 },
 };
 
 const PLAY_HEIGHT = FIELD_HEIGHT - GROUND_HEIGHT;

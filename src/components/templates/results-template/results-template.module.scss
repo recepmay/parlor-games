@@ -1,0 +1,88 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  padding-block-start: var(--space-4);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-3);
+  max-width: rem(640);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(rem(144), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.number {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.number dt {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+.number dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--size-xl);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2);
+  border-bottom: rem(1) solid var(--color-border);
+  text-align: end;
+}
+
+.table th:first-child {
+  padding-inline-start: 0;
+  text-align: start;
+}
+
+.table thead th {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
+
+.table tbody th {
+  font-weight: 650;
+}
+
+.table a {
+  display: inline-block;
+  padding-block: rem(4);
+}
+
+.notice {
+  min-height: 1.55em;
+  font-weight: 600;
+}

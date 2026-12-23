@@ -1,17 +1,17 @@
 'use client';
 
 import classNames from 'classnames';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import type { GameProps } from '@/types/game';
 
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
-import Button from '@/components/molecules/button/button';
 import StartGate from '@/components/molecules/start-gate/start-gate';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useLater } from '@/libraries/hooks/use-later';
 import { useWindowKey } from '@/libraries/hooks/use-window-key';
+import { openAudio } from '@/libraries/utilities/sounds';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -34,8 +34,6 @@ const LEAD_IN_MS = 600;
 const NEXT_ROUND_MS = 800;
 const PRESS_FLASH_MS = 220;
 
-type AudioWindow = Window & { webkitAudioContext?: typeof AudioContext };
-
 const bestKey = (difficulty: string) => `parlor:best:simon-says:${difficulty}`;
 
 /** Games only render in the browser, so storage can be read straight away when the game mounts. */
@@ -56,36 +54,19 @@ function SimonSays({ difficulty, onFinish }: GameProps) {
   const [input, setInput] = useState<Pad[]>([]);
   const [lit, setLit] = useState<null | Pad>(null);
   const [best, setBest] = useState(() => readBest(difficulty));
-  const [sound, setSound] = useState(false);
-  const audio = useRef<AudioContext | null>(null);
-
-  useEffect(
-    () => () => {
-      void audio.current?.close();
-      audio.current = null;
-    },
-    []
-  );
-
-  const playTone = useCallback(
-    (pad: Pad, durationMs: number) => {
-      if (!sound) return;
-      const Context = window.AudioContext ?? (window as AudioWindow).webkitAudioContext;
-      if (!Context) return;
-      audio.current ??= new Context();
-      const context = audio.current;
-      const oscillator = context.createOscillator();
-      const gain = context.createGain();
-      oscillator.frequency.value = TONES[pad] ?? TONES[0] ?? 261.63;
-      oscillator.type = 'sine';
-      gain.gain.setValueAtTime(0.15, context.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + durationMs / 1000);
-      oscillator.connect(gain).connect(context.destination);
-      oscillator.start();
-      oscillator.stop(context.currentTime + durationMs / 1000);
-    },
-    [sound]
-  );
+  const playTone = useCallback((pad: Pad, durationMs: number) => {
+    const context = openAudio();
+    if (!context) return;
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    oscillator.frequency.value = TONES[pad] ?? TONES[0] ?? 261.63;
+    oscillator.type = 'sine';
+    gain.gain.setValueAtTime(0.15, context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + durationMs / 1000);
+    oscillator.connect(gain).connect(context.destination);
+    oscillator.start();
+    oscillator.stop(context.currentTime + durationMs / 1000);
+  }, []);
 
   const playSequence = useCallback(
     (next: Pad[]) => {
@@ -210,17 +191,6 @@ function SimonSays({ difficulty, onFinish }: GameProps) {
           ))}
         </div>
       </StartGate>
-      <div className={layout.center}>
-        <Button
-          aria-pressed={sound}
-          icon="pic-music"
-          onClick={() => setSound((current) => !current)}
-          size="sm"
-          variant={sound ? 'primary' : 'secondary'}
-        >
-          {sound ? t('play.simonSays.soundOn') : t('play.simonSays.soundOff')}
-        </Button>
-      </div>
       <p className={layout.hint}>{t('play.simonSays.keys')}</p>
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
     </div>

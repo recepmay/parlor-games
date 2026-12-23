@@ -120,40 +120,6 @@ function Mastermind({ difficulty, onFinish }: GameProps) {
         you={{ label: t('play.mastermind.guesses'), score: rows.length }}
       />
 
-      <ol aria-label={t('play.mastermind.historyLabel')} className={styles.history}>
-        {rows.map((row, rowIndex) => (
-          <li
-            aria-label={t('play.mastermind.rowLabel', {
-              colors: row.pegs.map(colorName).join(', '),
-              exact: row.feedback.exact,
-              index: rowIndex + 1,
-              misplaced: row.feedback.misplaced,
-            })}
-            className={styles.row}
-            key={rowIndex}
-          >
-            <span aria-hidden="true" className={styles.pegs}>
-              {row.pegs.map((color, index) => (
-                <Peg color={color} key={index} symbol={PEG_SYMBOLS[color]} />
-              ))}
-            </span>
-            <span aria-hidden="true" className={styles.pins}>
-              {Array.from({ length: setup.length }, (_, index) => (
-                <span
-                  className={classNames(
-                    styles.pin,
-                    index < row.feedback.exact
-                      ? styles.pinExact
-                      : index < row.feedback.exact + row.feedback.misplaced && styles.pinMisplaced
-                  )}
-                  key={index}
-                />
-              ))}
-            </span>
-          </li>
-        ))}
-      </ol>
-
       {done && (
         <div className={styles.reveal}>
           <p className={styles.revealLabel}>{t('play.mastermind.secretWas')}</p>
@@ -208,6 +174,41 @@ function Mastermind({ difficulty, onFinish }: GameProps) {
           </div>
         </div>
       )}
+
+      {/* Under the workbench, which then stays where it is while the list grows. */}
+      <ol aria-label={t('play.mastermind.historyLabel')} className={styles.history}>
+        {rows.map((row, rowIndex) => (
+          <li
+            aria-label={t('play.mastermind.rowLabel', {
+              colors: row.pegs.map(colorName).join(', '),
+              exact: row.feedback.exact,
+              index: rowIndex + 1,
+              misplaced: row.feedback.misplaced,
+            })}
+            className={styles.row}
+            key={rowIndex}
+          >
+            <span aria-hidden="true" className={styles.pegs}>
+              {row.pegs.map((color, index) => (
+                <Peg color={color} key={index} symbol={PEG_SYMBOLS[color]} />
+              ))}
+            </span>
+            <span aria-hidden="true" className={styles.pins}>
+              {Array.from({ length: setup.length }, (_, index) => (
+                <span
+                  className={classNames(
+                    styles.pin,
+                    index < row.feedback.exact
+                      ? styles.pinExact
+                      : index < row.feedback.exact + row.feedback.misplaced && styles.pinMisplaced
+                  )}
+                  key={index}
+                />
+              ))}
+            </span>
+          </li>
+        ))}
+      </ol>
 
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
     </div>

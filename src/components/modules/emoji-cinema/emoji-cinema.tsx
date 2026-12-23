@@ -5,16 +5,20 @@ import { useMemo } from 'react';
 import type { LevelGameProps } from '@/types/game';
 
 import TypedRace, { type TypedItem } from '@/components/organisms/typed-race/typed-race';
-import { useContent, useT } from '@/libraries/contexts/i18n-context';
+import { useLocalized, useT } from '@/libraries/contexts/i18n-context';
 import { sampleForLevel } from '@/libraries/utilities/levels';
+import englishContent from '@/locales/en/content/emoji-cinema.json';
 
 import styles from './emoji-cinema.module.scss';
+
+/** One entry for every language. Only this game downloads it. */
+const CONTENT = { en: englishContent };
 
 const ROUNDS = 6;
 
 function EmojiCinema({ difficulty, onFinish }: LevelGameProps) {
   const { t } = useT();
-  const { emojiCinema } = useContent();
+  const emojiCinema = useLocalized(CONTENT);
   const items = useMemo<TypedItem[]>(
     () =>
       sampleForLevel(emojiCinema.titles, ROUNDS, difficulty, {

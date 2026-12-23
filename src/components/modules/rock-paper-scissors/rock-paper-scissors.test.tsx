@@ -24,6 +24,29 @@ describe('RockPaperScissors', () => {
   });
 
   describe('online', () => {
+    it('plays the rounds back after a refresh, with the picks of both people', () => {
+      const stub = createOnlineMatchStub('seat-1');
+      const { container } = render(
+        <I18nProvider>
+          <RockPaperScissors
+            {...GAME_PROPS_STUB}
+            mode="online"
+            online={stub.online}
+            players={ONLINE_PLAYERS_STUB}
+          />
+        </I18nProvider>
+      );
+
+      act(() => stub.deliver({ move: 'rock' }, 'seat-1'));
+      act(() => stub.deliver({ move: 'scissors' }, 'seat-2'));
+      act(() => stub.deliver({ move: 'paper' }, 'seat-1'));
+
+      // One round won, and the second waits for the other person.
+      expect(container).toHaveTextContent(/Ada\s*1/);
+      expect(screen.getByRole('status')).toHaveTextContent('Bo');
+      expect(stub.send).not.toHaveBeenCalled();
+    });
+
     const renderOnline = (localSeatId: string) => {
       const stub = createOnlineMatchStub(localSeatId);
       render(

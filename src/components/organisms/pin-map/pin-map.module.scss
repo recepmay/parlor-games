@@ -1,3 +1,5 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
 @use '@/styles/functions/units' as *;
 
 .wrapper {
@@ -6,7 +8,7 @@
 
 .frame {
   position: relative;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   overflow: hidden;
   background: var(--color-surface-sunken);
 }
@@ -104,4 +106,23 @@
   bottom: var(--space-2);
   display: flex;
   gap: var(--space-2);
+}
+
+/* Three named buttons do not fit on a phone, so only the icons are shown. Screen readers still get the names. */
+@include media-query-below($breakpoint-extraSmall) {
+  .controls button {
+    width: rem(44);
+    min-height: rem(44);
+    padding: 0;
+    gap: 0;
+  }
+
+  .controls button > span {
+    position: absolute;
+    width: rem(1);
+    height: rem(1);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }

@@ -6,16 +6,20 @@ import type { LevelGameProps } from '@/types/game';
 
 import Heading from '@/components/atoms/heading/heading';
 import TypedRace, { type TypedItem } from '@/components/organisms/typed-race/typed-race';
-import { useContent, useT } from '@/libraries/contexts/i18n-context';
+import { useLocalized, useT } from '@/libraries/contexts/i18n-context';
 import { sampleForLevel } from '@/libraries/utilities/levels';
+import englishContent from '@/locales/en/content/fill-the-word.json';
 
 import styles from './fill-the-word.module.scss';
+
+/** One entry for every language. Only this game downloads it. */
+const CONTENT = { en: englishContent };
 
 const ROUNDS = 8;
 
 function FillTheWord({ difficulty, onFinish }: LevelGameProps) {
   const { t } = useT();
-  const { fillTheWord } = useContent();
+  const fillTheWord = useLocalized(CONTENT);
   const items = useMemo<TypedItem[]>(
     () =>
       sampleForLevel(fillTheWord.clues, ROUNDS, difficulty, {

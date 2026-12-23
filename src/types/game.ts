@@ -10,13 +10,21 @@ export type Difficulty = 'easy' | 'hard' | 'medium';
 export interface OnlineMatch {
   /** The seat this device plays. */
   localSeatId: string;
+  /** What `writePrivateNote` kept for this match, or null. Plain data that still has to be checked. */
+  readPrivateNote: () => unknown;
   /** Tells the other seats about a move. `payload` must be plain data. `turn` counts moves from 0. */
   send: (payload: unknown, turn: number) => void;
   /**
    * Calls the listener for each move another seat makes, in order. Moves that arrived before the
-   * game started listening are delivered first. Meant for one listener at a time.
+   * game started listening are delivered first. After a refresh those are all the moves of the
+   * match, including the ones this seat made. Meant for one listener at a time.
    */
   subscribe: (listener: (payload: unknown, seatId: string) => void) => () => void;
+  /**
+   * Keeps something on this device that the others must not see, such as a hidden fleet, so that it
+   * is still there after the page is refreshed. `note` must be plain data.
+   */
+  writePrivateNote: (note: unknown) => void;
 }
 export const DIFFICULTIES: readonly Difficulty[] = ['easy', 'medium', 'hard'];
 
@@ -39,6 +47,11 @@ export interface GameProps {
   online?: OnlineMatch;
   /** Who is at the table. Games that only need one player can ignore it. */
   players: Roster;
+  /**
+   * Set in an online match of a score game: everybody gets the same number, and with it the same
+   * obstacles in the same order.
+   */
+  seed?: number;
 }
 
 /** What every game reports to the shell when a match ends. */

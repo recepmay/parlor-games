@@ -8,19 +8,22 @@ import type { GameProps, GameResult } from '@/types/game';
 import ScoreBoard from '@/components/atoms/score-board/score-board';
 import StatusLine from '@/components/atoms/status-line/status-line';
 import { useT } from '@/libraries/contexts/i18n-context';
+import { useCpuTurn } from '@/libraries/hooks/use-cpu-turn';
 import { useGridNavigation } from '@/libraries/hooks/use-grid-navigation';
 import { useMatchResult } from '@/libraries/hooks/use-match-result';
 import { useOnlineTurns } from '@/libraries/hooks/use-online-turns';
+import { useSideNames } from '@/libraries/hooks/use-side-names';
+import { useTurnCue } from '@/libraries/hooks/use-turn-cue';
 import { type IndexMove, parseIndexMove } from '@/libraries/utilities/online-moves';
 import { outcomeFor, type Player } from '@/libraries/utilities/two-player';
 import layout from '@/styles/layout.module.scss';
 
-import { countStones, newGame, placeStone, SIZE } from './five-in-a-row.logic';
+import { chooseCpuPoint, countStones, newGame, placeStone, SIZE } from './five-in-a-row.logic';
 import styles from './five-in-a-row.module.scss';
 
 const parseCell = (payload: unknown) => parseIndexMove(payload, SIZE * SIZE);
 
-function FiveInARow({ onFinish, online, players }: GameProps) {
+function FiveInARow({ difficulty, mode, onFinish, online, players }: GameProps) {
   const { t } = useT();
   const [state, setState] = useState(newGame);
   const [refusal, setRefusal] = useState<null | string>(null);
@@ -30,11 +33,24 @@ function FiveInARow({ onFinish, online, players }: GameProps) {
     onRemoteMove: handleRemoteMove,
     parseMove: parseCell,
   });
-  // Online, each person plays from their own device under the name they gave the room.
-  const firstName = (isOnline && players[0]?.name) || t('common.player1');
-  const secondName = (isOnline && players[1]?.name) || t('common.player2');
-  const names: Record<Player, string> = { 1: firstName, 2: secondName };
+  const isAgainstCpu = mode === 'cpu';
+  const names = useSideNames({ isAgainstCpu, isOnline, players });
+  const { 1: firstName, 2: secondName } = names;
   const playing = state.status === 'playing';
+  const isMyTurn = (!isOnline && !isAgainstCpu) || state.turn === localPlayer;
+  useTurnCue(isOnline && playing && isMyTurn);
+
+  useCpuTurn({
+    isCpuTurn: isAgainstCpu && state.status === 'playing' && state.turn === 2,
+    onTurn: playCpuTurn,
+    position: state,
+  });
+
+  function playCpuTurn() {
+    const point = chooseCpuPoint(state, difficulty);
+    const placed = point === undefined ? undefined : placeStone(state, point);
+    if (placed?.ok) setState(placed.state);
+  }
 
   const result = useMemo<GameResult | null>(() => {
     if (state.status === 'playing') return null;
@@ -59,8 +75,8 @@ function FiveInARow({ onFinish, online, players }: GameProps) {
   }
 
   const place = (index: number) => {
-    // Online, only the person whose turn it is can place a stone on this device.
-    if (isOnline && state.turn !== localPlayer) return;
+    // Nobody can place a stone on somebody else's turn.
+    if (!isMyTurn) return;
     const move = placeStone(state, index);
     if (!move.ok) {
       if (move.reason === 'occupied') setRefusal(t('play.fiveInARow.taken'));
@@ -114,11 +130,11 @@ function FiveInARow({ onFinish, online, players }: GameProps) {
           return (
             <button
               {...navigation.cellProps(index)}
-              aria-disabled={!playing || owner !== 0}
+              aria-disabled={!playing || !isMyTurn || owner !== 0}
               aria-label={t('play.fiveInARow.cellLabel', { column, row, state: occupant })}
               className={classNames(
                 styles.point,
-                playing && owner === 0 && styles.open,
+                playing && isMyTurn && owner === 0 && styles.open,
                 state.lastMove === index && styles.last,
                 state.line.includes(index) && styles.winning
               )}

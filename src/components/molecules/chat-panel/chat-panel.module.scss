@@ -1,168 +1,257 @@
 @use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
 @use '@/styles/mixins/seat-tone' as *;
+@use '@/styles/variables/breakpoints' as *;
 
-.root {
+/* Narrow screens: a button in the corner, and a sheet that opens over the page. */
+.dock {
+  position: fixed;
+  z-index: 5;
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
   display: grid;
   gap: var(--space-2);
-  padding: var(--space-3);
-  border: rem(2) solid var(--color-control-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  justify-items: end;
 }
 
-.title {
-  margin: 0;
-  font-size: var(--size-sm);
-  font-weight: 650;
+.dockHidden {
+  visibility: hidden;
 }
 
 .toggle {
-  display: flex;
-  gap: var(--space-2);
-  align-items: center;
-  inline-size: 100%;
-  min-height: rem(44);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: rem(52);
+  height: rem(52);
   padding: 0;
   border: 0;
-  background: none;
-  color: var(--color-text-muted);
-  font: inherit;
-  cursor: pointer;
-}
-
-.chevron {
-  transform: rotate(-90deg);
-  transition: transform var(--duration-fast) var(--ease-out);
-}
-
-.chevronOpen {
-  transform: none;
+  border-radius: 50%;
+  background: var(--color-action);
+  box-shadow: 0 rem(6) rem(20) rgb(0 0 0 / 40%);
+  color: var(--color-action-text);
 }
 
 .badge {
-  padding: rem(2) var(--space-2);
+  position: absolute;
+  top: rem(-4);
+  right: rem(-4);
+  display: grid;
+  place-items: center;
+  min-width: rem(22);
+  height: rem(22);
+  padding-inline: rem(6);
   border-radius: var(--radius-pill);
-  background: var(--color-text);
-  color: var(--color-surface);
+  background: var(--color-cpu-edge);
+  color: var(--on-brand);
+  font-size: var(--size-xs);
+  font-weight: 800;
+}
+
+.preview {
+  max-width: min(rem(260), 70vw);
+  padding: rem(8) rem(14);
+  border-radius: var(--radius-md);
+  background: var(--ink-100);
+  box-shadow: 0 rem(6) rem(20) rgb(0 0 0 / 40%);
+  font-size: var(--size-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: glimpse 5s ease-out forwards;
+}
+
+.panel {
+  position: fixed;
+  z-index: 6;
+  inset-inline: 0;
+  bottom: 0;
+  display: none;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: min(rem(440), 75dvh);
+  padding: var(--space-3) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--color-surface);
+  box-shadow: 0 rem(-8) rem(32) rgb(0 0 0 / 50%);
+}
+
+.panelOpen {
+  display: flex;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
   font-size: var(--size-sm);
   font-weight: 700;
 }
 
-.body {
+.close {
   display: grid;
-  gap: var(--space-2);
+  place-items: center;
+  width: rem(44);
+  height: rem(44);
+  margin-inline-end: calc(var(--space-2) * -1);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
 }
 
-.body[hidden] {
-  display: none;
-}
-
-.reactions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.reaction {
-  min-inline-size: rem(44);
-  min-block-size: rem(44);
-  border: rem(2) solid var(--color-control-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  font-size: var(--size-lg);
-  cursor: pointer;
-}
-
-.reaction:hover {
-  border-color: var(--color-text-muted);
-}
-
-.refused {
-  margin: 0;
-  font-size: var(--size-sm);
-  color: var(--color-text-muted);
-}
-
+/* The only part that gives way, so the panel keeps its size however much is said. */
 .list {
-  display: grid;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
   gap: var(--space-1);
-  align-content: start;
-  min-height: rem(96);
-  max-height: rem(200);
+  min-height: 0;
   overflow-y: auto;
-  padding: var(--space-2);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-sunken);
+  overscroll-behavior: contain;
 }
 
-.list:focus-visible {
-  outline: rem(3) solid var(--color-text);
-  outline-offset: rem(2);
+/* The first lines sit at the bottom, next to the box they were typed in. */
+.list > :first-child {
+  margin-block-start: auto;
 }
 
 .empty {
-  margin: 0;
-  font-size: var(--size-sm);
   color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  text-align: center;
 }
 
 .line {
   @include seat-tones;
 
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: 0;
+  display: grid;
+  justify-items: start;
+  max-width: 85%;
   font-size: var(--size-sm);
-  overflow-wrap: anywhere;
+  line-height: 1.4;
 }
 
 .author {
-  font-weight: 700;
+  padding-block-start: var(--space-1);
   color: var(--seat-text);
+  font-size: var(--size-xs);
+  font-weight: 700;
 }
 
 .text {
-  min-width: 0;
-  color: var(--color-text);
+  padding: rem(6) rem(12);
+  border-radius: var(--radius-md);
+  background: var(--ink-100);
+  overflow-wrap: anywhere;
+}
+
+.line[data-own='true'] {
+  align-self: flex-end;
+}
+
+.line[data-own='true'] .text {
+  background: var(--color-you);
+  color: var(--on-brand);
+}
+
+.refused {
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+
+.reactions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.reaction {
+  width: rem(44);
+  height: rem(40);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: var(--size-lg);
+  line-height: 1;
+}
+
+.reaction:hover,
+.close:hover {
+  background: var(--ink-100);
 }
 
 .form {
-  display: flex;
-  gap: var(--space-2);
+  position: relative;
 }
 
 .input {
-  flex: 1 1 auto;
-  min-width: 0;
+  width: 100%;
   min-height: rem(44);
-  padding: var(--space-2) var(--space-3);
-  border: rem(2) solid var(--color-control-border);
+  padding: rem(8) rem(52) rem(8) rem(16);
+  border: rem(1) solid var(--color-control-border);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
+  background: var(--color-surface-sunken);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
 }
 
 .send {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  inline-size: rem(44);
-  block-size: rem(44);
-  border: rem(2) solid var(--color-control-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text);
-  cursor: pointer;
+  position: absolute;
+  top: rem(4);
+  right: rem(4);
+  display: grid;
+  place-items: center;
+  width: rem(36);
+  height: rem(36);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-you);
+  color: var(--on-brand);
 }
 
 .send:disabled {
-  opacity: 0.5;
-  cursor: default;
+  background: transparent;
+  color: var(--color-text-muted);
 }
 
-.send:not(:disabled):hover {
-  border-color: var(--color-text-muted);
+/* Wide screens: always open in the column beside the game, never over the board. */
+@include media-query-from($breakpoint-large) {
+  .dock,
+  .close {
+    display: none;
+  }
+
+  .panel {
+    position: static;
+    display: flex;
+    height: rem(256);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    box-shadow: none;
+  }
+}
+
+@keyframes glimpse {
+  0% {
+    opacity: 0;
+    transform: translateY(rem(8));
+  }
+
+  6%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
 }

@@ -1,10 +1,10 @@
 @use '@/styles/functions/units' as *;
 
 .board {
-  width: min(100%, rem(608), 70vh);
+  width: min(100%, rem(608), var(--board-height));
   margin-inline: auto;
   padding: var(--space-3);
-  border-radius: calc(var(--radius-md) + var(--space-3));
+  border-radius: 0;
   background: var(--color-surface-sunken);
   box-shadow: inset 0 0 0 rem(2) var(--color-control-border);
 }
@@ -12,7 +12,7 @@
 .field {
   position: relative;
   aspect-ratio: 1;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   background-image:
     linear-gradient(to right, var(--color-control-border) rem(1), transparent rem(1)),
     linear-gradient(to bottom, var(--color-control-border) rem(1), transparent rem(1));
@@ -26,7 +26,7 @@
   right: calc(-1 * var(--space-3));
   width: var(--space-3);
   height: calc(100% / var(--size));
-  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  border-radius: 0;
   background: var(--color-success);
 }
 
@@ -103,6 +103,8 @@
 }
 
 .controls {
+  align-items: center;
+  min-height: rem(44);
   flex-wrap: wrap;
   gap: var(--space-3);
 }

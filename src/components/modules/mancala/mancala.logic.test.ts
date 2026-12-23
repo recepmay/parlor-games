@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  chooseCpuPit,
   FIRST_STORE,
   type MancalaState,
   newGame,
@@ -193,5 +194,11 @@ describe('the end of the game', () => {
     const state = play(position([0, 0, 0, 0, 0, 1, 20, 1, 0, 0, 0, 0, 0, 5]), 5);
 
     expect(state.winner).toBe(1);
+  });
+});
+
+describe('chooseCpuPit', () => {
+  it('takes the pit that gives another turn on the first move', () => {
+    expect(chooseCpuPit(newGame(), 'easy', () => 0.99)).toBe(2);
   });
 });

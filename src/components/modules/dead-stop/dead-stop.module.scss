@@ -1,5 +1,10 @@
 @use '@/styles/functions/units' as *;
 
+/* Room for two lines, because one kind of round explains more than the other. */
+.help {
+  min-height: 3em;
+}
+
 .bar {
   position: relative;
   height: rem(112);
@@ -12,6 +17,7 @@
 .fillBar {
   /* Room under the rail for the CPU's block, so it never reaches the controls below. */
   height: rem(152);
+  margin-bottom: 0;
 }
 
 .rope {

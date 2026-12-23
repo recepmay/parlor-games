@@ -4,6 +4,7 @@ import type { Player } from '@/libraries/utilities/two-player';
 
 import {
   type Cell,
+  chooseCpuPoint,
   countStones,
   findLine,
   type GameState,
@@ -217,5 +218,34 @@ describe('drawing', () => {
     expect(result.state.status).toBe('draw');
     expect(result.state.winner).toBeNull();
     expect(placeStone(result.state, 0)).toEqual({ ok: false, reason: 'finished' });
+  });
+});
+
+describe('chooseCpuPoint', () => {
+  /** Player 1 plays the first list, player 2 the second, in turn. */
+  const boardAfter = (first: readonly number[], second: readonly number[]) =>
+    first
+      .flatMap((point, index) => [point, second[index]])
+      .filter((point) => point !== undefined)
+      .reduce((state, point) => {
+        const placed = placeStone(state, point);
+        if (!placed.ok) throw new Error(placed.reason);
+        return placed.state;
+      }, newGame());
+
+  it('starts in the middle', () => {
+    expect(chooseCpuPoint(newGame(), 'hard')).toBe(84);
+  });
+
+  it('completes its own five', () => {
+    const state = boardAfter([0, 2, 4, 6, 8], [84, 85, 86, 87]);
+
+    expect([83, 88]).toContain(chooseCpuPoint(state, 'hard'));
+  });
+
+  it('stops a four of the other player', () => {
+    const state = boardAfter([84, 85, 86, 87], [83, 0, 2]);
+
+    expect(chooseCpuPoint(state, 'hard')).toBe(88);
   });
 });

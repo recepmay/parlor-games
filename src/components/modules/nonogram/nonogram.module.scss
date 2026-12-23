@@ -1,7 +1,10 @@
 @use '@/styles/functions/units' as *;
 
 .board {
-  --cell: min(#{rem(48)}, calc((min(100vw - #{rem(128)}, #{rem(608)}, 70vh)) / var(--size)));
+  --cell: min(
+    #{rem(48)},
+    calc((min(100vw - #{rem(128)}, #{rem(608)}, var(--board-height))) / var(--size))
+  );
 
   display: grid;
   grid-template-columns: auto repeat(var(--size), var(--cell));
@@ -29,6 +32,8 @@
 }
 
 .rowClue {
+  /* Wide enough that 1 2 1 never reads as 121. */
+  gap: rem(6);
   align-items: center;
   justify-content: flex-end;
   padding-right: var(--space-2);

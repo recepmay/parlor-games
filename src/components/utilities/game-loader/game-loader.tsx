@@ -38,19 +38,11 @@ const registry: Record<Exclude<GameSlug, LevelGameSlug>, ComponentType<GameProps
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
-  'brick-breaker': dynamic(() => import('@/components/modules/brick-breaker/brick-breaker'), {
-    loading: () => <GameSkeleton />,
-    ssr: false,
-  }),
   bullseye: dynamic(() => import('@/components/modules/bullseye/bullseye'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
   catapult: dynamic(() => import('@/components/modules/catapult/catapult'), {
-    loading: () => <GameSkeleton />,
-    ssr: false,
-  }),
-  'catch-it': dynamic(() => import('@/components/modules/catch-it/catch-it'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
@@ -77,31 +69,11 @@ const registry: Record<Exclude<GameSlug, LevelGameSlug>, ComponentType<GameProps
       ssr: false,
     }
   ),
-  'color-switch': dynamic(() => import('@/components/modules/color-switch/color-switch'), {
-    loading: () => <GameSkeleton />,
-    ssr: false,
-  }),
-  'cross-the-road': dynamic(() => import('@/components/modules/cross-the-road/cross-the-road'), {
-    loading: () => <GameSkeleton />,
-    ssr: false,
-  }),
   'dead-stop': dynamic(() => import('@/components/modules/dead-stop/dead-stop'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
-  'dino-runner': dynamic(() => import('@/components/modules/dino-runner/dino-runner'), {
-    loading: () => <GameSkeleton />,
-    ssr: false,
-  }),
   'dots-and-boxes': dynamic(() => import('@/components/modules/dots-and-boxes/dots-and-boxes'), {
-    loading: () => <GameSkeleton />,
-    ssr: false,
-  }),
-  'endless-jumper': dynamic(() => import('@/components/modules/endless-jumper/endless-jumper'), {
-    loading: () => <GameSkeleton />,
-    ssr: false,
-  }),
-  'falling-colors': dynamic(() => import('@/components/modules/falling-colors/falling-colors'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
@@ -121,10 +93,6 @@ const registry: Record<Exclude<GameSlug, LevelGameSlug>, ComponentType<GameProps
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
-  'flappy-bird': dynamic(() => import('@/components/modules/flappy-bird/flappy-bird'), {
-    loading: () => <GameSkeleton />,
-    ssr: false,
-  }),
   'four-in-a-row': dynamic(() => import('@/components/modules/four-in-a-row/four-in-a-row'), {
     loading: () => <GameSkeleton />,
     ssr: false,
@@ -135,13 +103,6 @@ const registry: Record<Exclude<GameSlug, LevelGameSlug>, ComponentType<GameProps
   }),
   'guess-the-number': dynamic(
     () => import('@/components/modules/guess-the-number/guess-the-number'),
-    {
-      loading: () => <GameSkeleton />,
-      ssr: false,
-    }
-  ),
-  'helicopter-escape': dynamic(
-    () => import('@/components/modules/helicopter-escape/helicopter-escape'),
     {
       loading: () => <GameSkeleton />,
       ssr: false,
@@ -242,10 +203,6 @@ const registry: Record<Exclude<GameSlug, LevelGameSlug>, ComponentType<GameProps
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
-  'pac-man': dynamic(() => import('@/components/modules/pac-man/pac-man'), {
-    loading: () => <GameSkeleton />,
-    ssr: false,
-  }),
   'paper-soccer': dynamic(() => import('@/components/modules/paper-soccer/paper-soccer'), {
     loading: () => <GameSkeleton />,
     ssr: false,
@@ -254,10 +211,6 @@ const registry: Record<Exclude<GameSlug, LevelGameSlug>, ComponentType<GameProps
     () => import('@/components/modules/penalty-shootout/penalty-shootout'),
     { loading: () => <GameSkeleton />, ssr: false }
   ),
-  'piano-tiles': dynamic(() => import('@/components/modules/piano-tiles/piano-tiles'), {
-    loading: () => <GameSkeleton />,
-    ssr: false,
-  }),
   'plate-code': dynamic(() => import('@/components/modules/plate-code/plate-code'), {
     loading: () => <GameSkeleton />,
     ssr: false,
@@ -314,14 +267,6 @@ const registry: Record<Exclude<GameSlug, LevelGameSlug>, ComponentType<GameProps
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
-  'snake-run': dynamic(() => import('@/components/modules/snake-run/snake-run'), {
-    loading: () => <GameSkeleton />,
-    ssr: false,
-  }),
-  'space-invaders': dynamic(() => import('@/components/modules/space-invaders/space-invaders'), {
-    loading: () => <GameSkeleton />,
-    ssr: false,
-  }),
   'spot-it': dynamic(() => import('@/components/modules/spot-it/spot-it'), {
     loading: () => <GameSkeleton />,
     ssr: false,
@@ -338,10 +283,6 @@ const registry: Record<Exclude<GameSlug, LevelGameSlug>, ComponentType<GameProps
     ssr: false,
   }),
   tangram: dynamic(() => import('@/components/modules/tangram/tangram'), {
-    loading: () => <GameSkeleton />,
-    ssr: false,
-  }),
-  'target-hunter': dynamic(() => import('@/components/modules/target-hunter/target-hunter'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
@@ -400,11 +341,39 @@ const registry: Record<Exclude<GameSlug, LevelGameSlug>, ComponentType<GameProps
 
 /** The games with five levels, see `level-games.ts`. */
 const levelRegistry: Record<LevelGameSlug, ComponentType<LevelGameProps>> = {
+  'brick-breaker': dynamic(() => import('@/components/modules/brick-breaker/brick-breaker'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
   capitals: dynamic(() => import('@/components/modules/capitals/capitals'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
+  'catch-it': dynamic(() => import('@/components/modules/catch-it/catch-it'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'color-switch': dynamic(() => import('@/components/modules/color-switch/color-switch'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'cross-the-road': dynamic(() => import('@/components/modules/cross-the-road/cross-the-road'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'dino-runner': dynamic(() => import('@/components/modules/dino-runner/dino-runner'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
   'emoji-cinema': dynamic(() => import('@/components/modules/emoji-cinema/emoji-cinema'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'endless-jumper': dynamic(() => import('@/components/modules/endless-jumper/endless-jumper'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'falling-colors': dynamic(() => import('@/components/modules/falling-colors/falling-colors'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
@@ -416,10 +385,21 @@ const levelRegistry: Record<LevelGameSlug, ComponentType<LevelGameProps>> = {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
+  'flappy-bird': dynamic(() => import('@/components/modules/flappy-bird/flappy-bird'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
   hangman: dynamic(() => import('@/components/modules/hangman/hangman'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
+  'helicopter-escape': dynamic(
+    () => import('@/components/modules/helicopter-escape/helicopter-escape'),
+    {
+      loading: () => <GameSkeleton />,
+      ssr: false,
+    }
+  ),
   'landmark-pin': dynamic(() => import('@/components/modules/landmark-pin/landmark-pin'), {
     loading: () => <GameSkeleton />,
     ssr: false,
@@ -428,7 +408,27 @@ const levelRegistry: Record<LevelGameSlug, ComponentType<LevelGameProps>> = {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),
+  'pac-man': dynamic(() => import('@/components/modules/pac-man/pac-man'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'piano-tiles': dynamic(() => import('@/components/modules/piano-tiles/piano-tiles'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
   scramble: dynamic(() => import('@/components/modules/scramble/scramble'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'snake-run': dynamic(() => import('@/components/modules/snake-run/snake-run'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'space-invaders': dynamic(() => import('@/components/modules/space-invaders/space-invaders'), {
+    loading: () => <GameSkeleton />,
+    ssr: false,
+  }),
+  'target-hunter': dynamic(() => import('@/components/modules/target-hunter/target-hunter'), {
     loading: () => <GameSkeleton />,
     ssr: false,
   }),

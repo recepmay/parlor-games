@@ -205,8 +205,9 @@ function CleanCut({ difficulty, onFinish }: GameProps) {
         )}
       </svg>
 
-      {open ? (
-        <fieldset className={styles.controls}>
+      {/* The sliders and the result share one place, so the button below them never moves. */}
+      <div className={styles.below}>
+        <fieldset className={classNames(styles.controls, !open && styles.controlsHidden)}>
           <legend className="visuallyHidden">{t('play.cleanCut.keyboardLegend')}</legend>
           <RangeField
             label={t('play.cleanCut.angle')}
@@ -223,32 +224,37 @@ function CleanCut({ difficulty, onFinish }: GameProps) {
             step={0.5}
             value={aim?.offset ?? 0}
           />
-          <Button disabled={!aim} icon="check" onClick={() => aim && commit(aim)} variant="accent">
+          <Button
+            disabled={!aim || !open}
+            icon="check"
+            onClick={() => aim && commit(aim)}
+            variant="accent"
+          >
             {t('play.cleanCut.cutButton')}
           </Button>
         </fieldset>
-      ) : null}
+        {reveal && (
+          <dl className={styles.result}>
+            <div>
+              <dt>{t('play.cleanCut.target')}</dt>
+              <dd>
+                {t('play.cleanCut.targetDetail', { big: 100 - round.target, small: round.target })}
+              </dd>
+            </div>
+            <div className={styles.youRow}>
+              <dt>{t('common.you')}</dt>
+              <dd>{detail(reveal.you)}</dd>
+            </div>
+            <div className={styles.cpuRow}>
+              <dt>{t('common.cpu')}</dt>
+              <dd>{detail(reveal.cpu)}</dd>
+            </div>
+          </dl>
+        )}
+      </div>
 
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
 
-      {reveal && (
-        <dl className={styles.result}>
-          <div>
-            <dt>{t('play.cleanCut.target')}</dt>
-            <dd>
-              {t('play.cleanCut.targetDetail', { big: 100 - round.target, small: round.target })}
-            </dd>
-          </div>
-          <div className={styles.youRow}>
-            <dt>{t('common.you')}</dt>
-            <dd>{detail(reveal.you)}</dd>
-          </div>
-          <div className={styles.cpuRow}>
-            <dt>{t('common.cpu')}</dt>
-            <dd>{detail(reveal.cpu)}</dd>
-          </div>
-        </dl>
-      )}
       <div className={layout.actionSlot}>
         {reveal && (
           <Button icon="next" iconAfter onClick={next} ref={nextRef} variant="accent">

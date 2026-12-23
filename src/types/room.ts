@@ -22,8 +22,16 @@ import type { PlayerSeat, Roster } from './players';
 export type MatchMessage =
   /** A line of chat. The host stamps the real seat before repeating it. */
   | { kind: 'chat'; seatId: string; text: string }
-  /** From a guest, right after connecting. */
-  | { kind: 'join'; name: string }
+  /** From the host to everybody: the room is over. A connection that drops without it may come back. */
+  | { kind: 'closed' }
+  /**
+   * From a guest, right after connecting. Somebody returning, for example after a refresh, proves
+   * with the token which seat is theirs. Somebody looking for an opponent also says which game
+   * they want, or null for any game.
+   */
+  | { kind: 'join'; name: string; token?: string; wantedGame?: null | string }
+  /** From a guest who chooses to go. A guest who just vanishes is waited for. */
+  | { kind: 'leave' }
   /** A move in a turn game. `payload` belongs to the game and must be plain, serialisable data. */
   | { kind: 'move'; payload: unknown; seatId: string; turn: number }
   /** To a guest the host cannot seat. */
@@ -32,8 +40,11 @@ export type MatchMessage =
   | { kind: 'room'; room: Room }
   /** A score game's final score for one seat. */
   | { kind: 'score'; score: number; seatId: string }
-  /** From the host to one guest, right after it joins: which seat is theirs. */
-  | { kind: 'seated'; seatId: string }
+  /**
+   * From the host to one guest, right after it joins: which seat is theirs, and the secret that
+   * lets them take it again.
+   */
+  | { kind: 'seated'; seatId: string; token?: string }
   /** From the host to everybody: the match begins. `seed` lets games that use it deal the same hand. */
   | { kind: 'start'; matchId: number; roster: Roster; seed: number };
 
@@ -43,7 +54,8 @@ export type MatchPayload =
   | { kind: 'move'; payload: unknown; turn: number }
   | { kind: 'score'; score: number };
 
-export type RefusalReason = 'full' | 'started';
+/** `other-game` is only used between people looking for an opponent. */
+export type RefusalReason = 'full' | 'other-game' | 'started';
 
 export interface Room {
   /** How many people the room holds, whatever the game. */
@@ -67,7 +79,9 @@ export interface Room {
 export type RoomCode = string;
 
 export interface RoomSeat extends PlayerSeat {
-  /** False while a player has left or lost their connection. */
+  /** True while a player has lost their connection and may still come back. */
+  isAway?: boolean;
+  /** False once a player has left, or has been away for too long. */
   isConnected: boolean;
 }
 

@@ -5,7 +5,7 @@
   grid-template-columns: repeat(var(--board-cells), minmax(0, 1fr));
   gap: var(--space-1);
   width: 100%;
-  max-width: min(rem(608), 70vh);
+  max-width: min(rem(608), var(--board-height));
   margin-inline: auto;
 }
 
