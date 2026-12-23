@@ -13,6 +13,16 @@ describe('PageTemplate', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it('starts with a link that skips the header', () => {
+    render(<PageTemplate {...PAGE_TEMPLATE_STUB} />);
+
+    expect(screen.getAllByRole('link')[0]).toHaveTextContent('Skip to content');
+    expect(screen.getAllByRole('link')[0]).toHaveAttribute(
+      'href',
+      `#${screen.getByRole('main').id}`
+    );
+  });
+
   it('shows the page content', () => {
     render(<PageTemplate {...PAGE_TEMPLATE_STUB} />);
 

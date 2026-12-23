@@ -82,7 +82,7 @@ function OneMoveAhead({ difficulty, mode, onFinish }: GameProps) {
       (player) => game.positions[player].column === column && game.positions[player].row === row
     );
     const state = tokenOf
-      ? t('play.oneMoveAhead.cellToken', { name: names[tokenOf] })
+      ? t('play.oneMoveAhead.cellToken', { name: names[tokenOf], number: tokenOf })
       : game.blocked[index]
         ? t('play.oneMoveAhead.cellUsed')
         : targets.some((cell) => cell.column === column && cell.row === row)

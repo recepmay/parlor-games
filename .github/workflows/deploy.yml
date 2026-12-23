@@ -15,7 +15,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Nothing is published unless lint, types and tests pass.
+  quality:
+    uses: ./.github/workflows/quality.yml
+
   build:
+    needs: quality
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,6 +34,8 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          # Link previews of shared rooms need the full address of the site.
+          NEXT_PUBLIC_SITE_ORIGIN: https://${{ github.repository_owner }}.github.io
           # Optional. A repository variable holding a JSON list of STUN/TURN servers, see ice-servers.ts.
           NEXT_PUBLIC_ICE_SERVERS: ${{ vars.ICE_SERVERS }}
       - uses: actions/upload-pages-artifact@v3

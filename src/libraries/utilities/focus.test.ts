@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { focusOnMount } from './focus';
 
@@ -11,6 +11,15 @@ describe('focusOnMount', () => {
     focusOnMount(button);
 
     expect(document.activeElement).toBe(button);
+  });
+
+  it('leaves the page where it is', () => {
+    const button = document.createElement('button');
+    const focus = vi.spyOn(button, 'focus');
+
+    focusOnMount(button);
+
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
   });
 
   it('ignores the call made when the element unmounts', () => {

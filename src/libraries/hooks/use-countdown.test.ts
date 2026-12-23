@@ -35,6 +35,22 @@ describe('useCountdown', () => {
     expect(onExpire).toHaveBeenCalledTimes(1);
   });
 
+  it('stands still while the tab is hidden, unless somebody is waiting for it', () => {
+    const isHidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+    const options = { durationSeconds: 10, isRunning: true, onExpire: vi.fn(), runKey: 1 };
+    const alone = renderHook(() => useCountdown(options));
+    const awaited = renderHook(() => useCountdown({ ...options, pausesWhenHidden: false }));
+
+    advanceSeconds(4);
+    expect(alone.result.current.secondsLeft).toBe(10);
+    expect(awaited.result.current.secondsLeft).toBe(6);
+
+    isHidden.mockReturnValue(false);
+    advanceSeconds(2);
+    expect(alone.result.current.secondsLeft).toBe(8);
+    isHidden.mockRestore();
+  });
+
   it('holds the remaining time while paused and carries on afterwards', () => {
     const { rerender, result } = renderHook(
       ({ isRunning }) =>

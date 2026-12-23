@@ -12,12 +12,18 @@ import '@/styles/app.scss';
 
 const { t } = getTranslator();
 
+// Link previews in chat apps need full addresses. The deploy workflow sets the real one.
+const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_ORIGIN || 'http://localhost:3000';
+
 export const metadata: Metadata = {
   description: t('site.metaDescription'),
+  metadataBase: new URL(SITE_ORIGIN),
+  openGraph: { siteName: t('site.name'), type: 'website' },
   title: {
     default: t('site.metaTitle', { count: GAMES.length }),
     template: `%s · ${t('site.name')}`,
   },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {

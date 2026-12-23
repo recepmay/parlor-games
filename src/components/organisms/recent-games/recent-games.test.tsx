@@ -1,0 +1,39 @@
+// @vitest-environment jsdom
+import { render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { axe } from 'vitest-axe';
+
+import { I18nProvider } from '@/libraries/contexts/i18n-context';
+import { rememberRecentGame } from '@/libraries/utilities/recent-games';
+
+import RecentGames from './recent-games';
+
+beforeEach(() => window.localStorage.clear());
+
+const renderRecentGames = () =>
+  render(
+    <I18nProvider>
+      <RecentGames />
+    </I18nProvider>
+  );
+
+describe('RecentGames', () => {
+  it('shows nothing before any game was opened', () => {
+    const { container } = renderRecentGames();
+
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('links to the games opened last, newest first, without accessibility violations', async () => {
+    rememberRecentGame('sudoku');
+    rememberRecentGame('reversi');
+
+    const { container } = renderRecentGames();
+
+    expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual([
+      'Reversi',
+      'Sudoku',
+    ]);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});

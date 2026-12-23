@@ -34,7 +34,7 @@ const advance = (milliseconds: number) =>
     vi.advanceTimersByTime(milliseconds);
   });
 const playerButton = (number: number) =>
-  screen.getByRole('button', { name: new RegExp(`^Player ${number}, key`) });
+  screen.getByRole('button', { name: new RegExp(`^Player ${number} `) });
 const pressPlayer = (number: number) => fireEvent.pointerDown(playerButton(number), { button: 0 });
 const startMatch = (name = /Start match/) => fireEvent.click(screen.getByRole('button', { name }));
 
@@ -57,7 +57,7 @@ describe('FastestFinger', () => {
     fireEvent.click(screen.getByRole('radio', { name: '4 players' }));
     startMatch();
 
-    expect(screen.getAllByRole('button', { name: /^Player \d, key/ })).toHaveLength(4);
+    expect(screen.getAllByRole('button', { name: /^Player \d Key/ })).toHaveLength(4);
     expect(window.localStorage.getItem('parlor:fastest-finger:players')).toBe('4');
   });
 
@@ -65,7 +65,7 @@ describe('FastestFinger', () => {
     renderGame();
     startMatch();
 
-    expect(screen.getAllByRole('button', { name: /^Player \d, key/ })).toHaveLength(2);
+    expect(screen.getAllByRole('button', { name: /^Player \d Key/ })).toHaveLength(2);
   });
 
   it('shows the signal after the random countdown, and gives the round to the first press', () => {

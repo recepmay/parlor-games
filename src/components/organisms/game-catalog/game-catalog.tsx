@@ -110,24 +110,26 @@ function GameCatalog() {
             />
           </div>
         </div>
-        <div aria-label={t('home.filterLabel')} className={styles.filters} role="group">
-          <Chip onClick={() => setFilter('all')} selected={filter === 'all'}>
-            {t('home.filterAll')}
-          </Chip>
-          {CATEGORIES.map((category) => (
-            <Chip
-              key={category}
-              onClick={() => setFilter(category)}
-              selected={filter === category}
-              swatch={`var(--cat-${category})`}
-            >
-              {t(`categories.${category}`)}
+        <div className={styles.filterRow}>
+          <div aria-label={t('home.filterLabel')} className={styles.filters} role="group">
+            <Chip onClick={() => setFilter('all')} selected={filter === 'all'}>
+              {t('home.filterAll')}
             </Chip>
-          ))}
+            {CATEGORIES.map((category) => (
+              <Chip
+                key={category}
+                onClick={() => setFilter(category)}
+                selected={filter === category}
+                swatch={`var(--cat-${category})`}
+              >
+                {t(`categories.${category}`)}
+              </Chip>
+            ))}
+          </div>
+          <p className={styles.count} role="status">
+            {t('home.count', { count: visible.length })}
+          </p>
         </div>
-        <p className={styles.count} role="status">
-          {t('home.count', { count: visible.length })}
-        </p>
       </div>
       {visible.length === 0 && (
         <div className={styles.empty}>

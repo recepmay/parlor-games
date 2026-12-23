@@ -1,7 +1,7 @@
 {
   "name": "parlor",
   "version": "1.0.0",
-  "description": "Parlor — 26 pocket games for quick duels",
+  "description": "Parlor: 100 pocket games to play alone, on one device or online",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

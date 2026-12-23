@@ -82,7 +82,7 @@ function Catapult({ difficulty, onFinish }: GameProps) {
       setTimeout(() => resolve('cpu'), cpuMs),
       setTimeout(() => resolve('none'), WORD_TIME_MS),
     ];
-    inputRef.current?.focus();
+    inputRef.current?.focus({ preventScroll: true });
     return () => timers.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- one schedule per word
   }, [wordIndex, loser, cpuMs]);

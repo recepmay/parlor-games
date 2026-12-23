@@ -1,3 +1,5 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
 @use '@/styles/functions/units' as *;
 
 .board {
@@ -9,6 +11,15 @@
   border-radius: calc(var(--radius-sm) + var(--space-2));
   background: var(--sun-600);
   box-shadow: 0 rem(6) 0 0 var(--sun-100);
+}
+
+/* On a phone the board uses the side padding too, so every point is at least 24 by 24 (WCAG 2.5.8). */
+@include media-query-below($breakpoint-extraSmall) {
+  .board {
+    width: calc(100% + 2 * var(--space-3));
+    margin-inline: calc(var(--space-3) * -1);
+    border-radius: 0;
+  }
 }
 
 .point {

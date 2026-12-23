@@ -2,6 +2,7 @@ import Heading from '@/components/atoms/heading/heading';
 import Text from '@/components/atoms/text/text';
 import ButtonLink from '@/components/molecules/button-link/button-link';
 import GameCatalog from '@/components/organisms/game-catalog/game-catalog';
+import RecentGames from '@/components/organisms/recent-games/recent-games';
 import PageTemplate from '@/components/templates/page-template/page-template';
 import { GAMES } from '@/libraries/constants/games';
 import { getTranslator } from '@/libraries/getters/get-translator';
@@ -25,6 +26,7 @@ export default function HomePage() {
           </ButtonLink>
         </div>
       </section>
+      <RecentGames />
       <GameCatalog />
     </PageTemplate>
   );

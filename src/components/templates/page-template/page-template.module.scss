@@ -1,6 +1,32 @@
+@use '@/styles/functions/units' as *;
+
 .main {
   /* Takes the space left over, so the footer always rests at the bottom of the screen. */
   flex: 1 0 auto;
   margin-inline: auto;
   padding-block: var(--space-5) 0;
+}
+
+/* Focus lands here from the skip link only, so the outline would circle the whole page. */
+.main:focus {
+  outline: none;
+}
+
+/* The first stop for keyboard users. Out of sight until it has focus. */
+.skipLink {
+  position: absolute;
+  z-index: 10;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: rem(8) rem(16);
+  border-radius: var(--radius-pill);
+  background: var(--color-action);
+  color: var(--color-action-text);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.skipLink:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
 }

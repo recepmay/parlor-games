@@ -55,7 +55,7 @@ describe('OneMoveAhead', () => {
     fireEvent.click(cell(2, 2));
 
     expect(cell(1, 1).getAttribute('aria-label')).toMatch(/used$/);
-    expect(cell(2, 2).getAttribute('aria-label')).toMatch(/Player 1$/);
+    expect(cell(2, 2).getAttribute('aria-label')).toMatch(/Player 1, token 1$/);
     expect(screen.getAllByText(/Player 2: pick/).length).toBeGreaterThan(0);
   });
 

@@ -2,13 +2,14 @@
 
 import classNames from 'classnames';
 import Link from 'next/link';
-import { useCallback, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import type { RoomController, RoomState } from '@/libraries/hooks/use-room-session';
 
 import Badge from '@/components/atoms/badge/badge';
 import ControlField from '@/components/atoms/control-field/control-field';
 import Heading from '@/components/atoms/heading/heading';
+import Icon from '@/components/atoms/icon/icon';
 import SegmentedControl from '@/components/atoms/segmented-control/segmented-control';
 import Text from '@/components/atoms/text/text';
 import ButtonLink from '@/components/molecules/button-link/button-link';
@@ -29,9 +30,11 @@ import { useT } from '@/libraries/contexts/i18n-context';
 import { ScorePanelContext } from '@/libraries/contexts/score-panel-context';
 import { SettingsPanelContext } from '@/libraries/contexts/settings-panel-context';
 import { StatusPanelContext } from '@/libraries/contexts/status-panel-context';
+import { useGamePreference } from '@/libraries/hooks/use-game-preference';
 import { usePlayerNames } from '@/libraries/hooks/use-player-names';
 import { useRecord } from '@/libraries/hooks/use-record';
 import { buildChatLines } from '@/libraries/utilities/chat-lines';
+import { rememberRecentGame } from '@/libraries/utilities/recent-games';
 import { onlineRoomHref } from '@/libraries/utilities/room-link';
 import {
   clampPartySize,
@@ -39,7 +42,14 @@ import {
   MAX_PARTY_PLAYERS,
   MIN_PARTY_PLAYERS,
 } from '@/libraries/utilities/roster';
-import { DIFFICULTIES, type GameResult, type Level, LEVELS, type PlayMode } from '@/types/game';
+import {
+  DIFFICULTIES,
+  type GameResult,
+  isDifficulty,
+  type Level,
+  LEVELS,
+  type PlayMode,
+} from '@/types/game';
 
 import styles from './game-template.module.scss';
 
@@ -59,11 +69,16 @@ function GameTemplate({ room, slug }: GameTemplateProps) {
   const { list, maybe, t } = useT();
   const meta = getGame(slug);
   const { add, record } = useRecord(slug);
-  const [difficulty, setDifficulty] = useState<Level>('medium');
+  const { preference, savePreference } = useGamePreference(slug);
+  // The last choices are remembered per game. A mode the game no longer has is ignored.
+  const difficulty: Level =
+    preference.difficulty && (hasFiveLevels(slug) || isDifficulty(preference.difficulty))
+      ? preference.difficulty
+      : 'medium';
+  const savedMode = meta?.modes.find((value) => value === preference.mode && value !== 'online');
   // A game starts in the first mode it lists, which is `cpu` for every game that has a CPU opponent.
   // Inside an online room the mode is always `online`, and the room page has already chosen the game.
-  const [chosenMode, setChosenMode] = useState<null | PlayMode>(null);
-  const mode: PlayMode = room ? 'online' : (chosenMode ?? meta?.modes[0] ?? 'cpu');
+  const mode: PlayMode = room ? 'online' : (savedMode ?? meta?.modes[0] ?? 'cpu');
   const [partySize, setPartySize] = useState(MIN_PARTY_PLAYERS);
   const { names, setName } = usePlayerNames();
   const [runId, setRunId] = useState(0);
@@ -76,6 +91,11 @@ function GameTemplate({ room, slug }: GameTemplateProps) {
   const [scoreTarget, setScoreTarget] = useState<HTMLElement | null>(null);
   const finishedRoundKey = useRef<null | string>(null);
   const stageHeadingId = useId();
+  const settingsId = useId();
+  // Only narrow screens fold the settings away, so that the game itself is in view.
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+
+  useEffect(() => rememberRecentGame(slug), [slug]);
 
   const restart = useCallback(() => {
     setRunId((id) => id + 1);
@@ -100,6 +120,13 @@ function GameTemplate({ room, slug }: GameTemplateProps) {
     ? { outcome: 'win', summary: t('room.opponentLeft') }
     : null;
   const result = finishedResult ?? forfeitResult;
+
+  // The game itself never reports a match the other person walked out of, so it is counted here.
+  useEffect(() => {
+    if (!hasOpponentLeft || finishedRoundKey.current === roundKey) return;
+    finishedRoundKey.current = roundKey;
+    add('win');
+  }, [add, hasOpponentLeft, roundKey]);
 
   const handleFinish = useCallback(
     (next: GameResult) => {
@@ -146,7 +173,7 @@ function GameTemplate({ room, slug }: GameTemplateProps) {
     };
 
   const changeMode = (next: PlayMode) => {
-    setChosenMode(next);
+    savePreference({ mode: next });
     restart();
   };
 
@@ -206,6 +233,9 @@ function GameTemplate({ room, slug }: GameTemplateProps) {
     </header>
   );
 
+  const hasDifficultyPicker =
+    meta.hasDifficulty && !isOnline && (!isShared || isRelay || meta.difficultyInLocal);
+
   const toolbar = (
     <div className={styles.toolbar}>
       <ControlField label={t('game.category')}>{categoryBadge}</ControlField>
@@ -260,10 +290,10 @@ function GameTemplate({ room, slug }: GameTemplateProps) {
           onNameChange={setName}
         />
       )}
-      {meta.hasDifficulty && !isOnline && (!isShared || isRelay || meta.difficultyInLocal) && (
+      {hasDifficultyPicker && (
         <SegmentedControl
           label={t('game.difficulty')}
-          onChange={changeAndRestart(setDifficulty)}
+          onChange={changeAndRestart((next: Level) => savePreference({ difficulty: next }))}
           options={(hasFiveLevels(slug) ? LEVELS : DIFFICULTIES).map((value) => ({
             label: t(`difficulty.${value}`),
             value,
@@ -272,6 +302,27 @@ function GameTemplate({ room, slug }: GameTemplateProps) {
         />
       )}
     </div>
+  );
+
+  const settingsSummary = [t(`modes.${mode}`), hasDifficultyPicker && t(`difficulty.${difficulty}`)]
+    .filter(Boolean)
+    .join(' · ');
+
+  const settingsToggle = (
+    <button
+      aria-controls={settingsId}
+      aria-expanded={isSettingsOpen}
+      className={styles.settingsToggle}
+      onClick={() => setIsSettingsOpen((isOpen) => !isOpen)}
+      type="button"
+    >
+      <span>{t('game.settings')}</span>
+      <span className={styles.settingsSummary}>{settingsSummary}</span>
+      <Icon
+        className={classNames(styles.settingsChevron, isSettingsOpen && styles.settingsChevronOpen)}
+        name="chevron"
+      />
+    </button>
   );
 
   const stage = (
@@ -296,7 +347,7 @@ function GameTemplate({ room, slug }: GameTemplateProps) {
         ) : isRelay && meta.scoreRanking ? (
           <RelayMatch
             difficulty={difficulty}
-            key={runId}
+            key={`${runId}:${mode}:${difficulty}`}
             onFinish={handleFinish}
             ranking={meta.scoreRanking}
             roster={roster}
@@ -305,7 +356,8 @@ function GameTemplate({ room, slug }: GameTemplateProps) {
         ) : (
           <GameLoader
             difficulty={difficulty}
-            key={runId}
+            // A remembered choice arrives after the first render, and a game reads it only at its start.
+            key={`${runId}:${mode}:${difficulty}`}
             mode={mode}
             onFinish={handleFinish}
             players={roster}
@@ -385,16 +437,22 @@ function GameTemplate({ room, slug }: GameTemplateProps) {
             <div className={styles.splitControls}>
               {!room && backRow}
               {header}
-              {toolbar}
-              {/* The game's own settings (maze size, category, ...) are moved in here. */}
-              <div className={styles.gameSettings} ref={setSettingsTarget} />
-              {!isOnline && restartButton}
-              {room && (
-                <Button fullWidth icon="leave" onClick={room.leave} variant="secondary">
-                  {t('room.leave')}
-                </Button>
-              )}
-              {stats}
+              {settingsToggle}
+              <div
+                className={classNames(styles.settings, !isSettingsOpen && styles.settingsFolded)}
+                id={settingsId}
+              >
+                {toolbar}
+                {/* The game's own settings (maze size, category, ...) are moved in here. */}
+                <div className={styles.gameSettings} ref={setSettingsTarget} />
+                {!isOnline && restartButton}
+                {room && (
+                  <Button fullWidth icon="leave" onClick={room.leave} variant="secondary">
+                    {t('room.leave')}
+                  </Button>
+                )}
+                {!isShared && stats}
+              </div>
               {infoPanel}
             </div>
             <div className={styles.splitStage}>{stage}</div>

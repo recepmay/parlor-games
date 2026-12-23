@@ -93,7 +93,7 @@ function TypedRace({
   }, [race.round, over, letterIndexes, revealEveryMs]);
 
   useEffect(() => {
-    if (!over) inputRef.current?.focus();
+    if (!over) inputRef.current?.focus({ preventScroll: true });
   }, [race.round, over]);
 
   const submit = (event: FormEvent) => {

@@ -59,7 +59,7 @@ function TopAnswer({ difficulty, onFinish }: GameProps) {
 
   useEffect(() => {
     if (played) nextRef.current?.focus();
-    else inputRef.current?.focus();
+    else inputRef.current?.focus({ preventScroll: true });
   }, [played, index]);
 
   const submit = (event: FormEvent) => {

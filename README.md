@@ -2,31 +2,31 @@
 
 ## Live site and deployment
 
-The site is live at **https://recepmay.github.io/parlor-games/**. Every change pushed to `main` appears there automatically, about two minutes after the push.
+The site is live at **https://recepmay.github.io/parlor-games/**. Every change pushed to `main` appears there automatically, a few minutes after the push.
 
 How it is deployed:
 
 1. `next.config.ts` builds a static site (`output: 'export'`, written to `out/`). GitHub Pages serves static files only.
 2. The site lives under `/parlor-games/`, so the build needs a base path. The workflow sets `NEXT_PUBLIC_BASE_PATH` to `/<repository name>`. Locally it is empty, so `npm run dev` still runs at `http://localhost:3000`.
-3. `.github/workflows/deploy.yml` runs on every push to `main` (and on demand with **Run workflow**). It runs `npm ci` and `npm run build`, then publishes `out/` to GitHub Pages.
+3. `.github/workflows/deploy.yml` runs on every push to `main` (and on demand with **Run workflow**). It first runs the quality checks (`quality.yml`: lint, stylelint, types, tests). Only if they pass does it run `npm ci` and `npm run build` and publish `out/` to GitHub Pages.
 4. In the repository, **Settings → Pages → Source** is set to **GitHub Actions**. GitHub Pages needs a public repository on a free account.
 
 Day to day: commit, push to `main`, then watch the **Actions** tab. Green means the new version is live (refresh with Ctrl+F5). A red run leaves the previous version online. Open the failed step to see the error.
 
-26 pocket games for two players or against the computer. Built with Next.js 16, React 19 and TypeScript. The conventions come from `instructions/`.
+100 pocket games to play alone, against the computer, with friends on one device, or online in a room. Built with Next.js 16, React 19 and TypeScript. The conventions come from `instructions/`.
 
 ## Scripts
 
-| Script | Purpose |
-| --- | --- |
-| `npm run dev` | Start the dev server |
-| `npm run build` / `npm start` | Production build and server |
-| `npm run lint` | ESLint (Next, TypeScript, Perfectionist natural sorting) |
-| `npm run stylelint` | Stylelint for SCSS |
-| `npm run check-types` | `tsc --noEmit` |
-| `npm test` | Vitest (`test:watch`, `test:coverage` also available) |
-| `npm run format` | Prettier |
-| `npm run generate:data` | Rebuild `five-letter-words.json` and `turkey-provinces.json` |
+| Script                        | Purpose                                                      |
+| ----------------------------- | ------------------------------------------------------------ |
+| `npm run dev`                 | Start the dev server                                         |
+| `npm run build` / `npm start` | Production build and server                                  |
+| `npm run lint`                | ESLint (Next, TypeScript, Perfectionist natural sorting)     |
+| `npm run stylelint`           | Stylelint for SCSS                                           |
+| `npm run check-types`         | `tsc --noEmit`                                               |
+| `npm test`                    | Vitest (`test:watch`, `test:coverage` also available)        |
+| `npm run format`              | Prettier                                                     |
+| `npm run generate:data`       | Rebuild `five-letter-words.json` and `turkey-provinces.json` |
 
 Husky runs lint-staged on commit, and lint, stylelint, type check and tests on push. `npm install` sets the hooks up.
 

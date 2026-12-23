@@ -185,9 +185,68 @@
   display: none;
 }
 
+.settings {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.settingsToggle {
+  display: none;
+}
+
+/* On narrow screens the settings fold away, so the game is in view as soon as the page opens. */
+@include media-query-below($breakpoint-large) {
+  .settingsFolded {
+    display: none;
+  }
+
+  .settingsToggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: rem(44);
+    padding: rem(8) rem(16);
+    border: rem(1) solid var(--color-control-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    font-size: var(--size-sm);
+    font-weight: 650;
+    text-align: start;
+  }
+
+  .settingsSummary {
+    flex: 1;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    text-align: end;
+  }
+
+  .settingsChevron {
+    flex: none;
+    transition: transform var(--duration-fast);
+  }
+
+  .settingsChevronOpen {
+    transform: rotate(180deg);
+  }
+
+  .header {
+    gap: var(--space-1);
+  }
+
+  .header p {
+    font-size: var(--size-md);
+  }
+
+  .splitControls {
+    gap: var(--space-3);
+  }
+}
+
 .splitControls .info {
   /* Room for the status and a short explanation, so the panel does not change height from round to round. */
-  min-height: rem(120);
+  min-height: rem(72);
   padding: var(--space-2) var(--space-4);
 }
 

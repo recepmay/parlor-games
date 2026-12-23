@@ -1,8 +1,11 @@
 name: Quality checks
 
 on:
+  # Pushes to main are checked by the deploy workflow, which calls this one before it publishes.
   push:
+    branches-ignore: [main]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read

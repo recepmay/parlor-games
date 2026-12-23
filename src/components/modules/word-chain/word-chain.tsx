@@ -106,6 +106,8 @@ function WordChain({ difficulty, mode, onFinish, online, players }: GameProps) {
     durationSeconds: secondsPerTurn,
     isRunning: isPlaying && !isWaiting,
     onExpire: timeUp,
+    // Online, the other person is waiting, so leaving the tab does not stop the clock.
+    pausesWhenHidden: !isOnline,
     runKey,
   });
 

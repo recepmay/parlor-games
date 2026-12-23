@@ -27,6 +27,9 @@ export const LEVELS: readonly Level[] = ['veryEasy', 'easy', 'medium', 'hard', '
 export const isLevel = (value: string): value is Level =>
   (LEVELS as readonly string[]).includes(value);
 
+export const isDifficulty = (value: string): value is Difficulty =>
+  (DIFFICULTIES as readonly string[]).includes(value);
+
 /** The props every game component receives from the game template. */
 export interface GameProps {
   difficulty: Difficulty;

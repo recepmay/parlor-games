@@ -7,9 +7,11 @@
     "navLabel": "Main",
     "allGames": "All games",
     "footer": "Parlor is an independent project. Your wins and losses are saved only in this browser.",
-    "playOnline": "Play online"
+    "playOnline": "Play online",
+    "skipToContent": "Skip to content"
   },
   "home": {
+    "recentHeading": "Recently played",
     "title": "{count} games, one table.",
     "lead": "Race a CPU at flags, sink its fleet, out-bid it or out-wait it. Pick a game, pick a difficulty and play. Most games also work with a friend on the same screen.",
     "catalogHeading": "Choose a game",
@@ -70,7 +72,14 @@
     "infoLabel": "Round info",
     "infoEmpty": "What happens each round shows up here.",
     "playAgain": "Play again",
-    "howToPlay": "How to play"
+    "howToPlay": "How to play",
+    "settings": "Settings"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "The page could not be loaded. The site may have just been updated, and a reload fixes that. Your record is safe.",
+    "retry": "Reload the page",
+    "back": "Back to all games"
   },
   "result": {
     "solo": {
@@ -1296,7 +1305,7 @@
         "absent": "not in the word"
       },
       "enter": "Enter",
-      "backspace": "Delete the last letter",
+      "backspace": "Del: delete the last letter",
       "backspaceShort": "Del",
       "cpuBoard": "The CPU's board",
       "cpuGuesses": "CPU: {count} of {max} guesses",
@@ -2789,7 +2798,6 @@
       "inMilliseconds": "{label} (ms)"
     },
     "fastestFinger": {
-      "buttonLabel": "{name}, key {key}",
       "buttonsLabel": "Player buttons",
       "keyHint": "Key {key}",
       "nextRound": "Next round",
@@ -2926,7 +2934,7 @@
       "cellFree": "free",
       "cellLabel": "Row {row}, column {column}, {state}",
       "cellMove": "you can move here",
-      "cellToken": "{name}",
+      "cellToken": "{name}, token {number}",
       "cellUsed": "used",
       "movesMade": "{moves} moves",
       "scoreHint": "The number next to each name is how many moves that token has left.",

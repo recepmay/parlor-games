@@ -210,10 +210,6 @@ function FastestFinger({ onFinish }: GameProps) {
           const isWinner = outcome?.winner === player;
           return (
             <button
-              aria-label={t('play.fastestFinger.buttonLabel', {
-                key: keyOf(player),
-                name: playerName(player),
-              })}
               className={classNames(
                 styles.button,
                 styles[`player${player}`],
@@ -226,8 +222,8 @@ function FastestFinger({ onFinish }: GameProps) {
               onPointerDown={(event) => handlePointerDown(event, player)}
               type="button"
             >
-              <span className={styles.buttonName}>{playerName(player)}</span>
-              <span aria-hidden="true" className={styles.buttonKey}>
+              <span className={styles.buttonName}>{playerName(player)}</span>{' '}
+              <span className={styles.buttonKey}>
                 {isLockedOut
                   ? t('play.fastestFinger.tooEarly')
                   : t('play.fastestFinger.keyHint', { key: keyOf(player) })}

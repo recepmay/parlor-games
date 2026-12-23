@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 
@@ -40,5 +40,35 @@ describe('GameTemplate', () => {
     expect(getByRole('radiogroup', { name: 'Difficulty' })).toBeInTheDocument();
     expect(getByLabelText('Round info')).toBeInTheDocument();
     expect(getByRole('region', { name: 'Game board' })).toBeInTheDocument();
+  });
+
+  it('opens and closes the settings that narrow screens fold away', () => {
+    render(
+      <I18nProvider>
+        <GameTemplate {...GAME_TEMPLATE_STUB} />
+      </I18nProvider>
+    );
+    const toggle = screen.getByRole('button', { name: /^Settings/ });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(toggle);
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('starts the next visit with the difficulty chosen last', () => {
+    const renderGame = () =>
+      render(
+        <I18nProvider>
+          <GameTemplate {...GAME_TEMPLATE_STUB} />
+        </I18nProvider>
+      );
+    const firstVisit = renderGame();
+    fireEvent.click(screen.getByRole('radio', { name: 'Hard' }));
+    firstVisit.unmount();
+
+    renderGame();
+
+    expect(screen.getByRole('radio', { name: 'Hard' })).toBeChecked();
   });
 });

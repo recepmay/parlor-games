@@ -8,5 +8,7 @@ export default defineConfig({
     environment: 'node',
     include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: ['./vitest.setup.ts'],
+    // A few tests play a whole game, which takes longer than the default 5 s on a busy machine.
+    testTimeout: 20_000,
   },
 });
