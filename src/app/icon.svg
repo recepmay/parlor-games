@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The same three shapes as the mark in site-header.module.scss. Change them together. -->
+  <rect width="64" height="64" rx="14" fill="#131030" />
+  <path d="M16.95 27.43H16.95A5.75 7.67 0 0 1 22.7 35.11V35.11A7.54 6.03 0 0 1 15.17 41.13H15.17A6.17 6.58 0 0 1 9 34.56V34.56A7.95 7.13 0 0 1 16.95 27.43Z" fill="#3556ff" />
+  <path d="M32 22.87H32A6.85 6.85 0 0 1 38.85 29.72V41.13H25.15V29.72A6.85 6.85 0 0 1 32 22.87Z" fill="#ff5a2b" />
+  <path d="M41.85 27.43H49.52A5.48 5.48 0 0 1 55 32.91V40.59A0.55 0.55 0 0 1 54.45 41.13H43.76A2.47 2.47 0 0 1 41.3 38.67V27.98A0.55 0.55 0 0 1 41.85 27.43Z" fill="#ffc21a" />
+</svg>

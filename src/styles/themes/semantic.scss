@@ -1,0 +1,131 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+@use '@/styles/functions/units' as *;
+
+/* How high a board can be. On a wide screen the buttons under it have to fit as well. */
+:root {
+  --board-height: 70dvh;
+}
+
+/*
+ * SEMANTIC ALIASES
+ * These describe *purpose*, not appearance. Components use only these. They are written again for
+ * every element with a theme of its own, such as the screen of an arcade game, which is always dark.
+ */
+:root,
+[data-theme] {
+  /* Surfaces */
+  --color-bg: var(--mist-100);
+  --color-surface: var(--mist-0);
+  --color-surface-sunken: var(--mist-50);
+
+  /* Text */
+  --color-text: var(--ink-950);
+  --color-text-muted: var(--ink-600);
+  --color-text-faint: var(--ink-500);
+
+  /* Lines */
+  --color-border: var(--mist-200);
+  --color-border-strong: var(--ink-200);
+
+  /* Outline of interactive controls: at least 3:1 against surfaces (WCAG 1.4.11). */
+  --color-control-border: var(--control-line);
+  --color-focus: var(--accent-text);
+
+  /* Actions */
+  --color-action: var(--ink-900);
+  --color-action-edge: var(--ink-600);
+  --color-action-text: var(--mist-100);
+  --color-accent: var(--accent-500);
+  --color-accent-edge: var(--accent-600);
+
+  /* The band with the score above every game. It carries white text. */
+  --color-band-from: var(--band-from);
+  --color-band-to: var(--band-to);
+
+  /* Start is green, pause blue and restart yellow in every game, each in the tone of the palette. */
+  --color-start: var(--go-500);
+  --color-start-edge: var(--go-600);
+  --color-pause: var(--hold-500);
+  --color-pause-edge: var(--hold-600);
+  --color-restart: var(--again-500);
+  --color-restart-edge: var(--again-600);
+
+  /* The won, lost and drawn tiles: lighter, so that they stay clear of the buttons. */
+  --color-record-won: color-mix(in oklab, var(--go-500) 55%, #fff);
+  --color-record-lost: color-mix(in oklab, var(--rose-300) 78%, #fff);
+  --color-record-drawn: color-mix(in oklab, var(--cobalt-300) 72%, #fff);
+  --color-record-text: var(--on-bright);
+
+  /* Feedback */
+  --color-success: var(--mint-500);
+  --color-success-edge: var(--mint-600);
+  --color-success-soft: var(--mint-100);
+  --color-danger: var(--red-500);
+  --color-danger-edge: var(--red-600);
+  --color-danger-soft: var(--red-100);
+  --color-won-ground: var(--won-ground);
+  --color-lost-ground: var(--lost-ground);
+  --color-warning: var(--sun-500);
+  --color-warning-soft: var(--sun-100);
+  --color-info: var(--cobalt-500);
+  --color-info-soft: var(--cobalt-100);
+
+  /* Players */
+  --color-you: var(--cobalt-500);
+  --color-you-edge: var(--cobalt-600);
+  --color-you-soft: var(--cobalt-100);
+
+  /* For words and numbers in the player's colour: unlike the fill it reads on every surface. */
+  --color-you-text: var(--cobalt-text);
+  --color-cpu: var(--crimson-500);
+  --color-cpu-edge: var(--crimson-600);
+  --color-cpu-soft: var(--crimson-100);
+  --color-cpu-text: var(--crimson-text);
+
+  /* Game categories (shared by tiles, badges and filters) */
+  --cat-word: var(--tile-word-500);
+  --cat-word-soft: var(--tile-word-100);
+  --cat-word-ink: var(--tile-word-ink);
+  --cat-word-text: var(--tile-word-text);
+  --cat-brain: var(--tile-brain-500);
+  --cat-brain-soft: var(--tile-brain-100);
+  --cat-brain-ink: var(--tile-brain-ink);
+  --cat-brain-text: var(--tile-brain-text);
+  --cat-quick: var(--tile-quick-500);
+  --cat-quick-soft: var(--tile-quick-100);
+  --cat-quick-ink: var(--tile-quick-ink);
+  --cat-quick-text: var(--tile-quick-text);
+  --cat-world: var(--tile-world-500);
+  --cat-world-soft: var(--tile-world-100);
+  --cat-world-ink: var(--tile-world-ink);
+  --cat-world-text: var(--tile-world-text);
+  --cat-trivia: var(--tile-trivia-500);
+  --cat-trivia-soft: var(--tile-trivia-100);
+  --cat-trivia-ink: var(--tile-trivia-ink);
+  --cat-trivia-text: var(--tile-trivia-text);
+  --cat-bluff: var(--tile-bluff-500);
+  --cat-bluff-soft: var(--tile-bluff-100);
+  --cat-bluff-ink: var(--tile-bluff-ink);
+  --cat-bluff-text: var(--tile-bluff-text);
+
+  /* Typography roles */
+  --font-display: var(--font-display-stack);
+  --font-body: var(--font-body-stack);
+
+  /* Elevation: a hard offset edge instead of a blurred shadow */
+  --edge-sm: 0 #{rem(3)} 0 0 var(--color-border-strong);
+  --lift: 0 #{rem(12)} #{rem(30)} #{rem(-12)} var(--shadow-colour);
+}
+
+@include media-query-from($breakpoint-large) {
+  :root {
+    --board-height: min(70dvh, max(#{rem(400)}, 100dvh - #{rem(288)}));
+  }
+}
+
+@include media-query-phone-sideways {
+  :root {
+    --board-height: max(#{rem(224)}, 100dvh - #{rem(112)});
+  }
+}

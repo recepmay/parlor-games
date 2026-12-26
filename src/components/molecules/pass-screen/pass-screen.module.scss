@@ -1,0 +1,27 @@
+@use '@/styles/functions/units' as *;
+@use '@/styles/mixins/seat-tone' as *;
+
+.root {
+  @include seat-tones;
+
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  padding: var(--space-8) var(--space-5);
+  border: rem(2) solid var(--seat-color);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  background: var(--color-surface-sunken);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--size-xl);
+  font-weight: 800;
+  color: var(--seat-text);
+}
+
+.description {
+  max-width: rem(448);
+  margin: 0;
+}

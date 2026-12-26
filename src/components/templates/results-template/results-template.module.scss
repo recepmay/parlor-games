@@ -1,0 +1,162 @@
+@use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-7);
+
+  /* The results are only known in the browser. Until then the foot of the page stays out of sight. */
+  min-height: 100vh;
+  padding-block-start: var(--space-4);
+}
+
+/* The title of the page belongs to what follows it. */
+.root > h1 {
+  margin-block-end: calc(var(--space-4) * -1);
+}
+
+.section,
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.summary {
+  gap: var(--space-4);
+}
+
+/* The calendar, and beside it the games that were finished last. */
+.activity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin-block-start: var(--space-2);
+
+  @include media-query-from($breakpoint-large) {
+    grid-template-columns: rem(380) minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+}
+
+.latestGames {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(rem(128), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.number {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.number dt {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+.number dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--size-xl);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2);
+  border-bottom: rem(1) solid var(--color-border);
+  text-align: end;
+}
+
+.table th:first-child {
+  padding-inline-start: 0;
+  text-align: start;
+}
+
+.table thead th {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
+
+.table tbody th {
+  font-weight: 650;
+}
+
+.table a {
+  display: inline-block;
+  padding-block: rem(4);
+}
+
+.toSettings {
+  justify-self: start;
+  padding-block: rem(10);
+  font-weight: 600;
+}
+
+.latestHeading {
+  font-size: var(--size-md);
+  font-weight: 650;
+}
+
+.latest {
+  display: grid;
+  padding: 0;
+  list-style: none;
+}
+
+.latest li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto rem(96);
+  gap: var(--space-4);
+  align-items: center;
+  padding-block: var(--space-1);
+  border-bottom: rem(1) solid var(--color-border);
+}
+
+.latest a {
+  padding-block: rem(4);
+  font-weight: 650;
+}
+
+.latest time {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+@include media-query-below($breakpoint-extraSmall) {
+  .wideOnly {
+    display: none;
+  }
+}

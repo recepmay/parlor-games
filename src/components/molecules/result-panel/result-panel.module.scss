@@ -1,0 +1,123 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+@use '@/styles/functions/units' as *;
+
+/* Fills the round info's place, which has a fixed height, so a result never moves the page. */
+.root {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: safe center;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--panel-bg);
+  outline: none;
+  animation: arrive var(--duration-slow) var(--ease-out);
+}
+
+.win {
+  --panel-bg: var(--color-success-soft);
+  --panel-badge: var(--color-success);
+}
+
+.lose {
+  --panel-bg: var(--color-danger-soft);
+  --panel-badge: var(--color-danger);
+}
+
+.draw {
+  --panel-bg: var(--color-warning-soft);
+  --panel-badge: var(--color-warning);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: rem(44);
+  height: rem(44);
+  border-radius: 50%;
+  background: var(--panel-badge);
+  color: var(--on-bright);
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.headlineRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.headline {
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Narrow screens have a low, wide place for the result: the buttons stand beside the text. */
+@include media-query-below($breakpoint-large) {
+  .root {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .headline {
+    font-size: var(--size-lg);
+  }
+
+  .actions {
+    grid-column: auto;
+    justify-content: flex-end;
+  }
+}
+
+@include media-query-below($breakpoint-extraSmall) {
+  .root {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .badge {
+    display: none;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+    max-width: rem(160);
+  }
+}
+
+/* The narrow column beside the board on a phone held sideways: the button goes under the text again. */
+@include media-query-phone-sideways {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .badge {
+    display: none;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}

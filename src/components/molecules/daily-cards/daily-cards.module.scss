@@ -1,0 +1,130 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  justify-items: start;
+  gap: rem(2);
+  height: 100%;
+  padding: var(--space-4);
+  border: rem(2) solid transparent;
+  border-radius: var(--radius-lg);
+  background: var(--card-soft);
+  text-decoration: none;
+  transition: border-color var(--duration-fast);
+}
+
+.card:hover {
+  border-color: var(--card-colour);
+}
+
+.word {
+  --card-colour: var(--cat-word);
+  --card-ink: var(--cat-word-ink);
+  --card-soft: var(--cat-word-soft);
+}
+
+.brain {
+  --card-colour: var(--cat-brain);
+  --card-ink: var(--cat-brain-ink);
+  --card-soft: var(--cat-brain-soft);
+}
+
+.quick {
+  --card-colour: var(--cat-quick);
+  --card-ink: var(--cat-quick-ink);
+  --card-soft: var(--cat-quick-soft);
+}
+
+.current {
+  border-color: var(--card-colour);
+}
+
+.badge {
+  display: grid;
+  width: rem(40);
+  height: rem(40);
+  margin-block-end: var(--space-2);
+  place-items: center;
+  border-radius: 50%;
+  background: var(--card-colour);
+  color: var(--card-ink);
+}
+
+.kind {
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  font-weight: 650;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--size-md);
+  font-weight: 750;
+  line-height: 1.15;
+}
+
+.status {
+  min-height: 1.4em;
+  font-size: var(--size-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@container (width < #{rem(440)}) {
+  .root {
+    gap: var(--space-2);
+  }
+
+  .card {
+    padding: var(--space-3);
+  }
+
+  .badge {
+    width: rem(32);
+    height: rem(32);
+  }
+
+  /* Two lines for every title: some need them, and the cards must not grow when the day is known. */
+  .title {
+    min-height: 2.3em;
+    font-size: var(--size-sm);
+  }
+}
+
+/* No room for three beside each other: one under the other, with the result at the end of the line. */
+@container (width < #{rem(340)}) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .badge {
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+
+  .title {
+    grid-column: 2;
+    min-height: 0;
+  }
+
+  .status {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+  }
+}

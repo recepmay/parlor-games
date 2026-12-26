@@ -1,0 +1,8 @@
+.next
+node_modules
+coverage
+package-lock.json
+src/libraries/constants/game-data/five-letter-words.json
+src/libraries/constants/game-data/turkey-provinces.json
+playwright-report
+test-results

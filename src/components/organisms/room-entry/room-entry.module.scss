@@ -1,0 +1,102 @@
+@use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  width: min(100%, var(--column-width));
+  margin-inline: auto;
+  padding-block: var(--space-4) 0;
+}
+
+.header {
+  margin-block-end: var(--space-3);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.intro,
+.cardText {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+/* Surface alone separates the cards. An outline around each made everything look equally urgent.
+   The text takes the space that is left, so the last buttons of two cards sit on one line. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+}
+
+.card .cardText {
+  flex: 1;
+}
+
+.joinRow {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.joinRow label {
+  flex: 1 1 0;
+}
+
+/* Room for the code when the text is enlarged. */
+@media (width < rem(300)) {
+  .joinRow {
+    flex-direction: column;
+  }
+}
+
+.codeError {
+  margin-block-start: calc(var(--space-2) * -1);
+  color: var(--crimson-text);
+  font-size: var(--size-sm);
+}
+
+.invitation {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  width: min(100%, rem(400));
+  margin-inline: auto;
+  padding-block: var(--space-6) var(--space-7);
+  text-align: center;
+}
+
+.invitation label {
+  width: 100%;
+  text-align: start;
+}
+
+.invitedCode {
+  font-family: var(--font-display);
+  font-size: var(--size-2xl);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+}
+
+@include media-query-from($breakpoint-medium) {
+  .header {
+    grid-template-columns: minmax(0, 1fr) rem(260);
+    align-items: end;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

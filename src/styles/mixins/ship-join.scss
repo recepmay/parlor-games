@@ -1,0 +1,21 @@
+@use '../functions/units' as *;
+
+/// Fills the gap between two cells of one ship. `$gap` is the gap of the grid the cells are in.
+@mixin ship-joins($gap) {
+  .joinsRight::before,
+  .joinsDown::before {
+    content: '';
+    position: absolute;
+    background: inherit;
+  }
+
+  .joinsRight::before {
+    inset: 0 (-$gap) 0 auto;
+    width: calc(#{$gap} + #{rem(8)});
+  }
+
+  .joinsDown::before {
+    inset: auto 0 (-$gap);
+    height: calc(#{$gap} + #{rem(8)});
+  }
+}

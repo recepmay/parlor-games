@@ -1,0 +1,62 @@
+@use '@/styles/functions/units' as *;
+
+.toolbar {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.categoryLink {
+  display: inline-flex;
+
+  /* The tag is small; the extra padding makes the link easy to hit without moving the layout. */
+  margin-block: rem(-8);
+  padding-block: rem(8);
+  border-radius: var(--radius-pill, rem(999));
+  text-decoration: none;
+}
+
+.categoryLink:hover {
+  filter: brightness(1.15);
+}
+
+.slot {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.slot:empty {
+  display: none;
+}
+
+.worth,
+.stars {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+.winRate {
+  margin-block-start: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+.stars {
+  margin-block-start: var(--space-2);
+}
+
+.worth {
+  /* As high as the longest of its texts, so that the last win of the day moves nothing. */
+  min-height: rem(44);
+}
+
+.worth svg {
+  flex: none;
+  color: var(--sun-accent);
+}
+
+.starRow {
+  color: var(--sun-accent);
+}

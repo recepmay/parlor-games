@@ -1,0 +1,42 @@
+@use '@/styles/functions/units' as *;
+
+/* The points arrive after the page, so their place has one width for up to four characters. */
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: rem(6);
+  min-width: rem(72);
+  min-height: rem(36);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--size-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.root:hover {
+  background: var(--ink-100);
+}
+
+.root[aria-current] {
+  box-shadow: inset 0 0 0 rem(2) var(--color-control-border);
+}
+
+.root svg {
+  color: var(--sun-accent);
+}
+
+/* On a phone the trophy alone leads to the scoreboard, where the number is. */
+@media (width < rem(480)) {
+  .root {
+    min-width: rem(36);
+    padding-inline: 0;
+  }
+
+  .count {
+    display: none;
+  }
+}

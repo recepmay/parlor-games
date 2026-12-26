@@ -1,0 +1,161 @@
+@use '@/styles/functions/units' as *;
+
+.field {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) rem(104) var(--space-4) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--cobalt-100);
+  transition: background var(--duration-base);
+}
+
+.warning {
+  background: var(--sun-100);
+}
+
+.watching {
+  background: var(--red-100);
+}
+
+.lane {
+  display: grid;
+  grid-template-columns: rem(54.4) 1fr;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.laneLabel {
+  font-size: var(--size-sm);
+  font-weight: 700;
+}
+
+.track {
+  position: relative;
+  height: rem(41.6);
+  border-radius: var(--radius-pill);
+
+  /* Alternating light bands so the lane and the distance covered are easy to see on the dark field. */
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(255 255 255 / 16%) 0 rem(32),
+    rgb(255 255 255 / 7%) rem(32) rem(64)
+  );
+}
+
+.runner {
+  position: absolute;
+  top: 50%;
+  width: rem(35.2);
+  height: rem(35.2);
+  transition: scale var(--duration-fast);
+}
+
+.runner.you {
+  border-radius: 50%;
+  background: var(--color-you);
+  box-shadow:
+    inset 0 rem(-4) 0 var(--color-you-edge),
+    0 0 0 rem(2) #fff;
+}
+
+.runner.cpu {
+  border-radius: rem(11.2);
+  background: var(--color-cpu);
+  box-shadow:
+    inset 0 rem(-4) 0 var(--color-cpu-edge),
+    0 0 0 rem(2) #fff;
+}
+
+.frozen {
+  animation: stun 220ms linear infinite alternate;
+  filter: grayscale(0.7);
+}
+
+.finish {
+  position: absolute;
+  top: var(--space-3);
+  bottom: var(--space-3);
+  right: rem(99.2);
+  width: rem(9.6);
+  background: var(--sun-500);
+  border-radius: rem(2);
+}
+
+.dragon {
+  position: absolute;
+  top: 50%;
+  right: var(--space-3);
+  width: rem(73.6);
+  translate: 0 -50%;
+}
+
+.pupil {
+  transition: ry 140ms var(--ease-out);
+}
+
+.dragonWatching {
+  animation: glare 300ms var(--ease-spring);
+}
+
+.phase {
+  min-height: rem(35.2);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--size-xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.phaseSleeping {
+  color: var(--mint-text);
+}
+
+.phaseWarning {
+  color: var(--sun-text);
+}
+
+.phaseWatching {
+  color: var(--red-text);
+}
+
+.run {
+  width: 100%;
+  padding: var(--space-6) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--color-action);
+  color: var(--color-action-text);
+  font-family: var(--font-display);
+  font-size: var(--size-xl);
+  font-weight: 750;
+  box-shadow: 0 rem(6) 0 0 var(--color-action-edge);
+  touch-action: none;
+  user-select: none;
+  transition:
+    transform var(--duration-fast),
+    box-shadow var(--duration-fast),
+    background var(--duration-fast);
+}
+
+.running {
+  transform: translateY(rem(4));
+  box-shadow: 0 rem(2) 0 0 var(--color-action-edge);
+  background: var(--mint-600);
+}
+
+.run:disabled {
+  opacity: 0.5;
+}
+
+@keyframes stun {
+  to {
+    rotate: 8deg;
+  }
+}
+
+@keyframes glare {
+  from {
+    transform: scale(0.9);
+  }
+}

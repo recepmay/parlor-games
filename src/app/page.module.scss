@@ -1,0 +1,49 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+
+/* What this is on one side, and something to play right away on the other. */
+.hero {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.welcome {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.hero .title {
+  max-width: 14ch;
+  font-size: var(--size-3xl);
+}
+
+.lead {
+  max-width: 40ch;
+}
+
+/* On a phone the games of the day and the search come up as high as possible. */
+@include media-query-below($breakpoint-small) {
+  .hero {
+    gap: var(--space-5);
+    padding-block: 0 var(--space-4);
+  }
+
+  .welcome {
+    gap: var(--space-3);
+  }
+
+  .hero .lead {
+    font-size: var(--size-md);
+  }
+}
+
+@include media-query-from($breakpoint-large) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: var(--space-7);
+  }
+}

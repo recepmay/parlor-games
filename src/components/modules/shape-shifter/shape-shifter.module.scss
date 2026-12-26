@@ -1,0 +1,155 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+@use '@/styles/functions/units' as *;
+
+.workspace {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--board-size), minmax(0, 1fr));
+  gap: var(--space-1);
+  width: 100%;
+  max-width: min(rem(608), max(rem(304), calc(100dvh - rem(490))));
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: rem(40);
+  border: rem(2) solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+/* The silhouette to build. Its dashed edge is a second cue next to the fill. */
+.target {
+  border: rem(2) dashed var(--color-control-border);
+  background: var(--color-surface-sunken);
+}
+
+.filled {
+  border-style: solid;
+  border-color: var(--piece-colour);
+  background: var(--piece-colour);
+  color: var(--color-surface);
+}
+
+.selected {
+  outline: rem(3) solid var(--color-focus);
+  outline-offset: rem(1);
+}
+
+.overlap {
+  border-color: var(--color-danger-edge);
+  background: var(--color-danger-soft);
+  color: var(--color-text);
+}
+
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.piece {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: rem(56);
+  min-height: rem(56);
+  padding: var(--space-2) var(--space-3);
+  border: rem(2) solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.pieceSelected {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 rem(2) var(--color-focus);
+}
+
+.piecePlaced {
+  opacity: 0.7;
+}
+
+.pieceNumber {
+  font-weight: 700;
+}
+
+.miniGrid {
+  display: grid;
+  grid-template-columns: repeat(var(--mini-columns), rem(12));
+  gap: rem(2);
+}
+
+.miniCell {
+  width: rem(12);
+  height: rem(12);
+}
+
+.miniFilled {
+  background: var(--piece-colour);
+}
+
+.actions {
+  /* The three tools and the next button take turns here. The tools need two rows on a phone. */
+  min-height: rem(44);
+  place-content: start center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.piece1 {
+  --piece-colour: var(--cobalt-500);
+}
+
+.piece2 {
+  --piece-colour: var(--mint-600);
+}
+
+.piece3 {
+  --piece-colour: var(--flame-500);
+}
+
+.piece4 {
+  --piece-colour: var(--grape-500);
+}
+
+.piece5 {
+  --piece-colour: var(--crimson-500);
+}
+
+.piece6 {
+  --piece-colour: var(--sun-600);
+}
+
+.piece7 {
+  --piece-colour: var(--rose-500);
+}
+
+@include media-query-below($breakpoint-extraSmall) {
+  .actions {
+    min-height: rem(100);
+  }
+}

@@ -1,0 +1,58 @@
+@use '@/styles/functions/units' as *;
+@use '@/styles/mixins/seat-tone' as *;
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seat,
+.empty {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: rem(40);
+}
+
+.seat {
+  @include seat-tones;
+
+  font-weight: 650;
+}
+
+/* Only the avatar fades: the words that say why have to stay easy to read. */
+.seat[data-connected='false'] .avatar {
+  opacity: 0.55;
+}
+
+.emptyAvatar {
+  display: grid;
+  place-items: center;
+  width: rem(40);
+  height: rem(40);
+  border: rem(2) dashed var(--color-control-border);
+  border-radius: 50%;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tags {
+  display: flex;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  font-weight: 500;
+}
+
+.empty {
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,117 @@
+@use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+
+/* Holds the place of the calendar until the day is known, so that the foot of the page does not jump. */
+.space {
+  min-height: rem(360);
+}
+
+.root {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--size-lg);
+  font-weight: 750;
+}
+
+.lead {
+  color: var(--color-text-muted);
+}
+
+.columns {
+  display: grid;
+  gap: var(--space-5);
+
+  @include media-query-from($breakpoint-medium) {
+    grid-template-columns: rem(336) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+.calendar {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.monthRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.month,
+.date {
+  font-weight: 650;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: rem(4);
+}
+
+.weekday {
+  padding-block: rem(4);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  text-align: center;
+}
+
+.day {
+  display: grid;
+  height: rem(40);
+  border: rem(2) solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  cursor: pointer;
+  place-items: center;
+  transition: border-color var(--duration-fast);
+}
+
+.day:hover:not(:disabled) {
+  border-color: var(--color-control-border);
+}
+
+/* Days to come and days before the first one. */
+.day:disabled {
+  background: none;
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.started {
+  background: color-mix(in srgb, var(--mint-500) 22%, var(--color-surface));
+}
+
+.full {
+  background: var(--mint-500);
+  color: var(--on-bright);
+}
+
+.day.chosen {
+  border-color: var(--color-text);
+}
+
+.chosenDay {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  container-type: inline-size;
+}
+
+.date {
+  line-height: rem(40);
+}

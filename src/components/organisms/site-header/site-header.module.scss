@@ -1,0 +1,184 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  padding-block: var(--space-4);
+}
+
+/* On one line whatever the font, so that the page does not move when the real one arrives. */
+.inner nav {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: var(--space-1);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-inline: auto;
+}
+
+.brand {
+  display: inline-flex;
+  min-height: rem(36);
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: rem(3);
+}
+
+.mark i {
+  display: block;
+  width: rem(16.8);
+  height: rem(16.8);
+}
+
+.pebble {
+  /* The same silhouette as the Rock Paper Scissors tile. */
+  border-radius: 58% 42% 55% 45% / 52% 56% 44% 48%;
+  background: var(--cat-word);
+}
+
+.arch {
+  height: rem(22.4) !important;
+  border-radius: rem(999) rem(999) rem(3) rem(3);
+  background: var(--color-accent);
+}
+
+.leaf {
+  /* The same silhouette as the Four in a Row tile. */
+  border-radius: 4% 40% 4% 18%;
+  background: var(--cat-trivia);
+}
+
+/* The name is a window of one line: what rolls out of it is not seen. */
+.name {
+  display: inline-flex;
+  overflow: clip;
+  font-family: var(--font-display);
+  font-size: var(--size-xl);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  font-variation-settings: 'wdth' 80;
+}
+
+.letter {
+  position: relative;
+  display: inline-block;
+}
+
+/* The same letter once more, waiting under the line, from the one to the other colour of the shapes. */
+.letter::after {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  color: color-mix(in oklab, var(--cat-trivia) calc(var(--position) * 12.5%), var(--color-accent));
+  content: attr(data-letter);
+}
+
+/*
+ * The word rolls up one line, letter after letter, and comes back the same way. These are
+ * transitions and not keyframes, so leaving halfway turns the movement around without a jump.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .letter {
+    transition: transform 560ms cubic-bezier(0.65, 0, 0.35, 1) calc(var(--position) * 35ms);
+  }
+}
+
+.brand:is(:hover, :focus-visible) .letter {
+  transform: translateY(-100%);
+}
+
+.link {
+  padding: rem(8) rem(14.4);
+  border-radius: var(--radius-pill);
+  font-size: var(--size-sm);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.link:hover,
+.settings:hover {
+  background: var(--ink-100);
+}
+
+.settings {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: rem(36);
+  height: rem(36);
+  border-radius: 50%;
+}
+
+/* Where you are now. */
+.link[aria-current],
+.settings[aria-current] {
+  background: var(--color-surface);
+}
+
+.link[aria-current]:hover,
+.settings[aria-current]:hover {
+  background: var(--ink-100);
+}
+
+/* On the narrowest screens the three shapes stand for the name, so that the links keep their place. */
+@media (width < rem(360)) {
+  .name {
+    display: none;
+  }
+}
+
+.narrow {
+  display: none;
+}
+
+/* On a phone the name comes closer to the shapes, so that it fits beside the links. */
+@media (width < rem(430)) {
+  .inner,
+  .brand {
+    gap: var(--space-2);
+  }
+
+  .name {
+    font-size: var(--size-lg);
+  }
+}
+
+/* The logo leads to the games as well, and the scoreboard and the footer to the settings, so where
+   all links do not fit on one line these make room for the others. */
+@media (width < rem(600)) {
+  .link {
+    padding-inline: rem(8);
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: inline;
+  }
+}
+
+/* No phone is this narrow, unless its text is enlarged. Then the links go below the logo. */
+@media (width < rem(300)) {
+  .inner,
+  .inner nav {
+    flex-wrap: wrap;
+  }
+}
+
+/* A game that fills the screen has it for itself. */
+html:fullscreen .root {
+  display: none;
+}

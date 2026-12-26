@@ -1,0 +1,31 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  display: grid;
+  place-items: center;
+  width: rem(44);
+  height: rem(44);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.root:disabled {
+  opacity: 0.4;
+}
+
+.root:hover:not(:disabled) {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.root[aria-pressed='true'] {
+  color: var(--color-text);
+}
+
+.filled svg {
+  fill: var(--flame-accent);
+  color: var(--flame-accent);
+}

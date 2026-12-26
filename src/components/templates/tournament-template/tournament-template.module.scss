@@ -1,0 +1,133 @@
+@use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+
+/* Keeps the foot of the page out of sight until it is known whether a tournament is under way. */
+.space {
+  align-content: start;
+  min-height: 100vh;
+}
+
+.root,
+.setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  width: min(100%, var(--column-width));
+  margin-inline: auto;
+  padding-block: var(--space-4) 0;
+}
+
+/* A form reads best in one narrow column, below a title that starts where it does on every page. */
+.setup > :not(.intro) {
+  width: min(100%, rem(480));
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.bannerText {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: var(--size-lg);
+  font-weight: 750;
+}
+
+.trophy {
+  flex: none;
+  color: var(--sun-accent);
+}
+
+.bracket {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.round {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-3);
+}
+
+.roundName {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  font-weight: 650;
+}
+
+.matches {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.match {
+  display: grid;
+  gap: rem(1);
+  overflow: hidden;
+  border: rem(2) solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.next {
+  border-color: var(--color-text);
+}
+
+.side {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  min-height: rem(44);
+  padding-inline: var(--space-4);
+  font-weight: 600;
+}
+
+.side + .side {
+  border-block-start: rem(1) solid var(--color-border);
+}
+
+.winner {
+  color: var(--mint-text);
+}
+
+.out {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.stop {
+  justify-self: start;
+
+  /* The words line up with the page, not the edge that cannot be seen. */
+  margin-inline-start: calc(var(--space-4) * -1);
+}
+
+@include media-query-from($breakpoint-medium) {
+  .bracket {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  /* Each match stands between the two that lead to it. */
+  .matches {
+    align-content: space-around;
+  }
+}

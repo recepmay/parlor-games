@@ -1,0 +1,28 @@
+@use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+
+/* On a phone the row scrolls sideways instead of wrapping into a block. It fades out where it goes on. */
+.root {
+  display: flex;
+  flex: 1;
+  gap: var(--space-1);
+  min-width: 0;
+  padding-inline-end: rem(28);
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, black calc(100% - #{rem(28)}), transparent);
+}
+
+.root::-webkit-scrollbar {
+  display: none;
+}
+
+@include media-query-from($breakpoint-small) {
+  .root {
+    flex-wrap: wrap;
+    padding-inline-end: 0;
+    overflow: visible;
+    mask-image: none;
+  }
+}

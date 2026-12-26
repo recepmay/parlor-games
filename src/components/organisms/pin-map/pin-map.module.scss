@@ -1,0 +1,128 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+@use '@/styles/functions/units' as *;
+
+.wrapper {
+  display: grid;
+}
+
+.frame {
+  position: relative;
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--color-surface-sunken);
+}
+
+.frame:focus-visible {
+  outline: rem(3) solid var(--color-you);
+  outline-offset: rem(2);
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.placing {
+  cursor: crosshair;
+}
+
+.sea {
+  fill: var(--color-surface-sunken);
+}
+
+.grid line {
+  stroke: var(--ink-200);
+  stroke-width: 0.4;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.6;
+}
+
+.land {
+  fill: var(--ink-400);
+  stroke: var(--mist-0);
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.pinDot {
+  stroke: var(--mist-0);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.pinCore {
+  fill: var(--mist-0);
+}
+
+.pinLabel {
+  font-size: rem(6.5);
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--ink-950);
+  paint-order: stroke;
+  stroke: var(--mist-0);
+  stroke-width: rem(2);
+}
+
+.you .pinDot {
+  fill: var(--color-you);
+}
+
+.cpu .pinDot {
+  fill: var(--color-cpu);
+}
+
+.answer .pinDot {
+  fill: var(--mint-500);
+}
+
+/* A centre mark for keyboard users: Enter drops the pin here. */
+.crosshair {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: rem(20);
+  height: rem(20);
+  margin: rem(-10) 0 0 rem(-10);
+  border: rem(2) solid var(--ink-950);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.frame:focus-visible .crosshair {
+  opacity: 0.8;
+}
+
+.controls {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* Three named buttons do not fit on a phone, so only the icons are shown. Screen readers still get the names. */
+@include media-query-below($breakpoint-extraSmall) {
+  .controls button {
+    width: rem(44);
+    min-height: rem(44);
+    padding: 0;
+    gap: 0;
+  }
+
+  .controls button > span {
+    position: absolute;
+    width: rem(1);
+    height: rem(1);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

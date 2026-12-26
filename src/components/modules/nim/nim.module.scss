@@ -1,0 +1,104 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+@use '@/styles/functions/units' as *;
+
+.custom {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-text);
+}
+
+.input {
+  width: rem(80);
+  min-height: rem(44);
+  padding: var(--space-2) var(--space-3);
+  border: rem(2) solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+  font: inherit;
+  text-align: center;
+}
+
+.customActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.piles {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+
+.pile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.pileNumber {
+  flex: none;
+  width: rem(24);
+  color: var(--ink-500);
+  font-weight: 700;
+  text-align: center;
+}
+
+.objects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.object {
+  width: rem(36);
+  height: rem(36);
+  padding: 0;
+  border: rem(2) solid var(--sun-600);
+  border-radius: 50%;
+  background: var(--sun-500);
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+.taken {
+  width: rem(36);
+  height: rem(36);
+  border: rem(2) dashed var(--color-border-strong);
+  border-radius: 50%;
+}
+
+.selected {
+  border-color: var(--color-text);
+  background: var(--color-danger);
+  transform: scale(0.85);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Under each other on a phone, or the second button would jump to a new row as the first one gets wider. */
+@include media-query-below($breakpoint-extraSmall) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

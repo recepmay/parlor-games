@@ -1,0 +1,42 @@
+@use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+
+.root {
+  display: grid;
+  gap: var(--space-4);
+  margin-block-start: var(--space-7);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.grid > li {
+  display: grid;
+  aspect-ratio: 1;
+  min-width: 0;
+}
+
+@include media-query-below($breakpoint-large) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+}
+
+/* As in the catalog, see game-grid. */
+@media (width < rem(300)) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A game that fills the screen has it for itself. */
+html:fullscreen .root {
+  display: none;
+}

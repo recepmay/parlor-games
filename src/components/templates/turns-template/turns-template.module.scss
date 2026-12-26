@@ -1,0 +1,162 @@
+@use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+
+/* Keeps the foot of the page out of sight until the address was read. */
+.space {
+  align-content: start;
+  min-height: 100vh;
+}
+
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  width: min(100%, var(--column-width));
+  margin-inline: auto;
+  padding-block: var(--space-4) 0;
+}
+
+.section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.name {
+  max-width: rem(260);
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+/* Text this big in a phone this narrow leaves no room for two names in a row. */
+@media (width < rem(300)) {
+  .games {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@include media-query-from($breakpoint-medium) {
+  .games {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pick {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  font-weight: 650;
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.game,
+.match {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  width: 100%;
+  min-height: rem(56);
+  padding-inline: var(--space-4);
+  border: rem(2) solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color var(--duration-fast);
+}
+
+.game:hover,
+.match:hover {
+  border-color: var(--color-control-border);
+}
+
+.game svg,
+.match svg {
+  flex: none;
+}
+
+.matches {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.matches li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.matchGame {
+  flex: 1;
+  min-width: 0;
+}
+
+.yourMove {
+  color: var(--mint-text);
+}
+
+.waiting {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.invitation {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  width: min(100%, rem(440));
+  margin-inline: auto;
+  padding-block: var(--space-6) var(--space-7);
+  text-align: center;
+}
+
+.invitation label {
+  width: 100%;
+  text-align: start;
+}
+
+.sendRow {
+  display: flex;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  margin-block-start: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.sendRow button {
+  flex: none;
+}
+
+@include media-query-below($breakpoint-extraSmall) {
+  .sendRow {
+    display: grid;
+  }
+
+  /* Room for two lines, so that the button stays where it is. */
+  .sendRow p {
+    min-height: 3.1em;
+  }
+
+  .match {
+    gap: var(--space-2);
+    padding-inline: var(--space-3);
+  }
+}

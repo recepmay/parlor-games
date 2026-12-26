@@ -1,0 +1,323 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+@use '@/styles/functions/units' as *;
+
+.root {
+  --tile-bg: var(--cat-word);
+  --tile-ink: var(--cat-word-ink);
+
+  /* Every silhouette is a percentage radius so shapes interpolate cleanly into each other. */
+  --tile-shape: 22%;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  /* Fills the (square) list cell so every tile in a row has the same box. */
+  height: 100%;
+  padding: var(--space-5);
+  border-radius: var(--tile-shape);
+  color: var(--tile-ink);
+  text-decoration: none;
+  isolation: isolate;
+
+  /* Ease-out with no overshoot: a spring curve dips below 0 and flashes a sharp corner. */
+  transition:
+    border-radius 420ms cubic-bezier(0.25, 0.8, 0.25, 1),
+    box-shadow 420ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hover "slots the piece in": the silhouette settles into a soft square. The box never moves. */
+.root:hover,
+.root:focus-visible {
+  border-radius: 22%;
+  box-shadow: 0 0 0 rem(3) color-mix(in srgb, var(--tile-bg) 55%, transparent);
+}
+
+/* The coloured shape. It clips the oversized icon, while the tooltip lives outside it and can overflow the tile. */
+.surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--tile-bg);
+}
+
+/* A tile with a visible tooltip rises above its neighbours. */
+.root:has(.glyph:hover),
+.root:focus-visible {
+  z-index: 2;
+}
+
+.word {
+  --tile-bg: var(--cat-word);
+  --tile-ink: var(--cat-word-ink);
+}
+
+.brain {
+  --tile-bg: var(--cat-brain);
+  --tile-ink: var(--cat-brain-ink);
+}
+
+.quick {
+  --tile-bg: var(--cat-quick);
+  --tile-ink: var(--cat-quick-ink);
+}
+
+.world {
+  --tile-bg: var(--cat-world);
+  --tile-ink: var(--cat-world-ink);
+}
+
+.trivia {
+  --tile-bg: var(--cat-trivia);
+  --tile-ink: var(--cat-trivia-ink);
+}
+
+.bluff {
+  --tile-bg: var(--cat-bluff);
+  --tile-ink: var(--cat-bluff-ink);
+}
+
+/* Silhouettes. Percent radii only, so the morph to 22% on hover is a straight interpolation. */
+.arch {
+  --tile-shape: 50% 50% 8% 8% / 42% 42% 8% 8%;
+}
+
+.pill {
+  --tile-shape: 50% / 30%;
+}
+
+.tab {
+  --tile-shape: 24% 6% 24% 6%;
+}
+
+.leaf {
+  --tile-shape: 4% 40% 4% 18%;
+}
+
+.circle {
+  --tile-shape: 50%;
+}
+
+.squircle {
+  --tile-shape: 36%;
+}
+
+.pebble {
+  --tile-shape: 58% 42% 55% 45% / 52% 56% 44% 48%;
+}
+
+/* Every silhouette has at least one heavily rounded corner, so all tiles keep their text in the middle. */
+.arch,
+.tab,
+.leaf,
+.circle,
+.pebble,
+.squircle,
+.pill {
+  justify-content: center;
+  gap: var(--space-3);
+  align-items: center;
+  text-align: center;
+  padding: var(--space-6);
+}
+
+/* Contents */
+.glyph {
+  position: absolute;
+  right: rem(-20);
+  bottom: rem(-20);
+  opacity: 0.22;
+  transform: rotate(-12deg);
+  transition: transform 520ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
+}
+
+.root:hover .glyph,
+.root:focus-visible .glyph {
+  transform: rotate(0deg) scale(1.08);
+}
+
+.arch .glyph,
+.tab .glyph,
+.leaf .glyph,
+.circle .glyph,
+.pebble .glyph,
+.squircle .glyph,
+.pill .glyph {
+  right: 50%;
+  bottom: rem(-32);
+  translate: 50% 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.category {
+  font-size: var(--size-xs);
+  font-weight: 650;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--size-xl);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variation-settings: 'wdth' 88;
+  text-wrap: balance;
+}
+
+.aka {
+  font-size: var(--size-sm);
+  font-weight: 500;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--size-xs);
+  font-weight: 650;
+}
+
+/* A line only ends between two ways to play, never inside one. */
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: rem(4);
+}
+
+.modes > span {
+  white-space: nowrap;
+}
+
+/* Floats above the icon; shown while the icon is hovered, or the tile has keyboard focus. */
+.tooltip {
+  --tooltip-shift: #{rem(6)};
+
+  position: absolute;
+  bottom: rem(64);
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: max-content;
+  max-width: min(rem(240), calc(100% - var(--space-4)));
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--ink-50);
+  box-shadow: 0 rem(8) rem(24) rgb(0 0 0 / 35%);
+  color: var(--color-text);
+  font-size: var(--size-sm);
+  font-weight: 550;
+  line-height: 1.35;
+  text-align: start;
+  text-wrap: balance;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  translate: -50% var(--tooltip-shift);
+
+  /* Leaving is quick and keeps the element visible until the fade is done. */
+  transition:
+    opacity 200ms ease-out,
+    translate 200ms ease-out,
+    visibility 0s linear 200ms;
+}
+
+.tooltip svg {
+  flex: none;
+  color: var(--tile-bg);
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: rem(10);
+  height: rem(10);
+  background: inherit;
+  translate: -50% -50%;
+  rotate: 45deg;
+}
+
+.surface:has(.glyph:hover) ~ .tooltip,
+.root:focus-visible .tooltip {
+  --tooltip-shift: 0;
+
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 260ms cubic-bezier(0.25, 0.8, 0.25, 1) 100ms,
+    translate 260ms cubic-bezier(0.25, 0.8, 0.25, 1) 100ms,
+    visibility 0s linear 100ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip,
+  .surface:has(.glyph:hover) ~ .tooltip,
+  .root:focus-visible .tooltip {
+    transition: none;
+  }
+}
+
+@include media-query-below($breakpoint-small) {
+  .root {
+    padding: var(--space-3);
+  }
+
+  .arch,
+  .tab,
+  .leaf,
+  .circle,
+  .pebble,
+  .squircle,
+  .pill {
+    gap: var(--space-2);
+
+    /* The icon has the foot of the tile for itself, so that it is never behind the text. */
+    padding: var(--space-3) var(--space-3) rem(44);
+  }
+
+  /* The colour of the tile and the pills above say the same. */
+  .category {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .title {
+    font-size: var(--size-lg);
+  }
+
+  .meta {
+    gap: rem(6);
+    line-height: 1.3;
+  }
+
+  .glyph svg {
+    width: rem(64);
+    height: rem(64);
+  }
+
+  .arch .glyph,
+  .tab .glyph,
+  .leaf .glyph,
+  .circle .glyph,
+  .pebble .glyph,
+  .squircle .glyph,
+  .pill .glyph {
+    bottom: rem(-26);
+  }
+}

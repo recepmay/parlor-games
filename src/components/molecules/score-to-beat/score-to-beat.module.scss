@@ -1,0 +1,28 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.icon {
+  grid-row: 1 / span 2;
+  color: var(--sun-accent);
+}
+
+.goal {
+  font-weight: 650;
+}
+
+.score {
+  font-family: var(--font-display);
+  font-size: var(--size-lg);
+  font-weight: 800;
+}
+
+.hint {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}

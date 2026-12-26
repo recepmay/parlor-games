@@ -1,0 +1,34 @@
+@use '@/styles/functions/units' as *;
+
+.toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: rem(36);
+  height: rem(36);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.toggle:hover,
+.toggle:has(+ :popover-open) {
+  background: var(--ink-100);
+}
+
+/* Below the header, in line with the right-hand edge of the page. */
+.panel {
+  position: absolute;
+  inset: rem(60) max(rem(16), calc((100% - var(--full-width)) / 2)) auto auto;
+  width: min(rem(416), calc(100% - rem(32)));
+  margin: 0;
+  padding: var(--space-4);
+  border: rem(1) solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--lift);
+  color: var(--color-text);
+  white-space: normal;
+}

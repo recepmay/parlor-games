@@ -1,0 +1,53 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  flex: 1 1 0;
+  height: rem(49.6);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+
+  /* Lighter than the surface it sits on, so every key is visible before it is used. */
+  background: var(--ink-300);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--size-md);
+  font-weight: 700;
+  box-shadow: 0 rem(3) 0 0 var(--mist-100);
+  transition: transform var(--duration-fast);
+  touch-action: manipulation;
+}
+
+.root:active:not(:disabled) {
+  box-shadow: 0 rem(1) 0 0 var(--mist-100);
+}
+
+.wide {
+  flex: 1.6 1 0;
+  font-size: var(--size-xs);
+}
+
+.correct {
+  background: var(--cobalt-500);
+  color: var(--on-brand);
+  box-shadow: 0 rem(3) 0 0 var(--cobalt-600);
+}
+
+.present {
+  background: var(--flame-500);
+  color: var(--on-bright);
+  box-shadow: 0 rem(3) 0 0 var(--flame-600);
+}
+
+.absent {
+  background: var(--mist-50);
+  color: var(--ink-500);
+  box-shadow: 0 rem(3) 0 0 var(--mist-100);
+}
+
+.root:disabled {
+  opacity: 0.5;
+}

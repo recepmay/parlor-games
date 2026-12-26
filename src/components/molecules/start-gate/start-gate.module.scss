@@ -1,0 +1,64 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  position: relative;
+
+  /* The play area never touches the edge of the dimmed overlay, before or after the start. */
+  padding: var(--space-4) var(--space-2);
+}
+
+/* Zero specificity: a game's own `gate` class always decides the corners, whichever stylesheet loads last. */
+:where(.root) {
+  border-radius: var(--radius-lg);
+}
+
+.screen {
+  background: var(--color-bg);
+}
+
+.content {
+  display: grid;
+  border-radius: inherit;
+}
+
+.content[inert] {
+  opacity: 0.45;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--color-bg) 35%, transparent);
+}
+
+.hint {
+  max-width: 24ch;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--size-sm);
+  font-weight: 650;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.touch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .keys {
+    display: none;
+  }
+
+  .touch {
+    display: inline;
+  }
+}

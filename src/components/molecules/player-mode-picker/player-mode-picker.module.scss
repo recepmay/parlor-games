@@ -1,0 +1,72 @@
+@use '@/styles/functions/units' as *;
+
+.group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+/* Three modes sit best as one tall card and two small ones; the first card spans the row. */
+.three .card:first-child {
+  grid-column: 1 / -1;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'icon name'
+    'icon hint';
+  align-items: center;
+  gap: rem(2) var(--space-3);
+  min-height: rem(56);
+  padding: var(--space-3);
+  border: rem(2) solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background: var(--ink-100);
+  text-align: left;
+  color: var(--color-text-muted);
+  transition:
+    border-color var(--duration-fast),
+    background var(--duration-fast),
+    color var(--duration-fast);
+
+  &:hover:not(.selected) {
+    border-color: var(--color-text-faint);
+    color: var(--color-text);
+  }
+}
+
+.selected {
+  border-color: var(--color-action);
+  background: var(--color-action);
+  color: var(--color-action-text);
+}
+
+.icon {
+  display: grid;
+  grid-area: icon;
+  place-items: center;
+  width: rem(36);
+  height: rem(36);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 8%);
+}
+
+.selected .icon {
+  background: rgb(0 0 0 / 12%);
+}
+
+.name {
+  grid-area: name;
+  font-size: var(--size-sm);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.hint {
+  grid-area: hint;
+  font-size: var(--size-xs);
+  line-height: 1.25;
+  text-wrap: balance;
+}

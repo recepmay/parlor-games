@@ -1,0 +1,56 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  /* Slots size themselves from this width, so a long title shrinks its tiles instead of overflowing. */
+  container-type: inline-size;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: rem(9.6) rem(20);
+}
+
+/* A word's slots never split across lines. */
+.word {
+  /* --letters (the longest word) is set on .root; tiles shrink, down to a floor, so that word fits one line. */
+  --slot: clamp(
+    #{rem(20)},
+    calc((100cqw - (var(--letters) - 1) * #{rem(4)}) / var(--letters)),
+    #{rem(44)}
+  );
+
+  display: flex;
+  gap: rem(4);
+}
+
+.slot {
+  display: grid;
+  place-items: center;
+  width: var(--slot);
+  height: calc(var(--slot) * 1.25);
+  border-bottom: rem(4) solid var(--color-text);
+  border-radius: rem(4) rem(4) 0 0;
+  background: var(--ink-50);
+  font-family: var(--font-display);
+  font-size: min(var(--size-xl), calc(var(--slot) * 0.62));
+  font-weight: 800;
+  line-height: 1;
+}
+
+.filled {
+  background: var(--cobalt-100);
+}
+
+.missed {
+  /* Letters shown at the end of a round are the answer, so they read as correct, not as a mistake. */
+  background: var(--color-success-soft);
+  color: var(--mint-text);
+}
+
+.mark {
+  align-self: end;
+  font-family: var(--font-display);
+  font-size: var(--size-xl);
+  font-weight: 800;
+  padding-bottom: rem(4);
+}

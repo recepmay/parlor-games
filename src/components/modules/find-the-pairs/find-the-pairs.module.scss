@@ -1,0 +1,63 @@
+@use '@/styles/functions/units' as *;
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr));
+  gap: var(--space-2);
+  width: min(100%, rem(608), var(--board-height));
+  margin-inline: auto;
+}
+
+.card {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--cat-brain);
+  box-shadow: inset 0 rem(-4) 0 color-mix(in oklab, var(--cat-brain) 78%, var(--on-bright));
+  transition:
+    background var(--duration-fast),
+    transform var(--duration-fast);
+}
+
+.card:hover:not(:disabled) {
+  transform: translateY(rem(-2));
+}
+
+.card:disabled {
+  cursor: default;
+}
+
+.faceUp {
+  background: var(--color-surface-sunken);
+  box-shadow: inset 0 0 0 rem(2) var(--color-control-border);
+  animation: turn 220ms var(--ease-out);
+}
+
+.matched {
+  background: var(--color-success-soft);
+  box-shadow: inset 0 0 0 rem(3) var(--color-success);
+}
+
+.face {
+  font-size: clamp(rem(24), 8vw, rem(40));
+  line-height: 1;
+}
+
+@keyframes turn {
+  from {
+    transform: scaleX(0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faceUp {
+    animation: none;
+  }
+
+  .card {
+    transition: none;
+  }
+}

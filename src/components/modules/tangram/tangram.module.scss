@@ -1,0 +1,98 @@
+@use '@/styles/functions/units' as *;
+
+.board {
+  display: block;
+  width: 100%;
+  max-width: min(rem(608), max(rem(400), calc(100dvh - rem(429))));
+  margin-inline: auto;
+  border-radius: 0;
+  background: var(--color-surface-sunken);
+  touch-action: none;
+  user-select: none;
+}
+
+.silhouette {
+  fill: var(--color-text);
+  stroke: var(--color-text);
+  stroke-linejoin: round;
+  stroke-width: 0.12;
+}
+
+.silhouetteGroup {
+  opacity: 0.8;
+}
+
+.seam {
+  fill: none;
+  stroke: var(--color-surface);
+  stroke-dasharray: 0.25 0.2;
+  stroke-width: 0.06;
+}
+
+.trayLine {
+  stroke: var(--color-control-border);
+  stroke-dasharray: 0.4 0.3;
+  stroke-width: 0.06;
+}
+
+.piece {
+  stroke: rgb(0 0 0 / 55%);
+  stroke-linejoin: round;
+  stroke-width: 0.08;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+.piece:focus-visible {
+  outline: none;
+  stroke: var(--color-focus);
+  stroke-width: 0.22;
+}
+
+.selected {
+  stroke: var(--color-focus);
+  stroke-width: 0.18;
+}
+
+.placed {
+  stroke: rgb(0 0 0 / 25%);
+  cursor: default;
+  pointer-events: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+}
+
+.piece0 {
+  fill: var(--cobalt-500);
+}
+
+.piece1 {
+  fill: var(--red-500);
+}
+
+.piece2 {
+  fill: var(--mint-500);
+}
+
+.piece3 {
+  fill: var(--sun-500);
+}
+
+.piece4 {
+  fill: var(--grape-500);
+}
+
+.piece5 {
+  fill: var(--flame-500);
+}
+
+.piece6 {
+  fill: color-mix(in oklab, var(--mint-500) 50%, var(--cobalt-500));
+}

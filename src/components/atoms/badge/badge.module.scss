@@ -1,0 +1,63 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: rem(3.2) rem(10.4);
+  border-radius: var(--radius-pill);
+  font-size: var(--size-xs);
+  font-weight: 650;
+  line-height: 1.4;
+  background: var(--ink-100);
+  color: var(--color-text);
+}
+
+.neutral {
+  background: var(--ink-100);
+}
+
+.success {
+  background: var(--color-success-soft);
+  color: var(--mint-text);
+}
+
+.danger {
+  background: var(--color-danger-soft);
+  color: var(--red-text);
+}
+
+.info {
+  background: var(--color-info-soft);
+  color: var(--cobalt-text);
+}
+
+.word {
+  background: var(--cat-word-soft);
+  color: var(--cat-word-text);
+}
+
+.brain {
+  background: var(--cat-brain-soft);
+  color: var(--cat-brain-text);
+}
+
+.quick {
+  background: var(--cat-quick-soft);
+  color: var(--cat-quick-text);
+}
+
+.world {
+  background: var(--cat-world-soft);
+  color: var(--cat-world-text);
+}
+
+.trivia {
+  background: var(--cat-trivia-soft);
+  color: var(--cat-trivia-text);
+}
+
+.bluff {
+  background: var(--cat-bluff-soft);
+  color: var(--cat-bluff-text);
+}

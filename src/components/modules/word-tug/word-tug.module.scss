@@ -1,0 +1,152 @@
+@use '@/styles/functions/units' as *;
+
+.scene {
+  /* The scene is a little more than twice as wide as it is high. */
+  width: min(100%, max(rem(480), calc((100dvh - rem(448)) * 2.1)));
+  margin-inline: auto;
+  border-radius: 0;
+  background: var(--cobalt-100);
+  overflow: hidden;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ground {
+  fill: var(--mint-500);
+}
+
+.mud {
+  fill: color-mix(in oklab, var(--flame-600) 45%, var(--on-bright));
+}
+
+.team {
+  transition: transform 520ms var(--ease-spring);
+}
+
+.rope {
+  fill: none;
+  stroke: var(--sand-200);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.flag {
+  fill: var(--sun-500);
+}
+
+.youPlayer,
+.cpuPlayer {
+  transition: transform 700ms var(--ease-out) 300ms;
+}
+
+.youPlayer circle:first-child {
+  fill: var(--color-you);
+}
+
+.cpuPlayer rect {
+  fill: var(--color-cpu);
+}
+
+.sunk {
+  transform: translateY(rem(26));
+}
+
+.eye {
+  fill: var(--mist-0);
+}
+
+.wordArea {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+}
+
+.wordArea > :first-child {
+  width: 100%;
+}
+
+.word {
+  display: flex;
+  gap: 0.15em;
+  font-family: var(--font-display);
+  font-size: var(--size-3xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink-500);
+}
+
+.done {
+  color: var(--color-you-text);
+}
+
+.reject {
+  animation: shake 300ms var(--ease-out);
+}
+
+.input {
+  width: min(100%, rem(288));
+  padding: rem(13.6) rem(19.2);
+  border: rem(3) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+  font-family: var(--font-display);
+  font-size: var(--size-lg);
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.input:focus {
+  border-color: var(--color-you);
+}
+
+.cpuTrack {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.cpuLabel {
+  font-size: var(--size-sm);
+  font-weight: 700;
+  color: var(--crimson-text);
+}
+
+.cpuBar {
+  flex: 1;
+  height: rem(8);
+  border-radius: var(--radius-pill);
+  background: var(--color-cpu-soft);
+  overflow: hidden;
+}
+
+.cpuFill {
+  height: 100%;
+  background: var(--color-cpu);
+  transform-origin: left;
+  animation: grow var(--cpu-ms) linear forwards;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(rem(-6));
+  }
+
+  40%,
+  80% {
+    transform: translateX(rem(6));
+  }
+}

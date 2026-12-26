@@ -1,0 +1,60 @@
+@use '@/styles/functions/units' as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-size), minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  max-width: min(rem(608), max(rem(400), calc(100dvh - rem(356))));
+  margin-inline: auto;
+}
+
+.cell {
+  aspect-ratio: 1;
+  min-width: rem(40);
+  border: rem(2) solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.lit {
+  border-color: var(--lit-colour);
+  background: var(--lit-colour);
+}
+
+.blue {
+  --lit-colour: var(--cobalt-500);
+}
+
+.green {
+  --lit-colour: var(--mint-500);
+}
+
+.orange {
+  --lit-colour: var(--flame-500);
+}
+
+.purple {
+  --lit-colour: var(--grape-500);
+}
+
+.red {
+  --lit-colour: var(--crimson-500);
+}
+
+/* A cell the player found. It differs from a lit cell by its border, not only its colour. */
+.found {
+  border-color: var(--color-success-edge);
+  background: var(--color-success-soft);
+}
+
+.missed {
+  border-color: var(--color-warning);
+  border-style: dashed;
+}

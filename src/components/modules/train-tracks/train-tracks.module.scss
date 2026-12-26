@@ -1,0 +1,85 @@
+@use '@/styles/functions/units' as *;
+
+/*
+ * One grid holds the numbers, the two gates and the cells, each placed in its own row and column:
+ * the numbers of the rows, the entry gate, the cells, the exit gate, and an empty column that
+ * keeps the cells in the middle.
+ */
+.board {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.5fr) minmax(0, 0.45fr) repeat(var(--size), minmax(0, 1fr))
+    minmax(0, 0.45fr) minmax(0, 0.5fr);
+  gap: var(--space-1);
+  align-items: center;
+  width: min(100%, rem(608), var(--board-height));
+  margin-inline: auto;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  box-shadow: inset 0 0 0 rem(2) var(--color-control-border);
+  touch-action: none;
+  user-select: none;
+}
+
+.clue {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: clamp(rem(14), 4vw, rem(22));
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-text);
+  transition: color var(--duration-fast, 150ms) ease;
+}
+
+/* A row or column that has all its track is quiet, and one that has too much is red. */
+.met {
+  color: var(--mint-text);
+}
+
+.over {
+  color: var(--crimson-text);
+}
+
+.gate {
+  display: grid;
+  place-items: center;
+  color: var(--color-text-muted);
+}
+
+.cell {
+  --track-bed-color: var(--ink-100);
+
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  background: var(--ink-100);
+  cursor: pointer;
+}
+
+.cell:hover {
+  --track-bed-color: var(--ink-200);
+
+  background: var(--ink-200);
+}
+
+/* A piece that was there from the start cannot be changed. */
+.given,
+.given:hover {
+  --track-bed-color: var(--ink-300);
+
+  background: var(--ink-300);
+  cursor: default;
+}
+
+.cross {
+  width: 45%;
+  height: 45%;
+  opacity: 0.7;
+}

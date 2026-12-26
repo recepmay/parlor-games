@@ -1,0 +1,340 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+@use '@/styles/functions/units' as *;
+
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.back {
+  margin-left: calc(var(--space-3) * -1);
+}
+
+.header {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+/*
+ * The round info and the result share one place of a fixed height. Both fill it completely, so the
+ * page stays exactly where it is while messages change and when a match ends.
+ */
+.moment {
+  --moment-height: #{rem(240)};
+
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  height: var(--moment-height);
+}
+
+.moment > * {
+  grid-area: 1 / 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.info {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-4) var(--space-5);
+  border: rem(2) solid var(--color-control-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+}
+
+/* The colour of the first place, on the green of a win. */
+.stars {
+  color: var(--sun-accent);
+}
+
+.points {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--sun-text);
+  font-size: var(--size-sm);
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* The result covers the info of the last round, which keeps its place for the next match. */
+.momentDone .info {
+  visibility: hidden;
+}
+
+.infoTitle {
+  font-size: var(--size-sm);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.infoTarget > p {
+  text-align: start;
+}
+
+.infoTarget:has(p:not(:empty)) + .infoHint {
+  display: none;
+}
+
+.infoHint {
+  font-size: var(--size-sm);
+  color: var(--color-text-muted);
+}
+
+.stage {
+  position: relative;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: 0 rem(6) 0 0 var(--color-border-strong);
+  min-height: rem(352);
+}
+
+/* Who is in the room and the chat. On a narrow screen both are one row above the game. */
+.roomTools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: start;
+
+  @include media-query-from($breakpoint-large) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+.roomPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+/* Split layout: controls on the left, the game on the right. Stacked on narrow screens. */
+.split {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* Keeps the foot of the page out of sight until the game is loaded, so that it does not jump. */
+.splitFixed {
+  min-height: 100vh;
+}
+
+.splitControls,
+.splitAfter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+}
+
+.splitStage {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* What stands below the board comes together with it, instead of being pushed down by it. */
+@media (scripting: enabled) {
+  .split:has([data-loading]) .splitAfter {
+    visibility: hidden;
+  }
+}
+
+/* Margins inside a game must not escape, or its height would be measured too low. */
+.stageContent {
+  display: flow-root;
+}
+
+/* The game's content, with the room the stage used to have all round. */
+.stageBody {
+  position: relative;
+  padding: var(--space-5);
+}
+
+/* The score board is a header band of the stage card, in the two colours of the palette. */
+.scorePanel {
+  --score-middle: var(--on-brand);
+
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: linear-gradient(90deg, var(--color-band-from), var(--color-band-to));
+  box-shadow: inset 0 rem(1) 0 rgb(255 255 255 / 12%);
+}
+
+.scorePanel:empty {
+  display: none;
+}
+
+@include media-query-below($breakpoint-extraSmall) {
+  .header h1 {
+    font-size: var(--size-2xl);
+  }
+
+  .stage {
+    border-radius: var(--radius-lg);
+  }
+
+  .stageBody {
+    --stage-side-padding: var(--space-3);
+
+    padding: var(--space-4) var(--stage-side-padding);
+  }
+
+  .scorePanel {
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+}
+
+@include media-query-below($breakpoint-large) {
+  .header {
+    gap: var(--space-1);
+  }
+
+  .header p {
+    font-size: var(--size-md);
+  }
+
+  /* Everything stands in one column, so the result can stay in view above the whole game. */
+  .split {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .splitControls {
+    display: contents;
+  }
+
+  .moment {
+    --moment-height: #{rem(128)};
+  }
+
+  /* Only the position changes, not the space it takes: nothing below moves. */
+  .momentDone {
+    position: sticky;
+    top: var(--space-2);
+    z-index: 5;
+  }
+
+  /* Somebody who looks back at the game wants to see the whole board. */
+  .split:has([data-reviewing]) .momentDone {
+    position: static;
+  }
+
+  .info {
+    gap: 0;
+    align-content: safe center;
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .infoTitle {
+    display: none;
+  }
+
+  .infoTarget p {
+    font-size: var(--size-sm);
+    line-height: 1.3;
+  }
+}
+
+@include media-query-from($breakpoint-large) {
+  /* A little smaller than elsewhere, so a long explanation fits as well. */
+  .infoTarget p {
+    font-size: var(--size-md);
+    line-height: 1.35;
+  }
+
+  .split {
+    grid-template-columns: rem(320) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: var(--space-6);
+    align-items: start;
+  }
+
+  .splitControls {
+    gap: var(--space-4);
+  }
+
+  /* A long title would take most of the column, so it is a step smaller here. */
+  .splitControls .header h1 {
+    font-size: var(--size-2xl);
+  }
+
+  /* The game sits at the top of the right column with its side menu beside it. */
+  .splitStage {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-items: start;
+  }
+
+  .splitStage .stage {
+    min-height: 0;
+  }
+}
+
+@include media-query-below($breakpoint-large) {
+  /* The chat button floats in the corner. This lets the end of the page scroll clear of it. */
+  .splitInRoom {
+    padding-block-end: rem(80);
+  }
+}
+
+/* The smallest phones wrap the same words over more lines. */
+@media (width < rem(376)) {
+  .stageBody {
+    --stage-side-padding: var(--space-2);
+  }
+
+  .moment {
+    --moment-height: #{rem(144)};
+  }
+}
+
+/* A phone held sideways: the board beside a narrow column, so that it is on the first screen. */
+@include media-query-phone-sideways {
+  .split {
+    display: grid;
+    grid-template-columns: rem(224) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .moment {
+    --moment-height: #{rem(160)};
+  }
+
+  .momentDone {
+    position: static;
+  }
+
+  .splitControls {
+    display: grid;
+  }
+
+  .splitStage {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .splitStage .stage {
+    min-height: 0;
+  }
+
+  .stageBody {
+    padding: var(--space-3);
+  }
+
+  .splitControls .header h1 {
+    font-size: var(--size-xl);
+  }
+
+  .splitControls .header p {
+    display: none;
+  }
+}

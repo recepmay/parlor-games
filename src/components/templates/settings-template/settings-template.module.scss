@@ -1,0 +1,112 @@
+@use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-7);
+
+  /* The choices are only known in the browser. Until then the foot of the page stays out of sight. */
+  min-height: 100vh;
+  padding-block-start: var(--space-4);
+}
+
+/* The title of the page belongs to what follows it. */
+.root > h1 {
+  margin-block-end: calc(var(--space-4) * -1);
+}
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-3);
+}
+
+/* What it is about on one side, and what can be done on the other. */
+@include media-query-from($breakpoint-large) {
+  .section {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-7);
+  }
+}
+
+.about {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.text {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.pictures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(rem(48), 1fr));
+  gap: var(--space-2);
+}
+
+.picture {
+  display: grid;
+  height: rem(48);
+  padding: 0;
+  place-items: center;
+  border: rem(2) solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.picture:hover {
+  border-color: var(--color-control-border);
+}
+
+.picture.chosen {
+  border-color: var(--color-text);
+}
+
+.switches {
+  display: grid;
+}
+
+.switches > * + * {
+  border-block-start: rem(1) solid var(--color-border);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.codeRow {
+  display: flex;
+  flex: 1 1 rem(280);
+  gap: var(--space-2);
+}
+
+.codeRow > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.notice {
+  font-weight: 600;
+}
+
+/* It stays in the page for screen readers, but takes no room while there is nothing to say. */
+.notice:empty {
+  margin-block-start: calc(var(--space-3) * -1);
+}

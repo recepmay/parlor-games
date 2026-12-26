@@ -1,0 +1,36 @@
+@use '@/styles/functions/units' as *;
+
+.pad {
+  display: grid;
+  grid-template-areas:
+    '. north .'
+    'west south east';
+  grid-template-columns: repeat(3, minmax(rem(56), 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  max-width: rem(224);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+/* Only the arrow is shown, right in the middle of the button. */
+.pad > * {
+  gap: 0;
+  padding-inline: 0;
+}
+
+.north {
+  grid-area: north;
+}
+
+.west {
+  grid-area: west;
+}
+
+.south {
+  grid-area: south;
+}
+
+.east {
+  grid-area: east;
+}

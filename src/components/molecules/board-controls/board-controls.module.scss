@@ -1,0 +1,10 @@
+@use '@/styles/functions/units' as *;
+
+/* Wide enough for every text in it, so that the buttons stay under the finger. */
+.place {
+  width: rem(152);
+  font-size: var(--size-sm);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: center;
+}

@@ -1,0 +1,124 @@
+@use '@/styles/functions/units' as *;
+
+.clock {
+  margin: 0;
+  font-size: var(--size-xl);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  text-align: center;
+}
+
+.clockLow {
+  color: var(--red-text);
+}
+
+.clues {
+  padding: var(--space-3) var(--space-4);
+  border: rem(2) solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.cluesTitle {
+  margin: 0 0 var(--space-2);
+  font-size: var(--size-md);
+}
+
+.clueList {
+  /* Room for three clues, so the wires stay in place from bomb to bomb. */
+  min-height: calc(3 * 1.5em + 2 * var(--space-1));
+  align-content: start;
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+}
+
+.wires {
+  display: grid;
+  grid-template-columns: repeat(var(--wire-count), minmax(0, 1fr));
+  gap: var(--space-3);
+  width: 100%;
+  max-width: min(rem(608), var(--board-height));
+  margin-inline: auto;
+}
+
+.wire {
+  display: grid;
+  place-items: end center;
+  min-height: rem(144);
+  padding: var(--space-2);
+  border: rem(2) solid var(--color-text);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.wire:disabled {
+  cursor: default;
+}
+
+.wire:focus-visible {
+  outline: rem(3) solid var(--color-focus);
+  outline-offset: rem(2);
+}
+
+.wireNumber {
+  min-width: var(--size-lg);
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-weight: 800;
+}
+
+/* A cut wire is hollow and dashed, so it does not only change colour. */
+.cut {
+  border-style: dashed;
+  background: var(--color-surface-sunken) !important;
+  opacity: 0.5;
+}
+
+.red {
+  background-color: var(--red-500);
+}
+
+.blue {
+  background-color: var(--cobalt-500);
+}
+
+.green {
+  background-color: var(--mint-600);
+}
+
+.yellow {
+  background-color: var(--sun-500);
+}
+
+.white {
+  background-color: #fff;
+}
+
+.black {
+  background-color: #222;
+}
+
+.striped {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent rem(9.6),
+    rgb(255 255 255 / 70%) rem(9.6),
+    rgb(255 255 255 / 70%) rem(17.6)
+  );
+}
+
+.white.striped {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent rem(9.6),
+    rgb(0 0 0 / 35%) rem(9.6),
+    rgb(0 0 0 / 35%) rem(17.6)
+  );
+}

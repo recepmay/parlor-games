@@ -1,0 +1,182 @@
+@use '@/styles/functions/units' as *;
+@use 'palettes/cloud';
+@use 'palettes/cocoa';
+@use 'palettes/iris';
+@use 'palettes/matcha';
+@use 'palettes/peony';
+@use 'palettes/tide';
+
+/*
+ * PRIMITIVE TOKENS
+ * Raw design values only. Components never read these directly —
+ * they consume the semantic aliases in semantic.scss. To re-skin the
+ * site, change the primitives or re-point an alias.
+ */
+
+/*
+ * PALETTES
+ * Six sets of colours in `palettes/`, each for the dark and for the light, all with the same names.
+ *
+ * - A higher ink number means MORE contrast against the page: ink-950 is the text and ink-50 the
+ *   faintest fill. Mist is the page (100), sunken wells (50), raised surfaces (0) and hairlines (200).
+ * - A hue keeps its name in every palette: cobalt is always a blue and mint always a green, because
+ *   the rules of games speak of colours. 500 is the main fill, 600 its edge, 300 a light fill for
+ *   dark text, 100 a soft tint, and `-text` is for words. `-accent` is for small signs like stars.
+ * - cobalt, crimson, grape and red carry white text (`--on-brand`), the other hues dark (`--on-bright`).
+ * - `--tile-*` are the colours of the game categories, and `--accent-*`, `--band-*`, `--go-*`,
+ *   `--hold-*` and `--again-*` belong to the frame around the games. These differ most.
+ */
+
+:root {
+  /* Type */
+  --font-display-stack:
+    'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body-stack: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+  --size-2xs: #{rem(12)};
+  --size-xs: #{rem(13)};
+  --size-sm: #{rem(15)};
+  --size-md: #{rem(17)};
+  --size-lg: #{rem(20)};
+  --size-xl: #{rem(26)};
+  --size-2xl: #{rem(36)};
+  --size-3xl: clamp(#{rem(40)}, 6vw, #{rem(72)});
+  --size-4xl: clamp(#{rem(48)}, 9vw, #{rem(112)});
+
+  /* Space (4px base) */
+  --space-1: #{rem(4)};
+  --space-2: #{rem(8)};
+  --space-3: #{rem(12)};
+  --space-4: #{rem(16)};
+  --space-5: #{rem(24)};
+  --space-6: #{rem(32)};
+  --space-7: #{rem(48)};
+  --space-8: #{rem(64)};
+  --space-9: #{rem(96)};
+
+  /* Radius */
+  --radius-xs: #{rem(6)};
+  --radius-sm: #{rem(10)};
+  --radius-md: #{rem(16)};
+  --radius-lg: #{rem(24)};
+  --radius-xl: #{rem(36)};
+  --radius-pill: #{rem(999)};
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --duration-slow: 480ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Layout */
+  --full-width: #{rem(1344)};
+  --column-width: #{rem(1056)};
+}
+
+[data-palette='iris'] {
+  @include iris.shared;
+}
+
+[data-palette='iris'][data-theme='dark'],
+:where([data-palette='iris']) [data-theme='dark'] {
+  color-scheme: dark;
+
+  @include iris.dark-colours;
+}
+
+[data-palette='iris'][data-theme='light'],
+:where([data-palette='iris']) [data-theme='light'] {
+  color-scheme: light;
+
+  @include iris.light-colours;
+}
+
+[data-palette='tide'] {
+  @include tide.shared;
+}
+
+[data-palette='tide'][data-theme='dark'],
+:where([data-palette='tide']) [data-theme='dark'] {
+  color-scheme: dark;
+
+  @include tide.dark-colours;
+}
+
+[data-palette='tide'][data-theme='light'],
+:where([data-palette='tide']) [data-theme='light'] {
+  color-scheme: light;
+
+  @include tide.light-colours;
+}
+
+[data-palette='cocoa'] {
+  @include cocoa.shared;
+}
+
+[data-palette='cocoa'][data-theme='dark'],
+:where([data-palette='cocoa']) [data-theme='dark'] {
+  color-scheme: dark;
+
+  @include cocoa.dark-colours;
+}
+
+[data-palette='cocoa'][data-theme='light'],
+:where([data-palette='cocoa']) [data-theme='light'] {
+  color-scheme: light;
+
+  @include cocoa.light-colours;
+}
+
+[data-palette='matcha'] {
+  @include matcha.shared;
+}
+
+[data-palette='matcha'][data-theme='dark'],
+:where([data-palette='matcha']) [data-theme='dark'] {
+  color-scheme: dark;
+
+  @include matcha.dark-colours;
+}
+
+[data-palette='matcha'][data-theme='light'],
+:where([data-palette='matcha']) [data-theme='light'] {
+  color-scheme: light;
+
+  @include matcha.light-colours;
+}
+
+[data-palette='peony'] {
+  @include peony.shared;
+}
+
+[data-palette='peony'][data-theme='dark'],
+:where([data-palette='peony']) [data-theme='dark'] {
+  color-scheme: dark;
+
+  @include peony.dark-colours;
+}
+
+[data-palette='peony'][data-theme='light'],
+:where([data-palette='peony']) [data-theme='light'] {
+  color-scheme: light;
+
+  @include peony.light-colours;
+}
+
+[data-palette='cloud'] {
+  @include cloud.shared;
+}
+
+[data-palette='cloud'][data-theme='dark'],
+:where([data-palette='cloud']) [data-theme='dark'] {
+  color-scheme: dark;
+
+  @include cloud.dark-colours;
+}
+
+[data-palette='cloud'][data-theme='light'],
+:where([data-palette='cloud']) [data-theme='light'] {
+  color-scheme: light;
+
+  @include cloud.light-colours;
+}

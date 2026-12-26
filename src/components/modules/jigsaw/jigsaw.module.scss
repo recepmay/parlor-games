@@ -1,0 +1,73 @@
+@use '@/styles/functions/units' as *;
+
+.area {
+  position: relative;
+  width: 100%;
+
+  /* The tray is below the picture, so together they are 1.8 times as high as they are wide. */
+  max-width: min(rem(608), max(rem(256), calc((100dvh - rem(364)) / 1.8)));
+  margin-inline: auto;
+  border-radius: 0;
+  background: var(--color-surface-sunken);
+  touch-action: none;
+  user-select: none;
+}
+
+/* The tray beside the picture: almost twice as wide as it is high. */
+.area[data-tray='beside'] {
+  max-width: max(rem(640), calc((100dvh - rem(400)) * 1.8));
+}
+
+/* The faint picture shows where the pieces go. */
+.frame {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  border: rem(2) dashed var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background-size: 100% 100%;
+  opacity: 0.28;
+}
+
+.piece {
+  position: absolute;
+  padding: 0;
+  border: rem(1) solid rgb(0 0 0 / 55%);
+  border-radius: rem(2);
+  background-color: var(--color-surface);
+  box-shadow: 0 rem(2) rem(4) rgb(0 0 0 / 35%);
+  cursor: grab;
+  touch-action: none;
+}
+
+.piece:focus-visible {
+  outline: rem(3) solid var(--color-focus);
+  outline-offset: rem(1);
+}
+
+.placed {
+  border-color: rgb(0 0 0 / 12%);
+  box-shadow: none;
+  cursor: default;
+}
+
+.dragging {
+  cursor: grabbing;
+  box-shadow: 0 rem(6) rem(12) rgb(0 0 0 / 45%);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: center;
+}
+
+.source {
+  width: rem(56);
+  height: rem(56);
+  border: rem(2) solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background-size: 100% 100%;
+}

@@ -1,0 +1,172 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+@use '@/styles/functions/units' as *;
+
+.layout {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.grid {
+  display: grid;
+  gap: rem(6);
+  width: min(100%, rem(276));
+  margin-inline: auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: rem(6);
+}
+
+.shake {
+  animation: shake 360ms var(--ease-out);
+}
+
+.tile {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-surface-sunken);
+  box-shadow: inset 0 0 0 rem(2) var(--ink-400);
+  font-family: var(--font-display);
+  font-size: var(--size-xl);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.filled {
+  box-shadow: inset 0 0 0 rem(2) var(--color-text);
+  animation: pop 120ms var(--ease-out);
+}
+
+.correct,
+.present,
+.absent {
+  animation: reveal 420ms var(--ease-out) backwards;
+  animation-delay: var(--delay);
+}
+
+.correct {
+  background: var(--cobalt-500);
+  color: var(--on-brand);
+  box-shadow: none;
+}
+
+.present {
+  background: transparent;
+  box-shadow: inset 0 0 0 rem(4) var(--flame-accent);
+}
+
+.absent {
+  background: var(--ink-300);
+  color: var(--ink-800);
+  box-shadow: none;
+}
+
+.opponent {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-cpu-soft);
+}
+
+.opponentLabel {
+  font-weight: 700;
+  color: var(--crimson-text);
+  font-size: var(--size-sm);
+}
+
+.opponentCount {
+  font-size: var(--size-2xs);
+  font-weight: 600;
+  color: var(--crimson-text);
+}
+
+.mini {
+  display: grid;
+  gap: rem(3);
+}
+
+.miniRow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: rem(3);
+}
+
+.miniTile {
+  width: rem(16);
+  height: rem(16);
+  border-radius: 50%;
+  background: var(--ink-200);
+}
+
+.keyboard {
+  display: grid;
+  gap: rem(6);
+}
+
+.keyRow {
+  display: flex;
+  justify-content: center;
+  gap: rem(6);
+}
+
+@media (width < rem(376)) {
+  .keyRow {
+    gap: rem(4);
+  }
+}
+
+@include media-query-below($breakpoint-small) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+
+  .opponent {
+    grid-auto-flow: column;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* The same board as on wide screens, only smaller. */
+  .miniTile {
+    width: rem(10);
+    height: rem(10);
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(rem(-6));
+  }
+
+  40%,
+  80% {
+    transform: translateX(rem(6));
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.88);
+  }
+}
+
+@keyframes reveal {
+  from {
+    transform: rotateX(90deg);
+  }
+}

@@ -1,0 +1,56 @@
+@use '@/styles/functions/units' as *;
+
+.board {
+  display: block;
+  width: min(100%, rem(608), max(rem(400), calc(100dvh - rem(370))));
+  margin-inline: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--on-bright);
+}
+
+.ringLight {
+  fill: color-mix(in oklab, var(--cobalt-300) 45%, #fff);
+}
+
+.ringDark {
+  fill: color-mix(in oklab, var(--color-band-to) 80%, #fff);
+}
+
+.bull {
+  fill: var(--sun-500);
+}
+
+.frame {
+  fill: none;
+  stroke: var(--color-control-border);
+  stroke-width: 1.5;
+}
+
+.aim,
+.aimLocked {
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.aim {
+  stroke: var(--sun-500);
+  stroke-width: 3;
+}
+
+.aimLocked {
+  stroke: var(--mint-300);
+  stroke-width: 2;
+}
+
+.dartYou {
+  fill: var(--cobalt-500);
+  stroke: #fff;
+  stroke-width: 0.8;
+}
+
+.dartCpu {
+  fill: var(--color-cpu);
+  stroke: #fff;
+  stroke-width: 0.8;
+}

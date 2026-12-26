@@ -1,0 +1,50 @@
+@use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.piece {
+  position: absolute;
+  top: rem(-24);
+  left: var(--left);
+  width: rem(9);
+  height: rem(14);
+  border-radius: rem(2);
+  background: var(--colour);
+  opacity: 0;
+  animation: fall 1800ms cubic-bezier(0.25, 0.4, 0.6, 1) calc(var(--delay) * 40ms);
+}
+
+.piece:nth-child(3n) {
+  width: rem(10);
+  height: rem(10);
+  border-radius: 50%;
+}
+
+@keyframes fall {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--drift) * 1vw), 85vh) rotate(calc(var(--turn) * 240deg));
+  }
+}
+
+@include reduced-motion {
+  .root {
+    display: none;
+  }
+}

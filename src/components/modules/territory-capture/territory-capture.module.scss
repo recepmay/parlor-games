@@ -1,0 +1,61 @@
+@use '@/styles/functions/units' as *;
+
+.board {
+  display: grid;
+  width: min(100%, rem(608), var(--board-height));
+  margin-inline: auto;
+  padding: var(--space-2);
+  border-radius: 0;
+  background: var(--color-surface-sunken);
+  box-shadow: 0 rem(6) 0 0 var(--ink-100);
+}
+
+.cell {
+  aspect-ratio: 1;
+  padding: 0;
+  border: rem(1) solid var(--ink-200);
+  border-radius: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.first {
+  background: var(--color-you-soft);
+  background-image: linear-gradient(var(--color-you), var(--color-you));
+  background-size: 100% 100%;
+}
+
+.second {
+  background: var(--color-cpu-soft);
+  background-image: linear-gradient(var(--color-cpu), var(--color-cpu));
+  background-size: 100% 100%;
+}
+
+.edgeTop {
+  border-top: rem(3) solid var(--color-text);
+}
+
+.edgeRight {
+  border-right: rem(3) solid var(--color-text);
+}
+
+.edgeBottom {
+  border-bottom: rem(3) solid var(--color-text);
+}
+
+.edgeLeft {
+  border-left: rem(3) solid var(--color-text);
+}
+
+.claimable {
+  cursor: pointer;
+  background: var(--ink-100);
+
+  &:hover {
+    background: var(--ink-200);
+  }
+}
+
+.recent {
+  box-shadow: inset 0 0 0 rem(3) var(--color-warning);
+}

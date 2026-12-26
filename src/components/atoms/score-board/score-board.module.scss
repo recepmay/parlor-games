@@ -1,0 +1,141 @@
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
+@use '@/styles/functions/units' as *;
+
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.root:not(:has(.middle)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--tone-soft);
+  color: var(--tone-ink);
+  border: rem(2) solid transparent;
+  transition: border-color var(--duration-base);
+}
+
+.you {
+  --tone-soft: var(--color-you-soft);
+  --tone-ink: var(--color-you-text);
+  --tone: var(--color-you);
+}
+
+.cpu {
+  --tone-soft: var(--color-cpu-soft);
+  --tone-ink: var(--color-cpu-text);
+  --tone: var(--color-cpu);
+
+  flex-direction: row-reverse;
+}
+
+.neutral {
+  --tone-soft: var(--grape-100);
+  --tone-ink: var(--grape-text);
+  --tone: var(--grape-300);
+
+  flex-direction: row-reverse;
+}
+
+.active {
+  border-color: var(--tone);
+}
+
+.label {
+  min-width: 0;
+  font-size: var(--size-sm);
+  font-weight: 650;
+  overflow-wrap: break-word;
+}
+
+.score {
+  font-family: var(--font-display);
+  font-size: var(--size-xl);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.longScore {
+  font-size: var(--size-lg);
+}
+
+.middle {
+  display: grid;
+  place-items: center;
+  padding-inline: var(--space-2);
+
+  /* A ticking value ("11s left") must not resize the middle column and nudge both scores. */
+  min-width: rem(88);
+  font-size: var(--size-sm);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--score-middle, var(--color-text-muted));
+  text-align: center;
+}
+
+@include media-query-below($breakpoint-extraSmall) {
+  .root {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Always one row, so a longer score does not make the board taller in the middle of a match. */
+  .side {
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+    padding-inline: var(--space-3);
+  }
+
+  .label {
+    overflow: hidden;
+    font-size: var(--size-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .score {
+    font-size: var(--size-lg);
+  }
+
+  .longScore {
+    font-size: var(--size-md);
+  }
+
+  .middle {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}
+
+/* The smallest phones have no room for a name and a score side by side: the name goes on top. */
+@media (width < rem(376)) {
+  .side {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: rem(2);
+    padding-block: var(--space-2);
+  }
+
+  .cpu,
+  .neutral {
+    align-items: flex-end;
+  }
+
+  .label {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,3975 @@
+{
+  "site": {
+    "name": "Bentolino",
+    "metaTitle": "Bentolino: {count} classic games to play against the CPU or a friend",
+    "metaDescription": "Word games, brain teasers, reflex tests and trivia. Free to play in your browser, no sign-up.",
+    "homeLabel": "Bentolino home",
+    "navLabel": "Main",
+    "allGames": "All games",
+    "daily": "Daily",
+    "footer": "© 2026 Bentolino. All rights reserved. Your wins and losses are saved only in this browser.",
+    "playOnline": "Play online",
+    "playOnlineShort": "Online",
+    "skipToContent": "Skip to content",
+    "results": "Your results",
+    "settings": "Settings",
+    "footerNavLabel": "More about Bentolino",
+    "about": "About and privacy"
+  },
+  "home": {
+    "recentHeading": "Your games",
+    "title": "{count} games, one table.",
+    "lead": "Play against the computer, a friend beside you or people online. Free, and without an account.",
+    "catalogHeading": "Choose a game",
+    "filterLabel": "Filter games by type",
+    "filterAll": "All",
+    "count": "{count} games",
+    "playOnline": "Play online",
+    "searchLabel": "Search games",
+    "searchPlaceholder": "Search by name, type or how to play",
+    "modeFilterLabel": "How you play",
+    "filterAnyMode": "Any way to play",
+    "noResults": "No games match. Try another word, or clear the filters.",
+    "clearFilters": "Clear filters",
+    "unfinished": "Continue",
+    "suggestionsHeading": "New for you"
+  },
+  "categories": {
+    "word": "Words",
+    "brain": "Brain",
+    "quick": "Reflex",
+    "world": "World",
+    "trivia": "Trivia",
+    "bluff": "Mind games"
+  },
+  "modes": {
+    "cpu": "Versus CPU",
+    "local": "Two players",
+    "party": "Party",
+    "solo": "Solo",
+    "online": "Online"
+  },
+  "difficulty": {
+    "veryEasy": "Very easy",
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard",
+    "veryHard": "Very hard"
+  },
+  "common": {
+    "you": "You",
+    "cpu": "CPU",
+    "player1": "Player 1",
+    "player2": "Player 2",
+    "loading": "Loading the game",
+    "takeBack": "Take back"
+  },
+  "game": {
+    "back": "All games",
+    "originalName": "original name",
+    "mode": "Mode",
+    "difficulty": "Difficulty",
+    "category": "Category",
+    "stats": "Your record",
+    "statWon": "Won",
+    "statLost": "Lost",
+    "statDrawn": "Drawn",
+    "restart": "Restart",
+    "stageLabel": "Game board",
+    "infoLabel": "Round info",
+    "infoEmpty": "What happens each round shows up here.",
+    "playAgain": "Play again",
+    "howToPlay": "How to play",
+    "settings": "Settings",
+    "favourite": "Favourite",
+    "sound": "Sound",
+    "moreLikeThis": "More like this",
+    "winRate": "{percent}% won.",
+    "winRow": "{now} in a row now, {best} at best.",
+    "fullscreen": "Full screen",
+    "metaTitle": "{title}: free online {kind}",
+    "metaDescription": "{tagline} Play {ways}. Free in your browser, no account.",
+    "ways": {
+      "solo": "alone",
+      "cpu": "against the computer",
+      "local": "with two on one device",
+      "party": "with a group",
+      "online": "online with friends"
+    }
+  },
+  "daily": {
+    "title": "Daily games",
+    "metaDescription": "A word, a puzzle and a high score to chase, new every day and the same for everybody.",
+    "titles": {
+      "word": "Daily word",
+      "puzzle": "Daily puzzle",
+      "score": "Daily high score"
+    },
+    "metaDescriptions": {
+      "word": "One five-letter word a day, the same for everybody. Seven guesses.",
+      "puzzle": "One logic puzzle a day, the same for everybody. How fast do you solve it?",
+      "score": "One quick game a day on the same course for everybody. How far do you get?"
+    },
+    "kinds": {
+      "word": "Word",
+      "puzzle": "Puzzle",
+      "score": "High score"
+    },
+    "heading": "Today's games",
+    "lead": "New every day, and the same for everybody.",
+    "play": "Play",
+    "streak": "{count} days in a row",
+    "next": "All done. New games in {hours} h {minutes} min.",
+    "newGames": "New games are here",
+    "nextGame": "Next: {kind}",
+    "playMore": "Play more",
+    "loading": "Getting today's game…",
+    "share": "Share",
+    "shared": "Copied",
+    "shareHeading": "Bentolino daily {number}",
+    "archiveHeading": "Earlier days",
+    "archiveLead": "Missed a day? Play it after all. It does not count for your days in a row.",
+    "archiveDay": "{date}, {count} of {total} finished",
+    "earlierMonth": "Earlier month",
+    "laterMonth": "Later month",
+    "otherDay": "Another day"
+  },
+  "challenge": {
+    "title": "A challenge from a friend",
+    "metaDescription": "Play the same course as your friend and beat their score.",
+    "send": "Challenge",
+    "sendBack": "Send yours back",
+    "shareText": "I got {score} in {game}. Can you beat it on the same course?",
+    "toBeat": "Score to beat:",
+    "hint": "The same course your friend played, on {level}. Try as often as you like.",
+    "win": "You beat it!",
+    "lose": "Not beaten yet",
+    "draw": "Exactly the same score",
+    "summary": "You: {score}. To beat: {scoreToBeat}.",
+    "loading": "Getting the challenge…",
+    "brokenTitle": "This challenge link is incomplete",
+    "brokenBody": "Part of the link is missing. Ask your friend to send it again, or pick a game yourself."
+  },
+  "stars": {
+    "count": "{count} of {total} stars",
+    "total": "{count} of {total}",
+    "complete": "All stars won",
+    "byLevel": {
+      "first": "Win on Easy, Medium or Hard for 1, 2 or 3 stars.",
+      "second": "Win on Medium for the second star.",
+      "third": "Win on Hard for the third star."
+    },
+    "byWins": {
+      "first": "Win once for the first star.",
+      "second": "Win 3 times for the second star.",
+      "third": "Win 5 times for the third star."
+    }
+  },
+  "points": {
+    "total": "{count} points",
+    "gained": "{count} points earned",
+    "gainedShort": "+{count}",
+    "worth": "A win is worth {count} points.",
+    "worthBySize": "A win is worth {count} points on the smallest grid, and more on a bigger one.",
+    "paidOut": "You have today's points for this game. More tomorrow.",
+    "newLevel": "You reached level {level}",
+    "newAchievement": "Achievement: {name}"
+  },
+  "achievements": {
+    "firstWin": {
+      "title": "First win",
+      "text": "Win a game."
+    },
+    "allRounder": {
+      "title": "All-rounder",
+      "text": "Win a game in all {count} categories."
+    },
+    "explorer": {
+      "title": "Explorer",
+      "text": "Play {count} different games."
+    },
+    "fullDay": {
+      "title": "Full day",
+      "text": "Finish all three daily games on one day."
+    },
+    "master": {
+      "title": "Master",
+      "text": "Win three stars in {count} games."
+    },
+    "regular": {
+      "title": "Regular",
+      "text": "Play a daily game on {count} days."
+    },
+    "starCollector": {
+      "title": "Star collector",
+      "text": "Win {count} stars."
+    },
+    "winner": {
+      "title": "Winner",
+      "text": "Win {count} matches."
+    },
+    "hotStreak": {
+      "title": "Hot streak",
+      "text": "Win a game {count} times in a row."
+    },
+    "faithful": {
+      "title": "Faithful",
+      "text": "Play the daily games {count} days in a row."
+    },
+    "goodCompany": {
+      "title": "Good company",
+      "text": "Add a friend to your scoreboard."
+    },
+    "highFlyer": {
+      "title": "High flyer",
+      "text": "Reach level {count}."
+    },
+    "wordsmith": {
+      "title": "Wordsmith",
+      "text": "Win {count} different word games."
+    },
+    "thinker": {
+      "title": "Thinker",
+      "text": "Win {count} different brain games."
+    },
+    "quickHands": {
+      "title": "Quick hands",
+      "text": "Win {count} different reflex games."
+    },
+    "traveller": {
+      "title": "Traveller",
+      "text": "Win {count} different world games."
+    },
+    "quizzer": {
+      "title": "Quizzer",
+      "text": "Win {count} different trivia games."
+    },
+    "mindReader": {
+      "title": "Mind reader",
+      "text": "Win {count} different mind games."
+    },
+    "everything": {
+      "title": "Seen it all",
+      "text": "Play all {count} games."
+    },
+    "starChampion": {
+      "title": "Star champion",
+      "text": "Win {count} stars."
+    },
+    "champion": {
+      "title": "Champion",
+      "text": "Win {count} matches."
+    }
+  },
+  "scoreboard": {
+    "title": "Scoreboard",
+    "metaDescription": "Your points in every category, your level and achievements, and how you compare with your friends.",
+    "filterLabel": "Show points for",
+    "levelText": "Level {level}. {remaining} points to level {next}.",
+    "rankingTitle": "Ranking",
+    "someone": "A friend",
+    "updated": "Updated {date}",
+    "remove": "Remove {name}",
+    "compareText": "Send a friend your scorecard. When they send theirs back, you see each other here.",
+    "compareAction": "Send my scorecard",
+    "linkCopied": "Link copied",
+    "shareText": "I have {count} points on Bentolino. Compare yours with mine:",
+    "requestTitle": "{name} wants to compare points",
+    "requestText": "They have {count} points so far.",
+    "accept": "Add to my scoreboard",
+    "decline": "No thanks",
+    "ownCardTitle": "This is your own scorecard",
+    "ownCardText": "Your friend sees your points when they open this link.",
+    "close": "Close",
+    "categoriesTitle": "Points by category",
+    "gamesTitle": "{category}: best games",
+    "noPoints": "No points here yet.",
+    "chooseGame": "Choose a game",
+    "achievementsTitle": "Achievements",
+    "reached": "Reached",
+    "progress": "{count} of {target}",
+    "guideTitle": "How points work",
+    "guideCaption": "What a win is worth, by game and difficulty",
+    "guideGame": "A win in",
+    "lengths": {
+      "chance": "Games of luck",
+      "quick": "Quick games",
+      "standard": "Longer games",
+      "long": "Big games"
+    },
+    "rules": {
+      "levels": "Very easy is worth half of Easy, and Very hard four times as much. A game without levels counts as Medium.",
+      "sizes": "In games with a grid you can choose, each bigger size adds a quarter.",
+      "daily": "The daily games bring double points, once a day each.",
+      "outcome": "A draw brings half. A loss costs nothing.",
+      "online": "A win against somebody online counts as Hard. Playing together on one device brings no points.",
+      "limit": "Each game brings points {count} times a day.",
+      "help": "A win with a hint, or after taking a move back, brings half the points and no star."
+    },
+    "editProfile": "Profile and settings",
+    "achievementsReached": "{count} of {total} reached. The nearest ones come first.",
+    "achievementsAll": "Show all"
+  },
+  "results": {
+    "title": "Your results",
+    "metaDescription": "Everything you have played on this device.",
+    "empty": "Nothing here yet. Finish a game and it shows up here.",
+    "emptyAction": "Choose a game",
+    "played": "Games played",
+    "ofTotal": "{count} of {total}",
+    "stars": "Stars",
+    "starsExplained": "Every game has three stars: win on Easy, Medium and Hard, or win five times in a game without levels.",
+    "streak": "Daily games in a row",
+    "tableCaption": "Results by game",
+    "columnGame": "Game",
+    "columnPlayed": "Played",
+    "columnWon": "Won",
+    "columnLost": "Lost",
+    "columnDrawn": "Drawn",
+    "wonShare": "Won ({percent}%)",
+    "activityTitle": "What you played lately",
+    "thisWeek": "This week: {count} {count:game|games}, {won} won.",
+    "lastWeek": "Last week: {count} {count:game|games}, {won} won.",
+    "calendarLabel": "You played on {count} {count:day|days} in the last {weeks} weeks",
+    "calendarDay": "{date}: {count} {count:game|games}",
+    "latestTitle": "Last games",
+    "today": "Today",
+    "outcomes": {
+      "win": "Won",
+      "lose": "Lost",
+      "draw": "Drawn"
+    },
+    "columnWinRow": "Best row",
+    "toSettings": "Save, move or delete your results",
+    "tableTitle": "All your games"
+  },
+  "offline": {
+    "title": "You are offline",
+    "body": "This page has not been saved on this device. Games you have opened before still work."
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "The page could not be loaded. The site may have just been updated, and a reload fixes that. Your record is safe.",
+    "retry": "Reload the page",
+    "back": "Back to all games",
+    "report": "Report a problem"
+  },
+  "result": {
+    "solo": {
+      "win": "You cleared every level!",
+      "lose": "Not this time"
+    },
+    "win": "You won!",
+    "lose": "You lost",
+    "draw": "It's a draw",
+    "newBest": "New best!",
+    "tryLevel": "Try {level}",
+    "banner": {
+      "win": "You won!",
+      "lose": "You lost"
+    },
+    "local": {
+      "win": "Player 1 wins!",
+      "lose": "Player 2 wins!",
+      "draw": "It's a draw",
+      "over": "The match is over"
+    }
+  },
+  "notFound": {
+    "title": "That game isn't here",
+    "body": "The page you asked for doesn't exist. Head back to the full list and pick another game.",
+    "cta": "See all games"
+  },
+  "race": {
+    "round": "Round {current} of {total}",
+    "timeLeft": "Time left in this round",
+    "youFirst": "You got there first!",
+    "cpuFirst": "The CPU got there first.",
+    "nobody": "Nobody scored this round.",
+    "cpuMissed": "The CPU guessed wrong and is out of this round.",
+    "youMissed": "Wrong answer. You're out of this round.",
+    "next": "Next round",
+    "seeResult": "See the result",
+    "summary": "Final score: you {you}, CPU {cpu}",
+    "typed": {
+      "label": "Your answer",
+      "placeholder": "Type your answer",
+      "submit": "Answer",
+      "wrong": "Not that one. Wrong guesses: {count}. Keep trying.",
+      "answerWas": "The answer was {answer}.",
+      "slotsLabel": "Answer with {count} letters"
+    }
+  },
+  "games": {
+    "tic-tac-toe": {
+      "title": "Tic-Tac-Toe",
+      "tagline": "Nine squares and a rival who sees it coming.",
+      "rules": [
+        "Players take turns placing X and O on a 3×3 board. X moves first, and the first move alternates each round.",
+        "Three marks in a row, across, down or diagonally, wins the round.",
+        "A full board with no line is a draw, and the round is played again.",
+        "The first player to win two rounds wins the match."
+      ],
+      "note": "Switch to two-player mode to play a friend on the same screen."
+    },
+    "top-answer": {
+      "title": "Top Answer",
+      "tagline": "Think like everybody else.",
+      "rules": [
+        "Every question has a hidden list of popular answers. Type the one you think is at the top.",
+        "The more popular your answer, the more points it scores. An answer that is not on the list scores nothing.",
+        "The CPU answers too, and it can pick the same answer as you. Both of you score.",
+        "After five questions, the higher total wins. Small typos and common alternatives are accepted."
+      ],
+      "note": "The lists and points were written for this game. They are not the results of a real survey."
+    },
+    "word-tug": {
+      "title": "Word Tug",
+      "tagline": "A tug of war, won by typing.",
+      "rules": [
+        "You and the CPU hold the two ends of a rope, with a puddle of mud in between.",
+        "A word appears. Whoever types it first pulls the rope one step. If time runs out, the rope stays where it is.",
+        "Pull three steps ahead and your opponent lands in the mud."
+      ],
+      "note": "Wrong letters do not count: the word shakes and waits for the right one."
+    },
+    "map-hunt": {
+      "title": "Map Hunt",
+      "tagline": "You have heard of it. But where is it?",
+      "rules": [
+        "Choose a map: the provinces of Turkey, the states of the USA, a continent, or the whole world.",
+        "A place name appears. Click that place on the map before the CPU does.",
+        "The first correct click wins the round. A wrong click knocks you out of that round.",
+        "After ten rounds, the player who won more rounds wins."
+      ],
+      "note": "Countries too small to click reliably are drawn on the map but never asked about."
+    },
+    "five-letters": {
+      "title": "Five Letters",
+      "tagline": "Seven tries to find one hidden word.",
+      "rules": [
+        "You and the CPU are solving the same hidden five-letter word on separate boards.",
+        "Type a real five-letter word and press Enter. Each disc shows how close the letter is.",
+        "A blue disc means the right letter in the right place. An orange ring means the letter is in the word but elsewhere. A grey disc means it is not in the word.",
+        "Solve it first to win. You get seven guesses, and you can see how many the CPU has used. In solo mode there is only you and the word."
+      ],
+      "note": "If you use up your guesses and the CPU solves it, the CPU wins. If neither solves it, it is a draw."
+    },
+    "dragon-nap": {
+      "title": "Dragon's Nap",
+      "tagline": "Tiptoe to the gold while the dragon dozes.",
+      "rules": [
+        "A dragon sleeps beside its gold, and you and the CPU both want it. Hold the button or the space bar to creep closer. Let go to stand still.",
+        "The dragon opens its eyes a little before it wakes. That is the moment to stop.",
+        "Move while it is awake and you are chased back to the start, where you need a moment to recover.",
+        "Whoever reaches the gold first wins."
+      ],
+      "note": "Right after the dragon opens its eyes you still have a split second to stop.",
+      "controls": {
+        "keys": "Hold Space to creep",
+        "touch": "Hold the button to creep"
+      }
+    },
+    "line-up": {
+      "title": "Line Up",
+      "tagline": "Five things, one order. Can you see it?",
+      "rules": [
+        "You get five items and a rule, such as west to east or smallest to largest.",
+        "Drag the items, or use the up and down buttons, until they are in the order you think is right.",
+        "Press Check to score. Each item in exactly the right place is worth one point.",
+        "The CPU scores too. After four rounds, the higher total wins."
+      ],
+      "note": "Countries are placed by their longitude or land area. Other sets are curated lists."
+    },
+    "hangman": {
+      "title": "Hangman",
+      "tagline": "Every wrong letter costs you a line.",
+      "rules": [
+        "A secret word is shown as blank slots. Pick letters to guess it.",
+        "A correct letter fills every matching slot.",
+        "A wrong letter adds one part to the figure: head, body, two arms and two legs.",
+        "Reveal the whole word before all six parts are on and you win."
+      ],
+      "note": "The figure is built up piece by piece on a platform, and the row below shows the parts you have earned."
+    },
+    "sealed-bids": {
+      "title": "Sealed Bids",
+      "tagline": "A treasure for a few coins, or a very expensive sock.",
+      "rules": [
+        "You and the CPU each start with 150 coins. Six items go up for auction one at a time, from a dirty sock to a treasure chest.",
+        "Look at the item and its condition, guess what it is worth, then secretly bid some of your coins. The highest bid you can place depends on the kind of item.",
+        "The higher bid wins the item and pays what it bid. The loser keeps their coins, and a tie means nobody buys it.",
+        "After each round the item's real value is revealed. Winning at a price below its value earns you the difference. Overpay and you lose money.",
+        "When all six items have sold, the side worth more wins, counting coins left plus the value of the items won."
+      ],
+      "note": "This is a first-price auction. These details are our own interpretation of the original description."
+    },
+    "dead-stop": {
+      "title": "Dead Stop",
+      "tagline": "Good timing beats fast fingers.",
+      "rules": [
+        "Six rounds alternate between two challenges, and they get faster each time.",
+        "Cut: a blade sweeps along a rope. Stop it at the requested percentage.",
+        "Fill: a block slides along a track. Stop it so it covers the gap exactly.",
+        "Each round scores 0 to 100 for you and for the CPU. The higher total wins."
+      ],
+      "note": "You can press the space bar instead of the button."
+    },
+    "clean-cut": {
+      "title": "Clean Cut",
+      "tagline": "One straight cut. How exact is your eye?",
+      "rules": [
+        "Five rounds, each with a different object: a watermelon, a diamond, the Eiffel Tower and more.",
+        "Drag a straight line across the object to cut it. You can also use the sliders and the Cut button.",
+        "You are asked to cut it in half, or to slice off a share such as 42%. The smaller piece is the one that is measured.",
+        "Each round scores 0 to 100 for you and for the CPU, losing 5 points for every percentage point you are off. The higher total wins."
+      ],
+      "note": "The percentages are measured from the exact outline you see, so what the pieces show is what you cut."
+    },
+    "ballpark": {
+      "title": "Ballpark",
+      "tagline": "You do not have to know it. Just come close.",
+      "rules": [
+        "Each question has a numeric answer. Type your best estimate.",
+        "The CPU guesses too. The guess closest to the truth wins the round.",
+        "For quantities, closeness is relative, so being half or double is equally far off. For years, it is the gap in years.",
+        "After six questions, the player with more round wins takes the match."
+      ],
+      "note": "Numbers like 1,234 and 1 234 are both accepted."
+    },
+    "mole-hole": {
+      "title": "Mole Hole",
+      "tagline": "Thirty seconds in a very busy garden.",
+      "rules": [
+        "Nine holes, thirty seconds. Moles and bombs pop up fast and disappear just as quickly.",
+        "Regular moles score 3. Sick green moles are only worth 1. Golden moles are worth 10, but they leave sooner.",
+        "Tap a bomb and you lose 5.",
+        "The CPU is tapping too. Whoever taps a mole first gets the points. Most points after thirty seconds wins."
+      ],
+      "note": "Keys 1 to 9 tap the holes, row by row, if you'd rather not use the mouse.",
+      "controls": {
+        "keys": "Click the moles, not the bombs",
+        "touch": "Tap the moles, not the bombs"
+      }
+    },
+    "rock-paper-scissors": {
+      "title": "Rock Paper Scissors",
+      "tagline": "Read your rival. Then change your mind.",
+      "rules": [
+        "Both players pick rock, paper or scissors at the same time.",
+        "Rock beats scissors, scissors beats paper, and paper beats rock.",
+        "Matching picks are a draw, and the round is replayed.",
+        "The first player to win two rounds wins the match."
+      ],
+      "note": "In two-player mode, the screen asks players to look away while the other picks."
+    },
+    "capitals": {
+      "title": "Capitals",
+      "tagline": "Canberra or Sydney? Now is the time to find out.",
+      "rules": [
+        "Each question gives you a country and asks for its capital, or gives a capital and asks for its country.",
+        "Pick one of four answers. The first correct answer wins the round.",
+        "A wrong answer knocks you out of that round.",
+        "After ten rounds, the player who won more rounds wins."
+      ],
+      "note": "Countries with more than one capital, and capitals shared by two countries, are never asked about."
+    },
+    "penalty-shootout": {
+      "title": "Penalty Shootout",
+      "tagline": "Five kicks each. Outguess the goalkeeper.",
+      "rules": [
+        "Each side takes five kicks, one after the other. Both sides get the same number of kicks.",
+        "When you kick, pick one of the four corners. The goalkeeper picks a corner to dive to. A different corner is a goal.",
+        "When you defend, pick the corner you think the kicker will aim for.",
+        "Most goals after five kicks wins, and the shootout ends early if one side can no longer catch up. If it is level, sudden death follows."
+      ],
+      "note": "The CPU learns which corners you favour, so mix it up."
+    },
+    "sink-the-fleet": {
+      "title": "Sink the Fleet",
+      "tagline": "A small sea, four ships and one winner.",
+      "rules": [
+        "Place two ships on your 6×6 grid: one that is three squares long and one that is two. Ships cannot overlap.",
+        "Take turns firing at a square on the enemy grid. You are told whether it was a hit or a miss.",
+        "A ship is sunk when every square of it has been hit.",
+        "Sink both enemy ships first to win."
+      ],
+      "note": "A 6×6 grid with two ships follows the original description. The CPU never sees where your ships are."
+    },
+    "which-is-more": {
+      "title": "Which Is More",
+      "tagline": "Trust your gut, then see how wrong it was.",
+      "rules": [
+        "Two things are compared on one measure, such as height, speed or size.",
+        "Pick the one that really is greater. The first correct pick wins the round.",
+        "A wrong pick knocks you out of that round.",
+        "After ten rounds, the player who won more rounds wins."
+      ],
+      "note": "Country questions use land area and the number of land borders."
+    },
+    "high-card": {
+      "title": "High Card",
+      "tagline": "Seven cards. When do you spend the ace?",
+      "rules": [
+        "You and the CPU are each dealt seven cards from one deck.",
+        "Each round, you both play one card. The higher card wins the round. Aces are high.",
+        "Equal ranks are a tie, and nobody scores. Suits never matter.",
+        "Played cards are gone for good. After seven rounds, the player who won more rounds wins."
+      ],
+      "note": "The CPU never sees which card you choose before it plays."
+    },
+    "inner-clock": {
+      "title": "Inner Clock",
+      "tagline": "How well can you feel time pass?",
+      "rules": [
+        "You are given a target number of seconds.",
+        "Press Start. The clock is visible for two seconds, then it hides.",
+        "Count in your head and press Stop when you think the target time has passed.",
+        "Over three rounds, the player who is closer in more rounds wins. Total error breaks a tie."
+      ],
+      "note": "The CPU has its own inner clock, and it is not perfect either."
+    },
+    "flag-quiz": {
+      "title": "Flag Quiz",
+      "tagline": "Stripes, stars and a few surprises.",
+      "rules": [
+        "A flag appears with four possible countries.",
+        "The first correct answer wins the round.",
+        "A wrong answer knocks you out of that round.",
+        "After ten rounds, the player who won more rounds wins."
+      ],
+      "note": "The wrong answers come from the same part of the world when possible, so they look plausible."
+    },
+    "word-search": {
+      "title": "Word Search",
+      "tagline": "Seven words hide in a square of letters.",
+      "rules": [
+        "Seven words from one theme are hidden in a 10×10 grid. They can run in any direction, even backwards.",
+        "Drag across the letters of a word to select it. You can also tap the first and last letter, or use the arrow keys with Enter.",
+        "Each word can only be found once, by you or by the CPU.",
+        "The first player to find four of the seven words wins."
+      ],
+      "note": "Found words are coloured by who found them."
+    },
+    "grid-recall": {
+      "title": "Grid Recall",
+      "tagline": "Now you see it. Where was it?",
+      "rules": [
+        "A 4×4 grid shows some icons for 15 seconds. You can end the memorising early.",
+        "The icons are hidden. You are asked where each icon was, one at a time. Tap the right square.",
+        "One mistake ends the game. Every correct level adds more icons.",
+        "Clear all six levels to win."
+      ],
+      "note": "This is a solo challenge: you win by clearing every level, and lose on the first mistake."
+    },
+    "fill-the-word": {
+      "title": "Fill the Word",
+      "tagline": "One clue, a few blanks and no time to lose.",
+      "rules": [
+        "A clue appears with blank slots for each letter of the answer.",
+        "Type the answer and press Answer. The first correct answer wins the round.",
+        "A wrong guess doesn't lock you out. Keep trying while more letters are revealed.",
+        "After eight rounds, the player who won more rounds wins."
+      ],
+      "note": "Small typos are forgiven on longer words."
+    },
+    "emoji-cinema": {
+      "title": "Emoji Cinema",
+      "tagline": "A whole story, told in a row of emoji.",
+      "rules": [
+        "A row of emoji hints at a film or TV show. Work out the title.",
+        "Type it and press Answer. The first correct answer wins the round.",
+        "A wrong guess doesn't lock you out. More letters of the title are revealed over time.",
+        "After six rounds, the player who won more rounds wins."
+      ],
+      "note": "Common short titles are accepted, such as Nemo for Finding Nemo."
+    },
+    "four-in-a-row": {
+      "title": "Four in a Row",
+      "tagline": "Drop, block and build a line of four.",
+      "rules": [
+        "Take turns dropping a disc into one of the seven columns. It falls to the lowest free square.",
+        "Four discs of your colour in a row, across, down or diagonally, wins.",
+        "If the board fills up with no line, it is a draw."
+      ],
+      "note": "Switch to two-player mode to play a friend on the same screen."
+    },
+    "plate-code": {
+      "title": "Plate Code",
+      "tagline": "Eighty-one provinces, eighty-one numbers.",
+      "rules": [
+        "Ten rounds alternate between two questions: which province uses a plate code, and which code belongs to a province.",
+        "Pick one of four answers. Whoever answers correctly first wins the round.",
+        "A wrong answer locks you out of the round.",
+        "Easy rounds use the best-known provinces. Hard rounds use all 81."
+      ],
+      "note": "Plate codes run from 01 (Adana) to 81 (Düzce)."
+    },
+    "scramble": {
+      "title": "Scramble",
+      "tagline": "All the letters are there. Just not in order.",
+      "rules": [
+        "The letters of a word are shuffled. Type the original word.",
+        "Wrong guesses do not lock you out, and extra letters of the answer appear over time.",
+        "First to type the word wins the round.",
+        "Easy words are short. Hard words are long."
+      ],
+      "note": "Press Enter to send your answer."
+    },
+    "brand-quiz": {
+      "title": "Brand Quiz",
+      "tagline": "You see them every day. Do you know them?",
+      "rules": [
+        "Each round shows a short clue about a well-known brand.",
+        "Pick one of four brands from the same field. The first correct answer wins the round.",
+        "A wrong answer locks you out of that round.",
+        "Easy brands are household names. Hard ones are more niche."
+      ],
+      "note": "Clues describe the brand without naming it."
+    },
+    "steady-dart": {
+      "title": "Steady Dart",
+      "tagline": "Two moving lines and one steady nerve.",
+      "rules": [
+        "Press Start, then lock the moving vertical line to set the horizontal aim.",
+        "Lock the moving horizontal line next to set the vertical aim. Your dart lands where the two lines cross.",
+        "The dart closest to the centre wins the round. Three rounds are played, and the aim speeds up each round.",
+        "The CPU throws a dart too, with an aim that depends on the difficulty."
+      ],
+      "note": "You can press the space bar instead of the lock button."
+    },
+    "typing-race": {
+      "title": "Typing Race",
+      "tagline": "Short sentences for fast fingers.",
+      "rules": [
+        "Press Start to reveal a short sentence.",
+        "Type it exactly. A wrong letter turns red and you have to fix it before you can go on.",
+        "The first to finish the sentence wins the round. Three rounds are played.",
+        "Pasting is turned off."
+      ],
+      "note": "Sentences are lowercase, so the shift key is rarely needed."
+    },
+    "wall-race": {
+      "title": "Wall Race",
+      "tagline": "Reach the far side first, and build walls to slow the CPU.",
+      "rules": [
+        "Each turn you either move your pawn one square or place one wall.",
+        "A wall is two squares long. You have ten, and so does the CPU.",
+        "You may not wall a pawn in completely: every pawn must always have a path to its goal.",
+        "If the opponent is right next to you, jump over them. If a wall is behind them, step diagonally around them.",
+        "The first pawn to reach the opposite edge wins."
+      ],
+      "note": "Choose Move to see where you can step, or Wall to see where a wall fits. You can use the Tab and Enter keys."
+    },
+    "tower-stack": {
+      "title": "Tower Stack",
+      "tagline": "Stack floors faster than the CPU, and keep your tower standing.",
+      "rules": [
+        "Press Start. A new floor slides back and forth above your tower.",
+        "Drop it at the right moment. Any part that overhangs the floor below is cut off, so the next floor gets narrower.",
+        "A perfect drop keeps the full width.",
+        "If a floor misses completely, your tower falls and you lose. The CPU builds its own tower at the same time.",
+        "Reach ten floors first to win."
+      ],
+      "note": "You can press the space bar instead of the drop button.",
+      "controls": {
+        "keys": "Space to drop a floor",
+        "touch": "Press Drop at the right moment"
+      }
+    },
+    "ring-push": {
+      "title": "Ring Push",
+      "tagline": "Flick your disc and knock the CPU's off the ring.",
+      "rules": [
+        "You and the CPU each have a disc on a round wooden ring.",
+        "Drag your disc back and let go to shoot the other way. The further you pull, the harder the flick.",
+        "The CPU flicks at the very same moment, and you cannot see its aim. Go full speed straight at it and you may slide off the ring yourself.",
+        "A disc that slides off the ring loses the round. The first to win two rounds wins the match."
+      ],
+      "note": "Prefer the keyboard? Use the direction and power sliders, then press Push."
+    },
+    "landmark-pin": {
+      "title": "Landmark Pin",
+      "tagline": "Spot the monument, then drop a pin where it stands.",
+      "rules": [
+        "Each round shows a photo of a famous landmark. Drop a pin on the map where you think it is.",
+        "Drag the map to move around and scroll, pinch or use the zoom buttons to get closer. The closer you zoom, the more exact your pin.",
+        "Lock in your pin. The CPU drops its own, and the answer is revealed.",
+        "Whoever lands closer wins the round. Best of five."
+      ],
+      "note": "Photos are loaded from Wikipedia. If one cannot load, a text clue is shown instead. Keyboard: arrows pan, plus and minus zoom, Enter drops a pin at the centre."
+    },
+    "number-merge": {
+      "title": "Number Merge",
+      "tagline": "Slide and merge tiles to reach the CPU's target.",
+      "rules": [
+        "Slide all the tiles with the arrow keys, a swipe or the buttons. Tiles with the same number merge into one.",
+        "Every move adds a new 2 or 4 on the board.",
+        "The CPU names a target tile. Build that tile before the board fills up and you win.",
+        "If no move is left before you get there, you lose."
+      ],
+      "note": "Easy aims for 256, medium for 512 and hard for 1024."
+    },
+    "minesweeper": {
+      "title": "Minesweeper",
+      "tagline": "Clear the field without touching a mine.",
+      "rules": [
+        "Open squares to clear the field. A number tells you how many of the eight squares around it hold a mine.",
+        "Your first click is always safe and opens an area.",
+        "Right-click a square, or turn on flag mode on a phone, to flag a mine you have found.",
+        "Open every safe square to win. Open a mine and you lose."
+      ],
+      "note": "Easy has 8 mines on an 8 by 8 field, medium 16 on 10 by 10 and hard 30 on 12 by 12."
+    },
+    "snake-run": {
+      "title": "Snake",
+      "tagline": "Eat the apples, avoid the walls and your own tail.",
+      "rules": [
+        "Steer the snake with the arrow keys, W A S D or the buttons.",
+        "Each apple you eat makes the snake one square longer.",
+        "Now and then a yellow mouse appears. It is worth two apples and makes you grow two squares, but it vanishes if you are too slow.",
+        "Hitting a wall or your own body ends the run.",
+        "Eat the CPU's target number of apples to win."
+      ],
+      "note": "The difficulty sets how many apples you need, from 5 to 25, and how fast the snake moves.",
+      "controls": {
+        "keys": "Arrow keys to steer",
+        "touch": "Use the buttons to steer"
+      }
+    },
+    "dots-and-boxes": {
+      "title": "Dots and Boxes",
+      "tagline": "Draw lines. Close boxes. Take another turn.",
+      "rules": [
+        "Players take turns drawing one line between two neighbouring dots.",
+        "Draw the fourth side of a box to claim it. The box takes your colour and you must draw again.",
+        "A line can close two boxes at once, and you claim both.",
+        "When every box is claimed, the player with more boxes wins. Equal boxes is a draw."
+      ],
+      "note": "Giving away the third side of a box lets your opponent take it. Switch to two-player mode to play a friend on the same screen."
+    },
+    "find-the-pairs": {
+      "title": "Find the Pairs",
+      "tagline": "Turn two cards. Find every pair.",
+      "rules": [
+        "All cards start face down. Turn over two cards on each move.",
+        "If the two cards match they stay face up. If not, they turn back over after a moment, so remember where they are.",
+        "Each pair earns 100 points, and every wrong pair costs 10. The timer starts with your first card.",
+        "Find every pair to win. Pick a difficulty to change the number of cards."
+      ],
+      "note": "Fewer moves and a faster time make for a better run. Moves are counted per pair of cards."
+    },
+    "paddle-duel": {
+      "title": "Paddle Duel",
+      "tagline": "Bounce the ball past your opponent. First to five.",
+      "rules": [
+        "Move your paddle up and down to keep the ball in play. Hitting the ball with the edge of the paddle sends it off at a steeper angle.",
+        "The ball gets a little faster with every hit.",
+        "If the ball gets past a paddle, the other side scores a point.",
+        "The first player to score five points wins the match."
+      ],
+      "note": "Use W and S or the arrow keys, or drag on the court. In two-player mode, Player 1 uses W and S and Player 2 uses the arrow keys, or each of you drags on your own half.",
+      "controls": {
+        "keys": "W and S or the arrow keys",
+        "touch": "Drag your paddle"
+      }
+    },
+    "ball-and-bricks": {
+      "title": "Ball and Bricks",
+      "tagline": "Bounce the ball until no brick is left.",
+      "rules": [
+        "Move the paddle left and right to keep the ball in play. Where the ball lands on the paddle decides where it goes next.",
+        "Every brick the ball hits breaks and scores points. Bricks near the top are worth more.",
+        "Broken bricks sometimes drop a package. Catch it with the paddle: M splits the ball into three, F is a fire ball that smashes through bricks, B is a big ball and E is an explosive ball that breaks the bricks around it. F, B and E last ten seconds. Packages are rare on level 1, and the stronger balls only turn up on the later levels.",
+        "You have three lives. Lose the ball past the paddle and you lose a life.",
+        "Clear the wall to reach the next level. Clear all three levels to win."
+      ],
+      "note": "Press Space, tap the court or use the Launch button to send the ball. Use the arrow keys, A and D, or drag to move the paddle.",
+      "controls": {
+        "keys": "Left and right arrow keys",
+        "touch": "Drag to move the paddle"
+      }
+    },
+    "hidden-code": {
+      "title": "Hidden Code",
+      "tagline": "Crack the hidden colour code.",
+      "rules": [
+        "The computer picks a secret code of coloured pegs. A colour can appear more than once.",
+        "Fill every slot with a colour and submit your guess.",
+        "A green pin means one peg is the right colour in the right place. A yellow pin means a right colour in the wrong place. An empty pin means that peg is not in the code.",
+        "Crack the code before you run out of attempts. The code is only shown when the game ends."
+      ],
+      "note": "Each colour has its own shape inside the peg, and the pins are also described in words. Harder levels use more colours and a longer code."
+    },
+    "reversi": {
+      "title": "Reversi",
+      "tagline": "Flank your opponent's discs to flip them.",
+      "rules": [
+        "Black moves first. Place a disc so that it traps a line of your opponent's discs between your new disc and another of yours.",
+        "Every trapped disc, in every direction, flips to your colour.",
+        "A move must flip at least one disc. If you have no legal move, your turn is skipped.",
+        "When neither player can move, the player with more discs wins."
+      ],
+      "note": "Dots on the board show where you can play. Corners are hard to take back."
+    },
+    "sudoku": {
+      "title": "Sudoku",
+      "tagline": "Fill every row, column and box with 1 to 9.",
+      "rules": [
+        "Fill the grid so every row, every column and every 3 by 3 box contains each number from 1 to 9 once.",
+        "Select a cell, then pick a number. Matching numbers and the cell's row, column and box are highlighted. Repeated numbers turn red.",
+        "Turn on notes to write small pencil marks instead of a number. A correct number clears matching marks in its row, column and box.",
+        "A wrong number counts as a mistake. Three mistakes end the game. A hint fills in a cell for you.",
+        "Fewer starting numbers make the puzzle harder."
+      ],
+      "note": "Every puzzle has exactly one solution, so you never need to guess. Press N for notes and H for a hint."
+    },
+    "fifteen-puzzle": {
+      "title": "15 Puzzle",
+      "tagline": "Slide the tiles into order.",
+      "rules": [
+        "The board holds the numbers 1 to 15 and one empty space.",
+        "Click or tap a tile next to the space to slide it in. You can also use the arrow keys or W, A, S and D to slide a tile in that direction.",
+        "Put the numbers in order from 1 to 15, left to right and top to bottom, with the space in the last corner.",
+        "Tiles already in their final place turn green. Every puzzle is shuffled with legal moves, so it can always be solved."
+      ],
+      "note": "The clock starts with your first move. Fewer moves is better."
+    },
+    "all-lights-off": {
+      "title": "All Lights Off",
+      "tagline": "Switch every light off.",
+      "rules": [
+        "Press a light to toggle it and the lights directly above, below, left and right of it.",
+        "Turn every light on the 5 by 5 board off to win.",
+        "Every puzzle is built from real presses, so it can always be solved.",
+        "Harder levels start with more lights on. Use a hint to see a press that belongs to a solution."
+      ],
+      "note": "Use the arrow keys to move between lights and Space or Enter to press. Fewer moves is better."
+    },
+    "ring-sort": {
+      "title": "Ring Sort",
+      "tagline": "Put every colour on its own peg.",
+      "rules": [
+        "Tap a peg to lift its top ring, then tap another peg to drop it there.",
+        "A peg can only hold so many rings. A full peg cannot take another one.",
+        "Win when every peg holds a single colour and no colour is split over two pegs.",
+        "Every puzzle is shuffled with real moves, so it can always be solved. Harder levels have more colours and less spare room."
+      ],
+      "note": "Each ring also has a shape, so you can tell the colours apart. Undo takes your last move back. Fewer moves is better."
+    },
+    "arrows": {
+      "title": "Arrows",
+      "tagline": "Slide every arrow out of the grid.",
+      "rules": [
+        "Tap an arrow to slide it out the way its head points.",
+        "An arrow cannot leave while another arrow is in its way. Tap it and the arrows in its way light up.",
+        "Clear every arrow to win.",
+        "Every puzzle can be solved, and taking an arrow out never blocks another one. Use a hint to see an arrow that can leave now."
+      ],
+      "note": "Choose the grid size in the settings. Tab moves between arrows, and Space or Enter slides one out. Less time is better."
+    },
+    "shikaku": {
+      "title": "Shikaku",
+      "tagline": "Cut the grid into rectangles.",
+      "rules": [
+        "Divide the grid into rectangles so that every cell is in one.",
+        "Each rectangle holds exactly one number, and its area is that number.",
+        "Tap a cell and then the opposite corner, or drag across the cells. Tap a rectangle to take it away.",
+        "Every puzzle is cut from a real solution, so it can always be solved. A hint draws one rectangle for you."
+      ],
+      "note": "Choose the grid size in the settings. With a keyboard, use the arrow keys to move and Space or Enter to choose each corner. Less time is better."
+    },
+    "kings": {
+      "title": "Kings",
+      "tagline": "One king in every row, column and colour.",
+      "rules": [
+        "Place one king in every row, every column and every coloured region.",
+        "Kings may not touch each other, not even at a corner.",
+        "Tap a cell once for a dot that reminds you there is no king there, twice for a king, and a third time to clear it.",
+        "Every puzzle has exactly one solution. A hint places one king for you."
+      ],
+      "note": "Choose the grid size in the settings. With a keyboard, use the arrow keys to move and Space or Enter to change a cell. Less time is better."
+    },
+    "train-tracks": {
+      "title": "Train Tracks",
+      "tagline": "Lay one track from the entrance to the exit.",
+      "rules": [
+        "Lay a single track that runs from the entrance on the left to the exit on the right.",
+        "The number beside each row and above each column says how many of its squares hold track.",
+        "The track never touches itself, and it goes straight or turns in every square. On Hard it can also cross itself: a square with track on all four sides is a crossing that the track runs straight through twice. Squares that start with track cannot be changed.",
+        "Tap a square for track, tap again for a cross that marks where there is none, or drag to lay several pieces. A hint fixes one square."
+      ],
+      "note": "Choose the grid size in the settings. With a keyboard, use the arrow keys to move and Space or Enter to change a square. Less time is better."
+    },
+    "pattern-echo": {
+      "title": "Pattern Echo",
+      "tagline": "Watch the pattern. Repeat it back.",
+      "rules": [
+        "Press Start. Four coloured pads light up in a pattern.",
+        "Wait until the pattern ends, then repeat it by pressing the pads in the same order. You can also press 1, 2, 3 and 4.",
+        "After every correct round the pattern grows by one step and plays a little faster.",
+        "One wrong pad ends the game. Clear the goal level to win.",
+        "Turn sound on for a different tone on each pad."
+      ],
+      "note": "Each pad has its own shape as well as its own colour. Your best level is saved on this device for each difficulty."
+    },
+    "nonogram": {
+      "title": "Nonogram",
+      "tagline": "Use the number clues to reveal a hidden picture.",
+      "rules": [
+        "The numbers beside each row and above each column give the lengths of the runs of filled cells in that line, in order.",
+        "A clue of 3 1 means a run of three filled cells, then at least one gap, then one filled cell.",
+        "Fill the cells that must be filled. Mark cells you know are empty with the mark tool, the X key or a right click. Marks help you keep track and do not count against you.",
+        "A clue fades when its line matches. When every row and column matches, the picture is revealed.",
+        "Every puzzle can be solved by logic, with no guessing. Bigger grids are harder."
+      ],
+      "note": "Use the arrow keys to move, F to fill and X to mark. Reset board clears your cells without changing the puzzle."
+    },
+    "number-detective": {
+      "title": "Number Detective",
+      "tagline": "Spot the pattern and find the missing number.",
+      "rules": [
+        "Each question shows a row of numbers that follow a pattern, with one number hidden.",
+        "Work out the pattern and type the missing number.",
+        "Patterns start with adding and subtracting, then bring in multiplying, squares and trickier rules like growing steps, ups and downs, and sums of the last two numbers.",
+        "You have three lives. A wrong answer costs one. Answer all ten questions to win.",
+        "A hint names the kind of pattern, but halves the points for that question."
+      ],
+      "note": "Later questions are worth more points. Harder levels start with the trickier patterns."
+    },
+    "tight-harbour": {
+      "title": "Tight Harbour",
+      "tagline": "Make way for the yellow boat.",
+      "rules": [
+        "Slide each boat forwards or backwards along its own line. Boats cannot turn or pass through each other.",
+        "Get the yellow boat to the green opening on the right-hand side of the harbour.",
+        "Pick a boat, then use the arrow keys or the direction buttons. Every cell a boat moves counts as one move.",
+        "Harder levels have more boats and need more slides. Use a hint to see a first move that leads to a solution."
+      ],
+      "note": "Press Tab to move between boats and the arrow keys to slide the one you are on. Fewer moves is better."
+    },
+    "color-flood": {
+      "title": "Color Flood",
+      "tagline": "Flood the board with one colour.",
+      "rules": [
+        "Start in the top-left corner. Pick a colour to repaint everything connected to that corner.",
+        "Each time the block takes on a colour, it absorbs every neighbouring cell of the same colour.",
+        "Make the whole board one colour before you run out of moves.",
+        "Every level can be won. Harder levels have a bigger board and fewer spare moves."
+      ],
+      "note": "Every colour also has its own symbol. Press 1 to 6 on the keyboard to pick a colour. Fewer moves is better."
+    },
+    "gap-glider": {
+      "title": "Gap Glider",
+      "tagline": "Steer a paper plane through the ruins.",
+      "rules": [
+        "Click, tap or press Space to lift the paper plane. It sinks all the time, so keep lifting it.",
+        "Fly through the gap between the stone pillars to score a point.",
+        "Touching a pillar, the ceiling or the ground ends the flight.",
+        "The pillars come faster and the gaps narrow as your score grows."
+      ],
+      "note": "Press P or Escape to pause. Reaching the goal score counts as a win, and your best score is saved on this device.",
+      "controls": {
+        "keys": "Space or click to lift",
+        "touch": "Tap to lift"
+      }
+    },
+    "desert-dash": {
+      "title": "Desert Dash",
+      "tagline": "Run, jump and duck as far as you can.",
+      "rules": [
+        "The fox runs by itself. Press Space or the up arrow, or tap the field, to jump over rocks.",
+        "Hold the down arrow or the Duck button to duck under the high birds. Jump over the low ones.",
+        "The longer you run, the faster it gets and the more kinds of obstacle appear.",
+        "Any hit ends the run. Reach the goal score to win."
+      ],
+      "note": "Press P or Escape to pause. Your best score is saved on this device.",
+      "controls": {
+        "keys": "Space to jump, down arrow to duck",
+        "touch": "Tap to jump, hold Duck to duck"
+      }
+    },
+    "saucer-storm": {
+      "title": "Saucer Storm",
+      "tagline": "Shoot down the saucers before they land.",
+      "rules": [
+        "Move your ship with the left and right arrows, or drag on the field. Fire with Space or by tapping.",
+        "Without a power-up you can only have one shot in the air at a time, so aim before you fire.",
+        "Saucers you hit sometimes drop a package. Catch it with your ship for ten seconds of R rapid fire, M triple shot, S spread shot or B explosive shots, which can be combined. Packages are rare in the first wave, and the stronger powers only turn up in later waves.",
+        "The saucers move sideways, drop a row at each edge and shoot back. You have three lives.",
+        "Clear every wave to win. Each new wave is faster. If the saucers reach your ship, it is over."
+      ],
+      "note": "Press P or Escape to pause. The on-screen buttons work on touch screens, and holding Space keeps firing.",
+      "controls": {
+        "keys": "Arrow keys to move, Space to fire",
+        "touch": "Drag to move, tap to fire"
+      }
+    },
+    "crumb-chase": {
+      "title": "Crumb Chase",
+      "tagline": "Eat every crumb before the cats catch you.",
+      "rules": [
+        "You are the mouse. Steer through the garden with the arrow keys, WASD, a swipe or the buttons. The mouse keeps running until it meets a hedge.",
+        "Eat every crumb to clear the garden. Ring one of the bells and the cats turn grey and run away for a short time. Catch them while they are scared for extra points.",
+        "Each cat hunts in its own way. If a cat that is not scared touches you, you lose a life.",
+        "You have three lives. Clear the required gardens to win. Each garden is a little faster."
+      ],
+      "note": "Press P or Escape to pause. Press a direction early and the mouse turns as soon as there is a corner. Your best score is saved on this device.",
+      "controls": {
+        "keys": "Arrow keys to steer",
+        "touch": "Swipe to steer"
+      }
+    },
+    "tap-the-tiles": {
+      "title": "Tap the Tiles",
+      "tagline": "Tap only the bright tiles. Don't miss one.",
+      "rules": [
+        "Four columns scroll down the field. Each row has exactly one bright tile.",
+        "Tap every bright tile before it reaches the bottom. Tapping an empty place ends the game, and so does missing a tile.",
+        "The tiles speed up with every tap.",
+        "On a keyboard, press D, F, J and K, or 1 to 4, for the four columns. Reach the goal score to win."
+      ],
+      "note": "Press P or Escape to pause. Your best score is saved on this device.",
+      "controls": {
+        "keys": "D F J K or click the bright tiles",
+        "touch": "Tap the bright tiles"
+      }
+    },
+    "color-gates": {
+      "title": "Color Gates",
+      "tagline": "Only your own colour gets through.",
+      "rules": [
+        "Your gem drops all the time. Press Space or the up arrow, or tap the field or the Jump button, to make it hop.",
+        "Rings, crosses and sliding bars are made of beads in four colours. The gem only passes through the colour it has.",
+        "Fly through the small colour wheel before each obstacle to change your colour.",
+        "Touching another colour, or falling off the bottom of the field, ends the run. Pass enough obstacles to win."
+      ],
+      "note": "Press P or Escape to pause. Your best score is saved on this device.",
+      "controls": {
+        "keys": "Space or click to hop",
+        "touch": "Tap to hop"
+      }
+    },
+    "helicopter-escape": {
+      "title": "Helicopter Escape",
+      "tagline": "Hold to climb. Let go to drop.",
+      "rules": [
+        "Your helicopter flies through a cave that scrolls past. Hold Space or the up arrow, press and hold the field, or hold the Rise button to climb.",
+        "Let go and it sinks. Keep it in the open space without touching the walls or the orange blocks.",
+        "The cave narrows and speeds up the further you go.",
+        "Fly the goal distance to escape. Any touch ends the flight."
+      ],
+      "note": "Press P or Escape to pause. Your best distance is saved on this device.",
+      "controls": {
+        "keys": "Hold Space to climb",
+        "touch": "Hold to climb, let go to sink"
+      }
+    },
+    "busy-crossing": {
+      "title": "Busy Crossing",
+      "tagline": "Hop forward. Mind the traffic.",
+      "rules": [
+        "Hop one square at a time with the arrow keys or W, A, S and D. On a touch screen, swipe on the field, tap it to hop forward, or use the buttons.",
+        "Cars and trucks run you over. On a river, hop onto the logs and ride them. Water, or being carried off the side, ends the run.",
+        "Grass is safe. Every new row you reach scores a point, and the traffic gets faster the further you go.",
+        "Reach the goal number of rows to win."
+      ],
+      "note": "Press P or Escape to pause. Your best score is saved on this device.",
+      "controls": {
+        "keys": "Arrow keys to hop",
+        "touch": "Tap to hop forward, swipe to turn"
+      }
+    },
+    "target-hunter": {
+      "title": "Target Hunter",
+      "tagline": "Hit them fast. The small ones pay best.",
+      "rules": [
+        "Targets pop up on the field and vanish after a moment. Click or tap a target to score it.",
+        "Small targets are worth more points than big ones: 10, 20 or 40.",
+        "Clicking empty space is a miss. It costs 5 points and lowers your accuracy.",
+        "Score the goal before the time runs out to win. You can also tab to a target and press Enter."
+      ],
+      "note": "Press P or Escape to pause. Your best score is saved on this device.",
+      "controls": {
+        "keys": "Click the targets, small ones pay more",
+        "touch": "Tap the targets, small ones pay more"
+      }
+    },
+    "five-in-a-row": {
+      "title": "Five in a Row",
+      "tagline": "Place stones. Make a line of five.",
+      "rules": [
+        "Two players take turns placing one stone each on an empty point. Player 1 moves first.",
+        "Make an unbroken line of five or more of your stones, across, down or diagonally, to win.",
+        "A point that is taken cannot be used again. If the board fills with no line, it is a draw.",
+        "Use the arrow keys to move between points, and press Enter or Space to place a stone."
+      ],
+      "note": "Play the computer, a friend on this device, or somebody online. You move first against the computer."
+    },
+    "nim": {
+      "title": "Nim",
+      "tagline": "Take objects. Take the last one.",
+      "rules": [
+        "Objects are arranged in piles. Players take turns, and each turn takes one or more objects from a single pile.",
+        "In normal play the player who takes the last object wins.",
+        "In misère play the player who takes the last object loses.",
+        "Choose an object to select it and every object after it in that pile, then confirm with Take."
+      ],
+      "note": "Play the computer, a friend on this device, or somebody online. You move first against the computer."
+    },
+    "mancala": {
+      "title": "Mancala",
+      "tagline": "Sow the stones. Fill your store.",
+      "rules": [
+        "Each player has six pits and a store. Pick up every stone from one of your pits and drop them one by one, counter-clockwise, into the pits and your own store. The opponent's store is skipped.",
+        "If your last stone lands in your store, you play again.",
+        "If your last stone lands in an empty pit on your side and the pit across holds stones, you capture them and your last stone into your store.",
+        "The game ends when one side is empty. The other player keeps the stones left on their side. The larger store wins."
+      ],
+      "note": "Play the computer, a friend on this device, or somebody online. You move first against the computer."
+    },
+    "checkers": {
+      "title": "Checkers",
+      "tagline": "Jump your rivals. Crown your kings.",
+      "rules": [
+        "Each player starts with twelve men on the dark squares. Player 1 moves first, up the board. Men move one square diagonally forward.",
+        "If you can capture, you must. Jump over an adjacent opponent piece to an empty square behind it. If the same piece can jump again, it must.",
+        "A man that reaches the far row is crowned a king. Kings move and capture one square diagonally in any direction. A man crowned during a capture stops there.",
+        "Win by capturing every opponent piece or leaving them without a move. The game is drawn after eighty moves in a row with no capture and no man moved."
+      ],
+      "note": "Play the computer, a friend on this device, or somebody online. You move first against the computer."
+    },
+    "territory-capture": {
+      "title": "Territory Capture",
+      "tagline": "Claim cells. Hold the most ground.",
+      "rules": [
+        "Choose a board size and how many turns each player gets. Player 1 starts in the top left corner and player 2 in the bottom right.",
+        "On your turn, claim one empty cell next to your own territory.",
+        "An empty pocket that only one player surrounds becomes theirs without using a turn.",
+        "The game ends when the turns run out or nobody can claim a cell. The larger territory wins."
+      ],
+      "note": "Play the computer, a friend on this device, or somebody online. You move first against the computer."
+    },
+    "sea-battle": {
+      "title": "Sea Battle",
+      "tagline": "Hide your fleet. Sink theirs.",
+      "rules": [
+        "Each player secretly places five ships on a ten by ten sea: lengths 5, 4, 3, 3 and 2. Ships lie in a straight line, across or down, and cannot overlap.",
+        "Take turns firing at one cell of the opponent's sea. You are told whether it was a miss, a hit, or a hit that sank a ship.",
+        "On one device, a screen hides the boards between turns, so pass it only when the next player is ready.",
+        "The first player to sink every ship of the other fleet wins."
+      ],
+      "note": "The CPU never sees your ships. In a room, your ships stay on your own device and it only answers whether a shot hit."
+    },
+    "paper-soccer": {
+      "title": "Paper Soccer",
+      "tagline": "Draw the ball into the goal.",
+      "rules": [
+        "Take turns moving the ball one step along a line of the grid, straight or diagonally, and draw the line it travels.",
+        "A line can never be drawn twice. The edge of the pitch counts as already drawn.",
+        "When the ball reaches the edge, or a point a line already touches, it bounces and the same player kicks again.",
+        "Get the ball into the goal at the far end to win. A player with no move left loses. Player 1 attacks the top goal and player 2 the bottom one."
+      ],
+      "note": "Play the computer, a friend on this device, or somebody online. Use the arrow keys, or Q, E, Z and C for diagonals."
+    },
+    "maze-race": {
+      "title": "Maze Race",
+      "tagline": "Two runners. One exit.",
+      "rules": [
+        "The maze is made fresh each game, and both runners have a route to the exit with nearly the same length.",
+        "Player 1 starts in the bottom left corner and moves with W, A, S and D. Player 2 starts in the bottom right corner and moves with the arrow keys.",
+        "On a touch screen use the two sets of arrow buttons.",
+        "You cannot move through walls. The first runner to reach the exit wins, and the time is shown."
+      ],
+      "note": "Two players share one device and race at the same time.",
+      "controls": {
+        "keys": "W A S D and the arrow keys",
+        "touch": "Use the arrow buttons"
+      }
+    },
+    "table-hockey": {
+      "title": "Table Hockey",
+      "tagline": "Slap the puck. Beat your friend.",
+      "rules": [
+        "Each player has a paddle on their half of the table, and cannot cross the centre line. Player 1 defends the bottom goal and player 2 the top one.",
+        "Hit the puck into the other goal. The puck bounces off the walls and the paddles.",
+        "Player 1 moves with W, A, S and D, and player 2 with the arrow keys. On a touch screen, drag a finger on your own half.",
+        "The first player to score five goals wins."
+      ],
+      "note": "Two players share one device and play at the same time.",
+      "controls": {
+        "keys": "W A S D and the arrow keys",
+        "touch": "Drag on your own half"
+      }
+    },
+    "guess-the-number": {
+      "title": "Guess the Number",
+      "tagline": "Higher or lower? Find the secret number.",
+      "rules": [
+        "A secret whole number is hidden inside a range. The range depends on the difficulty.",
+        "Type a guess and press Guess. You are told whether the secret is higher or lower.",
+        "The range under the hints shrinks with every guess. A number you have already tried is not counted again.",
+        "Find the number in as few attempts as you can. Halving the range each time always works."
+      ],
+      "note": "Easy uses 1 to 50, medium 1 to 100 and hard 1 to 1,000."
+    },
+    "math-duel": {
+      "title": "Math Duel",
+      "tagline": "Quick sums. Most points wins.",
+      "rules": [
+        "Two players share one device. Each player gets 30 seconds of sums, one after the other.",
+        "Type the answer and press Answer. A right answer earns points, a wrong one earns nothing, and either way the next sum appears.",
+        "Addition and subtraction are worth 1 point, multiplication 2 points and division 3 points.",
+        "The difficulty sets which operations appear and how big the numbers are. The player with more points wins."
+      ],
+      "note": "Player 1 goes first. The device is handed over between turns."
+    },
+    "secret-sketch": {
+      "title": "Secret Sketch",
+      "tagline": "Draw it fast. Can your friend guess?",
+      "rules": [
+        "Two players share one device and take turns to draw. There are four rounds, so each player draws twice.",
+        "The drawer sees the secret word on a private screen. The guesser should look away until the drawing starts.",
+        "Draw with a mouse, a finger or a pen. You can switch colours and thickness, rub out with the eraser, or clear the paper. No letters or numbers.",
+        "The guesser types guesses before the timer runs out. A right guess earns the guesser 2 to 4 points, more for a faster guess, and the drawer 1 point."
+      ],
+      "note": "Drawing needs a mouse or a touch screen. Typing guesses works with a keyboard."
+    },
+    "trivia-quiz": {
+      "title": "Trivia Quiz",
+      "tagline": "Ten questions. Beat the clock.",
+      "rules": [
+        "Pick a category, or choose all of them, then start. Each quiz has ten questions in a random order.",
+        "Choose one of the four answers before the timer runs out. A right answer earns 10 points plus one for every second left.",
+        "After every answer you see the right one and a short explanation.",
+        "Playing solo, get six or more right to win. With two players, you take turns on alternate questions and the higher score wins."
+      ],
+      "note": "The difficulty sets the time per question: 20, 15 or 10 seconds."
+    },
+    "true-or-false": {
+      "title": "True or False",
+      "tagline": "Fact or fib? Decide fast.",
+      "rules": [
+        "A statement appears. Decide whether it is true or false before the timer runs out.",
+        "You see the answer straight away, with a short explanation of why.",
+        "A right answer earns 10 points plus one for every second left. Each right answer in a row after the first adds a streak bonus of 5 points, up to 25.",
+        "A round has twelve statements. Get eight right to win. Your best streak is remembered on this device."
+      ],
+      "note": "The difficulty sets the time for each statement: 12, 8 or 6 seconds."
+    },
+    "word-chain": {
+      "title": "Word Chain",
+      "tagline": "End one word. Start the next.",
+      "rules": [
+        "Take turns to play a word. The first word can be anything. Every word after that must start with the last letter of the one before.",
+        "Words need at least three letters, must be in the built-in dictionary, and cannot be used twice in a round.",
+        "You have a limited time for each turn, and a wrong entry does not stop the clock. If time runs out, or you give up, you lose the round.",
+        "Play against the computer or share the device with a friend. The chain length and your longest chain against the computer are tracked."
+      ],
+      "note": "Names of people and places are not in the dictionary. The difficulty sets the time per turn: 25, 18 or 12 seconds."
+    },
+    "categories": {
+      "title": "Categories",
+      "tagline": "Name something that starts with the letter.",
+      "rules": [
+        "Each round gives you a category and a letter. Type something in that category that starts with the letter, before the timer runs out.",
+        "Answers are checked against built-in lists of animals, countries, food, professions and sports. A wrong try does not cost anything, so you can keep guessing until time is up.",
+        "A right answer earns 10 points plus one for every second left. You can pass a round if you are stuck.",
+        "Playing solo, answer five of the eight rounds to win. With two players you take turns, one round each in turn, and the higher score wins."
+      ],
+      "note": "If a right answer is refused, try a simpler or more common name. The difficulty sets the time per round: 25, 18 or 12 seconds."
+    },
+    "odd-one-out": {
+      "title": "Odd One Out",
+      "tagline": "Spot the one that does not belong.",
+      "rules": [
+        "Several items appear and one of them is different from the rest. Tap the odd one before the timer runs out.",
+        "The challenges mix words, numbers and shapes, so you never know which kind comes next.",
+        "A right answer earns 10 points plus one for every second left. After each answer you see why that item was the odd one.",
+        "A run has ten questions. Get seven right to win. Your average response time is shown at the end."
+      ],
+      "note": "The difficulty sets the number of items (4, 5 or 6), the time for each question and how similar the items are."
+    },
+    "higher-or-lower": {
+      "title": "Higher or Lower",
+      "tagline": "Will the next card be higher or lower?",
+      "rules": [
+        "A card is face up. Guess whether the next card from the deck will be higher or lower. The ace is the highest card and the 2 is the lowest.",
+        "Cards of the same rank are a push. Nobody wins or loses a life, but the guess is used up.",
+        "Solo: you have three lives and twenty guesses. A right guess earns 10 points, and each right guess in a row after the first adds a streak bonus of 5 points, up to 25. Reach a streak of five to win. Your best streak is remembered on this device.",
+        "Two players: take turns for eight guesses each. The player with the most right guesses wins."
+      ],
+      "note": "The line under the cards shows how many cards in the deck are higher, lower or the same, so you can count the odds."
+    },
+    "reaction-test": {
+      "title": "Reaction Test",
+      "tagline": "Wait for green. Then be fast.",
+      "rules": [
+        "Press the big pad to start a round. It turns red while you wait. After a random pause it turns green.",
+        "The moment it turns green, press it as fast as you can. Your time is shown in milliseconds.",
+        "Press too early and it counts as a false start. A false start counts as a time of 1000 milliseconds in your average.",
+        "Alone, you play five rounds and win with an average at or below the target for the difficulty. With two players you take turns, three rounds each, and the lower average wins."
+      ],
+      "note": "You can press the pad with the mouse, a finger, the space bar or the Enter key. Your best average and best single time are remembered on this device."
+    },
+    "first-to-tap": {
+      "title": "First to Tap",
+      "tagline": "Be the first to press when it says go.",
+      "rules": [
+        "Choose two, three or four players. Every player has a big button, and on a keyboard a key as well: A, L, Z and M.",
+        "Each round starts with a countdown of random length. Do not press anything while the panel says wait.",
+        "When the panel says go, the first player to press wins the round and the time is shown.",
+        "Pressing too early is a false start. You lose a point, never going below zero, and cannot win that round. If everyone jumps the gun, the round is played again.",
+        "The first player to win three rounds wins the match. Press Play again for a rematch."
+      ],
+      "note": "Players can press with a mouse, a finger or a key at the same time. On a phone, sit around the screen and share it."
+    },
+    "color-recall": {
+      "title": "Color Recall",
+      "tagline": "Remember which cells lit up. Then find them.",
+      "rules": [
+        "A grid of cells lights up in colours for a few seconds. Memorise which cells are lit.",
+        "The cells go dark. Tap the cells that were lit before the recall timer runs out.",
+        "Each lit cell you find scores 10 points. Finding them all clears the level and adds a bonus for the seconds left.",
+        "Every level lights one more cell. A dark cell tapped by mistake, or a recall timer that runs out, costs one of your three lives and replays the level with a new pattern.",
+        "Clear the goal level to win. Your highest level is remembered on this device for each difficulty."
+      ],
+      "note": "The difficulty sets the size of the grid (4 by 4 or 5 by 5), how long the pattern is shown and how many cells you start with."
+    },
+    "shape-shifter": {
+      "title": "Shape Shifter",
+      "tagline": "Fit the pieces together to build the shape.",
+      "rules": [
+        "A dashed silhouette shows the shape to build. Your pieces wait in the tray.",
+        "Pick a piece, then tap a board cell to put its top-left corner there. Use the arrow keys to nudge it and R to turn it.",
+        "Cover every dashed cell exactly once, with no overlaps and nothing outside the silhouette. Any arrangement that fits counts.",
+        "Each of the five puzzles has more pieces than the last and a time limit. Faster solutions score more.",
+        "A hint places one piece for you and costs points. Solve three puzzles to win."
+      ],
+      "note": "The difficulty sets how many pieces each puzzle has and how much time you get."
+    },
+    "catch-it": {
+      "title": "Catch It",
+      "tagline": "Slide the basket and catch the falling fruit. Dodge the bombs.",
+      "rules": [
+        "Objects fall from the top. Move the basket left and right to catch them.",
+        "An apple scores 1 point and a star scores 3. A bomb costs a life and 2 points.",
+        "Missing an apple or a star costs nothing, but the objects fall faster and come closer together the longer you play.",
+        "The run ends when your three lives are gone. Reach the goal score before that to win.",
+        "Steer with the arrow keys or A and D, drag on the field, or use the Left and Right buttons."
+      ],
+      "note": "The difficulty sets the goal score, the fall speed and how many bombs fall.",
+      "controls": {
+        "keys": "Left and right arrow keys",
+        "touch": "Drag to move the basket"
+      }
+    },
+    "falling-colors": {
+      "title": "Falling Colors",
+      "tagline": "Stack coloured blocks. Connect three or more to clear them.",
+      "rules": [
+        "Pairs of coloured blocks fall into a six-column well. Move a pair sideways and turn it before it lands.",
+        "Three or more blocks of one colour that touch along a side are cleared. Diagonal touches do not count.",
+        "Blocks above a cleared group fall down. When that makes a new group, it is a chain, and every link in the chain scores double.",
+        "Every colour has its own symbol, so you can tell them apart without relying on colour.",
+        "Reach the goal score to win. You lose when the stack reaches the top. Blocks fall faster as you clear more."
+      ],
+      "note": "On a keyboard use the arrow keys or A and D to move, Up or W to turn, hold Down or S to fall faster and Space to drop. On a touch screen tap the field to turn, swipe sideways to move and swipe down to drop, or use the buttons.",
+      "controls": {
+        "keys": "Arrow keys to move and turn",
+        "touch": "Tap to turn, swipe to move"
+      }
+    },
+    "endless-jumper": {
+      "title": "Endless Jumper",
+      "tagline": "Bounce from platform to platform and climb as high as you can.",
+      "rules": [
+        "You bounce by yourself every time you land on a platform. You only steer left and right.",
+        "Leave one side of the field and you come back in on the other side.",
+        "Green platforms stay put. Purple platforms slide from side to side. Orange cracked platforms break after one bounce.",
+        "The gaps get wider and the tricky platforms more common the higher you climb.",
+        "Your height is your score. The run ends when you fall below the screen. Reach the goal height to win."
+      ],
+      "note": "Steer with the arrow keys or A and D, hold the left or right half of the field, or use the Left and Right buttons.",
+      "controls": {
+        "keys": "Left and right arrow keys",
+        "touch": "Hold the left or right side"
+      }
+    },
+    "hot-potato": {
+      "title": "Hot Potato",
+      "tagline": "Pass the ticking potato before it goes off.",
+      "rules": [
+        "Two players share one device. The potato is held by one player at a time.",
+        "The holder passes it on with their button: Player 1 presses A and Player 2 presses L, or tap your own button.",
+        "The potato goes off after a random time that nobody can see. It ticks faster as it burns down.",
+        "Whoever holds it when it goes off loses the round. A player who has just received it has to wait a moment before passing it on.",
+        "Play five rounds. The player who wins more rounds wins the match."
+      ],
+      "note": "Player 1 starts with the potato in rounds 1, 3 and 5. Player 2 starts in rounds 2 and 4."
+    },
+    "one-move-ahead": {
+      "title": "One Move Ahead",
+      "tagline": "Walk across the grid. Trap your opponent.",
+      "rules": [
+        "Each player has a token in a corner. Take turns moving your token one cell in any direction, including diagonally.",
+        "Every cell a token has stood on is used up. Nobody can step on a used cell or on the other token.",
+        "If it is your turn and you cannot move, you are trapped and you lose. The player who traps the other wins.",
+        "Pick a board size to change how much room there is. Think about the moves your opponent has left, not only your own."
+      ],
+      "note": "The number next to each name is how many moves that token has left. Moves you can make are highlighted with a bright border."
+    },
+    "wire-cutter": {
+      "title": "Wire Cutter",
+      "tagline": "Read the clues. Cut the right wire.",
+      "rules": [
+        "Each bomb has several wires. The clues describe the one wire that is safe to cut.",
+        "Every clue is true of the right wire, and exactly one wire fits all of them. Wires are numbered from the left and also differ by colour and stripes.",
+        "A wrong cut costs 8 seconds and a mistake. Three mistakes, or an empty clock, set the bomb off.",
+        "Defuse at least three of the five bombs to win. Faster and cleaner cuts score more."
+      ],
+      "note": "Wires have numbers and stripes as well as colours, so you never have to tell colours apart."
+    },
+    "vanishing-maze": {
+      "title": "Vanishing Maze",
+      "tagline": "Memorise the maze. Then walk it blind.",
+      "rules": [
+        "Each round shows the whole maze for a few seconds. Study the route from the start dot to the green exit.",
+        "Then the walls fade. Move with the arrow keys or WASD, swipe on the maze, or use the arrow buttons.",
+        "Walking into a wall is a bump. Each bump adds 1.5 seconds to your time. On Easy and Medium a wall you bumped into stays visible.",
+        "Finish three mazes as fast as you can. A new maze is made every round."
+      ],
+      "note": "On Easy the walls stay faintly visible. On Hard they disappear completely and bumps are not remembered."
+    },
+    "maze-escape": {
+      "title": "Maze Escape",
+      "tagline": "Find keys in the dark. Reach the exit in time.",
+      "rules": [
+        "You can only see the cells close to you. Cells you have already seen stay on the map, dimmed.",
+        "Locked doors block the way to the green exit. A numbered key opens the door with the same number, and is used up when it does.",
+        "Gems are optional. Each one is worth 100 points. Escaping earns a bonus, and so does every second left on the clock.",
+        "Move with the arrow keys or WASD, swipe on the maze, or use the arrow buttons. Press P or Escape to pause."
+      ],
+      "note": "Every level can be finished: each key is somewhere you can reach before its door."
+    },
+    "spot-the-difference": {
+      "title": "Spot the Difference",
+      "tagline": "Two pictures. A few things have changed.",
+      "rules": [
+        "Two pictures look the same, but the right one has been changed in a few places. A shape may be missing, added, moved, a different colour or size, or turned.",
+        "Click or tap a difference in either picture. Found differences get a green dashed circle.",
+        "A wrong click costs 5 seconds. A hint shows one hidden difference for a moment and costs 10 seconds.",
+        "Clear three levels before the clock runs out. Each level has one more difference than the one before."
+      ],
+      "note": "With a keyboard, focus the pictures, move the cross hair with the arrow keys and press Enter to pick. All pictures are drawn on the device, so the game works offline."
+    },
+    "symbol-snap": {
+      "title": "Symbol Snap",
+      "tagline": "Two cards. Exactly one symbol in common.",
+      "rules": [
+        "Any two cards in the deck share exactly one symbol. Find it and tap it before anyone else does, or before the clock runs out.",
+        "Pick a mode: Classic Match, Empty Hand, Pile Up, Pass It On or Unwanted Card. Each mode has its own rules, shown when you choose it.",
+        "A wrong tap loses a point or a card, or costs time. A turn that runs out of time counts as wrong.",
+        "Alone you play against the clock, and ten points win a Classic Match. With two or more players you pass the device and take turns. Difficulty sets how many symbols are on a card and how long a turn lasts."
+      ],
+      "note": "Symbols are drawn with an icon library, so no artwork is needed. Sound effects are off until you switch them on."
+    },
+    "jigsaw": {
+      "title": "Jigsaw Puzzle",
+      "tagline": "Drag the pieces into the picture.",
+      "rules": [
+        "A picture has been cut into pieces and scattered in the tray under the frame. The faint picture in the frame shows where they go.",
+        "Drag a piece onto its place. When it is close enough it snaps in and stays there. Works with a mouse or a finger.",
+        "With a keyboard, focus a piece and use the arrow keys to nudge it. A piece snaps in when it gets close to its place.",
+        "Finish the whole picture as fast as you can. A hint places one piece for you. Difficulty sets how many pieces there are."
+      ],
+      "note": "The picture is drawn by the game, so it works without internet and every puzzle is different."
+    },
+    "tangram": {
+      "title": "Tangram",
+      "tagline": "Seven pieces. Fill the light shape.",
+      "rules": [
+        "Fill the light silhouette with all seven pieces: two large triangles, a medium triangle, two small triangles, a square and a parallelogram.",
+        "Drag a piece to move it. Select it and use the rotate buttons to turn it in 45 degree steps. Only the parallelogram can be flipped.",
+        "When a piece is the right way round and near enough to its place, it snaps in and stays. A piece cannot be dropped on top of one that is in place.",
+        "Solve three shapes. Easy shows the lines between the pieces, Medium and Hard do not. A hint places one piece for you."
+      ],
+      "note": "With a keyboard, focus a piece and use the arrow keys to move it, R and Q to turn it right and left, and F to flip the parallelogram."
+    }
+  },
+  "play": {
+    "gridSize": {
+      "label": "Grid size",
+      "option": "{size} × {size}"
+    },
+    "ticTacToe": {
+      "boardLabel": "Tic-tac-toe board",
+      "cellLabel": "Row {row}, column {col}: {state}",
+      "empty": "empty",
+      "firstTo": "First to {count} {count:round|rounds}",
+      "turn": "{name} to play ({mark})",
+      "cpuThinking": "The CPU is thinking…",
+      "roundWon": "{name} {name:win|wins} the round.",
+      "roundWonYou": "You win the round.",
+      "drawReplay": "A draw. Replaying the round.",
+      "nextRound": "Next round"
+    },
+    "topAnswer": {
+      "survey": "Guess the most popular answer:",
+      "prompt": "Type the answer you think is at the top of the list.",
+      "inputLabel": "Your answer",
+      "placeholder": "Type an answer",
+      "submit": "Lock it in",
+      "boardLabel": "Popular answers",
+      "hidden": "Hidden",
+      "youScored": "You scored {points}!",
+      "youMissed": "“{typed}” is not on the list. No points."
+    },
+    "wordTug": {
+      "sceneLabel": "A rope over a puddle of mud, showing who is ahead",
+      "prompt": "Type the word before the CPU does.",
+      "inputLabel": "Type the word",
+      "placeholder": "Start typing",
+      "wordLabel": "Word to type: {word}",
+      "timeLeft": "Time left for this word",
+      "leadNeeded": "Get {count} {count:word|words} ahead",
+      "youPull": "You pulled the rope your way.",
+      "cpuPulls": "The CPU pulled it back.",
+      "tooSlow": "Too slow. The rope did not move.",
+      "cpuFell": "The CPU is in the mud!",
+      "youFell": "You are in the mud!"
+    },
+    "mapHunt": {
+      "pickTitle": "Choose a map",
+      "pickHelp": "You can play a different map each time.",
+      "loadFailed": "The map could not be loaded. Check your connection and choose again.",
+      "find": "Find {name}",
+      "help": "Click the place on the map.",
+      "sets": {
+        "turkey": "Turkey: provinces",
+        "europe": "Europe",
+        "asia": "Asia",
+        "africa": "Africa",
+        "americas": "The Americas",
+        "world": "The world",
+        "usa": "USA: states"
+      }
+    },
+    "fiveLetters": {
+      "prompt": "Type a five-letter word.",
+      "gridLabel": "Your guesses",
+      "keyboardLabel": "On-screen keyboard",
+      "tileLabel": "{letter}, {state}",
+      "state": {
+        "correct": "right place",
+        "present": "wrong place",
+        "absent": "not in the word"
+      },
+      "enter": "Enter",
+      "backspace": "Del: delete the last letter",
+      "backspaceShort": "Del",
+      "cpuBoard": "The CPU's board",
+      "cpuGuesses": "CPU: {count} of {max} {max:guess|guesses}",
+      "notAWord": "That isn't in the word list.",
+      "tooShort": "Not enough letters.",
+      "solved": "You solved it!",
+      "youSolved": "You solved it first!",
+      "cpuSolved": "The CPU solved it. The word was {word}.",
+      "nobody": "Nobody solved it. The word was {word}.",
+      "outOfTries": "You're out of guesses. Waiting for the CPU…",
+      "answerWas": "The word was {word}."
+    },
+    "dragonNap": {
+      "intro": "Hold the button or the space bar to creep closer.",
+      "start": "Enter the cave",
+      "hold": "Hold to creep",
+      "fieldLabel": "The way to the gold. {phase}",
+      "phase": {
+        "sleeping": "Fast asleep. Go!",
+        "warning": "It is stirring…",
+        "watching": "Awake. Stand still!"
+      },
+      "message": {
+        "go": "Quietly now, while it sleeps.",
+        "caught": "It saw you! Back to the start.",
+        "cpuCaught": "It saw the CPU!",
+        "won": "The gold is yours!",
+        "lost": "The CPU got the gold."
+      }
+    },
+    "lineUp": {
+      "listLabel": "Items to put in order",
+      "help": "Drag the items, or use the arrows, then press Check.",
+      "westEast": "Sort these countries from west to east.",
+      "west": "West",
+      "east": "East",
+      "areaAsc": "Sort these countries by land area, smallest first.",
+      "areaDesc": "Sort these countries by land area, largest first.",
+      "setPrompt": "Sort these {set}: {dir}.",
+      "dir": {
+        "smallest": "smallest first",
+        "largest": "largest first",
+        "earliest": "earliest first",
+        "latest": "latest first"
+      },
+      "moveUp": "Move {item} up",
+      "moveDown": "Move {item} down",
+      "moved": "{item} is now number {position}",
+      "check": "Check my order",
+      "result": "You got {you} of {total} in place. The CPU got {cpu}.",
+      "correctOrder": "The correct order:",
+      "degEast": "{deg}° east",
+      "degWest": "{deg}° west",
+      "areaValue": "{value} km²"
+    },
+    "hangman": {
+      "category": "Category: {category}",
+      "figureLabel": "The figure so far: {count} of {total} parts",
+      "wordLabel": "Secret word with {length} letters",
+      "keyboardLabel": "Letters",
+      "missesLeft": "{left} wrong {left:guess|guesses} left",
+      "won": "You saved the word!",
+      "lost": "The figure is complete. You lose.",
+      "wordWas": "The word was {word}."
+    },
+    "sealedBids": {
+      "prompt": "Guess the value and place your secret bid.",
+      "yourChips": "Your coins",
+      "cpuChips": "CPU coins",
+      "cpuWorthLabel": "CPU worth",
+      "yourWorthLabel": "Your worth",
+      "condition": "Condition: {condition}",
+      "conditions": {
+        "worn": "Worn",
+        "good": "Good",
+        "pristine": "Pristine"
+      },
+      "worthHidden": "Worth: ?",
+      "worthReveal": "Worth {value} {value:coin|coins}",
+      "bidLabel": "Your bid (0 to {max})",
+      "sliderLabel": "Bid amount",
+      "invalid": "Enter a whole number from 0 to {max}.",
+      "lockIn": "Lock in bid",
+      "youWonProfit": "You win the {item} for {you} {you:coin|coins}. It was worth {value}: a profit of {delta}.",
+      "youWonLoss": "You win the {item} for {you} {you:coin|coins}. It was worth {value}: a loss of {delta}.",
+      "youWonEven": "You win the {item} for {you} {you:coin|coins}. It was worth exactly {value}.",
+      "cpuWon": "The CPU wins the {item} for {cpu} {cpu:coin|coins}. It was worth {value}.",
+      "tied": "Both bid {bid}: a tie, so nobody buys the {item}. It was worth {value}.",
+      "historyCaption": "Items so far",
+      "colItem": "Item",
+      "colWorth": "Worth",
+      "colWinner": "Winner",
+      "noSale": "No sale",
+      "summary": "Final worth: you {you} {you:coin|coins}, CPU {cpu} {cpu:coin|coins}.",
+      "items": {
+        "dirty-sock": {
+          "name": "Dirty sock",
+          "hint": "Smells like a gym bag."
+        },
+        "old-boot": {
+          "name": "Old boot",
+          "hint": "The sole is flapping loose."
+        },
+        "rubber-duck": {
+          "name": "Rubber duck",
+          "hint": "Squeaks when squeezed."
+        },
+        "teddy-bear": {
+          "name": "Teddy bear",
+          "hint": "Soft and well loved."
+        },
+        "brass-lantern": {
+          "name": "Brass lantern",
+          "hint": "Still glows warm."
+        },
+        "pocket-watch": {
+          "name": "Pocket watch",
+          "hint": "Ticks with a steady beat."
+        },
+        "pearl-necklace": {
+          "name": "Pearl necklace",
+          "hint": "A gold clasp and a long strand."
+        },
+        "ancient-vase": {
+          "name": "Ancient vase",
+          "hint": "Painted by hand, long ago."
+        },
+        "diamond-ring": {
+          "name": "Diamond ring",
+          "hint": "Sparkles in every light."
+        },
+        "diamond": {
+          "name": "Diamond",
+          "hint": "A big, clear stone."
+        },
+        "golden-crown": {
+          "name": "Golden crown",
+          "hint": "Fit for a king."
+        },
+        "treasure-chest": {
+          "name": "Treasure chest",
+          "hint": "Locked tight, and heavy."
+        }
+      }
+    },
+    "deadStop": {
+      "prompt": "Press Stop at the right moment.",
+      "cutAt": "Cut at {percent}%",
+      "cutHelp": "Stop the blade as close as you can to the mark.",
+      "cutLabel": "A rope marked from 0 to 100. Cut at {percent} percent.",
+      "cutButton": "Cut!",
+      "fillGap": "Fill the gap",
+      "fillHelp": "Stop the block so it covers the gap exactly.",
+      "fillLabel": "A track with a gap, and a block sliding along it.",
+      "dropButton": "Drop!",
+      "youBetter": "You scored {you}, the CPU {cpu}.",
+      "cpuBetter": "The CPU scored {cpu}, you {you}.",
+      "level": "Both scored {score}."
+    },
+    "cleanCut": {
+      "prompt": "Drag across the shape to cut it.",
+      "half": "Cut the {shape} in half",
+      "slice": "Slice off {percent}% of the {shape}",
+      "help": "Drag a straight line across the shape. Either piece can count: only the smaller one is measured.",
+      "boardLabel": "A {shape} to cut. Drag across it to make a straight cut.",
+      "keyboardLegend": "Cut with sliders",
+      "angle": "Blade angle",
+      "position": "Blade position",
+      "cutButton": "Cut",
+      "target": "Target",
+      "targetDetail": "{small}% / {big}%",
+      "cutDetail": "{small}% / {big}%, {score} {score:point|points}",
+      "youBetter": "You scored {you}, the CPU {cpu}.",
+      "cpuBetter": "The CPU scored {cpu}, you {you}.",
+      "level": "Both scored {score}.",
+      "shapes": {
+        "watermelon": "watermelon",
+        "diamond": "diamond",
+        "eiffel-tower": "Eiffel Tower",
+        "star": "star",
+        "heart": "heart",
+        "moon": "moon",
+        "lightning": "lightning bolt",
+        "leaf": "leaf",
+        "house": "house",
+        "arrow": "arrow",
+        "bell": "bell",
+        "butterfly": "butterfly",
+        "cat-face": "cat face",
+        "circle": "circle",
+        "cross": "cross",
+        "crown": "crown",
+        "fish": "fish",
+        "flower": "flower",
+        "flowerpot": "flowerpot",
+        "gear": "gear",
+        "hexagon": "hexagon",
+        "kite": "kite",
+        "mushroom": "mushroom",
+        "octagon": "octagon",
+        "pentagon": "pentagon",
+        "pine-tree": "pine tree",
+        "rocket": "rocket",
+        "sailboat": "sailboat",
+        "shield": "shield",
+        "sparkle": "sparkle",
+        "square": "square",
+        "teardrop": "teardrop",
+        "triangle": "triangle"
+      }
+    },
+    "ballpark": {
+      "inputLabel": "Your estimate",
+      "placeholder": "Type a number",
+      "lockIn": "Lock in guess",
+      "hintQuantity": "Answer in {unit}.",
+      "hintYear": "Answer with a year.",
+      "invalid": "Enter a number, like 1500.",
+      "answer": "Answer",
+      "youCloser": "Your guess was closer!",
+      "cpuCloser": "The CPU's guess was closer.",
+      "tie": "Equally close. Nobody scores."
+    },
+    "moleHole": {
+      "lawnLabel": "Nine holes",
+      "holeLabel": "Hole {number}",
+      "hole": {
+        "mole": "Hole {number}, mole",
+        "golden": "Hole {number}, golden mole",
+        "sick": "Hole {number}, sick mole",
+        "bomb": "Hole {number}, bomb"
+      },
+      "start": "Start",
+      "timeLeft": "{seconds}s left",
+      "readyPrompt": "Tap the moles, not the bombs. Ready?",
+      "playPrompt": "Tap the moles! Dodge the bombs.",
+      "overWin": "Time's up. You collected the most points.",
+      "overLose": "Time's up. The CPU collected more points.",
+      "overDraw": "Time's up. It's a tie.",
+      "hitPlus": "+{points}",
+      "hitMinus": "−{points}",
+      "keysHint": "Keys 1 to 9 tap the holes, row by row."
+    },
+    "rockPaperScissors": {
+      "firstTo": "First to {count} {count:round|rounds}",
+      "chooseMove": "Choose your move",
+      "versus": "versus",
+      "hidden": "Hidden",
+      "move": {
+        "rock": "Rock",
+        "paper": "Paper",
+        "scissors": "Scissors"
+      },
+      "pick": "{name}, choose your move.",
+      "waiting": "Move locked in. Waiting for {name} to choose.",
+      "handOver": "{name}, pass the device. It is {name}'s turn next.",
+      "ready": "{name}, press when you are ready.",
+      "draw": "A draw. Go again.",
+      "roundWon": "{name} {name:win|wins} the round.",
+      "roundWonYou": "You win the round.",
+      "nextRound": "Next round",
+      "replay": "Replay the round"
+    },
+    "capitals": {
+      "capitalOf": "What is the capital of {country}?",
+      "countryOf": "{capital} is the capital of which country?"
+    },
+    "penaltyShootout": {
+      "goalLabel": "The goal",
+      "zone": {
+        "topLeft": "Top left corner",
+        "topRight": "Top right corner",
+        "bottomLeft": "Bottom left corner",
+        "bottomRight": "Bottom right corner"
+      },
+      "pickShot": "Your kick. Pick a corner to shoot at.",
+      "pickDive": "Their kick. Pick a corner to dive to.",
+      "kick": "Here it comes…",
+      "goal": "Goal!",
+      "saved": "Saved!",
+      "pending": "Not taken yet",
+      "pipGoal": "Goal",
+      "pipMiss": "Saved",
+      "youWin": "You win the shootout!",
+      "cpuWins": "The CPU wins the shootout."
+    },
+    "sinkTheFleet": {
+      "yourWaters": "Your waters",
+      "enemyWaters": "Enemy waters",
+      "yourFleet": "Your fleet",
+      "enemyFleet": "Enemy fleet",
+      "cellLabel": "Row {row}, column {col}",
+      "fireLabel": "Fire at row {row}, column {col}: {state}",
+      "stateHit": "hit",
+      "stateMiss": "miss",
+      "stateUnknown": "not fired at",
+      "placeShip": "Place your ship of length {length}.",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical",
+      "randomise": "Place randomly",
+      "clear": "Clear",
+      "fleetReady": "Your fleet is ready.",
+      "start": "Start the battle",
+      "yourShot": "Your shot. Pick a square.",
+      "shipsAfloat": "Ships afloat",
+      "youHit": "Hit!",
+      "youMissed": "Miss.",
+      "youSunk": "You sank a ship of length {length}!",
+      "cpuHit": "The CPU hit one of your ships.",
+      "cpuMissed": "The CPU missed.",
+      "cpuSunk": "The CPU sank your ship of length {length}.",
+      "youSankAll": "You sank the whole fleet!",
+      "cpuSankAll": "The CPU sank your whole fleet."
+    },
+    "whichIsMore": {
+      "larger": "Which country is larger?",
+      "moreBorders": "Which country has more land borders?",
+      "unitArea": "km²",
+      "unitBorders": "borders"
+    },
+    "highCard": {
+      "yourHand": "Your hand",
+      "cpuHand": "CPU hand: {count} {count:card|cards}",
+      "faceDown": "Face-down card",
+      "choose": "Choose a card to play.",
+      "playLabel": "Play {card}",
+      "cardLabel": "{rank} of {suit}",
+      "suit": {
+        "spades": "spades",
+        "hearts": "hearts",
+        "diamonds": "diamonds",
+        "clubs": "clubs"
+      },
+      "youWin": "Your {yours} beats {theirs}.",
+      "cpuWins": "The CPU's {theirs} beats your {yours}.",
+      "tie": "Two {rank}s. A tie.",
+      "nextRound": "Next round"
+    },
+    "innerClock": {
+      "target": "Stop at {seconds} seconds",
+      "help": "The clock hides after two seconds. Keep counting.",
+      "clockLabel": "Stopwatch",
+      "targetLabel": "Target",
+      "ready": "Your target is {seconds} seconds. Press Start.",
+      "start": "Start",
+      "stop": "Stop",
+      "watch": "Watch the clock…",
+      "hidden": "Keep counting in your head.",
+      "youCloser": "You were closer: off by {you}s against the CPU's {cpu}s.",
+      "cpuCloser": "The CPU was closer: off by {cpu}s against your {you}s.",
+      "tied": "Dead level.",
+      "summary": "Total error: you {you}s, CPU {cpu}s"
+    },
+    "flagQuiz": {
+      "question": "Whose flag is this?",
+      "flagLabel": "A national flag to identify"
+    },
+    "wordSearch": {
+      "theme": "Theme: {theme}",
+      "gridLabel": "Letter grid",
+      "cellLabel": "{letter}, row {row}, column {col}",
+      "listLabel": "Words to find",
+      "help": "Find {need} {need:word|words} before the CPU does.",
+      "pickEnd": "Now choose the last letter.",
+      "miss": "That's not one of the words.",
+      "youWon": "You found most of the words!",
+      "cpuWon": "The CPU found most of the words."
+    },
+    "gridRecall": {
+      "level": "Level {current} of {total}",
+      "gridLabel": "Grid to remember",
+      "cellLabel": "Square {number}",
+      "timerLabel": "Time left to memorise",
+      "memorise": "Memorise the icons. {seconds} seconds left.",
+      "ready": "I'm ready",
+      "recall": "Question {current} of {total}.",
+      "whereWas": "Where was the {icon}?",
+      "icons": {
+        "pic-star": "star",
+        "pic-heart": "heart",
+        "pic-moon": "moon",
+        "pic-sun": "sun",
+        "pic-leaf": "leaf",
+        "pic-cloud": "cloud",
+        "pic-bolt": "lightning bolt",
+        "pic-anchor": "anchor",
+        "pic-bell": "bell",
+        "pic-key": "key",
+        "pic-music": "music note",
+        "pic-gem": "gem",
+        "pic-flame": "flame",
+        "pic-snow": "snowflake",
+        "pic-umbrella": "umbrella",
+        "pic-crown": "crown"
+      },
+      "wrong": "Wrong square. Here is where everything was.",
+      "levelClear": "Level {level} cleared!",
+      "nextLevel": "Next level",
+      "allClear": "Every level cleared!",
+      "summaryLost": "You reached level {level} of {total}.",
+      "summaryWon": "You cleared all {total} {total:level|levels}.",
+      "setupTitle": "Set up your board",
+      "setupHint": "A bigger grid is harder to scan. More icons mean more to remember.",
+      "gridSize": "Grid size",
+      "density": "Icons per level",
+      "densities": {
+        "few": "Fewer",
+        "normal": "Normal",
+        "many": "More"
+      },
+      "setupSummary": "{levels} {levels:level|levels}, from {first} {first:icon|icons} up to {last}.",
+      "begin": "Start"
+    },
+    "fillTheWord": {
+      "clueLabel": "Clue"
+    },
+    "emojiCinema": {
+      "film": "Film",
+      "show": "TV show",
+      "emojiLabel": "Emoji clue"
+    },
+    "fourInARow": {
+      "boardLabel": "Four in a row board",
+      "dropLabel": "Drop a disc in column {col}",
+      "turn": "{name} to play",
+      "won": "{name} {name:win|wins}!",
+      "wonYou": "You win!",
+      "draw": "The board is full. It's a draw.",
+      "cpuThinking": "The CPU is thinking…",
+      "discsPlaced": "Discs placed"
+    },
+    "plateCode": {
+      "whichProvince": "Which province uses this plate code?",
+      "whichCode": "What is the plate code of this province?",
+      "plateLabel": "A number plate with the code {code}."
+    },
+    "scramble": {
+      "label": "Unscramble the word"
+    },
+    "brandQuiz": {
+      "question": "Which brand is this?"
+    },
+    "steadyDart": {
+      "start": "Start",
+      "ready": "Ready when you are.",
+      "lockHorizontal": "Lock the horizontal aim.",
+      "lockVertical": "Now lock the vertical aim.",
+      "lockHorizontalButton": "Lock horizontal",
+      "lockVerticalButton": "Lock vertical",
+      "keyHint": "Press the space bar to lock.",
+      "boardLabel": "A dartboard with ten rings.",
+      "youCloser": "Your dart is closer!",
+      "cpuCloser": "The CPU's dart is closer.",
+      "tied": "Both darts landed the same distance away.",
+      "points": "You scored {you}, the CPU {cpu}."
+    },
+    "typingRace": {
+      "start": "Start",
+      "ready": "Press Start to see the sentence.",
+      "typing": "Type the sentence.",
+      "mistake": "Mistake. Fix it to keep going.",
+      "youFirst": "You finished first at {speed} {speed:word|words} per minute.",
+      "cpuFirst": "The CPU finished first.",
+      "inputLabel": "Type the sentence here"
+    },
+    "wallRace": {
+      "wallsLeft": "Walls left",
+      "boardLabel": "A nine by nine board. Your pawn starts at the bottom, the CPU's at the top.",
+      "pickMove": "Your turn. Pick a highlighted square.",
+      "pickWall": "Your turn. Pick where to put a wall.",
+      "cpuTurn": "The CPU is thinking.",
+      "youWon": "You reached the far side first!",
+      "cpuWon": "The CPU reached its goal first.",
+      "action": "What to do this turn",
+      "move": "Move",
+      "wall": "Wall ({count} left)",
+      "moveTo": "Move to row {row}, column {column}",
+      "placeHorizontal": "Place a horizontal wall below row {row}, from column {column}",
+      "placeVertical": "Place a vertical wall right of column {column}, from row {row}",
+      "summary": "Walls left: you {you}, CPU {cpu}"
+    },
+    "towerStack": {
+      "start": "Start",
+      "ready": "Ready when you are.",
+      "playing": "Build!",
+      "floors": "Floors",
+      "yourTower": "Your tower, {floors} {floors:floor|floors}",
+      "cpuTower": "The CPU's tower, {floors} {floors:floor|floors}",
+      "drop": "Drop",
+      "keyHint": "Press the space bar to drop the floor.",
+      "youFell": "Your tower fell.",
+      "cpuFell": "The CPU's tower fell!",
+      "youTop": "You reached the top first!",
+      "cpuTop": "The CPU reached the top first.",
+      "summary": "Floors built: you {you}, CPU {cpu}"
+    },
+    "ringPush": {
+      "yourShot": "Your flick. The CPU flicks at the same moment.",
+      "sliding": "Sliding…",
+      "cpuFell": "The CPU's disc fell off!",
+      "youFell": "Your disc fell off.",
+      "bothFell": "Both discs fell off.",
+      "firstTo": "First to {count}",
+      "ringLabel": "A round wooden ring with two discs.",
+      "direction": "Direction",
+      "power": "Power",
+      "push": "Push",
+      "hint": "Drag your disc backwards, then let go."
+    },
+    "landmarkPin": {
+      "pinHint": "Drag the map and click to drop your pin.",
+      "readyToLock": "Move the pin if you like, then lock it in.",
+      "lockIn": "Lock in pin",
+      "wonRound": "Closer than the CPU.",
+      "lostRound": "The CPU was closer.",
+      "drewRound": "A tie.",
+      "distances": "You: {you} km away. CPU: {cpu} km away.",
+      "photoAlt": "A famous landmark. Find where it is on the map.",
+      "imageLoading": "Loading the photo…",
+      "imageFailed": "The photo could not be loaded. Clue: {hint}.",
+      "mapLabel": "World map.",
+      "keyboardHint": "Arrow keys move, plus and minus zoom, Enter drops a pin.",
+      "resetView": "Whole world",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "photoSource": "Photo: Wikimedia Commons",
+      "photoCredit": "Photo: {maker}, {licence}"
+    },
+    "numberMerge": {
+      "target": "Target",
+      "best": "Best tile: {tile}",
+      "boardLabel": "Number Merge board.",
+      "hint": "Reach the {tile} tile. Arrow keys or swipe.",
+      "reached": "You built the {tile} tile.",
+      "stuck": "No moves left. Best tile: {tile}."
+    },
+    "minesweeper": {
+      "mines": "Mines",
+      "flagsLeft": "Flags left: {count}",
+      "boardLabel": "The minefield.",
+      "cell": "Row {row}, column {column}",
+      "flagMode": "Flag mode",
+      "hint": "Right-click or use flag mode to mark a mine.",
+      "boom": "You opened a mine.",
+      "cleared": "You cleared the field."
+    },
+    "snakeRun": {
+      "title": "Apples",
+      "goal": "Goal",
+      "apples": "You",
+      "start": "Start",
+      "boardLabel": "The snake board.",
+      "hint": "Eat {count} {count:apple|apples}. Catch the yellow mouse for two.",
+      "crashed": "You crashed after {count} {count:apple|apples}.",
+      "won": "You ate all {count} {count:apple|apples}."
+    },
+    "reversi": {
+      "boardLabel": "Reversi board",
+      "cellLabel": "Row {row}, column {column}: {state}",
+      "empty": "empty",
+      "legal": "legal move",
+      "black": "Black",
+      "white": "White",
+      "discs": "Discs",
+      "turn": "{name} to play.",
+      "cpuThinking": "The CPU is thinking…",
+      "passed": "{name} {name:have|has} no legal move and {name:pass|passes}.",
+      "winner": "{name} {name:win|wins}.",
+      "draw": "A draw.",
+      "finalCount": "Black {black}, White {white}"
+    },
+    "hiddenCode": {
+      "color": {
+        "red": "Red",
+        "blue": "Blue",
+        "green": "Green",
+        "yellow": "Yellow",
+        "purple": "Purple",
+        "orange": "Orange",
+        "pink": "Pink",
+        "white": "White"
+      },
+      "slot": "Slot {index}: {color}",
+      "emptySlot": "empty",
+      "length": "Code length",
+      "guesses": "Guesses",
+      "attemptsLeft": "{count} {count:attempt|attempts} left",
+      "historyLabel": "Your guesses",
+      "rowLabel": "Guess {index}: {colors}. {exact} in the right place, {misplaced} right colour in the wrong place.",
+      "secretWas": "The code was",
+      "draftLabel": "Your current guess",
+      "paletteLabel": "Colours",
+      "clear": "Clear slot",
+      "submit": "Submit guess",
+      "solved": "You cracked the code in {count} {count:guess|guesses}.",
+      "failed": "Out of attempts. The board shows the code.",
+      "feedback": "{exact} in the right place, {misplaced} right colour elsewhere.",
+      "prompt": "Fill {count} slots with colours, then submit your guess."
+    },
+    "findThePairs": {
+      "moves": "Moves",
+      "score": "Score",
+      "time": "Time {time}",
+      "boardLabel": "Cards",
+      "cardUp": "Card {index}: {symbol}",
+      "cardDown": "Card {index}, face down",
+      "match": "A match!",
+      "noMatch": "Not a match. Remember them.",
+      "hint": "Find all {count} {count:pair|pairs}.",
+      "done": "All pairs found in {moves} {moves:move|moves}.",
+      "summary": "{moves} {moves:move|moves}, {time}, score {score}"
+    },
+    "dotsAndBoxes": {
+      "boardLabel": "Dots and boxes board",
+      "horizontal": "Line between dots, row {row}, column {column}, horizontal",
+      "vertical": "Line between dots, row {row}, column {column}, vertical",
+      "drawn": "{position}, drawn by {name}",
+      "boxes": "{count} boxes",
+      "turn": "{name} to draw a line.",
+      "cpuThinking": "The CPU is thinking…",
+      "winner": "{name} {name:win|wins}.",
+      "draw": "A draw.",
+      "summary": "{nameOne} {boxesOne}, {nameTwo} {boxesTwo}"
+    },
+    "paddleDuel": {
+      "start": "Start",
+      "canvasLabel": "Paddle Duel court",
+      "firstTo": "First to {count}",
+      "hint": "Move your paddle with W and S, the arrow keys or by dragging.",
+      "hintLocal": "Player 1: W and S. Player 2: arrow keys. Or drag on your side.",
+      "winner": "{name} {name:win|wins} the match.",
+      "summary": "{nameOne} {pointsOne}, {nameTwo} {pointsTwo}"
+    },
+    "ballAndBricks": {
+      "start": "Start",
+      "canvasLabel": "Ball and Bricks field",
+      "score": "Score",
+      "lives": "Lives",
+      "level": "Level {count} of {total}",
+      "launch": "Launch",
+      "launchHint": "Press Space or tap the field to launch the ball.",
+      "hint": "Keep the ball in play and catch the falling packages. Arrow keys, A and D, or drag.",
+      "won": "You cleared every level with {score} {score:point|points}.",
+      "lost": "Out of lives with {score} {score:point|points}."
+    },
+    "sudoku": {
+      "boardLabel": "Sudoku board",
+      "cell": "Row {row}, column {column}: {state}",
+      "stateGiven": "{value}, given",
+      "stateEmpty": "empty",
+      "stateNotes": "empty, notes {notes}",
+      "padLabel": "Numbers",
+      "mistakes": "Mistakes",
+      "hints": "Hints",
+      "time": "Time {time}",
+      "notesOn": "Notes on",
+      "notesOff": "Notes off",
+      "erase": "Erase",
+      "hint": "Hint",
+      "keys": "Keys: 1 to 9 to write, arrows to move, Backspace to erase, N for notes, H for a hint.",
+      "prompt": "Pick a cell and write a number.",
+      "conflict": "A number is repeated in a row, column or box.",
+      "solved": "Solved! Every row, column and box is complete.",
+      "failed": "{count} {count:mistake|mistakes}. The puzzle is over.",
+      "summaryWon": "Solved in {time} with {mistakes} {mistakes:mistake|mistakes}.",
+      "summaryLost": "{count} {count:mistake|mistakes} ended the puzzle."
+    },
+    "fifteenPuzzle": {
+      "boardLabel": "Sliding puzzle board",
+      "tile": "Tile {value}",
+      "moves": "Moves",
+      "time": "Time",
+      "prompt": "Slide the tiles into order.",
+      "keys": "Arrow keys or W, A, S, D slide a tile in that direction.",
+      "solved": "Solved in {moves} {moves:move|moves}!",
+      "summary": "{moves} {moves:move|moves} in {time}."
+    },
+    "allLightsOff": {
+      "boardLabel": "All Lights Off board",
+      "cell": "Row {row}, column {column}: {state}",
+      "on": "on",
+      "off": "off",
+      "moves": "Moves",
+      "lit": "Lights on",
+      "hint": "Hint",
+      "prompt": "{count} {count:light is|lights are} on. Turn them all off.",
+      "solved": "All lights are off after {moves} {moves:move|moves}!",
+      "summary": "{moves} {moves:move|moves} and {hints} {hints:hint|hints}."
+    },
+    "ringSort": {
+      "boardLabel": "Ring Sort pegs",
+      "peg": "Peg {number}: {contents}",
+      "empty": "empty",
+      "rings": "{rings}, top ring first",
+      "color": {
+        "red": "red",
+        "blue": "blue",
+        "yellow": "yellow",
+        "silver": "silver",
+        "green": "green"
+      },
+      "moves": "Moves",
+      "sorted": "Sorted",
+      "undo": "Undo",
+      "prompt": "Tap a peg to lift its top ring.",
+      "chooseTarget": "Tap the peg to drop the ring on. Tap the same peg to put it back.",
+      "full": "That peg is full. Pick another one.",
+      "solved": "Every colour has its own peg after {moves} {moves:move|moves}!",
+      "summary": "{moves} {moves:move|moves}."
+    },
+    "arrows": {
+      "boardLabel": "Arrows grid",
+      "arrow": "Arrow {number}, pointing {direction}",
+      "direction": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+      },
+      "time": "Time",
+      "left": "Arrows left",
+      "hint": "Hint",
+      "prompt": "Tap an arrow to slide it out.",
+      "blocked": "Something is in the way. The arrows blocking it are lit.",
+      "solved": "Every arrow is out!",
+      "summary": "{time}, {mistakes} blocked {mistakes:tap|taps} and {hints} {hints:hint|hints}."
+    },
+    "shikaku": {
+      "boardLabel": "Shikaku grid",
+      "cell": "Row {row}, column {column}: {clue}, {state}",
+      "clue": "number {clue}",
+      "noClue": "no number",
+      "cellRight": "in a rectangle of area {area}, matching",
+      "cellWrong": "in a rectangle of area {area}, not matching",
+      "cellCorner": "first corner chosen",
+      "cellFree": "empty",
+      "time": "Time",
+      "done": "Rectangles",
+      "hint": "Hint",
+      "prompt": "Tap a cell, then the opposite corner. You can also drag.",
+      "chooseCorner": "Now tap the opposite corner. Tap the same cell to cancel.",
+      "solved": "Every cell is in the right rectangle!",
+      "summary": "{time} and {hints} {hints:hint|hints}."
+    },
+    "kings": {
+      "boardLabel": "Kings grid",
+      "cell": "Row {row}, column {column}, region {region}: {state}",
+      "state": {
+        "empty": "empty",
+        "note": "marked, no king",
+        "king": "king"
+      },
+      "time": "Time",
+      "placed": "Kings",
+      "hint": "Hint",
+      "prompt": "Tap a cell for a dot, tap again for a king.",
+      "conflict": "Some kings share a row, column or colour, or touch.",
+      "solved": "Every king is in place!",
+      "summary": "{time} and {hints} {hints:hint|hints}."
+    },
+    "trainTracks": {
+      "boardLabel": "Train Tracks grid",
+      "cell": "Row {row}, column {column}{place}: {state}{fixed}",
+      "state": {
+        "empty": "empty",
+        "track": "track",
+        "cross": "marked, no track"
+      },
+      "fixed": ", fixed",
+      "entrance": ", entrance",
+      "exit": ", exit",
+      "rowClue": "Row {row}: {clue} {clue:square|squares} of track, {placed} so far",
+      "columnClue": "Column {column}: {clue} {clue:square|squares} of track, {placed} so far",
+      "time": "Time",
+      "track": "Track",
+      "hint": "Hint",
+      "prompt": "Tap a square to lay track. Tap again for a cross, or drag to lay several pieces.",
+      "solved": "The train can ride from the entrance to the exit!",
+      "summary": "{time} and {hints} {hints:hint|hints}."
+    },
+    "patternEcho": {
+      "start": "Start",
+      "level": "Level",
+      "best": "Best",
+      "goal": "Goal {count}",
+      "padsLabel": "Pattern pads",
+      "pad": {
+        "violet": "Violet",
+        "orange": "Orange",
+        "mint": "Mint",
+        "pink": "Pink"
+      },
+      "keys": "Keys 1, 2, 3 and 4 press the pads: violet, orange, mint and pink.",
+      "idle": "Press Start. Reach level {count} to win.",
+      "watch": "Watch the pattern.",
+      "repeat": "Your turn: {done} of {total}.",
+      "won": "You cleared all {count} {count:level|levels}!",
+      "lost": "Wrong pad. You cleared {count} {count:level|levels}.",
+      "summaryWon": "Cleared all {count} {count:level|levels}.",
+      "summaryLost": "Cleared {count} {count:level|levels} before a wrong pad."
+    },
+    "nonogram": {
+      "boardLabel": "Nonogram board",
+      "cell": "Row {row}, column {column}: {state}",
+      "rowClue": "Row {row} clue: {clue}",
+      "columnClue": "Column {column} clue: {clue}",
+      "filled": "Filled",
+      "empty": "empty",
+      "marked": "marked empty",
+      "time": "Time",
+      "size": "{size} by {size}",
+      "toolFill": "Fill",
+      "toolMark": "Mark empty",
+      "reset": "Reset board",
+      "keys": "Arrow keys move. F fills, X marks a cell as empty. Right click also marks.",
+      "prompt": "Fill the cells to match the clues.",
+      "solved": "Picture revealed! Every clue matches.",
+      "summary": "{size} by {size} solved in {time}."
+    },
+    "numberDetective": {
+      "sequenceLabel": "Number sequence",
+      "term": "{value}",
+      "missing": "Hidden number",
+      "answerLabel": "Missing number",
+      "submit": "Check answer",
+      "hintButton": "Hint",
+      "score": "Score",
+      "lives": "Lives",
+      "question": "Question {count} of {total}",
+      "prompt": "What number is missing?",
+      "invalid": "Enter a whole number.",
+      "right": "Right! +{points} {points:point|points}.",
+      "wrong": "Not quite. The missing number was {answer}.",
+      "failed": "Out of lives after {correct} right answers.",
+      "done": "All ten questions done with {score} {score:point|points}!",
+      "summary": "{correct} of {rounds} right, {score} {score:point|points}.",
+      "hint": {
+        "add": "The same number is added each time.",
+        "subtract": "The same number is taken away each time.",
+        "multiply": "Each number is the one before multiplied by the same number.",
+        "square": "These are square numbers, a number times itself, perhaps shifted a little.",
+        "growing": "The step between numbers gets bigger by the same amount each time.",
+        "alternating": "The numbers go up, then down, then up again, by fixed amounts.",
+        "fibonacci": "Each number is the sum of the two numbers before it."
+      }
+    },
+    "tightHarbour": {
+      "boardLabel": "Tight Harbour board",
+      "boat": "{boat}, {orientation}, {length} {length:cell|cells} long, row {row}, column {column}",
+      "targetName": "Yellow boat",
+      "horizontal": "horizontal",
+      "vertical": "vertical",
+      "left": "Left",
+      "right": "Right",
+      "up": "Up",
+      "down": "Down",
+      "moves": "Moves",
+      "hints": "Hints",
+      "hint": "Hint",
+      "pickBoat": "Pick a boat to move.",
+      "prompt": "Pick a boat and slide it out of the way.",
+      "selected": "{boat} selected. Use the arrows to slide it.",
+      "hintText": "Hint: slide {boat} {direction}.",
+      "solved": "The yellow boat is out after {moves} {moves:move|moves}!",
+      "summary": "{moves} {moves:move|moves} and {hints} {hints:hint|hints}.",
+      "boatName": "Boat {id}"
+    },
+    "colorFlood": {
+      "boardLabel": "Color Flood board, {flooded} of {total} {total:cell|cells} flooded",
+      "pickerLabel": "Colours",
+      "pick": "{color}, key {key}",
+      "blue": "Blue",
+      "green": "Green",
+      "yellow": "Yellow",
+      "orange": "Orange",
+      "purple": "Purple",
+      "pink": "Pink",
+      "filled": "Flooded",
+      "prompt": "{left} {left:move|moves} left. Pick a colour.",
+      "won": "Flooded in {moves} {moves:move|moves}!",
+      "lost": "Out of moves.",
+      "winSummary": "{moves} of {limit} {limit:move|moves}.",
+      "loseSummary": "{flooded} of {total} {total:cell|cells} flooded.",
+      "movesLeft": "Moves left"
+    },
+    "arcade": {
+      "start": "Start",
+      "pause": "Pause",
+      "resume": "Resume",
+      "paused": "Paused"
+    },
+    "gapGlider": {
+      "fieldLabel": "Gap Glider play area",
+      "score": "Score",
+      "best": "Best",
+      "lift": "Lift",
+      "ready": "Press Start. Score {goal} to win.",
+      "flying": "Glide through the gaps.",
+      "crashed": "Crashed after {score} {score:pillar|pillars}.",
+      "summary": "{score} {score:pillar|pillars}. Best: {best}."
+    },
+    "desertDash": {
+      "fieldLabel": "Desert Dash play area",
+      "score": "Score",
+      "best": "Best",
+      "jump": "Jump",
+      "duck": "Duck",
+      "ready": "Press Start. Score {goal} to win.",
+      "running": "Jump the rocks. Duck the high birds.",
+      "crashed": "Tripped at {score}.",
+      "summary": "Score {score}. Best: {best}."
+    },
+    "saucerStorm": {
+      "fieldLabel": "Saucer Storm play area",
+      "score": "Score",
+      "lives": "Lives",
+      "wave": "Wave {count} of {total}",
+      "fire": "Fire",
+      "ready": "Press Start. Clear {waves} waves to win.",
+      "playing": "Shoot the saucers and catch the falling packages.",
+      "won": "Every wave cleared with {score} {score:point|points}!",
+      "lost": "The saucers got through. {score} {score:point|points}.",
+      "summaryWon": "All waves cleared, {score} {score:point|points}. Best: {best}.",
+      "summaryLost": "Reached wave {wave} with {score} {score:point|points}. Best: {best}."
+    },
+    "crumbChase": {
+      "fieldLabel": "Crumb Chase garden",
+      "score": "Score",
+      "lives": "Lives",
+      "level": "Garden {count} of {total}",
+      "ready": "Press Start. Gardens to clear: {levels}.",
+      "playing": "Eat every crumb. Avoid the cats.",
+      "won": "All gardens cleared with {score} {score:point|points}!",
+      "lost": "Caught by the cats. {score} {score:point|points}.",
+      "summaryWon": "Cleared every garden with {score} {score:point|points}. Best: {best}.",
+      "summaryLost": "Caught in garden {level} with {score} {score:point|points}. Best: {best}."
+    },
+    "tapTheTiles": {
+      "fieldLabel": "Tap the Tiles play area",
+      "score": "Score",
+      "best": "Best",
+      "ready": "Press Start. Tap {goal} {goal:tile|tiles} to win.",
+      "playing": "Tap the bright tiles.",
+      "wrong": "There was no tile there. {score} {score:tile|tiles}.",
+      "missed": "A tile got away. {score} {score:tile|tiles}.",
+      "summary": "{score} {score:tile|tiles}. Best: {best}."
+    },
+    "colorGates": {
+      "fieldLabel": "Color Gates play area",
+      "score": "Score",
+      "best": "Best",
+      "jump": "Jump",
+      "ready": "Press Start. Pass {goal} {goal:obstacle|obstacles} to win.",
+      "running": "Match your colour.",
+      "crashed": "Wrong colour at {score}.",
+      "fell": "Fell off the bottom at {score}.",
+      "summary": "Passed {score}. Best: {best}."
+    },
+    "helicopterEscape": {
+      "fieldLabel": "Helicopter Escape play area",
+      "best": "Best",
+      "meters": "{distance} m",
+      "rise": "Rise",
+      "ready": "Press Start. Fly {goal} m to escape.",
+      "running": "Hold to climb, let go to drop.",
+      "escaped": "Escaped after {distance} m!",
+      "crashed": "Crashed after {distance} m.",
+      "summary": "{distance} m. Best: {best} m.",
+      "distanceLabel": "Metres"
+    },
+    "busyCrossing": {
+      "fieldLabel": "Busy Crossing play area",
+      "score": "Rows",
+      "best": "Best",
+      "ready": "Press Start. Reach row {goal} to win.",
+      "running": "Wait for a gap, then hop.",
+      "crossed": "Made it! {score} {score:row|rows}.",
+      "crashed": "Run over at row {score}.",
+      "drowned": "Fell in the water at row {score}.",
+      "carried": "Carried off by a log at row {score}.",
+      "summary": "{score} {score:row|rows}. Best: {best}.",
+      "forward": "Forward",
+      "back": "Back"
+    },
+    "targetHunter": {
+      "fieldLabel": "Target Hunter play area",
+      "score": "Score",
+      "best": "Best",
+      "time": "{seconds} s",
+      "targetLabel": "Target, {points} {points:point|points}",
+      "ready": "Press Start. Score {goal} in {seconds} seconds to win.",
+      "running": "Accuracy {accuracy}%.",
+      "over": "Time's up! {score} {score:point|points}, {accuracy}% accuracy.",
+      "summary": "{score} {score:point|points} at {accuracy}% accuracy. Best: {best}."
+    },
+    "fiveInARow": {
+      "boardLabel": "Five in a Row board",
+      "cellLabel": "Row {row}, column {column}: {state}",
+      "empty": "empty",
+      "stone": "{name}{name:r|} stone",
+      "stones": "Stones",
+      "turn": "{name} to play.",
+      "taken": "That point is taken.",
+      "winner": "{name} {name:win|wins} with five in a row.",
+      "draw": "The board is full. It is a draw.",
+      "winnerSummary": "{name} made five in a row on move {moves}.",
+      "drawSummary": "The board filled up with no line of five."
+    },
+    "nim": {
+      "addPile": "Add pile",
+      "removePile": "Remove pile",
+      "clear": "Clear selection",
+      "normal": "Normal",
+      "misere": "Misère",
+      "normalHint": "The player who takes the last object wins.",
+      "misereHint": "The player who takes the last object loses.",
+      "rulesLabel": "Rules",
+      "pilesLabel": "Piles",
+      "pileSize": "Pile {pile} size",
+      "pileLabel": "Pile {pile}: {size} left",
+      "objectLabel": "Pile {pile}: take {count}",
+      "start": "Start game",
+      "take": "Take {count}",
+      "takeNone": "Choose objects",
+      "turn": "{name} to play. Choose objects to take.",
+      "selected": "{name} {name:take|takes} {count} from pile {pile}.",
+      "winner": "{name} {name:win|wins}.",
+      "normalSummary": "{name} took the last object.",
+      "misereSummary": "{name} {name:were|was} left to take the last object.",
+      "presetClassic": "Classic",
+      "presetLarge": "Large",
+      "presetSmall": "Small",
+      "presetCustom": "Custom"
+    },
+    "mancala": {
+      "boardLabel": "Mancala board",
+      "pitLabel": "{name}{name:r|} pit {pit}, stones: {count}",
+      "storeLabel": "{name}{name:r|} store, stones: {count}",
+      "stores": "Stores",
+      "turn": "{name} to play.",
+      "played": "{name} played pit {pit}. {next} to play.",
+      "extraTurn": "{name} played pit {pit} and {name:go|goes} again.",
+      "captured": "{name} captured {count} {count:stone|stones}. {next} to play.",
+      "winner": "{name} {name:win|wins}.",
+      "draw": "The stores are level. It is a draw.",
+      "finalScore": "Final stores: {first} to {second}."
+    },
+    "checkers": {
+      "boardLabel": "Checkers board",
+      "cellLabel": "Row {row}, column {column}: {content}",
+      "cellDetail": "{label}, {detail}",
+      "lightSquare": "not used",
+      "emptySquare": "empty",
+      "selected": "selected",
+      "canMove": "can move",
+      "canMoveHere": "can move here",
+      "pieces": "Pieces",
+      "turn": "{name} to play.",
+      "turnWithCapture": "{name} to play. You must capture.",
+      "keepCapturing": "{name} must keep capturing with the same piece.",
+      "winner": "{name} {name:win|wins}.",
+      "draw": "No progress for too long. It is a draw.",
+      "noPieces": "{name} {name:have|has} no pieces left.",
+      "blocked": "{name} {name:have|has} no move left.",
+      "quietLimit": "Eighty moves passed with no capture and no man moved.",
+      "illegalMove": "That move is not allowed.",
+      "mustCapture": "You must capture when you can.",
+      "mustContinue": "Keep capturing with the same piece.",
+      "noPiece": "Choose one of your own pieces.",
+      "stuck": "That piece cannot move.",
+      "man": "{name}{name:r|} man",
+      "king": "{name}{name:r|} king"
+    },
+    "territory": {
+      "sizeLabel": "Board size",
+      "sizeOption": "{size} × {size}",
+      "turnsLabel": "Turns each",
+      "turnsOption": "{turns} {turns:turn|turns}",
+      "setupHint": "Claim cells next to your own. Closing off an empty pocket wins it for you.",
+      "start": "Start game",
+      "boardLabel": "Territory board",
+      "cellLabel": "Row {row}, column {column}: {description}",
+      "canClaim": "can claim",
+      "unclaimed": "unclaimed",
+      "cells": "Cells",
+      "turn": "{name} to play. Turns left: {turns}.",
+      "turnsLeft": "Turns left: {firstName} {first}, {secondName} {second}.",
+      "passed": "{name} cannot claim a cell and {name:pass|passes}. {next} {next:play|plays} again.",
+      "occupied": "That cell is already taken.",
+      "notAdjacent": "Claim a cell next to your own territory.",
+      "winner": "{name} {name:hold|holds} the most territory.",
+      "draw": "The territories are level. It is a draw.",
+      "endedByTurns": "All turns were used. Final cells: {first} to {second}.",
+      "endedByMoves": "Nobody could claim another cell. Final cells: {first} to {second}.",
+      "ownedBy": "{name}{name:r|} territory"
+    },
+    "seaBattle": {
+      "shipTanker": "Tanker",
+      "shipFreighter": "Freighter",
+      "shipTrawler": "Trawler",
+      "shipFerry": "Ferry",
+      "shipTug": "Tug",
+      "shipChoice": "{ship} ({length})",
+      "shipPlaced": "{ship} ({length}), placed",
+      "shipsLabel": "Ships to place",
+      "passTitle": "Pass the device to {name}",
+      "passReady": "I am {name}",
+      "passPlacing": "{name} places a fleet in secret. {other}, look away.",
+      "passBattle": "{name} fires next. {other}, look away.",
+      "placeHeading": "{name}: place your fleet",
+      "placeHeadingOwn": "Place your fleet",
+      "placePrompt": "{name}, place your {ship}. It covers {length} {length:cell|cells}.",
+      "placePromptOwn": "Place your {ship}. It covers {length} {length:cell|cells}.",
+      "fleetReady": "{name}, your fleet is ready. Press Ready.",
+      "fleetReadyOwn": "Your fleet is in place. Press Ready.",
+      "waitForFleet": "Waiting for {name} to place a fleet.",
+      "placeHint": "Press a cell to place the chosen ship. Press a placed ship to pick it up. R rotates.",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical",
+      "randomise": "Randomise",
+      "clearFleet": "Clear",
+      "ready": "Ready",
+      "outOfBounds": "That ship does not fit on the board there.",
+      "overlap": "Ships cannot overlap.",
+      "alreadyPlaced": "That ship is already on the board.",
+      "cellLabel": "Row {row}, column {column}: {description}",
+      "cellWater": "water",
+      "cellUnknown": "not fired at",
+      "cellMiss": "miss",
+      "cellHit": "hit",
+      "cellSunk": "sunk ship",
+      "enemyWaters": "Enemy waters",
+      "yourFleet": "Your fleet",
+      "fleetPicture": "Your fleet, {count} {count:ship|ships} afloat",
+      "revealCaption": "{name}{name:r|'s} fleet",
+      "sunkShips": "Ships sunk",
+      "fire": "{name}: choose a cell to fire at.",
+      "fireOwn": "Choose a cell to fire at.",
+      "waitForShot": "Waiting for {name} to fire.",
+      "waitForAnswer": "Waiting for {name} to answer.",
+      "location": "row {row}, column {column}",
+      "shotMiss": "{name} fired at {location}: miss.",
+      "shotHit": "{name} fired at {location}: hit!",
+      "shotSunk": "{name} fired at {location}: hit! The {ship} is sunk.",
+      "endTurn": "End turn and pass the device",
+      "winner": "{name} sank the whole fleet and {name:win|wins}.",
+      "finalSummary": "The fleet went down after {shots} {shots:shot|shots}."
+    },
+    "paperSoccer": {
+      "kicks": "Kicks",
+      "keysHint": "Press a green ring, or use the arrow keys and Q, E, Z, C for diagonals.",
+      "pitchLabel": "Pitch with {moves} {moves:kick|kicks} drawn",
+      "kickTo": "Kick {place}",
+      "toPoint": "to column {column}, row {row}",
+      "intoGoal": "into the goal",
+      "turn": "{name} to kick.",
+      "bounce": "{name} bounced off a line and {name:kick|kicks} again.",
+      "refused": "There is already a line there.",
+      "goal": "Goal! {name} {name:win|wins}.",
+      "stuck": "{other} {other:have|has} no move left. {name} {name:win|wins}.",
+      "goalSummary": "A goal after {moves} {moves:kick|kicks}.",
+      "stuckSummary": "A player was trapped after {moves} {moves:kick|kicks}."
+    },
+    "mazeRace": {
+      "fieldLabel": "Maze with two runners",
+      "ready": "Press Start, then race to the exit.",
+      "running": "Race to the green exit.",
+      "keysFirst": "W A S D",
+      "keysSecond": "Arrows",
+      "seconds": "{seconds} s",
+      "sizeLabel": "Maze size",
+      "sizeOption": "{size} ({cells} × {cells})",
+      "sizeSmall": "Small",
+      "sizeMedium": "Medium",
+      "sizeLarge": "Large",
+      "padLabel": "{name} controls",
+      "padButton": "{name} {direction}",
+      "north": "Up",
+      "south": "Down",
+      "west": "Left",
+      "east": "Right",
+      "winner": "{name} reached the exit in {seconds} seconds.",
+      "summary": "{name} reached the exit in {seconds} seconds."
+    },
+    "tableHockey": {
+      "fieldLabel": "Hockey table",
+      "ready": "Press Start. First to {limit} {limit:goal|goals} wins.",
+      "running": "Play! Hit the puck into the other goal.",
+      "goal": "Goal for {name}!",
+      "winner": "{name} {name:win|wins} {first} to {second}.",
+      "summary": "Final score {first} to {second}.",
+      "firstTo": "First to {limit}",
+      "controlsHint": "Player 1: W A S D, or drag on the bottom half. Player 2: arrow keys, or drag on the top half."
+    },
+    "guessTheNumber": {
+      "attempts": "Attempts",
+      "between": "The number is between {lowest} and {highest}.",
+      "possible": "Possible",
+      "correct": "{value} is right! You found it in {count} {count:attempt|attempts}.",
+      "guess": "Guess",
+      "guessNumber": "Guess {number}:",
+      "headline": "Found in {count} {count:attempt|attempts}",
+      "hintCorrect": "Correct",
+      "hintHigher": "Go higher",
+      "hintLower": "Go lower",
+      "historyLabel": "Your guesses",
+      "inputLabel": "Your guess, from {lowest} to {highest}",
+      "invalid": "Enter a whole number from {lowest} to {highest}.",
+      "outOfRange": "Pick a number from {lowest} to {highest}.",
+      "repeated": "You already tried that number.",
+      "start": "I am thinking of a number from {lowest} to {highest}.",
+      "summary": "It was {secret}. {best} guesses are always enough.",
+      "tooHigh": "{value} is too high. Go lower.",
+      "tooLow": "{value} is too low. Go higher."
+    },
+    "mathDuel": {
+      "answer": "Answer",
+      "correct": "Correct! +{points}",
+      "finalScore": "{name} won, {first} {first:point|points} to {second}.",
+      "getReady": "{name}, get ready",
+      "handover": "Give the device to the next player. You have {seconds} seconds once you start.",
+      "inputLabel": "{name}, your answer",
+      "prompt": "Type the answer and press Enter.",
+      "secondsLeft": "{seconds} s left",
+      "spokenAdd": "plus",
+      "spokenDivide": "divided by",
+      "spokenMultiply": "times",
+      "spokenQuestion": "{first} {operation} {second}",
+      "spokenSubtract": "minus",
+      "start": "Start",
+      "tie": "The scores are level.",
+      "timerLabel": "Time left in this turn",
+      "winner": "{name} {name:win|wins}.",
+      "wrong": "Not quite. The answer was {answer}.",
+      "tieScore": "Both players scored {score} {score:point|points}."
+    },
+    "secretSketch": {
+      "canvasLabel": "Drawing paper. Draw with a mouse, a finger or a pen.",
+      "clear": "Clear paper",
+      "colourBlue": "Blue pen",
+      "colourGreen": "Green pen",
+      "colourInk": "Black pen",
+      "colourOrange": "Orange pen",
+      "colourRed": "Red pen",
+      "coloursLabel": "Pen colour",
+      "drawerTurn": "{name} draws",
+      "drawing": "{drawer} is drawing. {guesser}, type your guess.",
+      "eraser": "Eraser",
+      "finalScore": "Final score: {first} to {second}.",
+      "guess": "Guess",
+      "guessLabel": "{name}, your guess",
+      "guessed": "{guesser} guessed it: {word}! {guesser} scores {guesserPoints}, {drawer} scores {drawerPoints}.",
+      "handover": "{drawer} draws this round. {guesser} should look away. Give the device to {drawer}.",
+      "hideWord": "Hide the word",
+      "imDrawing": "I am the drawer",
+      "nextRound": "Next round",
+      "peekWord": "Show me the word",
+      "peekedWord": "Your word: {word}",
+      "pen": "Pen",
+      "revealHint": "Memorise it, then start. You have {seconds} seconds once you do.",
+      "roundOf": "Round {round} of {total}",
+      "secondsLeft": "{seconds} s left",
+      "seeResult": "See the result",
+      "startDrawing": "Start drawing",
+      "thickPen": "Thick pen",
+      "thinPen": "Thin pen",
+      "tie": "The scores are level.",
+      "timeUp": "Time is up. The word was {word}.",
+      "timerLabel": "Time left in this round",
+      "toolsLabel": "Drawing tools",
+      "winner": "{name} {name:win|wins}.",
+      "wrongGuesses": "Not it: {guesses}",
+      "yourWord": "Your word: {word}"
+    },
+    "triviaQuiz": {
+      "categoryAll": "All",
+      "categoryCulture": "Arts",
+      "categoryGeography": "Geography",
+      "categoryHistory": "History",
+      "categoryLabel": "Topic",
+      "categoryScience": "Science",
+      "categorySport": "Sport",
+      "correct": "Correct! +{points} {points:point|points}.",
+      "correctLabel": "Correct",
+      "localSummary": "Final score: {first} to {second}.",
+      "next": "Next question",
+      "progress": "Question {number} of {total} · {category}",
+      "prompt": "Choose an answer before the time runs out.",
+      "scoreLabel": "Score",
+      "secondsLeft": "{seconds} s left",
+      "seeResult": "See the result",
+      "setupHint": "{count} questions. You have {seconds} seconds for each.",
+      "soloHeadline": "{correct} of {total} correct",
+      "soloSummary": "You scored {score} {score:point|points}.",
+      "start": "Start quiz",
+      "tie": "The scores are level.",
+      "timeUp": "Time is up.",
+      "timerLabel": "Time left for this question",
+      "turn": "{name}, it is your question.",
+      "winner": "{name} {name:win|wins}.",
+      "wrong": "Not quite.",
+      "categoryNature": "Nature",
+      "categoryTechnology": "Technology"
+    },
+    "trueOrFalse": {
+      "bestEver": "Your best streak so far: {streak}.",
+      "correct": "Correct! +{points} {points:point|points}.",
+      "correctStreak": "Correct! +{points} {points:point|points}. {streak} in a row.",
+      "false": "False",
+      "headline": "{correct} of {total} right",
+      "next": "Next statement",
+      "progress": "Statement {number} of {total}",
+      "prompt": "Is this statement true or false?",
+      "scoreLabel": "Score",
+      "secondsLeft": "{seconds} s left",
+      "seeResult": "See the result",
+      "setupHint": "{count} statements. You have {seconds} seconds for each.",
+      "start": "Start round",
+      "streakLabel": "Streak",
+      "summary": "You scored {score} {score:point|points}. Your best streak was {streak}.",
+      "timeUp": "Time is up.",
+      "timerLabel": "Time left for this statement",
+      "true": "True",
+      "wrong": "Not quite."
+    },
+    "wordChain": {
+      "anyWord": "Start with any word",
+      "bestChain": "Longest chain so far: {count}.",
+      "chainLabel": "Words played so far",
+      "chainLength": "Chain: {count} {count:word|words}.",
+      "computerStuck": "The computer is stuck",
+      "endGaveUp": "{name} gave up.",
+      "endNoWord": "{name} ran out of words.",
+      "endTimeout": "{name} ran out of time.",
+      "giveUp": "Give up",
+      "inputLabel": "{name}, your word",
+      "lettersOnly": "Use letters only, with no spaces.",
+      "play": "Play word",
+      "repeated": "That word has already been played.",
+      "secondsLeft": "{seconds} s left",
+      "startsWith": "Next word starts with {letter}",
+      "summary": "The chain reached {count} {count:word|words}.",
+      "thinking": "The computer is thinking.",
+      "timerLabel": "Time left for this turn",
+      "tooShort": "Words need at least three letters.",
+      "turn": "{name}, play a word that starts with {letter}.",
+      "turnFirst": "{name}, play any word to start the chain.",
+      "unknown": "That word is not in the dictionary.",
+      "winner": "{name} {name:win|wins}.",
+      "wrongLetter": "The word must start with {letter}.",
+      "youStuck": "You ran out of time"
+    },
+    "categories": {
+      "animals": "Animals",
+      "answer": "Answer",
+      "countries": "Countries",
+      "correctLabel": "Correct",
+      "food": "Food",
+      "inputLabel": "{name}, your answer",
+      "localSummary": "Final score: {first} to {second}.",
+      "next": "Next round",
+      "pass": "Pass this round",
+      "passed": "Passed. For example: {examples}.",
+      "professions": "Professions",
+      "progress": "Round {number} of {total}",
+      "prompt": "Type an answer and press Enter.",
+      "scoreLabel": "Score",
+      "secondsLeft": "{seconds} s left",
+      "seeResult": "See the result",
+      "soloHeadline": "{count} of {total} answered",
+      "soloSummary": "You scored {score} {score:point|points}.",
+      "sports": "Sports",
+      "startsWith": "Starts with {letter}",
+      "tie": "The scores are level.",
+      "timeUp": "Time is up. For example: {examples}.",
+      "timerLabel": "Time left for this round",
+      "turn": "{name}, it is your round.",
+      "unknown": "Not in the lists. Try another answer.",
+      "valid": "{answer} is right! +{points} {points:point|points}.",
+      "winner": "{name} {name:win|wins}.",
+      "wrongLetter": "The answer must start with {letter}."
+    },
+    "oddOneOut": {
+      "colourBlue": "blue",
+      "colourGreen": "green",
+      "colourOrange": "orange",
+      "colourPurple": "purple",
+      "colourRed": "red",
+      "correct": "Correct! +{points} {points:point|points}. You took {seconds} s.",
+      "correctLabel": "Right",
+      "differenceColour": "It was the only one with a different colour.",
+      "differenceShape": "It was the only one with a different shape.",
+      "differenceSize": "It was the only one that was smaller.",
+      "explainWord": "{odd} is one of the {oddGroup}. The rest are {group}.",
+      "headline": "{correct} of {total} right",
+      "itemLabel": "Item {number}: {description}",
+      "kindNumber": "Numbers",
+      "kindVisual": "Shapes",
+      "kindWord": "Words",
+      "next": "Next question",
+      "optionsLabel": "Items to choose from",
+      "progress": "{kind}. Question {number} of {total}",
+      "prompt": "Which one is the odd one out?",
+      "question": "Which one does not belong?",
+      "ruleEven": "It was the only odd number. The rest are even.",
+      "ruleMultipleOfFive": "It was the only number that is not a multiple of 5.",
+      "ruleMultipleOfSeven": "It was the only number that is not a multiple of 7.",
+      "ruleMultipleOfThree": "It was the only number that is not a multiple of 3.",
+      "ruleOdd": "It was the only even number. The rest are odd.",
+      "rulePalindrome": "It was the only number that does not read the same backwards.",
+      "rulePrime": "It was the only number that is not prime.",
+      "ruleSquare": "It was the only number that is not a square number.",
+      "scoreLabel": "Score",
+      "secondsLeft": "{seconds} s left",
+      "seeResult": "See the result",
+      "shapeCircle": "circle",
+      "shapeDiamond": "diamond",
+      "shapeHexagon": "hexagon",
+      "shapeSquare": "square",
+      "shapeStar": "star",
+      "shapeTriangle": "triangle",
+      "summary": "You scored {score} {score:point|points}. Your average response time was {seconds} s.",
+      "timeUp": "Time is up.",
+      "timerLabel": "Time left for this question",
+      "visualName": "{colour} {shape}",
+      "visualNameSmall": "small {colour} {shape}",
+      "wrong": "Not quite."
+    },
+    "higherOrLower": {
+      "bestEver": "Your best streak so far: {streak}.",
+      "cardName": "{rank} of {suit}",
+      "correct": "Right! {next} came after {previous}.",
+      "currentCard": "Card in play: {card}",
+      "guessProgress": "Guess {made} of {total}",
+      "higher": "Higher",
+      "historyItem": "{guess}: {next}, {outcome}",
+      "historyLabel": "Guesses so far",
+      "lives": "{lives} of {total} {total:life|lives}",
+      "localHeadline": "{first} to {second} right guesses",
+      "lower": "Lower",
+      "odds": "Still in the deck: {higher} higher, {lower} lower, {same} the same.",
+      "outcomeCorrect": "right",
+      "outcomePush": "push",
+      "outcomeWrong": "wrong",
+      "prompt": "Will the next card be higher or lower?",
+      "push": "Push. {next} has the same rank as {previous}.",
+      "scoreLabel": "Score",
+      "soloGoal": "Guess {made} of {total}. Reach a streak of {goal} to win.",
+      "soloHeadline": "Best streak: {streak}",
+      "soloSummary": "{correct} right out of {guesses} {guesses:guess|guesses}. You scored {score} {score:point|points}.",
+      "streakLabel": "Streak",
+      "suitClubs": "clubs",
+      "suitDiamonds": "diamonds",
+      "suitHearts": "hearts",
+      "suitSpades": "spades",
+      "turn": "{name}, higher or lower?",
+      "wrong": "Wrong. {next} came after {previous}."
+    },
+    "reactionTest": {
+      "attemptEarly": "Too soon! +{penalty} ms",
+      "attemptValid": "{milliseconds} ms",
+      "averageLabel": "Average",
+      "bestLabel": "Best",
+      "historyLabel": "Your rounds",
+      "historyPlayer": "{name}, round {round}",
+      "historyRound": "Round {round}",
+      "hintFinished": "All rounds are done.",
+      "hintIdle": "Press to start the first round.",
+      "hintNext": "Press for the next round.",
+      "hintSignal": "Press now!",
+      "hintWaiting": "Do not press yet.",
+      "noTime": "none",
+      "localSummary": "Average reaction: {first} ms against {second} ms.",
+      "nextRound": "Next round",
+      "none": "–",
+      "padEarly": "Too soon!",
+      "padIdle": "Start",
+      "padResult": "{milliseconds} ms",
+      "padSignal": "Press now!",
+      "padWaiting": "Wait for green…",
+      "records": "Records on this device: best average {average} ms, best single time {single} ms.",
+      "roundOf": "Round {round} of {total}",
+      "soloHeadline": "Average: {average} ms",
+      "soloSummary": "Best time: {best}. False starts: {falseStarts}.",
+      "statusIdle": "Press the pad to start.",
+      "statusSignal": "Green! Press now!",
+      "statusTurn": "{name}, press the pad to start your round.",
+      "statusWaiting": "Wait for it to turn green.",
+      "inMilliseconds": "{label} (ms)"
+    },
+    "firstToTap": {
+      "buttonsLabel": "Player buttons",
+      "keyHint": "Key {key}",
+      "nextRound": "Next round",
+      "panelSignal": "Go!",
+      "panelVoid": "Everyone jumped the gun.",
+      "panelWaiting": "Wait…",
+      "panelWinner": "{name} {name:win|wins} the round!",
+      "playerName": "Player {number}",
+      "playersLabel": "Number of players",
+      "playersOption": "{count} {count:player|players}",
+      "retryRound": "Play the round again",
+      "scoreValue": "{score} of {total}",
+      "scoresLabel": "Round wins",
+      "setupHint": "The first player to win {rounds} {rounds:round|rounds} wins the match.",
+      "setupTitle": "Who is playing?",
+      "start": "Start match",
+      "statusEarly": "Too early: {names}. They are out of this round.",
+      "statusSignal": "Go! Press your button now!",
+      "statusVoid": "Nobody won. Everyone pressed too early.",
+      "statusWaiting": "Wait for the signal. Do not press yet.",
+      "statusWon": "{name} won the round in {milliseconds} ms.",
+      "summary": "Round wins: {scores}.",
+      "tooEarly": "Too early!",
+      "winnerHeadline": "{name} {name:win|wins}!"
+    },
+    "colorRecall": {
+      "bestLabel": "Best level",
+      "cellDark": "dark",
+      "cellFound": "found",
+      "cellLabel": "Row {row}, column {column}, {state}",
+      "cellLit": "lit",
+      "cellMissed": "missed",
+      "gridLabel": "Grid to remember",
+      "headline": "Level {level} reached",
+      "levelOf": "Level {level} of {goal}",
+      "lives": "{lives} of {total} {total:life|lives}",
+      "nextLevel": "Next level",
+      "scoreLabel": "Score",
+      "start": "Start",
+      "statusCleared": "Level {level} cleared!",
+      "statusCountdown": "Get ready… {seconds}",
+      "statusFailed": "Not this time. Lives left: {lives}.",
+      "statusLost": "Out of lives. You cleared level {level}.",
+      "statusMemorise": "Memorise the {count} lit cells. {seconds} s left.",
+      "statusRecall": "Tap the lit cells: found {found} of {total}. {seconds} s left.",
+      "statusWon": "You cleared every level!",
+      "summary": "You scored {score} {score:point|points}.",
+      "timerLabel": "Time left in this stage",
+      "tryAgain": "Try this level again",
+      "statusIdle": "Press Start. Clear level {goal} to win."
+    },
+    "shapeShifter": {
+      "bestLabel": "Best score",
+      "boardLabel": "Puzzle board",
+      "cellEmpty": "empty",
+      "cellLabel": "Row {row}, column {column}, {state}",
+      "cellPiece": "piece {piece}",
+      "cellTarget": "to fill",
+      "finish": "See result",
+      "headline": "{solved} of {total} {total:puzzle|puzzles} solved",
+      "hint": "Hint (costs points)",
+      "nextPuzzle": "Next puzzle",
+      "pieceInTray": "Piece {piece}, in the tray",
+      "pieceOnBoard": "Piece {piece}, on the board",
+      "puzzleOf": "Puzzle {number} of {total}",
+      "returnPiece": "Back to tray",
+      "rotate": "Turn piece",
+      "scoreLabel": "Score",
+      "solved": "{solved} solved, {goal} needed",
+      "start": "Start",
+      "statusPick": "Pick a piece from the tray.",
+      "statusSelected": "Piece {piece} is selected. Tap a cell to place it, or use the arrow keys.",
+      "statusSolved": "Solved!",
+      "statusTimeUp": "Time is up for this puzzle.",
+      "summary": "You scored {score} {score:point|points}.",
+      "timerLabel": "{seconds} seconds left",
+      "trayLabel": "Pieces"
+    },
+    "catchIt": {
+      "best": "Best {best}",
+      "fieldLabel": "Catch It play field",
+      "lives": "Lives",
+      "over": "Out of lives. You scored {score}.",
+      "playing": "Catch the apples and stars. Dodge the bombs.",
+      "ready": "Press Start. Score {goal} to win.",
+      "score": "Score",
+      "summary": "You scored {score}. Your best is {best}."
+    },
+    "fallingColors": {
+      "best": "Best",
+      "chain": "Chain of {chain}!",
+      "drop": "Drop",
+      "fieldLabel": "Falling Colors play field",
+      "left": "Left",
+      "level": "Level {level}",
+      "lost": "The stack reached the top. You scored {score}.",
+      "playing": "Match three or more blocks of one colour.",
+      "ready": "Press Start. Score {goal} to win.",
+      "right": "Right",
+      "score": "Score",
+      "summaryLost": "You scored {score}. Your best is {best}.",
+      "summaryWon": "You reached the goal with {score}. Your best is {best}.",
+      "turn": "Turn",
+      "won": "You reached the goal with {score} {score:point|points}!"
+    },
+    "endlessJumper": {
+      "best": "Best height",
+      "fell": "You fell. You climbed {height}.",
+      "fieldLabel": "Endless Jumper play field",
+      "height": "Height",
+      "playing": "Steer to land on the next platform.",
+      "ready": "Press Start. Climb to {goal} to win.",
+      "summary": "You climbed {height}. Your best is {best}."
+    },
+    "hotPotato": {
+      "finalScore": "Rounds won: {first} to {second}.",
+      "nextRound": "Next round",
+      "pass": "{name}: pass ({key})",
+      "potatoBoom": "The potato went off",
+      "potatoHeldBy": "{name} {name:have|has} the potato",
+      "ready": "Ready?",
+      "roundOf": "Round {round} of {total}",
+      "seeResult": "See result",
+      "startRound": "Light the fuse for round {round}",
+      "statusBoom": "Boom! {name} {name:were|was} holding it and {name:lose|loses} the round.",
+      "statusDraw": "It is a draw.",
+      "statusReady": "{name} starts with the potato.",
+      "statusRunning": "{name} {name:have|has} the potato. Pass it on!",
+      "statusWinner": "{name} {name:win|wins} the match!",
+      "winnerHeadline": "{name} {name:win|wins}!"
+    },
+    "oneMoveAhead": {
+      "boardLabel": "Game board",
+      "cellFree": "free",
+      "cellLabel": "Row {row}, column {column}, {state}",
+      "cellMove": "you can move here",
+      "cellToken": "{name}, token {number}",
+      "cellUsed": "used",
+      "movesMade": "{moves} {moves:move|moves}",
+      "scoreHint": "The number next to each name is how many moves that token has left.",
+      "sizeLabel": "Board size",
+      "sizeOption": "{cells} by {cells}",
+      "summary": "The game lasted {moves} {moves:move|moves}.",
+      "thinking": "{name} {name:are|is} thinking.",
+      "trapped": "{winner} {winner:win|wins}! {name} {name:have|has} nowhere to go.",
+      "winnerHeadline": "{name} {name:win|wins}!",
+      "yourTurn": "{name}: pick a highlighted cell."
+    },
+    "wireCutter": {
+      "bombNumber": "Bomb {number} of {total}",
+      "clueAdjacentTo": "It sits next to a {colour} wire.",
+      "clueColour": "It is {colour}.",
+      "clueFirst": "It is the first wire from the left.",
+      "clueLast": "It is the last wire on the right.",
+      "clueLeftOf": "A {colour} wire is somewhere to its right.",
+      "clueNotColour": "It is not {colour}.",
+      "clueOnlyOfColour": "No other wire has its colour.",
+      "cluePosition": "It is wire number {position}.",
+      "clueRightOf": "A {colour} wire is somewhere to its left.",
+      "clueSolid": "It has one plain colour.",
+      "clueStriped": "It is striped.",
+      "patternSolid": "solid",
+      "patternStriped": "striped",
+      "cluesLabel": "Clues",
+      "cluesTitle": "Clues for the safe wire",
+      "colourBlack": "black",
+      "colourBlue": "blue",
+      "colourGreen": "green",
+      "colourRed": "red",
+      "colourWhite": "white",
+      "colourYellow": "yellow",
+      "defused": "Defused! Well read.",
+      "exploded": "Boom. The bomb went off.",
+      "goal": "Defuse {needed} of {total} bombs to win.",
+      "loseHeadline": "The bombs won",
+      "mistakes": "Mistakes",
+      "nextBomb": "Next bomb",
+      "prompt": "Pick the wire that fits every clue.",
+      "score": "Score",
+      "secondsLeft": "{seconds} seconds left",
+      "seeResult": "See result",
+      "stateCut": "cut",
+      "stateDefused": "cut, defused the bomb",
+      "stateIntact": "not cut",
+      "summary": "{defused} of {total} defused, {score} {score:point|points}.",
+      "winHeadline": "Bomb squad!",
+      "wireLabel": "Wire {number}, {colour}, {pattern}, {state}",
+      "wiresLabel": "Wires",
+      "wrongWire": "Wrong wire. That cost {seconds} seconds."
+    },
+    "directionPad": {
+      "east": "Right",
+      "north": "Up",
+      "south": "Down",
+      "west": "Left"
+    },
+    "vanishingMaze": {
+      "boardLabel": "Maze, {columns} by {rows} {rows:cell|cells}",
+      "bumped": "Bump! That is {bumps} so far. Each one adds 1.5 seconds.",
+      "bumps": "Bumps",
+      "hint": "Best total time: {best}",
+      "memorise": "Memorise the route. The walls fade in {seconds}.",
+      "nextMaze": "Next maze",
+      "noBest": "none yet",
+      "padLabel": "Move",
+      "round": "Maze {round} of {total}",
+      "roundWon": "Out! This maze took {seconds} seconds with penalties.",
+      "seeResult": "See result",
+      "startNow": "Hide the walls now",
+      "summary": "Total time: {seconds} seconds.",
+      "time": "Time",
+      "walls": "Find your way to the green exit.",
+      "winHeadline": "Maze mastered"
+    },
+    "mazeEscape": {
+      "boardLabel": "Dark maze, {columns} by {rows} {rows:cell|cells}",
+      "doorOpened": "The door opens.",
+      "escaped": "You escaped!",
+      "gemFound": "A gem! 100 points.",
+      "gems": "Gems",
+      "hint": "You can see {view} {view:cell|cells} around you. Best score: {best}",
+      "keyFound": "You picked up a key.",
+      "keysHeld": "Keys: {keys}",
+      "locked": "Locked. Find the key with the same number.",
+      "loseHeadline": "Out of time",
+      "pause": "Pause",
+      "paused": "Paused. Press P to carry on.",
+      "pausedCover": "Paused",
+      "padLabel": "Move",
+      "prompt": "Find the keys and reach the green exit.",
+      "restart": "New maze",
+      "resume": "Resume",
+      "summary": "{gems} {gems:gem|gems}, {score} {score:point|points}.",
+      "time": "Seconds",
+      "timeUp": "Time is up. You were caught in the maze.",
+      "winHeadline": "Escaped!"
+    },
+    "spotTheDifference": {
+      "best": "Best score: {best}",
+      "boardLabel": "The two pictures",
+      "changedLabel": "Changed picture",
+      "found": "Found one!",
+      "hint": "Hint (costs {seconds} seconds)",
+      "keyboardHelp": "Keyboard: move the cross hair with the arrow keys and press Enter to pick.",
+      "level": "Level {level} of {total}",
+      "levelWon": "All differences found!",
+      "loseHeadline": "Out of time",
+      "missed": "Not a difference. That cost {seconds} seconds.",
+      "nextLevel": "Next level",
+      "originalLabel": "Original picture",
+      "prompt": "Find what is different.",
+      "remaining": "Left",
+      "score": "Score",
+      "secondsLeft": "{seconds} seconds left",
+      "seeResult": "See result",
+      "summary": "{score} {score:point|points}.",
+      "timeUp": "Time is up.",
+      "winHeadline": "Sharp eyes!"
+    },
+    "symbolSnap": {
+      "soloGoalHint": "Get {goal} points to win. Best score: {best}",
+      "cardDescription": "{label}: {symbols}",
+      "cardsSummary": "Cards left: {scores}.",
+      "cardsValue": "{cards} {cards:card|cards}",
+      "centreCard": "Card in the middle",
+      "chooseMode": "Choose a mode",
+      "classicName": "Classic Match",
+      "classicRules": "Find the symbol the middle card and your card share. A right pick scores a point, a wrong one loses a point and some time. Most points wins.",
+      "exampleFirst": "Example card one",
+      "exampleSecond": "Example card two",
+      "unwantedCard": "The unwanted card",
+      "passItOnName": "Pass It On",
+      "passItOnRules": "Two players. Find the symbol your top card shares with your opponent's top card to pass yours to them. A wrong pick gives you an extra card. After six turns each, the fewest cards wins.",
+      "matched": "{name} found the match!",
+      "missed": "{name} picked the wrong symbol.",
+      "pause": "Pause",
+      "playerCard": "{name}'s card",
+      "playerName": "Player {number}",
+      "players": "Players",
+      "unwantedCardName": "Unwanted Card",
+      "unwantedCardRules": "Two to four players. Give the card in the middle to an opponent by tapping the symbol their top card shares with it. Get it wrong and you keep it. After six turns each, the fewest cards wins.",
+      "pointsSummary": "Points: {scores}.",
+      "pointsValue": "{points} {points:point|points}",
+      "promptClassic": "{name}: find the symbol both cards share.",
+      "promptUnwantedCard": "{name}: give the unwanted card away. Tap the shared symbol on an opponent's card.",
+      "promptPassItOn": "{name}: tap the symbol both top cards share.",
+      "promptStack": "{name}: find the symbol your card shares with the middle card.",
+      "restart": "Restart",
+      "resume": "Resume",
+      "scoreLabel": "Scores",
+      "secondsLeft": "{seconds} seconds left",
+      "setupHint": "{symbols} symbols on every card at this difficulty.",
+      "sharedWinHeadline": "{names} win!",
+      "showTutorial": "How to play",
+      "soloClassicHeadline": "Time!",
+      "soloClassicSummary": "Score {score}, accuracy {accuracy}%, best streak {streak}.",
+      "soloClearedHeadline": "All cards cleared!",
+      "soloStackSummary": "Cards left: {cards}.",
+      "soloTimeUpHeadline": "Out of time",
+      "start": "Start",
+      "streakValue": "Best streak {streak}, accuracy {accuracy}%",
+      "tieHeadline": "It's a tie!",
+      "timedOut": "{name} ran out of time.",
+      "emptyHandName": "Empty Hand",
+      "emptyHandRules": "Find the symbol your top card shares with the middle card to put your card away. A new card is turned up in the middle. A wrong pick gives you an extra card. First to run out of cards wins.",
+      "turnSecondsLeft": "{name}: {seconds} seconds left",
+      "tutorialDone": "Got it",
+      "tutorialStepOne": "Look at the two cards. They always share exactly one symbol.",
+      "tutorialStepThree": "Tap that symbol on a card. Right picks are circled in green, and wrong ones in red.",
+      "tutorialStepTwo": "It may be bigger, smaller or turned a different way on each card. Look for the picture, not the size.",
+      "tutorialTitle": "How to play",
+      "pileName": "Pile Up",
+      "pileRules": "Find the symbol your top card shares with the card in the middle. Your card then goes onto the pile and becomes the new middle card. A wrong pick gives you an extra card. First to run out of cards wins.",
+      "winnerHeadline": "{name} {name:win|wins}!",
+      "symbols": {
+        "cat": "Cat",
+        "dog": "Dog",
+        "fish": "Fish",
+        "bird": "Bird",
+        "bug": "Beetle",
+        "turtle": "Turtle",
+        "rabbit": "Rabbit",
+        "squirrel": "Squirrel",
+        "snail": "Snail",
+        "panda": "Panda",
+        "star": "Star",
+        "sun": "Sun",
+        "moon": "Moon",
+        "cloud": "Cloud",
+        "snowflake": "Snowflake",
+        "flower": "Flower",
+        "tree": "Pine tree",
+        "leaf": "Leaf",
+        "droplet": "Water drop",
+        "apple": "Apple",
+        "banana": "Banana",
+        "cherry": "Cherries",
+        "carrot": "Carrot",
+        "pizza": "Pizza",
+        "cake": "Cake",
+        "iceCream": "Ice cream",
+        "coffee": "Coffee cup",
+        "egg": "Egg",
+        "grape": "Grapes",
+        "car": "Car",
+        "bus": "Bus",
+        "plane": "Aeroplane",
+        "bike": "Bicycle",
+        "ship": "Ship",
+        "train": "Train",
+        "rocket": "Rocket",
+        "sailboat": "Sailboat",
+        "anchor": "Anchor",
+        "bell": "Bell",
+        "key": "Key",
+        "gift": "Gift",
+        "umbrella": "Umbrella",
+        "glasses": "Glasses",
+        "hammer": "Hammer",
+        "lightbulb": "Light bulb",
+        "music": "Music note",
+        "crown": "Crown",
+        "flag": "Flag",
+        "scissors": "Scissors",
+        "heart": "Heart",
+        "diamond": "Diamond",
+        "hexagon": "Hexagon",
+        "triangle": "Triangle",
+        "circle": "Circle",
+        "square": "Square",
+        "pentagon": "Pentagon",
+        "octagon": "Octagon"
+      }
+    },
+    "jigsaw": {
+      "boardLabel": "Jigsaw board and tray",
+      "complete": "Complete",
+      "done": "The picture is complete!",
+      "help": "Best time: {best}",
+      "hint": "Place a piece",
+      "hinted": "A piece was placed for you.",
+      "noBest": "none yet",
+      "pieceLabel": "Piece for row {row}, column {column}, {state}",
+      "placed": "{placed} of {total} placed",
+      "prompt": "Drag a piece onto its place in the picture.",
+      "restart": "New picture",
+      "snapped": "It fits!",
+      "sourceLabel": "The finished picture",
+      "stateLoose": "loose",
+      "statePlaced": "placed",
+      "summary": "Finished in {time} with {hints} {hints:hint|hints}.",
+      "time": "Time",
+      "winHeadline": "Puzzle solved!"
+    },
+    "tangram": {
+      "blocked": "That spot is taken. The piece went back.",
+      "boardLabel": "Silhouette and loose pieces",
+      "done": "All three shapes are done!",
+      "flip": "Flip over",
+      "help": "Best time: {best}",
+      "hint": "Place a piece",
+      "hinted": "A piece was placed for you.",
+      "kindLarge": "Large triangle",
+      "kindMedium": "Medium triangle",
+      "kindParallelogram": "Parallelogram",
+      "kindSmall": "Small triangle",
+      "kindSquare": "Square",
+      "nextTarget": "Next shape",
+      "noBest": "none yet",
+      "pieceLabel": "{kind}, turned {turn} degrees, {state}",
+      "placed": "Placed",
+      "prompt": "Drag the pieces into the light shape. Select one to turn it.",
+      "restart": "New game",
+      "rotateLeft": "Turn left",
+      "rotateRight": "Turn right",
+      "snapped": "It fits!",
+      "stateLoose": "loose",
+      "statePlaced": "placed",
+      "summary": "Finished in {time} with {hints} {hints:hint|hints}.",
+      "target": "Shape {number} of {total}",
+      "targetDone": "Shape complete!",
+      "time": "Time",
+      "winHeadline": "Tangram master!"
+    }
+  },
+  "modeHints": {
+    "cpu": "Play the computer",
+    "local": "Two people, one device",
+    "party": "Three or more take turns",
+    "solo": "Beat your best score",
+    "online": "Play on your own devices"
+  },
+  "players": {
+    "count": "Number of players",
+    "defaultName": "Player {number}",
+    "nameField": "Name of player {number}",
+    "names": "Player names",
+    "standings": "Final ranking"
+  },
+  "relay": {
+    "passTitle": "{name}, you are up",
+    "passDescription": "Pass the device to {name}. Everyone plays the same game, one after another, and the best score wins.",
+    "passDescriptionAfter": "{previous} scored {score}. Pass the device to {name}.",
+    "ready": "{name} {name:are|is} ready",
+    "turn": "{position} of {total}",
+    "winner": "{name} {name:win|wins}!",
+    "tie": "It is a tie: {names}"
+  },
+  "room": {
+    "nameLabel": "Your name",
+    "create": "Create a room",
+    "codeField": "Room code",
+    "codePlaceholder": "Code or link",
+    "join": "Join",
+    "connecting": "Connecting to the room…",
+    "cancel": "Cancel",
+    "back": "Back",
+    "failed": {
+      "not-found": "No room is open with that code. Check the code, or ask the host to make a new room.",
+      "unavailable": "Could not connect. Check your internet connection and try again.",
+      "code-taken": "Could not open a room. Please try again.",
+      "room-full": "This room is full.",
+      "other-game": "This person is looking for a different game.",
+      "already-started": "This match has already started. Ask the host to start another one."
+    },
+    "closed": "The host closed the room.",
+    "codeLabel": "Room code",
+    "linkLabel": "Invite link",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "players": "Players in the room",
+    "host": "Host",
+    "you": "You",
+    "left": "Left",
+    "away": "Reconnecting",
+    "reconnecting": "Connection lost. Getting you back into the match…",
+    "waitingForReturn": "{names} lost the connection. Waiting for them to come back.",
+    "returning": "Taking you back to your room…",
+    "lost": "The connection to the room was lost, and it could not be found again.",
+    "yourMove": "Your move",
+    "emptySeat": "Waiting for a friend",
+    "start": "Start match",
+    "waitingForPlayers": "Waiting for more players ({joined} of {needed} here).",
+    "waitingForHost": "Waiting for the host to start the match.",
+    "leave": "Leave room",
+    "opponentLeft": "Your opponent left the match.",
+    "yourScore": "Your score: {score}",
+    "waitingForScores": "Waiting for {names} to finish.",
+    "waitingForRematch": "Waiting for the host to start another match.",
+    "allFinished": "Everyone has finished.",
+    "stageLobby": "The match starts when the host presses Start.",
+    "stageIdle": "Open the online room page to play with friends.",
+    "namePlaceholder": "Optional",
+    "title": "Play online",
+    "lead": "Play a friend anywhere. No sign-up: make a room, or find someone who is looking for a game.",
+    "quickTitle": "Quick match",
+    "quickText": "Play whoever is looking for a game right now.",
+    "quickGame": "Game",
+    "anyGame": "Any game",
+    "entryText": "No sign-up needed.",
+    "friendsTitle": "Play with friends",
+    "friendsText": "Got a code or a link? Paste it here. Or make a room and invite them.",
+    "otherWays": "Other ways to play online",
+    "searchingFor": "Playing as {name}. Game: {game}.",
+    "waitingForFriend": "You can start when a friend joins.",
+    "pickerLabel": "Choose a game",
+    "playersShort": "Players",
+    "chatClose": "Close chat",
+    "announceJoined": "{name} joined your room",
+    "quickAction": "Find an opponent",
+    "codeInvalid": "That is not a room code. A code looks like K7MQ2X.",
+    "invitedTitle": "You are invited",
+    "joinInvited": "Join the room",
+    "playOnline": "Play online",
+    "lobbyTitle": "Your room",
+    "searchingTitle": "Finding an opponent",
+    "searching": "The match starts as soon as someone joins.",
+    "gameLabel": "Game",
+    "playersExact": "{count} {count:player|players}",
+    "playersRange": "{min} to {max} {max:player|players}",
+    "pickGame": "Pick a game to play.",
+    "waitingForGamePick": "Waiting for the host to pick a game.",
+    "readyToStart": "Everybody is here.",
+    "backToLobby": "Back to lobby",
+    "chatLabel": "Chat",
+    "chatEmpty": "Say hello.",
+    "chatInput": "Message",
+    "chatSend": "Send message",
+    "chatSomeone": "Someone",
+    "change": "Change game",
+    "tooManyPlayers": "Too many people for this game. Pick another game.",
+    "searchingLong": "Few people are looking right now. Keep waiting, or invite a friend instead.",
+    "qrShow": "QR code",
+    "qrHide": "Hide QR code",
+    "qrImage": "QR code for the invite link",
+    "share": "Share",
+    "shareTitle": "Bentolino",
+    "shareText": "Join my room on Bentolino.",
+    "chatReactions": "Quick reactions",
+    "chatRateLimit": "Slow down a little. You can send more in a moment.",
+    "chatUnread": "{count} new",
+    "reactionThumbsUp": "Thumbs up",
+    "reactionLaugh": "Laughing",
+    "reactionWow": "Surprised",
+    "reactionCelebrate": "Celebrate",
+    "announceLobby": "You are in room {code}.",
+    "announceMatch": "The match has started.",
+    "watching": "You are watching. The next match can be yours.",
+    "waitingForNextMatch": "A match is being played. You can join the next one.",
+    "watchingTag": "Watching",
+    "lineUp": "Playing: {players}. Watching this time: {watchers}.",
+    "playerLeft": "A player left the match.",
+    "watchedWin": "{name} won!",
+    "chatEmptyReactions": "You do not know each other, so you can only send reactions here."
+  },
+  "turns": {
+    "title": "Play by link",
+    "metaDescription": "Play a board game with a friend, each in your own time. The moves travel in a link.",
+    "lead": "Make your move, send the link, and your friend plays when they have time. Nobody has to be online.",
+    "open": "Choose a game",
+    "matchesTitle": "Your matches",
+    "newTitle": "Start a new match",
+    "yourMove": "Your move",
+    "waiting": "Waiting for {name}",
+    "over": "Finished",
+    "remove": "Remove {game} with {name}",
+    "friend": "Your friend",
+    "someone": "A friend",
+    "invitedTitle": "{name} wants to play {game}",
+    "accept": "Play",
+    "firstHint": "You begin. Make a move, then send the link.",
+    "playHint": "Your move. {name} is waiting.",
+    "sendHint": "{name} plays next? Then send the link.",
+    "send": "Send the link",
+    "copied": "Link copied",
+    "shareText": "Your move in {game} on Bentolino:",
+    "shareOver": "Our match of {game} on Bentolino is over. Look how it ended:",
+    "brokenBody": "It may have been cut off. Ask your friend to send it again.",
+    "sendHintFriend": "Your friend plays next? Then send the link.",
+    "overHint": "This match is over.",
+    "overSendHint": "This match is over. Send the link once more, so that they see how it ended.",
+    "newMatch": "New match",
+    "goesOnHint": "{name} goes again. Wait for their next link.",
+    "brokenTitle": "This link is incomplete",
+    "pick": "Pick a game to start"
+  },
+  "settings": {
+    "copyTitle": "Keep a copy",
+    "copyText": "Your results are kept in this browser only. Save them as a file to have them back after clearing it.",
+    "save": "Save a copy",
+    "load": "Load a copy",
+    "loaded": "Your copy is loaded.",
+    "loadFailed": "This file is not a copy of Bentolino results.",
+    "offlineTitle": "Play without internet",
+    "offlineText": "Games you have opened work without internet. Save them all to have every game with you, for example on a flight. Playing online still needs a connection.",
+    "offlineSave": "Save all games",
+    "offlineSaving": "Saving, {percent}% done",
+    "offlineDone": "All games are saved on this device.",
+    "offlineFailed": "Not everything could be saved. Check your connection and try again.",
+    "deleteTitle": "Delete everything",
+    "deleteText": "Removes all results, best scores, favourites and choices from this browser.",
+    "delete": "Delete my results",
+    "deleteConfirm": "Yes, delete everything",
+    "deleteCancel": "Keep them",
+    "deleted": "Everything is deleted.",
+    "title": "Settings",
+    "metaDescription": "Your name and picture, colours, sound, motion and your data.",
+    "profileTitle": "Your profile",
+    "profileText": "Friends see this in an online room and on the scoreboard.",
+    "pictureLabel": "Picture",
+    "noPicture": "First letter of your name",
+    "pictures": {
+      "pic-anchor": "Anchor",
+      "pic-bell": "Bell",
+      "pic-bolt": "Bolt",
+      "pic-cloud": "Cloud",
+      "pic-crown": "Crown",
+      "pic-flame": "Flame",
+      "pic-gem": "Gem",
+      "pic-heart": "Heart",
+      "pic-key": "Key",
+      "pic-leaf": "Leaf",
+      "pic-moon": "Moon",
+      "pic-music": "Music",
+      "pic-snow": "Snowflake",
+      "pic-star": "Star",
+      "pic-sun": "Sun",
+      "pic-umbrella": "Umbrella"
+    },
+    "playTitle": "While you play",
+    "sound": "Sounds",
+    "soundHint": "Short signals when you win, lose or it is your move.",
+    "lessMotion": "Less motion",
+    "lessMotionHint": "No confetti, sliding or shaking. The games themselves still move.",
+    "alerts": "Notifications",
+    "alertsHint": "When it is your move or a friend joins, while Bentolino is open in the background.",
+    "alertsRefused": "Your browser does not allow this. You can change it in the settings of your browser.",
+    "moveTitle": "Move to another device",
+    "moveText": "Send your results straight to your phone or another computer. Open this page on both.",
+    "moveSend": "Send from this device",
+    "moveCodeField": "Code from the other device",
+    "moveReceive": "Get results",
+    "moveCode": "Code for the other device",
+    "moveLink": "Link for the other device",
+    "moveQr": "QR code for the other device",
+    "moveWaiting": "Type this code on the other device, or open the link there. Keep this page open.",
+    "moveBusy": "Connecting to the other device…",
+    "moveQuestion": "Your results have arrived. Replace the ones on this device?",
+    "moveConfirm": "Yes, replace them",
+    "moved": "Your results are on this device now.",
+    "sent": "Your results are on the other device now.",
+    "moveFailed": "Could not connect. Check the code, and keep the page open on both devices.",
+    "codeInvalid": "That is not a code. A code looks like K7MQ2X.",
+    "moveKeep": "No, keep mine",
+    "moveCodePlaceholder": "Code",
+    "privacyTitle": "Privacy",
+    "statistics": "Count my visits",
+    "statisticsHint": "Without cookies, and without your name or results.",
+    "statisticsRefused": "Your browser asks sites not to count you, so Bentolino does not."
+  },
+  "tournament": {
+    "title": "Tournament",
+    "metaDescription": "A knock-out tournament for three to eight people on one device.",
+    "lead": "Three to eight people, one device. The winner of each match goes on to the next round.",
+    "open": "To be decided",
+    "gameLabel": "Game",
+    "start": "Start the tournament",
+    "firstRound": "First round",
+    "semiFinal": "Semi-finals",
+    "final": "Final",
+    "bye": "Goes on without a match",
+    "won": "won",
+    "nextMatch": "{first} plays {second}",
+    "play": "Play",
+    "champion": "{name} wins the tournament!",
+    "again": "New tournament",
+    "stop": "Stop this tournament",
+    "matchWon": "{name} wins!",
+    "matchDrawn": "A draw. Play again to decide it.",
+    "toBracket": "Go on",
+    "setUp": "Set it up"
+  },
+  "review": {
+    "label": "Look back at the game",
+    "earlier": "Earlier move",
+    "later": "Later move",
+    "place": "Move {move} of {count}",
+    "advice": "What Hard would play",
+    "other": "Hard would play this",
+    "same": "Hard would do the same"
+  },
+  "look": {
+    "title": "Theme",
+    "text": "Six sets of colours, each for the dark and for the light. Auto follows your device.",
+    "brightness": "Brightness",
+    "dark": "Dark",
+    "light": "Light",
+    "auto": "Auto",
+    "palette": "Colours",
+    "palettes": {
+      "iris": "Iris",
+      "tide": "Tide",
+      "cocoa": "Cocoa",
+      "matcha": "Matcha",
+      "peony": "Peony",
+      "cloud": "Cloud"
+    }
+  },
+  "collections": {
+    "heading": "Browse by kind",
+    "metaTitle": "{title}: play free in your browser",
+    "items": {
+      "word-games": {
+        "title": "Word games",
+        "single": "word game",
+        "lead": "Guess, spell and type. Find the hidden word, or be faster than the computer.",
+        "metaDescription": "Free word games in your browser: find the hidden word, unscramble letters or type faster than the computer."
+      },
+      "brain-games": {
+        "title": "Brain games",
+        "single": "brain game",
+        "lead": "Logic puzzles and board games, from a quick Sudoku to a long game of Checkers.",
+        "metaDescription": "Free logic puzzles and board games in your browser, alone, against the computer or with a friend."
+      },
+      "reflex-games": {
+        "title": "Reflex games",
+        "single": "reflex game",
+        "lead": "Quick rounds for fast fingers and steady hands.",
+        "metaDescription": "Free reflex and arcade games in your browser. Short rounds, five levels and a best score to beat."
+      },
+      "geography-games": {
+        "title": "Geography games",
+        "single": "geography game",
+        "lead": "Flags, capitals and places on the map.",
+        "metaDescription": "Free geography games in your browser: flags, capitals, landmarks and places on the map."
+      },
+      "trivia-games": {
+        "title": "Trivia games",
+        "single": "trivia game",
+        "lead": "Questions about films, brands, facts and everything else.",
+        "metaDescription": "Free quiz and trivia games in your browser. Answer alone or be quicker than the computer."
+      },
+      "mind-games": {
+        "title": "Mind games",
+        "single": "mind game",
+        "lead": "Bluff, bid and guess what the other is thinking.",
+        "metaDescription": "Free bluffing and guessing games in your browser, against the computer or somebody beside you."
+      },
+      "two-player-games": {
+        "title": "Two-player games",
+        "single": "two-player game",
+        "lead": "For two people on one phone, tablet or computer.",
+        "metaDescription": "Free games for two players on one device. No account and nothing to install."
+      },
+      "party-games": {
+        "title": "Party games",
+        "single": "party game",
+        "lead": "For three or more. Pass the device around and take turns.",
+        "metaDescription": "Free party games for three or more people who share one phone, tablet or computer."
+      },
+      "online-games": {
+        "title": "Online games with friends",
+        "single": "online game",
+        "lead": "Everybody on their own device. Create a room and share the link.",
+        "metaDescription": "Free games to play online with friends, each on your own device. Share a link, no account needed."
+      },
+      "solo-games": {
+        "title": "Solo games",
+        "single": "solo game",
+        "lead": "For a quiet moment: puzzles and high scores for one.",
+        "metaDescription": "Free puzzles and high-score games for one player, in your browser and without an account."
+      }
+    }
+  },
+  "about": {
+    "title": "About Bentolino",
+    "metaDescription": "What Bentolino is, what it keeps about you, how accessible it is, who owns what and how to report a problem.",
+    "lead": "{count} small games to play alone, against the computer, beside a friend or online. Free, without advertising and without an account.",
+    "privacy": {
+      "title": "Your privacy",
+      "points": [
+        "Your results, names and settings are saved in this browser only. You can see, copy, move and delete them in the settings.",
+        "There are no cookies and there is no advertising.",
+        "The site is hosted by GitHub Pages. Like every host, GitHub sees your internet address when a page is loaded.",
+        "When you play online, moves, names and chat go from device to device. A server of PeerJS brings the players together, a server of Google helps the devices find each other, and a relay of PeerJS passes the data on when a direct connection fails. The others in a room can find out your internet address. Against an opponent you do not know, you can only send reactions, no messages.",
+        "Landmark Pin loads its photos from Wikipedia and Wikimedia Commons, which then see your internet address.",
+        "A scorecard or a challenge that you send holds your name and your score. Anybody with the link can read them."
+      ],
+      "withoutStatistics": "There are no visitor statistics.",
+      "withStatistics": "GoatCounter counts for us which pages are opened and which games are finished, together with the site you came from, your country, your browser and the width of your screen. It keeps no internet address and nothing that tells who you are. You can switch this off in the settings."
+    },
+    "accessibility": {
+      "title": "Accessibility",
+      "points": [
+        "Games can be played with a mouse, by touch and with a keyboard. The keys are under “How to play” on the page of a game.",
+        "Many games have several levels, some of them from very easy to very hard.",
+        "Sounds are off until you switch them on, and nothing is told by sound alone.",
+        "You can choose dark or light, one of six colour themes and less motion in the settings.",
+        "Fast games ask for quick reactions, and drawing games for a mouse or a finger. That makes them harder to play for some people."
+      ]
+    },
+    "problems": {
+      "title": "Something wrong or missing?",
+      "text": "Tell us what happened, in which game, and on what kind of device. Reports are public, and you need a free GitHub account to write one.",
+      "report": "Report a problem"
+    },
+    "names": {
+      "title": "Rights",
+      "text": "© 2026 Bentolino. All rights reserved: the site, its texts, pictures and code may not be copied or used elsewhere without permission. Names of brands and films in the quizzes belong to their owners, and are only there because a question is about them. Bentolino is not connected with them.",
+      "sources": "Bentolino uses fonts, icons, word lists, maps and code of others, with their permission. The list of countries comes from world-countries and is free for everybody under the Open Database License.",
+      "notices": "Names and licences",
+      "countries": "List of countries"
+    }
+  }
+}

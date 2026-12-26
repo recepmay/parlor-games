@@ -1,0 +1,32 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  display: grid;
+  grid-auto-columns: minmax(0, rem(28));
+  grid-auto-flow: column;
+  gap: rem(4);
+}
+
+.week {
+  display: grid;
+  grid-auto-rows: min-content;
+  gap: rem(4);
+}
+
+.day {
+  aspect-ratio: 1;
+  border-radius: rem(5);
+  background: var(--ink-100);
+}
+
+.few {
+  background: color-mix(in srgb, var(--mint-500) 40%, var(--ink-100));
+}
+
+.several {
+  background: color-mix(in srgb, var(--mint-500) 70%, var(--ink-100));
+}
+
+.many {
+  background: var(--mint-500);
+}

@@ -1,0 +1,40 @@
+@use '@/styles/functions/units' as *;
+
+.piece {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The wooden sleepers: a wide dashed line under the rails, and the same dashes between them. */
+.ties,
+.tiesBetween {
+  fill: none;
+  stroke: var(--sand-line);
+  stroke-dasharray: 4 6;
+
+  /* Starts three units into a gap, so the sleepers sit in the middle of every ten units. */
+  stroke-dashoffset: 7;
+  stroke-width: 40;
+}
+
+.tiesBetween {
+  stroke-width: 14;
+}
+
+/* Two steel rails: a wide line with the gap between them drawn narrower on top of it. */
+.rails {
+  fill: none;
+  stroke: var(--cobalt-text);
+  stroke-width: 28;
+}
+
+.bed {
+  fill: none;
+  stroke: var(--track-bed-color, var(--ink-100));
+  stroke-width: 14;
+}
+
+.wrong {
+  stroke: var(--crimson-text);
+}

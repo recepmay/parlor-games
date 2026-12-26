@@ -1,0 +1,16 @@
+@use '@/styles/functions/units' as *;
+
+.kind {
+  margin: 0;
+  font-size: var(--size-sm);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.emoji {
+  margin: 0;
+  font-size: clamp(rem(48), 14vw, rem(80));
+  line-height: 1.15;
+  letter-spacing: 0.1em;
+  text-align: center;
+}

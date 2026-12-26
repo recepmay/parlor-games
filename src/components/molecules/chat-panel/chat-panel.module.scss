@@ -1,0 +1,252 @@
+@use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/mixins/seat-tone' as *;
+@use '@/styles/variables/breakpoints' as *;
+
+/* Narrow screens: a button in the page, never over the board, and a sheet that opens over it. */
+
+.dockHidden {
+  visibility: hidden;
+}
+
+.toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: rem(44);
+  height: rem(44);
+  padding: 0;
+  border: rem(1) solid var(--color-control-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.badge {
+  position: absolute;
+  top: rem(-4);
+  right: rem(-4);
+  display: grid;
+  place-items: center;
+  min-width: rem(22);
+  height: rem(22);
+  padding-inline: rem(6);
+  border-radius: var(--radius-pill);
+  background: var(--color-cpu-edge);
+  color: var(--on-brand);
+  font-size: var(--size-xs);
+  font-weight: 800;
+}
+
+/* A new line shows at the foot of the screen for a moment. It lets every tap through. */
+.preview {
+  position: fixed;
+  z-index: 5;
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  max-width: min(rem(260), 70vw);
+  padding: rem(8) rem(14);
+  border-radius: var(--radius-md);
+  background: var(--ink-100);
+  box-shadow: 0 rem(6) rem(20) rgb(0 0 0 / 40%);
+  font-size: var(--size-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: glimpse 5s ease-out forwards;
+}
+
+.panel {
+  position: fixed;
+  z-index: 6;
+  inset-inline: 0;
+  bottom: 0;
+  display: none;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: min(rem(440), 75dvh);
+  padding: var(--space-3) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--color-surface);
+  box-shadow: 0 rem(-8) rem(32) rgb(0 0 0 / 50%);
+}
+
+.panelOpen {
+  display: flex;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: var(--size-sm);
+  font-weight: 700;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: rem(44);
+  height: rem(44);
+  margin-inline-end: calc(var(--space-2) * -1);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+/* The only part that gives way, so the panel keeps its size however much is said. */
+.list {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* The first lines sit at the bottom, next to the box they were typed in. */
+.list > :first-child {
+  margin-block-start: auto;
+}
+
+.empty {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  text-align: center;
+}
+
+.line {
+  @include seat-tones;
+
+  display: grid;
+  justify-items: start;
+  max-width: 85%;
+  font-size: var(--size-sm);
+  line-height: 1.4;
+}
+
+.author {
+  padding-block-start: var(--space-1);
+  color: var(--seat-text);
+  font-size: var(--size-xs);
+  font-weight: 700;
+}
+
+.text {
+  padding: rem(6) rem(12);
+  border-radius: var(--radius-md);
+  background: var(--ink-100);
+  overflow-wrap: anywhere;
+}
+
+.line[data-own='true'] {
+  align-self: flex-end;
+}
+
+.line[data-own='true'] .text {
+  background: var(--color-you);
+  color: var(--on-brand);
+}
+
+.refused {
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+
+.reactions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.reaction {
+  width: rem(44);
+  height: rem(40);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: var(--size-lg);
+  line-height: 1;
+}
+
+.reaction:hover,
+.close:hover {
+  background: var(--ink-100);
+}
+
+.form {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  min-height: rem(44);
+  padding: rem(8) rem(52) rem(8) rem(16);
+  border: rem(1) solid var(--color-control-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.send {
+  position: absolute;
+  top: rem(4);
+  right: rem(4);
+  display: grid;
+  place-items: center;
+  width: rem(36);
+  height: rem(36);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-you);
+  color: var(--on-brand);
+}
+
+.send:disabled {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+/* Wide screens: always open in the column beside the game, never over the board. */
+@include media-query-from($breakpoint-large) {
+  .dock,
+  .close {
+    display: none;
+  }
+
+  .panel {
+    position: static;
+    display: flex;
+    height: rem(256);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    box-shadow: none;
+  }
+}
+
+@keyframes glimpse {
+  0% {
+    opacity: 0;
+    transform: translateY(rem(8));
+  }
+
+  6%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

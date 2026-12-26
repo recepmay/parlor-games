@@ -1,0 +1,1385 @@
+{
+  "clues": [
+    {
+      "clue": "Frozen water that falls as white flakes",
+      "answer": "snow",
+      "level": "easy"
+    },
+    {
+      "clue": "A place where books are borrowed",
+      "answer": "library",
+      "level": "easy"
+    },
+    {
+      "clue": "You use it to unlock a door",
+      "answer": "key",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "The planet we live on",
+      "answer": "earth",
+      "level": "easy"
+    },
+    {
+      "clue": "A long yellow fruit that monkeys are said to love",
+      "answer": "banana",
+      "level": "easy"
+    },
+    {
+      "clue": "It has hands but cannot clap",
+      "answer": "clock",
+      "level": "easy"
+    },
+    {
+      "clue": "The animal known as the king of the jungle",
+      "answer": "lion",
+      "level": "easy"
+    },
+    {
+      "clue": "A young cat",
+      "answer": "kitten",
+      "level": "easy"
+    },
+    {
+      "clue": "The season that follows summer",
+      "answer": "autumn",
+      "aliases": ["fall"],
+      "level": "easy"
+    },
+    {
+      "clue": "An instrument with black and white keys",
+      "answer": "piano",
+      "level": "easy"
+    },
+    {
+      "clue": "A sweet golden food made by bees",
+      "answer": "honey",
+      "level": "easy"
+    },
+    {
+      "clue": "A huge body of salt water",
+      "answer": "ocean",
+      "level": "easy"
+    },
+    {
+      "clue": "The person who flies an aeroplane",
+      "answer": "pilot",
+      "level": "easy"
+    },
+    {
+      "clue": "The largest animal in the sea",
+      "answer": "whale",
+      "level": "easy"
+    },
+    {
+      "clue": "Eight legs, spins a web",
+      "answer": "spider",
+      "level": "easy"
+    },
+    {
+      "clue": "A place to watch films on a big screen",
+      "answer": "cinema",
+      "level": "medium"
+    },
+    {
+      "clue": "A hot drink made from roasted beans",
+      "answer": "coffee",
+      "level": "easy"
+    },
+    {
+      "clue": "A vehicle with two wheels and pedals",
+      "answer": "bicycle",
+      "aliases": ["bike"],
+      "level": "easy"
+    },
+    {
+      "clue": "The star at the centre of our solar system",
+      "answer": "sun",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "A caterpillar becomes this",
+      "answer": "butterfly",
+      "level": "easy"
+    },
+    {
+      "clue": "The coldest season",
+      "answer": "winter",
+      "level": "easy"
+    },
+    {
+      "clue": "A flying mammal that is active at night",
+      "answer": "bat",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "A tool with two blades for cutting paper",
+      "answer": "scissors",
+      "level": "medium"
+    },
+    {
+      "clue": "It sticks to iron and steel",
+      "answer": "magnet",
+      "level": "medium"
+    },
+    {
+      "clue": "The tallest animal on land",
+      "answer": "giraffe",
+      "level": "easy"
+    },
+    {
+      "clue": "The loud sound that follows lightning",
+      "answer": "thunder",
+      "level": "medium"
+    },
+    {
+      "clue": "A mountain that can erupt with lava",
+      "answer": "volcano",
+      "level": "medium"
+    },
+    {
+      "clue": "A sweet treat made from cocoa",
+      "answer": "chocolate",
+      "level": "easy"
+    },
+    {
+      "clue": "A place where ships dock",
+      "answer": "harbour",
+      "aliases": ["harbor", "port"],
+      "level": "medium"
+    },
+    {
+      "clue": "A bird's home in a tree",
+      "answer": "nest",
+      "level": "easy"
+    },
+    {
+      "clue": "The meal you eat around midday",
+      "answer": "lunch",
+      "level": "easy"
+    },
+    {
+      "clue": "A very sparkly gemstone on an engagement ring",
+      "answer": "diamond",
+      "level": "medium"
+    },
+    {
+      "clue": "A shelter made of canvas used when camping",
+      "answer": "tent",
+      "level": "easy"
+    },
+    {
+      "clue": "What you wear on your head to keep the sun off",
+      "answer": "hat",
+      "aliases": ["cap"],
+      "level": "veryEasy"
+    },
+    {
+      "clue": "The capital city of France",
+      "answer": "paris",
+      "level": "easy"
+    },
+    {
+      "clue": "A sport with a net, a racket and a yellow ball",
+      "answer": "tennis",
+      "level": "easy"
+    },
+    {
+      "clue": "A baby dog",
+      "answer": "puppy",
+      "level": "easy"
+    },
+    {
+      "clue": "Sixty minutes make one of these",
+      "answer": "hour",
+      "level": "easy"
+    },
+    {
+      "clue": "A tool used to hit nails into wood",
+      "answer": "hammer",
+      "level": "easy"
+    },
+    {
+      "clue": "Thin slices of potato fried until crunchy",
+      "answer": "crisps",
+      "aliases": ["chips", "potato chips"],
+      "level": "medium"
+    },
+    {
+      "clue": "The colour of the sky on a clear day",
+      "answer": "blue",
+      "level": "easy"
+    },
+    {
+      "clue": "You sleep on it at night",
+      "answer": "bed",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "The opposite of hot",
+      "answer": "cold",
+      "level": "easy"
+    },
+    {
+      "clue": "A farm animal that gives us wool",
+      "answer": "sheep",
+      "level": "easy"
+    },
+    {
+      "clue": "A farm animal that says moo",
+      "answer": "cow",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "A baby cow",
+      "answer": "calf",
+      "level": "easy"
+    },
+    {
+      "clue": "The first meal of the day",
+      "answer": "breakfast",
+      "level": "easy"
+    },
+    {
+      "clue": "A flying machine with wings and an engine",
+      "answer": "aeroplane",
+      "aliases": ["airplane", "plane"],
+      "level": "easy"
+    },
+    {
+      "clue": "A tall plant with a trunk and leaves",
+      "answer": "tree",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "Water that falls from clouds",
+      "answer": "rain",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "The capital of Italy",
+      "answer": "rome",
+      "level": "easy"
+    },
+    {
+      "clue": "The capital of Spain",
+      "answer": "madrid",
+      "level": "easy"
+    },
+    {
+      "clue": "The capital of Japan",
+      "answer": "tokyo",
+      "level": "easy"
+    },
+    {
+      "clue": "The largest planet in our solar system",
+      "answer": "jupiter",
+      "level": "easy"
+    },
+    {
+      "clue": "A big grey animal with a trunk",
+      "answer": "elephant",
+      "level": "easy"
+    },
+    {
+      "clue": "A soft toy bear that children cuddle",
+      "answer": "teddy",
+      "aliases": ["teddy bear"],
+      "level": "easy"
+    },
+    {
+      "clue": "The colour of fresh grass",
+      "answer": "green",
+      "level": "easy"
+    },
+    {
+      "clue": "The day after Sunday",
+      "answer": "monday",
+      "level": "easy"
+    },
+    {
+      "clue": "A person who puts out fires",
+      "answer": "firefighter",
+      "aliases": ["fireman"],
+      "level": "easy"
+    },
+    {
+      "clue": "You wear them on your nose to see better",
+      "answer": "glasses",
+      "aliases": ["spectacles"],
+      "level": "easy"
+    },
+    {
+      "clue": "A place full of water where people swim",
+      "answer": "pool",
+      "aliases": ["swimming pool"],
+      "level": "easy"
+    },
+    {
+      "clue": "A bird that hoots at night",
+      "answer": "owl",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "A sweet red fruit with seeds on the outside",
+      "answer": "strawberry",
+      "level": "easy"
+    },
+    {
+      "clue": "The month after January",
+      "answer": "february",
+      "level": "easy"
+    },
+    {
+      "clue": "The animal that says meow",
+      "answer": "cat",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "A round yellow fruit with sour juice",
+      "answer": "lemon",
+      "level": "easy"
+    },
+    {
+      "clue": "A frozen drink on a stick you eat in summer",
+      "answer": "lolly",
+      "aliases": ["popsicle", "ice lolly"],
+      "level": "easy"
+    },
+    {
+      "clue": "The number after nine",
+      "answer": "ten",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "You use it to dry yourself after a shower",
+      "answer": "towel",
+      "level": "easy"
+    },
+    {
+      "clue": "A place where children go to learn",
+      "answer": "school",
+      "level": "easy"
+    },
+    {
+      "clue": "A violent spinning column of wind",
+      "answer": "tornado",
+      "aliases": ["twister"],
+      "level": "medium"
+    },
+    {
+      "clue": "Colourful arc in the sky after rain",
+      "answer": "rainbow",
+      "level": "medium"
+    },
+    {
+      "clue": "An instrument with a needle that points north",
+      "answer": "compass",
+      "level": "medium"
+    },
+    {
+      "clue": "You look through it to see distant stars",
+      "answer": "telescope",
+      "level": "medium"
+    },
+    {
+      "clue": "An instrument that makes tiny things look bigger",
+      "answer": "microscope",
+      "level": "medium"
+    },
+    {
+      "clue": "A body of land surrounded by water",
+      "answer": "island",
+      "level": "medium"
+    },
+    {
+      "clue": "A huge dry area with sand and very little rain",
+      "answer": "desert",
+      "level": "medium"
+    },
+    {
+      "clue": "A huge slow-moving river of ice",
+      "answer": "glacier",
+      "level": "medium"
+    },
+    {
+      "clue": "The bones that hold up your body",
+      "answer": "skeleton",
+      "level": "medium"
+    },
+    {
+      "clue": "A triangular monument in Egypt",
+      "answer": "pyramid",
+      "level": "medium"
+    },
+    {
+      "clue": "A fortified home of a king or queen",
+      "answer": "castle",
+      "level": "medium"
+    },
+    {
+      "clue": "A document you show at the border",
+      "answer": "passport",
+      "level": "medium"
+    },
+    {
+      "clue": "You open it to stay dry in the rain",
+      "answer": "umbrella",
+      "level": "medium"
+    },
+    {
+      "clue": "A page showing the days of the year",
+      "answer": "calendar",
+      "level": "medium"
+    },
+    {
+      "clue": "A large group of musicians playing together",
+      "answer": "orchestra",
+      "level": "medium"
+    },
+    {
+      "clue": "A string instrument played with a bow",
+      "answer": "violin",
+      "level": "medium"
+    },
+    {
+      "clue": "A brass instrument you blow into, with three valves",
+      "answer": "trumpet",
+      "level": "medium"
+    },
+    {
+      "clue": "Someone who travels into space",
+      "answer": "astronaut",
+      "level": "medium"
+    },
+    {
+      "clue": "A bright object with a tail that visits the sun",
+      "answer": "comet",
+      "level": "medium"
+    },
+    {
+      "clue": "A huge system of billions of stars",
+      "answer": "galaxy",
+      "level": "medium"
+    },
+    {
+      "clue": "The force that pulls things towards the ground",
+      "answer": "gravity",
+      "level": "medium"
+    },
+    {
+      "clue": "The gas we breathe in to live",
+      "answer": "oxygen",
+      "level": "medium"
+    },
+    {
+      "clue": "It stores power inside a torch or a phone",
+      "answer": "battery",
+      "level": "medium"
+    },
+    {
+      "clue": "A passage dug under a mountain or river",
+      "answer": "tunnel",
+      "level": "medium"
+    },
+    {
+      "clue": "A heavy object dropped to keep a ship in place",
+      "answer": "anchor",
+      "level": "medium"
+    },
+    {
+      "clue": "A tall tower with a light that guides ships",
+      "answer": "lighthouse",
+      "level": "medium"
+    },
+    {
+      "clue": "A ship that travels underwater",
+      "answer": "submarine",
+      "level": "medium"
+    },
+    {
+      "clue": "An aircraft with spinning blades on top",
+      "answer": "helicopter",
+      "level": "medium"
+    },
+    {
+      "clue": "You wear it on your back to jump from a plane safely",
+      "answer": "parachute",
+      "level": "medium"
+    },
+    {
+      "clue": "The animal that carries its baby in a pouch and hops",
+      "answer": "kangaroo",
+      "level": "medium"
+    },
+    {
+      "clue": "A bird that cannot fly and lives in Antarctica",
+      "answer": "penguin",
+      "level": "medium"
+    },
+    {
+      "clue": "A large reptile with strong jaws that lives in rivers",
+      "answer": "crocodile",
+      "level": "medium"
+    },
+    {
+      "clue": "A pink bird that stands on one leg",
+      "answer": "flamingo",
+      "level": "medium"
+    },
+    {
+      "clue": "A spiky plant that grows in the desert",
+      "answer": "cactus",
+      "level": "medium"
+    },
+    {
+      "clue": "An orange vegetable carved at Halloween",
+      "answer": "pumpkin",
+      "level": "medium"
+    },
+    {
+      "clue": "A fungus that grows in forests and can be eaten",
+      "answer": "mushroom",
+      "level": "medium"
+    },
+    {
+      "clue": "Long thin Italian noodles",
+      "answer": "spaghetti",
+      "level": "medium"
+    },
+    {
+      "clue": "A food made from milk, often yellow with holes",
+      "answer": "cheese",
+      "level": "medium"
+    },
+    {
+      "clue": "A sour liquid used on chips and in salad dressing",
+      "answer": "vinegar",
+      "level": "medium"
+    },
+    {
+      "clue": "A brown spice from tree bark",
+      "answer": "cinnamon",
+      "level": "medium"
+    },
+    {
+      "clue": "The capital of Egypt",
+      "answer": "cairo",
+      "level": "medium"
+    },
+    {
+      "clue": "The capital of Australia",
+      "answer": "canberra",
+      "level": "medium"
+    },
+    {
+      "clue": "The capital of Canada",
+      "answer": "ottawa",
+      "level": "medium"
+    },
+    {
+      "clue": "The largest ocean on Earth",
+      "answer": "pacific",
+      "level": "medium"
+    },
+    {
+      "clue": "A hot spring that shoots water into the air",
+      "answer": "geyser",
+      "level": "medium"
+    },
+    {
+      "clue": "Scientists study these ancient animals who died out millions of years ago",
+      "answer": "dinosaur",
+      "aliases": ["dinosaurs"],
+      "level": "medium"
+    },
+    {
+      "clue": "A frozen dessert of fruit, sugar and water, without any cream",
+      "answer": "sorbet",
+      "level": "medium"
+    },
+    {
+      "clue": "A group of many islands",
+      "answer": "archipelago",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A long piece of music for a full orchestra",
+      "answer": "symphony",
+      "level": "hard"
+    },
+    {
+      "clue": "A maze of confusing passages",
+      "answer": "labyrinth",
+      "level": "hard"
+    },
+    {
+      "clue": "The picture writing of ancient Egypt",
+      "answer": "hieroglyphs",
+      "aliases": ["hieroglyph", "hieroglyphics"],
+      "level": "veryHard"
+    },
+    {
+      "clue": "A period of isolation to stop a disease spreading",
+      "answer": "quarantine",
+      "level": "hard"
+    },
+    {
+      "clue": "Day of the year when day and night are equal",
+      "answer": "equinox",
+      "level": "hard"
+    },
+    {
+      "clue": "Active at night rather than during the day",
+      "answer": "nocturnal",
+      "level": "hard"
+    },
+    {
+      "clue": "Able to use both hands equally well",
+      "answer": "ambidextrous",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A person who draws maps",
+      "answer": "cartographer",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A decorative hanging light with many bulbs or crystals",
+      "answer": "chandelier",
+      "level": "hard"
+    },
+    {
+      "clue": "A tube you turn to see changing coloured patterns",
+      "answer": "kaleidoscope",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A device that ticks to keep musical time",
+      "answer": "metronome",
+      "level": "hard"
+    },
+    {
+      "clue": "A doctor uses it to listen to your heartbeat",
+      "answer": "stethoscope",
+      "level": "hard"
+    },
+    {
+      "clue": "An instrument that measures air pressure",
+      "answer": "barometer",
+      "level": "hard"
+    },
+    {
+      "clue": "A dark outline of a shape against a light background",
+      "answer": "silhouette",
+      "level": "hard"
+    },
+    {
+      "clue": "A large area of flat high ground",
+      "answer": "plateau",
+      "level": "hard"
+    },
+    {
+      "clue": "Land almost surrounded by water, joined on one side",
+      "answer": "peninsula",
+      "level": "hard"
+    },
+    {
+      "clue": "A narrow strip of land joining two larger areas",
+      "answer": "isthmus",
+      "level": "hard"
+    },
+    {
+      "clue": "Where a river meets the sea",
+      "answer": "estuary",
+      "level": "hard"
+    },
+    {
+      "clue": "A cold treeless region where the ground stays frozen",
+      "answer": "tundra",
+      "level": "hard"
+    },
+    {
+      "clue": "A grassy plain with scattered trees in Africa",
+      "answer": "savanna",
+      "aliases": ["savannah"],
+      "level": "hard"
+    },
+    {
+      "clue": "A piece of space rock that lands on Earth",
+      "answer": "meteorite",
+      "level": "hard"
+    },
+    {
+      "clue": "When the moon blocks the sun",
+      "answer": "eclipse",
+      "level": "hard"
+    },
+    {
+      "clue": "Colourful lights in the polar night sky",
+      "answer": "aurora",
+      "level": "hard"
+    },
+    {
+      "clue": "The longest or shortest day of the year",
+      "answer": "solstice",
+      "level": "hard"
+    },
+    {
+      "clue": "A building where laws are made",
+      "answer": "parliament",
+      "level": "hard"
+    },
+    {
+      "clue": "A direct vote by the people on one question",
+      "answer": "referendum",
+      "level": "hard"
+    },
+    {
+      "clue": "The study of ancient human history through digging",
+      "answer": "archaeology",
+      "level": "veryHard"
+    },
+    {
+      "clue": "An animal that eats only plants",
+      "answer": "herbivore",
+      "level": "hard"
+    },
+    {
+      "clue": "An animal that eats only meat",
+      "answer": "carnivore",
+      "level": "hard"
+    },
+    {
+      "clue": "An animal that lives both in water and on land, like a frog",
+      "answer": "amphibian",
+      "level": "hard"
+    },
+    {
+      "clue": "A lizard that changes colour",
+      "answer": "chameleon",
+      "level": "hard"
+    },
+    {
+      "clue": "An Australian egg-laying mammal with a duck bill",
+      "answer": "platypus",
+      "level": "hard"
+    },
+    {
+      "clue": "A small armoured mammal that rolls into a ball",
+      "answer": "armadillo",
+      "level": "hard"
+    },
+    {
+      "clue": "The unicorn of the sea, with a long tusk",
+      "answer": "narwhal",
+      "level": "hard"
+    },
+    {
+      "clue": "A huge seabird with the longest wingspan",
+      "answer": "albatross",
+      "level": "hard"
+    },
+    {
+      "clue": "A spiny rodent that raises its quills",
+      "answer": "porcupine",
+      "level": "hard"
+    },
+    {
+      "clue": "A fruit full of juicy red seeds",
+      "answer": "pomegranate",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A prickly green vegetable whose heart is eaten",
+      "answer": "artichoke",
+      "level": "hard"
+    },
+    {
+      "clue": "The most expensive spice, from crocus flowers",
+      "answer": "saffron",
+      "level": "hard"
+    },
+    {
+      "clue": "Wet sand that swallows what steps on it",
+      "answer": "quicksand",
+      "level": "hard"
+    },
+    {
+      "clue": "A huge slide of snow down a mountain",
+      "answer": "avalanche",
+      "level": "hard"
+    },
+    {
+      "clue": "A tube with mirrors that lets submarines see above water",
+      "answer": "periscope",
+      "level": "hard"
+    },
+    {
+      "clue": "A folding instrument with keys and bellows",
+      "answer": "accordion",
+      "level": "hard"
+    },
+    {
+      "clue": "A percussion instrument with wooden bars you strike with mallets",
+      "answer": "xylophone",
+      "level": "hard"
+    },
+    {
+      "clue": "A large string instrument held between the knees",
+      "answer": "cello",
+      "level": "hard"
+    },
+    {
+      "clue": "A brass instrument with a sliding tube",
+      "answer": "trombone",
+      "level": "hard"
+    },
+    {
+      "clue": "The science of weather",
+      "answer": "meteorology",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A word that means the same as another word",
+      "answer": "synonym",
+      "level": "hard"
+    },
+    {
+      "clue": "A word that means the opposite of another",
+      "answer": "antonym",
+      "level": "hard"
+    },
+    {
+      "clue": "A person who studies stars and planets",
+      "answer": "astronomer",
+      "level": "hard"
+    },
+    {
+      "clue": "A hard rock made from ancient seashells, used for chalk",
+      "answer": "limestone",
+      "level": "hard"
+    },
+    {
+      "clue": "The point on Earth directly opposite another",
+      "answer": "antipode",
+      "aliases": ["antipodes"],
+      "level": "hard"
+    },
+    {
+      "clue": "A pet that barks and wags its tail",
+      "answer": "dog",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "A hen lays one",
+      "answer": "egg",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "You drink tea from it",
+      "answer": "cup",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "A big vehicle that carries many passengers on the road",
+      "answer": "bus",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "The colour of a ripe tomato",
+      "answer": "red",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "You write with it",
+      "answer": "pen",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "An insect that makes honey",
+      "answer": "bee",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "It swims and lives in water",
+      "answer": "fish",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "It shines in the night sky and goes round the Earth",
+      "answer": "moon",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "You read it",
+      "answer": "book",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "A white drink from cows",
+      "answer": "milk",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "You wear one on each foot",
+      "answer": "shoe",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "You open it to enter a room",
+      "answer": "door",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "A round toy you kick or throw",
+      "answer": "ball",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "It has feathers and wings",
+      "answer": "bird",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "Glass in a wall that lets in light",
+      "answer": "window",
+      "level": "easy"
+    },
+    {
+      "clue": "It carries a road over a river",
+      "answer": "bridge",
+      "level": "easy"
+    },
+    {
+      "clue": "You rest your head on it in bed",
+      "answer": "pillow",
+      "level": "easy"
+    },
+    {
+      "clue": "A stringed instrument you strum",
+      "answer": "guitar",
+      "level": "easy"
+    },
+    {
+      "clue": "The person who works in a classroom and helps you learn",
+      "answer": "teacher",
+      "level": "easy"
+    },
+    {
+      "clue": "A place where people buy and sell food from stalls",
+      "answer": "market",
+      "level": "easy"
+    },
+    {
+      "clue": "The warmest season",
+      "answer": "summer",
+      "level": "easy"
+    },
+    {
+      "clue": "The person you see when you are ill",
+      "answer": "doctor",
+      "level": "easy"
+    },
+    {
+      "clue": "A large area full of trees",
+      "answer": "forest",
+      "level": "easy"
+    },
+    {
+      "clue": "A sailor who steals treasure at sea",
+      "answer": "pirate",
+      "level": "easy"
+    },
+    {
+      "clue": "A farm vehicle with big back wheels",
+      "answer": "tractor",
+      "level": "easy"
+    },
+    {
+      "clue": "A game where two teams kick a ball into a goal",
+      "answer": "football",
+      "level": "easy"
+    },
+    {
+      "clue": "A shop that sells bread and cakes",
+      "answer": "bakery",
+      "level": "easy"
+    },
+    {
+      "clue": "It carries astronauts into space",
+      "answer": "rocket",
+      "level": "easy"
+    },
+    {
+      "clue": "A tool that measures temperature",
+      "answer": "thermometer",
+      "level": "medium"
+    },
+    {
+      "clue": "All the letters of a language in order",
+      "answer": "alphabet",
+      "level": "medium"
+    },
+    {
+      "clue": "A person who solves crimes by finding clues",
+      "answer": "detective",
+      "level": "medium"
+    },
+    {
+      "clue": "A violent tropical storm with strong winds",
+      "answer": "hurricane",
+      "level": "medium"
+    },
+    {
+      "clue": "A system in which people vote for their leaders",
+      "answer": "democracy",
+      "level": "hard"
+    },
+    {
+      "clue": "All the living things and their environment working together",
+      "answer": "ecosystem",
+      "level": "hard"
+    },
+    {
+      "clue": "A picture taken with a camera",
+      "answer": "photograph",
+      "level": "hard"
+    },
+    {
+      "clue": "A phrase saying something is something else, such as life is a journey",
+      "answer": "metaphor",
+      "level": "hard"
+    },
+    {
+      "clue": "A three-dimensional work of art carved or moulded from material",
+      "answer": "sculpture",
+      "level": "hard"
+    },
+    {
+      "clue": "A person who prepares and sells medicines",
+      "answer": "pharmacist",
+      "level": "hard"
+    },
+    {
+      "clue": "The imaginary line around the middle of the Earth",
+      "answer": "equator",
+      "level": "hard"
+    },
+    {
+      "clue": "The seasonal journey of animals to a new place",
+      "answer": "migration",
+      "level": "hard"
+    },
+    {
+      "clue": "An old book or document written by hand",
+      "answer": "manuscript",
+      "level": "hard"
+    },
+    {
+      "clue": "Able to speak two languages",
+      "answer": "bilingual",
+      "level": "hard"
+    },
+    {
+      "clue": "Lasting for only a very short time",
+      "answer": "ephemeral",
+      "level": "veryHard"
+    },
+    {
+      "clue": "Found everywhere at once",
+      "answer": "ubiquitous",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A happy discovery made by chance",
+      "answer": "serendipity",
+      "level": "veryHard"
+    },
+    {
+      "clue": "Idealistic in an unrealistic way",
+      "answer": "quixotic",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A harsh mixture of loud sounds",
+      "answer": "cacophony",
+      "level": "veryHard"
+    },
+    {
+      "clue": "Like a maze, complicated and twisting",
+      "answer": "labyrinthine",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A word that sounds like the noise it names, like buzz",
+      "answer": "onomatopoeia",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A state of balance",
+      "answer": "equilibrium",
+      "level": "veryHard"
+    },
+    {
+      "clue": "Saying very little",
+      "answer": "taciturn",
+      "level": "veryHard"
+    },
+    {
+      "clue": "Sweet and smooth to hear",
+      "answer": "mellifluous",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A manuscript written over an earlier text that was scraped off",
+      "answer": "palimpsest",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A figure of speech in which a part stands for the whole",
+      "answer": "synecdoche",
+      "level": "veryHard"
+    },
+    {
+      "clue": "To make something unclear on purpose",
+      "answer": "obfuscate",
+      "level": "veryHard"
+    },
+    {
+      "clue": "Having a sharp ability to notice and understand things",
+      "answer": "perspicacious",
+      "level": "veryHard"
+    },
+    {
+      "clue": "Using very long words",
+      "answer": "sesquipedalian",
+      "level": "veryHard"
+    },
+    {
+      "clue": "The highest point or perfect example of something",
+      "answer": "apotheosis",
+      "level": "veryHard"
+    },
+    {
+      "clue": "Opposite of up",
+      "answer": "down",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "A red fruit that keeps the doctor away",
+      "answer": "apple",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "It tells the time on your wrist",
+      "answer": "watch",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "You drink it hot with milk or lemon",
+      "answer": "tea",
+      "level": "veryEasy"
+    },
+    {
+      "clue": "The season after winter",
+      "answer": "spring",
+      "level": "easy"
+    },
+    {
+      "clue": "The room where you cook",
+      "answer": "kitchen",
+      "level": "easy"
+    },
+    {
+      "clue": "A building where you buy food and goods",
+      "answer": "supermarket",
+      "level": "easy"
+    },
+    {
+      "clue": "It grows on trees and falls in autumn",
+      "answer": "leaf",
+      "level": "easy"
+    },
+    {
+      "clue": "A flying toy on a string",
+      "answer": "kite",
+      "level": "easy"
+    },
+    {
+      "clue": "You use it to write on paper",
+      "answer": "pencil",
+      "level": "easy"
+    },
+    {
+      "clue": "A doctor for animals",
+      "answer": "vet",
+      "level": "easy"
+    },
+    {
+      "clue": "A big yellow flower that follows the sun",
+      "answer": "sunflower",
+      "level": "easy"
+    },
+    {
+      "clue": "A frozen spike hanging from a roof",
+      "answer": "icicle",
+      "level": "medium"
+    },
+    {
+      "clue": "The study of the stars and planets",
+      "answer": "astronomy",
+      "level": "medium"
+    },
+    {
+      "clue": "A scientist who studies rocks",
+      "answer": "geologist",
+      "level": "medium"
+    },
+    {
+      "clue": "A long narrow boat used in Venice",
+      "answer": "gondola",
+      "level": "medium"
+    },
+    {
+      "clue": "A sweet pastry from France shaped like a crescent",
+      "answer": "croissant",
+      "level": "medium"
+    },
+    {
+      "clue": "An animal that carries its house on its back",
+      "answer": "snail",
+      "level": "medium"
+    },
+    {
+      "clue": "A shape with five sides",
+      "answer": "pentagon",
+      "level": "medium"
+    },
+    {
+      "clue": "A large bird that cannot fly and lives in Australia",
+      "answer": "emu",
+      "level": "medium"
+    },
+    {
+      "clue": "A gemstone that is bright green",
+      "answer": "emerald",
+      "level": "medium"
+    },
+    {
+      "clue": "A Japanese form of poetry with three lines",
+      "answer": "haiku",
+      "level": "medium"
+    },
+    {
+      "clue": "A medicine that stops infections caused by bacteria",
+      "answer": "antibiotic",
+      "level": "hard"
+    },
+    {
+      "clue": "A scientist who studies animals",
+      "answer": "zoologist",
+      "level": "hard"
+    },
+    {
+      "clue": "A fear of heights",
+      "answer": "acrophobia",
+      "level": "hard"
+    },
+    {
+      "clue": "A line that joins two points on a circle through its centre",
+      "answer": "diameter",
+      "level": "hard"
+    },
+    {
+      "clue": "The edge of a circle",
+      "answer": "circumference",
+      "level": "hard"
+    },
+    {
+      "clue": "A person who studies the weather",
+      "answer": "meteorologist",
+      "level": "hard"
+    },
+    {
+      "clue": "A period of one hundred years",
+      "answer": "century",
+      "level": "medium"
+    },
+    {
+      "clue": "The hard outer layer of the Earth",
+      "answer": "crust",
+      "level": "hard"
+    },
+    {
+      "clue": "A volcano's molten rock above ground",
+      "answer": "lava",
+      "level": "medium"
+    },
+    {
+      "clue": "A mix of two metals such as bronze",
+      "answer": "alloy",
+      "level": "hard"
+    },
+    {
+      "clue": "Small organisms that can cause disease, seen under a microscope",
+      "answer": "bacteria",
+      "level": "hard"
+    },
+    {
+      "clue": "A very large wave caused by an earthquake",
+      "answer": "tsunami",
+      "level": "hard"
+    },
+    {
+      "clue": "A fear of spiders",
+      "answer": "arachnophobia",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A person who cannot be bribed",
+      "answer": "incorruptible",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A mild word used instead of a harsh one",
+      "answer": "euphemism",
+      "level": "veryHard"
+    },
+    {
+      "clue": "The study of the Earth's physical features",
+      "answer": "geography",
+      "level": "hard"
+    },
+    {
+      "clue": "A small flying insect whose bite leaves an itchy spot",
+      "answer": "mosquito",
+      "level": "hard"
+    },
+    {
+      "clue": "The scientific study of plants",
+      "answer": "botany",
+      "level": "hard"
+    },
+    {
+      "clue": "A rich, sweet dessert of whipped egg whites and sugar",
+      "answer": "meringue",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A feeling of looking back fondly on the past",
+      "answer": "nostalgia",
+      "level": "veryHard"
+    },
+    {
+      "clue": "The act of putting off tasks until later",
+      "answer": "procrastination",
+      "level": "veryHard"
+    },
+    {
+      "clue": "A very small amount of time",
+      "answer": "moment",
+      "level": "medium"
+    }
+  ]
+}

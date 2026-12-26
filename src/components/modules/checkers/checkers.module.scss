@@ -1,0 +1,95 @@
+@use '@/styles/functions/units' as *;
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  width: min(100%, rem(608), var(--board-height));
+  margin-inline: auto;
+  overflow: hidden;
+  border: rem(4) solid var(--sun-600);
+  border-radius: 0;
+  box-shadow: 0 rem(6) 0 0 var(--sun-100);
+}
+
+.square {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  cursor: default;
+}
+
+.light {
+  background: var(--ink-300);
+}
+
+.dark {
+  background: var(--color-surface-sunken);
+  cursor: pointer;
+}
+
+.recent {
+  box-shadow: inset 0 0 0 rem(3) var(--color-warning);
+}
+
+.selected {
+  box-shadow: inset 0 0 0 rem(3) var(--color-text);
+}
+
+.target::after {
+  content: '';
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+
+.piece {
+  transition: background-color var(--duration-base, 250ms) ease;
+  display: grid;
+  place-items: center;
+  width: 76%;
+  height: 76%;
+  border-radius: 50%;
+  box-shadow: inset 0 rem(-3) 0 rgb(0 0 0 / 30%);
+}
+
+.first {
+  background: var(--color-you);
+}
+
+.second {
+  background: var(--color-cpu);
+}
+
+.king::after {
+  content: '';
+  width: 50%;
+  height: 50%;
+  border: rem(3) solid var(--sun-300);
+  border-radius: 50%;
+}
+
+/* A square is a little wider than the piece on it, so the distance is scaled to the piece's own size. */
+.slides {
+  animation: slide 260ms ease-out;
+}
+
+@keyframes slide {
+  from {
+    transform: translate(
+      calc(var(--from-column) * 100% / 0.76),
+      calc(var(--from-row) * 100% / 0.76)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece {
+    animation: none;
+    transition: none;
+  }
+}

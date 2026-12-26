@@ -1,0 +1,10 @@
+.header {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  margin-block-end: var(--space-5);
+}
+
+.back {
+  margin-inline-start: calc(-1 * var(--space-3));
+}

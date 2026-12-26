@@ -1,0 +1,34 @@
+@use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
+
+.root {
+  display: inline-flex;
+  flex: none;
+  gap: rem(2);
+}
+
+.star {
+  opacity: 0.45;
+}
+
+.filled {
+  fill: currentcolor;
+  opacity: 1;
+}
+
+.fresh {
+  animation: arrive 520ms var(--ease-spring) 250ms backwards;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-90deg);
+  }
+}
+
+@include reduced-motion {
+  .fresh {
+    animation: none;
+  }
+}

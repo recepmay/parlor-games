@@ -1,0 +1,51 @@
+@use '@/styles/functions/units' as *;
+
+.sequence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.term {
+  display: grid;
+  place-items: center;
+  min-width: clamp(rem(48), 12vw, rem(72));
+  min-height: clamp(rem(48), 12vw, rem(72));
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: clamp(rem(20), 5.5vw, rem(30.4));
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-text);
+  background: var(--color-surface-sunken);
+  box-shadow: inset 0 0 0 rem(2) var(--color-control-border);
+}
+
+.hidden {
+  color: var(--color-you-text);
+  background: var(--color-you-soft);
+  box-shadow: inset 0 0 0 rem(2) var(--color-you);
+}
+
+.right {
+  color: var(--mint-text);
+  background: var(--color-success-soft);
+  box-shadow: inset 0 0 0 rem(2) var(--color-success);
+}
+
+.wrong {
+  color: var(--red-text);
+  background: var(--color-danger-soft);
+  box-shadow: inset 0 0 0 rem(2) var(--color-danger);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+}

@@ -1,0 +1,53 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.codeLabel {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
+
+.code {
+  margin-block-start: calc(var(--space-3) * -1);
+  font-family: var(--font-display);
+  font-size: var(--size-3xl, var(--size-2xl));
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  user-select: all;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.linkField {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+.link {
+  width: 100%;
+  min-height: rem(44);
+  padding: rem(8) rem(16);
+  border: rem(1) solid var(--color-control-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+}

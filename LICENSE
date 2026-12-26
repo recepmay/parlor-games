@@ -1,0 +1,20 @@
+Copyright (c) 2026 recepmay (https://github.com/recepmay). All rights reserved.
+
+This is not an open source project. The name, code, texts, pictures, game data and design of
+Bentolino may not be copied, changed, published, distributed, sold or used in another product or
+website, in whole or in part, without written permission from the copyright owner beforehand.
+
+GitHub shows public repositories to everybody and lets its users view and fork them on GitHub, as its
+terms of service describe. That gives no other rights.
+
+Three kinds of files are not covered by the paragraphs above:
+
+- Work of others keeps its own licence. That goes for the packages in package.json, the fonts in
+  scripts/fonts, the words in src/components/modules/word-chain and the data made from other
+  packages, as described in scripts/generate-data.mjs. Their notices are published with the site, in
+  third-party/notices.txt.
+- The words in scripts/enable-five-letter-words.txt come from ENABLE, which is in the public domain
+  and stays free for everybody.
+- src/libraries/constants/game-data/countries.json was made from world-countries
+  (https://github.com/mledoze/countries) and is available under the Open Database License 1.0:
+  https://opendatacommons.org/licenses/odbl/1-0/
