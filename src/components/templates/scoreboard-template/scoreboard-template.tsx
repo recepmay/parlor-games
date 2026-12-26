@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import Heading from '@/components/atoms/heading/heading';
+import AccountInvite from '@/components/molecules/account-invite/account-invite';
 import CategoryFilter from '@/components/molecules/category-filter/category-filter';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useIsInBrowser } from '@/libraries/hooks/browser/use-browser-value';
@@ -34,6 +35,8 @@ function Scoreboard() {
       <FriendRequest onAccept={addFriend} />
 
       <PlayerLevelCard playerLevel={playerLevel} total={total} />
+
+      {total > 0 && <AccountInvite />}
 
       <section aria-labelledby="ranking-heading" className={styles.board}>
         <CategoryFilter label={t('scoreboard.filterLabel')} onChange={setFilter} value={filter} />

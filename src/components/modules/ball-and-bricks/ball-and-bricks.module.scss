@@ -1,7 +1,7 @@
 @use '@/styles/functions/units' as *;
 
 .gate {
-  width: min(100%, rem(800), calc(min(66dvh, 100dvh - #{rem(302)}) * 4 / 3));
+  width: min(100%, rem(800), calc(var(--board-height) * 4 / 3));
   margin-inline: auto;
   border-radius: 0;
 }

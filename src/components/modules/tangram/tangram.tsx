@@ -118,14 +118,6 @@ function Tangram({ difficulty, onFinish, progress }: GameProps) {
     }
   };
 
-  const restart = () => {
-    setGame(createGame(difficulty, freshSeed()));
-    setSelected(null);
-    setDrag(null);
-    setMessage('none');
-    setSeconds(0);
-  };
-
   /** Applies a change to one piece, then tries to drop it, so that a piece in the right place snaps in. */
   const change = (
     id: number,
@@ -358,10 +350,6 @@ function Tangram({ difficulty, onFinish, progress }: GameProps) {
             {t('play.tangram.hint')}
           </Button>
         )}
-
-        <Button icon="restart" onClick={restart} variant="restart">
-          {t('play.tangram.restart')}
-        </Button>
       </div>
 
       <p className={layout.hint}>

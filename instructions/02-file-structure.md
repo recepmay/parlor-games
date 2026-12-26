@@ -22,6 +22,7 @@ Bentolino is a single Next.js app. All source code lives in `src/`, and `@/` is 
 ├── public/              # Icons and screenshots of the installed app
 ├── scripts/             # Data files, share pictures, the offline worker and the check of the build
 ├── src/                 # Application source
+├── supabase/            # Accounts: tables, access rules, email templates and how to set them up
 ├── eslint.config.mjs
 ├── next.config.ts
 ├── package.json
@@ -91,12 +92,14 @@ libraries/
 ├── getters/
 │
 ├── hooks/
+│   ├── account/         # Who is signed in, and requests to the account service
 │   ├── browser/         # Storage, keyboard, focus, screen
 │   ├── game/            # Clocks, turns, runs, results
 │   ├── online/          # Rooms and online turns
 │   └── progress/        # Records, points, stars, friends, daily games
 │
 └── utilities/
+    ├── account/         # Signing in, profile, photo, and results that follow a person
     ├── browser/         # Storage, themes, sound, canvas, notifications, offline
     ├── catalog/         # Search, filters, order and search-engine data of the games
     ├── data/            # Checks for data from outside

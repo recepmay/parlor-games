@@ -1,4 +1,6 @@
 @use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
+@use '@/styles/variables/breakpoints' as *;
 
 .board {
   display: block;
@@ -6,6 +8,11 @@
   margin-inline: auto;
   aspect-ratio: 1;
   touch-action: manipulation;
+
+  /* Two rows of buttons below it instead of one. */
+  @include media-query-from($breakpoint-large) {
+    width: min(100%, rem(608), var(--board-height) - rem(56));
+  }
 }
 
 .cell {

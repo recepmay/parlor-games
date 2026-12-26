@@ -7,13 +7,18 @@ Bentolino runs **Next.js 16** with the App Router, exported as a static site. Re
 ```txt
 src/app/
 ├── about/           # What Bentolino is, privacy, accessibility, reporting a problem
+├── auth/            # Where links from emails and Google lead to
 ├── challenge/       # A run with the score of a friend to beat
 ├── collections/     # One page per kind of game, in [slug]/
 ├── daily/           # The daily games, with [kind]/ for each of them
+├── forgot-password/ # Asks for a link to choose a new password
 ├── games/[slug]/    # One page per game
+├── new-password/    # Chooses it
 ├── offline/         # Shown for a page that was not saved
+├── profile/         # Name, photo and account
 ├── results/         # Records, export and import
 ├── room/            # Online rooms
+├── sign-in/, sign-up/
 ├── layout.tsx       # Root layout: fonts, global styles, providers, site metadata
 ├── not-found.tsx    # 404 page
 ├── page.module.scss

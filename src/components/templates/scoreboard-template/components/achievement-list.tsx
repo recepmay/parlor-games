@@ -9,6 +9,7 @@ import ProgressBar from '@/components/atoms/progress-bar/progress-bar';
 import Text from '@/components/atoms/text/text';
 import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
+import { useStoredChanges } from '@/libraries/hooks/browser/use-stored-text';
 import { readAchievements } from '@/libraries/utilities/progress/achievements';
 
 import styles from '../scoreboard-template.module.scss';
@@ -20,10 +21,11 @@ const FIRST_SHOWN = 8;
 function AchievementList() {
   const { t } = useT();
 
-  const [achievements] = useState(() =>
-    readAchievements().toSorted(
-      (first, second) => second.count / second.target - first.count / first.target
-    )
+  // Read again when results arrive, from the account or from another tab.
+  useStoredChanges();
+
+  const achievements = readAchievements().toSorted(
+    (first, second) => second.count / second.target - first.count / first.target
   );
 
   const [isAllShown, setIsAllShown] = useState(false);

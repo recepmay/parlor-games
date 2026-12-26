@@ -1,10 +1,17 @@
 @use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
 
 .main {
   /* Takes the space left over, so the footer always rests at the bottom of the screen. */
   flex: 1 0 auto;
   margin-inline: auto;
   padding-block: var(--space-5) 0;
+}
+
+@include media-query-phone-sideways {
+  .main {
+    padding-block-start: var(--space-2);
+  }
 }
 
 /* Focus lands here from the skip link only, so the outline would circle the whole page. */

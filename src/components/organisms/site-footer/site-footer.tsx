@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import Link from 'next/link';
 
 import Text from '@/components/atoms/text/text';
+import { hasAccounts } from '@/libraries/constants/account-service';
 import { getTranslator } from '@/libraries/getters/get-translator';
 import layout from '@/styles/layout.module.scss';
 
@@ -14,7 +15,7 @@ function SiteFooter() {
     <footer className={styles.root}>
       <div className={classNames(styles.inner, layout.full)}>
         <Text size="sm" tone="muted">
-          {t('site.footer')}
+          {t(hasAccounts ? 'site.footerWithAccounts' : 'site.footer')}
         </Text>
 
         <nav aria-label={t('site.footerNavLabel')} className={styles.links}>

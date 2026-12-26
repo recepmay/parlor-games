@@ -1,15 +1,19 @@
 'use client';
 
-import classNames from 'classnames';
 import { useState } from 'react';
 
 import Avatar from '@/components/atoms/avatar/avatar';
 import Heading from '@/components/atoms/heading/heading';
-import Icon from '@/components/atoms/icon/icon';
 import SwitchRow from '@/components/atoms/switch-row/switch-row';
 import TextField from '@/components/atoms/text-field/text-field';
+import Text from '@/components/atoms/text/text';
+import ButtonLink from '@/components/molecules/button-link/button-link';
 import LookSettings from '@/components/molecules/look-settings/look-settings';
+import PageSection from '@/components/molecules/page-section/page-section';
+import PicturePicker from '@/components/molecules/picture-picker/picture-picker';
+import { hasAccounts } from '@/libraries/constants/account-service';
 import { useT } from '@/libraries/contexts/i18n-context';
+import { useAccount } from '@/libraries/hooks/account/use-account';
 import { useIsInBrowser } from '@/libraries/hooks/browser/use-browser-value';
 import { useStoredText } from '@/libraries/hooks/browser/use-stored-text';
 import {
@@ -37,13 +41,12 @@ import {
   switchStatistics,
 } from '@/libraries/utilities/browser/statistics';
 import { writeStoredText } from '@/libraries/utilities/browser/stored-text';
-import { findPicture, PICTURE_KEY, PROFILE_PICTURES } from '@/libraries/utilities/progress/profile';
+import { findPicture, PICTURE_KEY } from '@/libraries/utilities/progress/profile';
 
 import CopySection from './components/copy-section';
 import DeleteSection from './components/delete-section';
 import MoveSection from './components/move-section';
 import OfflineSection from './components/offline-section';
-import SettingsSection from './components/settings-section';
 import styles from './settings-template.module.scss';
 
 function PlaySection() {
@@ -55,7 +58,7 @@ function PlaySection() {
   const [areAlertsRefused, setAreAlertsRefused] = useState(false);
 
   return (
-    <SettingsSection title={t('settings.playTitle')}>
+    <PageSection title={t('settings.playTitle')}>
       <div className={styles.switches}>
         <SwitchRow
           hint={t('settings.soundHint')}
@@ -82,7 +85,7 @@ function PlaySection() {
           onChange={switchMotion}
         />
       </div>
-    </SettingsSection>
+    </PageSection>
   );
 }
 
@@ -94,7 +97,7 @@ function PrivacySection() {
   const isRefused = doesBrowserRefuse();
 
   return (
-    <SettingsSection title={t('settings.privacyTitle')}>
+    <PageSection title={t('settings.privacyTitle')}>
       <div className={styles.switches}>
         <SwitchRow
           hint={t(isRefused ? 'settings.statisticsRefused' : 'settings.statisticsHint')}
@@ -104,19 +107,37 @@ function PrivacySection() {
           onChange={switchStatistics}
         />
       </div>
-    </SettingsSection>
+    </PageSection>
   );
 }
 
 /** The name and the picture that others see. Every change is kept at once, so there is nothing to save. */
 function ProfileSection() {
   const { t } = useT();
+  const state = useAccount();
   const { names, setName } = usePlayerNames();
   const picture = findPicture(useStoredText(PICTURE_KEY));
   const name = names[0] ?? '';
 
+  // It belongs to the account, where a change goes to every device.
+  if (state.status === 'signedIn') {
+    return (
+      <PageSection
+        picture={<Avatar name={name} photo={state.account.photo} picture={picture} size="lg" />}
+        text={t('account.settingsSignedIn', { email: state.account.email })}
+        title={name}
+      >
+        <div className={styles.actions}>
+          <ButtonLink href="/profile/" variant="secondary">
+            {t('account.settingsEdit')}
+          </ButtonLink>
+        </div>
+      </PageSection>
+    );
+  }
+
   return (
-    <SettingsSection
+    <PageSection
       picture={<Avatar name={name} picture={picture} size="lg" />}
       text={t('settings.profileText')}
       title={t('settings.profileTitle')}
@@ -130,31 +151,28 @@ function ProfileSection() {
         value={name}
       />
 
-      <div aria-label={t('settings.pictureLabel')} className={styles.pictures} role="group">
-        <button
-          aria-label={t('settings.noPicture')}
-          aria-pressed={!picture}
-          className={classNames(styles.picture, !picture && styles.chosen)}
-          onClick={() => writeStoredText(PICTURE_KEY, '')}
-          type="button"
-        >
-          <span aria-hidden="true">{name.trim().charAt(0).toUpperCase() || '?'}</span>
-        </button>
+      <PicturePicker
+        name={name}
+        onChange={(chosen) => writeStoredText(PICTURE_KEY, chosen ?? '')}
+        value={picture}
+      />
 
-        {PROFILE_PICTURES.map((option) => (
-          <button
-            aria-label={t(`settings.pictures.${option}`)}
-            aria-pressed={picture === option}
-            className={classNames(styles.picture, picture === option && styles.chosen)}
-            key={option}
-            onClick={() => writeStoredText(PICTURE_KEY, option)}
-            type="button"
-          >
-            <Icon name={option} size={22} />
-          </button>
-        ))}
-      </div>
-    </SettingsSection>
+      {hasAccounts && (
+        <>
+          <Text tone="muted">{t('account.settingsText')}</Text>
+
+          <div className={styles.actions}>
+            <ButtonLink href="/sign-in/" variant="secondary">
+              {t('account.signIn.title')}
+            </ButtonLink>
+
+            <ButtonLink href="/sign-up/" variant="secondary">
+              {t('account.signUp.title')}
+            </ButtonLink>
+          </div>
+        </>
+      )}
+    </PageSection>
   );
 }
 
@@ -173,9 +191,9 @@ function SettingsTemplate() {
         <>
           <ProfileSection />
 
-          <SettingsSection text={t('look.text')} title={t('look.title')}>
+          <PageSection text={t('look.text')} title={t('look.title')}>
             <LookSettings />
-          </SettingsSection>
+          </PageSection>
 
           <PlaySection />
 

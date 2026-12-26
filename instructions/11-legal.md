@@ -17,6 +17,13 @@ The rules of a game are free for everybody. Its name often is not.
 - Names, one-line descriptions, characters and scenes must be our own. Do not translate or rephrase those of another site.
 - Do not copy levels, mazes, cards or rule texts. Make them with code, or write them yourself.
 
+## Accounts and personal data
+
+- Keep as little as possible: the email address, the name, the picture, the photo and the results. Whoever wants to keep more adds it to the privacy text in `about` first, and to `delete_own_account` when it is not removed by itself.
+- Nobody has an account without having said to be 16 or older. Do not make a way around that.
+- What one person uploads is not shown to others. Showing it needs a way to report and remove it first.
+- Data of people never goes into statistics, messages of errors or tests.
+
 ## Data, photos and sounds
 
 - Use facts, public domain sources, or sources whose licence allows use on a public website. Write down where it came from in the README and in `scripts/generate-data.mjs`.

@@ -13,5 +13,8 @@ describe('Avatar', () => {
     expect(container.querySelector('svg')).not.toBeInTheDocument();
     expect(container.firstElementChild).toHaveAttribute('data-initial', 'A');
     expect(await axe(container)).toHaveNoViolations();
+    rerender(<Avatar name="Ada" photo="data:image/jpeg;base64,YWJj" picture="pic-crown" />);
+    expect(container.querySelector('img')).toBeInTheDocument();
+    expect(container.querySelector('svg')).not.toBeInTheDocument();
   });
 });

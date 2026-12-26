@@ -1,0 +1,13 @@
+.root {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* It stays in the page for screen readers, but takes no room while there is nothing to say. */
+.root:empty {
+  position: absolute;
+}
+
+.problem {
+  color: var(--red-text);
+}

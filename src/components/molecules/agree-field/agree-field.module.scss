@@ -1,0 +1,36 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  align-items: start;
+}
+
+.root input {
+  width: rem(24);
+  height: rem(24);
+  margin: 0;
+  accent-color: var(--color-info);
+}
+
+.root > :not(input, label) {
+  grid-column: 2;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  min-height: rem(28);
+  font-size: var(--size-sm);
+  font-weight: 600;
+  text-underline-offset: rem(3);
+}
+
+.problem {
+  margin: 0;
+  font-size: var(--size-sm);
+  font-weight: 600;
+  color: var(--red-text);
+}

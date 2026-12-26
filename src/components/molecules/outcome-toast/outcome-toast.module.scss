@@ -1,5 +1,4 @@
 @use '@/styles/mixins/media-query' as *;
-@use '@/styles/variables/breakpoints' as *;
 @use '@/styles/functions/units' as *;
 
 .root {
@@ -14,13 +13,6 @@
   justify-content: center;
   pointer-events: none;
   animation: toast-life var(--toast-total) ease-in-out both;
-}
-
-/* Narrow screens keep the result at the top of the screen. The toast pops up just below it. */
-@include media-query-below($breakpoint-large) {
-  .root {
-    inset-block-start: rem(120);
-  }
 }
 
 .win {

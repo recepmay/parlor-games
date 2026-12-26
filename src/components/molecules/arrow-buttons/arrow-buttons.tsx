@@ -30,6 +30,7 @@ function ArrowButtons({ disabled = false, labels, onPress }: ArrowButtonsProps) 
     <div className={styles.root}>
       {BUTTONS.map((entry) => (
         <Button
+          className={styles[entry.direction]}
           disabled={disabled}
           icon={entry.icon}
           key={entry.direction}

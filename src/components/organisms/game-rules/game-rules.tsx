@@ -1,4 +1,5 @@
 import Heading from '@/components/atoms/heading/heading';
+import RuleList from '@/components/molecules/rule-list/rule-list';
 
 import styles from './game-rules.module.scss';
 
@@ -18,13 +19,9 @@ function GameRules({ heading, note, rules }: GameRulesProps) {
         </Heading>
       </summary>
 
-      <ol className={styles.list}>
-        {rules.map((rule) => (
-          <li key={rule}>{rule}</li>
-        ))}
-      </ol>
-
-      {note && <p className={styles.note}>{note}</p>}
+      <div className={styles.rules}>
+        <RuleList note={note} rules={rules} />
+      </div>
     </details>
   );
 }

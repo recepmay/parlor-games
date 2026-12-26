@@ -4,9 +4,11 @@ import classNames from 'classnames';
 import Link from 'next/link';
 
 import Icon from '@/components/atoms/icon/icon';
+import AccountLink from '@/components/molecules/account-link/account-link';
 import LookMenu from '@/components/molecules/look-menu/look-menu';
 import NavLink from '@/components/molecules/nav-link/nav-link';
 import PointsLink from '@/components/molecules/points-link/points-link';
+import { hasAccounts } from '@/libraries/constants/account-service';
 import { getTranslator } from '@/libraries/getters/get-translator';
 import layout from '@/styles/layout.module.scss';
 
@@ -78,7 +80,11 @@ function SiteHeader() {
             <Icon name="settings" size={20} />
           </NavLink>
 
-          <LookMenu />
+          <span className={classNames(styles.look, hasAccounts && styles.wide)}>
+            <LookMenu />
+          </span>
+
+          {hasAccounts && <AccountLink />}
         </nav>
       </div>
     </header>

@@ -83,16 +83,6 @@ describe('MazeEscape', () => {
     expect(screen.getByRole('button', { name: 'Right' })).toBeEnabled();
   });
 
-  it('starts a new maze with a full clock', () => {
-    renderGame();
-    act(() => {
-      vi.advanceTimersByTime(10_000);
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'New maze' }));
-
-    expect(screen.getByText('120')).toBeInTheDocument();
-  });
-
   it('keeps the status line up to date while walking', () => {
     renderGame();
 

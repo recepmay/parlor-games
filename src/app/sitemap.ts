@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 
+import { hasAccounts } from '@/libraries/constants/account-service';
 import { COLLECTION_SLUGS, collectionHref } from '@/libraries/constants/collections';
 import { GAME_SLUGS } from '@/libraries/constants/games';
 import { addressOf } from '@/libraries/constants/site-address';
@@ -18,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...DAILY_KINDS.map((kind) => `daily/${kind}/`),
     'room/',
     'scoreboard/',
+    ...(hasAccounts ? ['sign-in/', 'sign-up/'] : []),
     'tournament/',
     'turns/',
     ...GAME_SLUGS.map((slug) => `games/${slug}/`),

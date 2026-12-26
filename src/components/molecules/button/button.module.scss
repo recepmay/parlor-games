@@ -55,6 +55,39 @@
   filter: brightness(0.94);
 }
 
+/* A ring turns beside the label, unless the answer comes at once. */
+.busy {
+  position: relative;
+  cursor: progress;
+}
+
+.busy::after {
+  position: absolute;
+  inset-inline-end: rem(6);
+  width: rem(12);
+  height: rem(12);
+  border: rem(2) solid currentcolor;
+  border-block-start-color: transparent;
+  border-radius: 50%;
+  opacity: 0;
+  animation:
+    busy-shown 1ms 300ms forwards,
+    busy-turn 800ms linear infinite;
+  content: '';
+}
+
+@keyframes busy-shown {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes busy-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
 /* Disabled reads as unavailable, not as a dimmer version of its colour, and the label stays legible. */
 .root:disabled {
   background: var(--ink-100);

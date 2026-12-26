@@ -5,7 +5,7 @@
   width: min(
     100%,
     rem(960),
-    calc(min(66dvh, 100dvh - #{rem(304)}) * var(--grid-columns, 20) / var(--grid-rows, 13))
+    calc(var(--board-height) * var(--grid-columns, 20) / var(--grid-rows, 13))
   );
   margin-inline: auto;
   border-radius: 0;

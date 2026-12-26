@@ -14,7 +14,10 @@
     "results": "Your results",
     "settings": "Settings",
     "footerNavLabel": "More about Bentolino",
-    "about": "About and privacy"
+    "about": "About and privacy",
+    "signIn": "Sign in",
+    "profile": "Your profile",
+    "footerWithAccounts": "© 2026 Bentolino. All rights reserved. Your wins and losses are saved in this browser, and in your account if you have one."
   },
   "home": {
     "recentHeading": "Your games",
@@ -3388,7 +3391,6 @@
       "pausedCover": "Paused",
       "padLabel": "Move",
       "prompt": "Find the keys and reach the green exit.",
-      "restart": "New maze",
       "resume": "Resume",
       "summary": "{gems} {gems:gem|gems}, {score} {score:point|points}.",
       "time": "Seconds",
@@ -3570,7 +3572,6 @@
       "pieceLabel": "{kind}, turned {turn} degrees, {state}",
       "placed": "Placed",
       "prompt": "Drag the pieces into the light shape. Select one to turn it.",
-      "restart": "New game",
       "rotateLeft": "Turn left",
       "rotateRight": "Turn right",
       "snapped": "It fits!",
@@ -3746,7 +3747,7 @@
   },
   "settings": {
     "copyTitle": "Keep a copy",
-    "copyText": "Your results are kept in this browser only. Save them as a file to have them back after clearing it.",
+    "copyText": "Save your results as a file to have them back after clearing this browser.",
     "save": "Save a copy",
     "load": "Load a copy",
     "loaded": "Your copy is loaded.",
@@ -3816,7 +3817,8 @@
     "privacyTitle": "Privacy",
     "statistics": "Count my visits",
     "statisticsHint": "Without cookies, and without your name or results.",
-    "statisticsRefused": "Your browser asks sites not to count you, so Bentolino does not."
+    "statisticsRefused": "Your browser asks sites not to count you, so Bentolino does not.",
+    "deleteTextAccount": "Removes all results, best scores, favourites and choices from this browser, and the results from your account."
   },
   "tournament": {
     "title": "Tournament",
@@ -3935,11 +3937,11 @@
   "about": {
     "title": "About Bentolino",
     "metaDescription": "What Bentolino is, what it keeps about you, how accessible it is, who owns what and how to report a problem.",
-    "lead": "{count} small games to play alone, against the computer, beside a friend or online. Free, without advertising and without an account.",
+    "lead": "{count} small games to play alone, against the computer, beside a friend or online. Free, without advertising, and you do not need an account.",
     "privacy": {
       "title": "Your privacy",
       "points": [
-        "Your results, names and settings are saved in this browser only. You can see, copy, move and delete them in the settings.",
+        "Without an account your results, names and settings are saved in this browser only. You can see, copy, move and delete them in the settings.",
         "There are no cookies and there is no advertising.",
         "The site is hosted by GitHub Pages. Like every host, GitHub sees your internet address when a page is loaded.",
         "When you play online, moves, names and chat go from device to device. A server of PeerJS brings the players together, a server of Google helps the devices find each other, and a relay of PeerJS passes the data on when a direct connection fails. The others in a room can find out your internet address. Against an opponent you do not know, you can only send reactions, no messages.",
@@ -3947,7 +3949,14 @@
         "A scorecard or a challenge that you send holds your name and your score. Anybody with the link can read them."
       ],
       "withoutStatistics": "There are no visitor statistics.",
-      "withStatistics": "GoatCounter counts for us which pages are opened and which games are finished, together with the site you came from, your country, your browser and the width of your screen. It keeps no internet address and nothing that tells who you are. You can switch this off in the settings."
+      "withStatistics": "GoatCounter counts for us which pages are opened and which games are finished, together with the site you came from, your country, your browser and the width of your screen. It keeps no internet address and nothing that tells who you are. You can switch this off in the settings.",
+      "withAccounts": [
+        "You can play everything without an account. If you make one, we keep your email address, your name, the picture you choose, your photo if you add one, and your results in the games. We use them only to sign you in and to show them to you on your devices, because you asked for that.",
+        "Accounts are kept by Supabase, on servers in the European Union, and only you can see what is in yours. Your password is kept in a form that nobody can read. When you choose Google to sign in, Google tells us your email address and name, and knows that you use Bentolino.",
+        "Your browser keeps you signed in until you sign out. You can change everything on your profile page, and delete your account there with everything in it. Save a copy of your results in the settings.",
+        "Accounts are for people of 16 and older."
+      ],
+      "contact": "Questions about your data, or a request to see, correct or delete it: {address}. You can also complain to the data protection authority of your country."
     },
     "accessibility": {
       "title": "Accessibility",
@@ -3971,5 +3980,181 @@
       "notices": "Names and licences",
       "countries": "List of countries"
     }
+  },
+  "account": {
+    "closedText": "Accounts are not open yet. Every game works without one, and your results are saved in this browser.",
+    "toGames": "See all games",
+    "checking": "One moment…",
+    "unreachable": "Your account cannot be reached right now. You can go on playing, and nothing is lost.",
+    "retry": "Try again",
+    "email": "Email address",
+    "password": "Password",
+    "newPassword": "New password",
+    "passwordHint": "At least {count} characters. A few words in a row are easy to remember and hard to guess.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "nameHint": "Shown to others in online rooms. It does not have to be your real name.",
+    "agree": "I am {age} or older, and I have read what happens with my data.",
+    "privacyLink": "About and privacy (opens a new tab)",
+    "or": "or",
+    "google": "Continue with Google",
+    "errors": {
+      "name": "Type a name.",
+      "email": "Type an email address, such as you@example.com.",
+      "passwordMissing": "Type your password.",
+      "passwordShort": "Use at least {count} characters.",
+      "passwordLong": "This password is too long. Use fewer characters.",
+      "agree": "You need to be {age} or older and agree to this to have an account.",
+      "code": "Type the code of 6 digits from the email."
+    },
+    "problems": {
+      "emailInvalid": "This email address cannot be used. Check it, or try another one.",
+      "linkExpired": "This link was used before or is too old. Ask for a new one.",
+      "linkOtherBrowser": "This link only works in the browser where you asked for it. If it was to confirm your address, that is done now: sign in here.",
+      "notConfirmed": "Your email address is not confirmed yet. Open the link in the email we sent you.",
+      "offline": "There is no connection. Check your internet and try again.",
+      "passwordSame": "This is the password you have now. Choose another one.",
+      "passwordWeak": "This password is too easy to guess. Choose a longer or less common one.",
+      "signInAgain": "For your safety, sign in again and then try once more.",
+      "tooMany": "That was a lot of tries. Wait a few minutes and try again.",
+      "unknown": "Something went wrong. Try again in a moment.",
+      "wrongPassword": "The email address or the password is not right.",
+      "cancelled": "Signing in was stopped. Try again, or use your email address.",
+      "codeWrong": "This code is not right, or it is too old. Check the newest email."
+    },
+    "signIn": {
+      "title": "Sign in",
+      "metaDescription": "Sign in to have your results, name and photo on every device.",
+      "text": "Your results, name and photo on every device.",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "withLink": "Email me a link instead",
+      "withPassword": "Use my password instead",
+      "sendLink": "Send me a link",
+      "linkText": "We send you an email with a link. Open it, and you are signed in.",
+      "newHere": "New here?",
+      "toSignUp": "Create an account",
+      "resend": "Send the email again"
+    },
+    "signUp": {
+      "title": "Create an account",
+      "metaDescription": "Create a free account to save your results and play on every device.",
+      "text": "Free, and only needed to have your results on more than one device. You can delete it at any time.",
+      "submit": "Create account",
+      "known": "Have an account already?",
+      "toSignIn": "Sign in"
+    },
+    "mail": {
+      "title": "Check your email",
+      "signUp": "We sent a link to {email}. Open it to confirm your address, and your account is ready.",
+      "signIn": "We sent a link to {email}. Open it to sign in.",
+      "password": "If there is an account for {email}, we sent it a link to choose a new password.",
+      "hint": "Nothing there? Look in your spam folder. If you already had an account, sign in or ask for a new password instead.",
+      "again": "Send it again",
+      "sentAgain": "Sent again.",
+      "back": "Use another address",
+      "wait": "You can ask for another email in {count} {count:second|seconds}.",
+      "codeLabel": "Code from the email",
+      "codeHint": "Reading your email on another device? Type the code here.",
+      "codeSubmit": "Continue"
+    },
+    "forgot": {
+      "title": "Forgot your password?",
+      "metaDescription": "Get an email with a link to choose a new password.",
+      "text": "Type your email address. We send you a link to choose a new password.",
+      "submit": "Send me a link",
+      "back": "Back to sign in"
+    },
+    "newPasswordPage": {
+      "title": "Choose a new password",
+      "metaDescription": "Choose a new password for your account.",
+      "text": "You will use it the next time you sign in.",
+      "submit": "Save password",
+      "done": "Your new password is saved. Other devices are signed out.",
+      "needsLink": "Open the link in the email first, or ask for a new one.",
+      "askLink": "Ask for a link"
+    },
+    "arrival": {
+      "title": "Signing in",
+      "metaDescription": "Finishes signing in.",
+      "confirm": "One more click and you are signed in.",
+      "confirmEmail": "One more click to confirm this email address.",
+      "confirmPassword": "One more click, then you can choose a new password.",
+      "continue": "Continue",
+      "emailHalf": "This address is confirmed. Now open the link in the email to your other address as well.",
+      "nothing": "There is nothing to do here. Open this page with the link from your email, or sign in."
+    },
+    "finish": {
+      "title": "Almost there",
+      "text": "You are signed in as {email}. Choose a name to finish your account.",
+      "submit": "Finish my account",
+      "stop": "No thanks, delete it"
+    },
+    "profile": {
+      "title": "Your profile",
+      "metaDescription": "Your name, photo and account.",
+      "signedOutText": "Sign in to see your profile. With an account your results follow you to every device.",
+      "photoTitle": "Photo",
+      "photoText": "Only you see your photo. In online rooms others see your name and your picture below.",
+      "photoAlt": "Your photo",
+      "addPhoto": "Add a photo",
+      "changePhoto": "Change photo",
+      "removePhoto": "Remove photo",
+      "photoTypes": "JPG, PNG or WebP. Everything a camera hides in a photo, such as the place, is taken out.",
+      "photoSaved": "Your photo is saved.",
+      "photoRemoved": "Your photo is removed.",
+      "photoTooLarge": "This file is larger than {size} MB. Choose a smaller one.",
+      "photoUnreadable": "This file cannot be opened as a photo. Try a JPG or PNG.",
+      "detailsTitle": "Name and picture",
+      "detailsText": "Others see this in online rooms and on the scoreboard.",
+      "save": "Save changes",
+      "saved": "Your changes are saved.",
+      "resultsTitle": "Results",
+      "resultsText": "Points, stars, records, daily games, favourites and friends are saved in your account and come along to every device where you sign in.",
+      "resultsSaved": "All your results are in your account.",
+      "resultsSaving": "Saving your results…",
+      "resultsWaiting": "The last results are not in your account yet. They follow when there is a connection.",
+      "saveNow": "Save now",
+      "emailTitle": "Email address",
+      "emailText": "You sign in with {email}.",
+      "newEmail": "New email address",
+      "changeEmail": "Change address",
+      "emailSame": "This is the address you have now.",
+      "emailSent": "Check your email. The address changes after you open the link we sent. We may ask you to confirm it at both addresses.",
+      "passwordTitle": "Password",
+      "passwordText": "To choose a password or change it, we send a link to your email address. So nobody else can change it on a device you left open.",
+      "passwordSend": "Send me a link",
+      "passwordSent": "The link is on its way to {email}.",
+      "signOutTitle": "Sign out",
+      "signOutText": "Your results are in your account, and leave this device when you sign out.",
+      "signOut": "Sign out",
+      "signOutAll": "Sign out on every device",
+      "signOutRisk": "Your last results are not in your account yet. If you sign out now, they are lost.",
+      "signOutAnyway": "Sign out anyway",
+      "stay": "Stay signed in",
+      "deleteTitle": "Delete your account",
+      "deleteText": "Deletes your account, your photo and the results in it, for good. The results on this device stay.",
+      "delete": "Delete my account",
+      "deleteConfirm": "Yes, delete my account",
+      "deleteCancel": "Keep it",
+      "deleted": "Your account is deleted. The results on this device are still here.",
+      "signedOut": "You are signed out."
+    },
+    "crop": {
+      "title": "Cut out your photo",
+      "area": "Photo. Move it with the arrow keys",
+      "help": "Drag the photo to move it, or tap the spot that should be in the middle.",
+      "zoom": "Zoom",
+      "turn": "Turn",
+      "save": "Save photo",
+      "saving": "Saving…",
+      "cancel": "Cancel"
+    },
+    "settingsText": "With an account your results, name and photo follow you to every device.",
+    "settingsSignedIn": "You are signed in as {email}.",
+    "settingsEdit": "Edit your profile",
+    "invite": "These results are only in this browser.",
+    "inviteLink": "Save them in a free account",
+    "passwordGood": "This is a good password."
   }
 }

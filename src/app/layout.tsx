@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import '@fontsource-variable/bricolage-grotesque/wdth.css';
 import '@fontsource-variable/instrument-sans';
 
+import AccountSupport from '@/components/utilities/account-support/account-support';
 import OfflineSupport from '@/components/utilities/offline-support/offline-support';
 import VisitorStatistics from '@/components/utilities/visitor-statistics/visitor-statistics';
 import { DEFAULT_LOCALE } from '@/libraries/constants/dictionaries';
@@ -11,6 +12,7 @@ import { GAMES } from '@/libraries/constants/games';
 import { SITE_ORIGIN } from '@/libraries/constants/site-address';
 import { I18nProvider } from '@/libraries/contexts/i18n-context';
 import { getTranslator } from '@/libraries/getters/get-translator';
+import { SESSION_SCRIPT } from '@/libraries/utilities/account/account-client';
 import { MOTION_SCRIPT } from '@/libraries/utilities/browser/motion';
 import {
   DEFAULT_PAGE_COLOUR,
@@ -51,11 +53,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <script
           dangerouslySetInnerHTML={{
-            __html: `${THEME_SCRIPT};${MOTION_SCRIPT};${RECENT_GAMES_SCRIPT}`,
+            __html: `${THEME_SCRIPT};${MOTION_SCRIPT};${RECENT_GAMES_SCRIPT};${SESSION_SCRIPT}`,
           }}
         />
 
         <I18nProvider locale={DEFAULT_LOCALE}>{children}</I18nProvider>
+
+        <AccountSupport />
 
         <OfflineSupport />
 

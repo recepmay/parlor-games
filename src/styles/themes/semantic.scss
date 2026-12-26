@@ -126,6 +126,6 @@
 
 @include media-query-phone-sideways {
   :root {
-    --board-height: max(#{rem(224)}, 100dvh - #{rem(112)});
+    --board-height: max(#{rem(224)}, 100dvh - #{rem(148)});
   }
 }

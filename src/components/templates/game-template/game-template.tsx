@@ -7,8 +7,11 @@ import type { RoomController, RoomState } from '@/libraries/hooks/online/use-roo
 import type { GameResult, Level, PlayMode } from '@/types/game';
 
 import Confetti from '@/components/atoms/confetti/confetti';
+import Text from '@/components/atoms/text/text';
 import ButtonLink from '@/components/molecules/button-link/button-link';
+import HelpMenu from '@/components/molecules/help-menu/help-menu';
 import OutcomeToast from '@/components/molecules/outcome-toast/outcome-toast';
+import RuleList from '@/components/molecules/rule-list/rule-list';
 import StandingsList from '@/components/molecules/standings-list/standings-list';
 import GameActions from '@/components/organisms/game-actions/game-actions';
 import GameRules from '@/components/organisms/game-rules/game-rules';
@@ -254,6 +257,9 @@ function GameTemplate({ fixedRun, room, slug }: GameTemplateProps) {
       result.isNewBest === true ||
       fixedRun?.isCelebrated === true);
 
+  const note = t(`games.${slug}.note`);
+  const rules = list(`games.${slug}.rules`);
+
   const keysHint = maybe(`games.${slug}.controls.keys`);
   const touchHint = maybe(`games.${slug}.controls.touch`);
   const controlsHint = keysHint && touchHint ? { keys: keysHint, touch: touchHint } : null;
@@ -273,8 +279,8 @@ function GameTemplate({ fixedRun, room, slug }: GameTemplateProps) {
               )}
             >
               <div className={styles.splitControls}>
-                {!room && (
-                  <div className={styles.topRow}>
+                <div className={styles.titleBar}>
+                  {!room && (
                     <ButtonLink
                       className={styles.back}
                       href={fixedRun?.back.href ?? '/#games'}
@@ -285,14 +291,23 @@ function GameTemplate({ fixedRun, room, slug }: GameTemplateProps) {
                     >
                       {fixedRun?.back.label ?? t('game.back')}
                     </ButtonLink>
+                  )}
 
-                    <GameActions slug={slug} />
+                  <GameHeader slug={slug} />
+
+                  <div className={styles.titleActions}>
+                    {!room && <GameActions slug={slug} />}
+
+                    <HelpMenu title={t('game.howToPlay')}>
+                      <Text>{t(`games.${slug}.tagline`)}</Text>
+
+                      <RuleList note={note} rules={rules} />
+                    </HelpMenu>
                   </div>
-                )}
+                </div>
 
-                <GameHeader slug={slug} />
-
-                {/* One place of a fixed height for both, so that neither ever moves the rest of the page. */}
+                {/* Beside the board one place of a fixed height for both, so that nothing moves. Above it,
+                    only the info: the result comes below the board. */}
                 <div className={classNames(styles.moment, result && styles.momentDone)}>
                   <RoundInfo goal={fixedRun?.goal} slotRef={setInfoTarget} />
 
@@ -370,11 +385,7 @@ function GameTemplate({ fixedRun, room, slug }: GameTemplateProps) {
               <div className={styles.splitAfter}>
                 {fixedRun?.panel}
 
-                <GameRules
-                  heading={t('game.howToPlay')}
-                  note={t(`games.${slug}.note`)}
-                  rules={list(`games.${slug}.rules`)}
-                />
+                <GameRules heading={t('game.howToPlay')} note={note} rules={rules} />
               </div>
             </div>
           </ControlsHintContext>

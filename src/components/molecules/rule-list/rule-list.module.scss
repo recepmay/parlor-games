@@ -1,0 +1,23 @@
+@use '@/styles/functions/units' as *;
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 62ch;
+  margin: 0;
+  padding-left: rem(20);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  line-height: 1.5;
+}
+
+.list li::marker {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.note {
+  margin-top: var(--space-3);
+  font-size: var(--size-xs);
+  color: var(--color-text-faint);
+}

@@ -5,7 +5,7 @@
 **100 games, one table.**
 
 Pocket games to play alone, against the computer, with friends on one device, or online in a room.
-Free, without an account, on any phone, tablet or computer.
+Free, on any phone, tablet or computer. An account is optional.
 
 ### [Play Bentolino](https://recepmay.github.io/bentolino/)
 
@@ -71,7 +71,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. There is nothing to configure: no database, no keys, no server.
+Open <http://localhost:3000>. There is nothing to configure. Accounts are the only part that needs more, and the site works without them: see [`supabase/`](supabase/README.md).
 
 | Command                                          | What it does                                                |
 | ------------------------------------------------ | ----------------------------------------------------------- |
@@ -227,7 +227,7 @@ Some strict networks block direct connections. A relay (TURN) server solves that
 <summary><strong>Results on another device, and notifications</strong></summary>
 <br>
 
-There are no accounts. One device shows a code on `/settings/`, the other types it, and the results go straight across the same kind of connection that rooms use, see `results-transfer.ts`. Nothing is replaced before the person says yes.
+Without an account, one device shows a code on `/settings/`, the other types it, and the results go straight across the same kind of connection that rooms use, see `results-transfer.ts`. Nothing is replaced before the person says yes.
 
 Notifications are off until somebody switches them on. The page itself shows them, so Bentolino has to be open in the background, see `alerts.ts`.
 
@@ -296,6 +296,24 @@ Records, stars, streaks, favourites and names are kept in the `localStorage` of 
 </details>
 
 <details>
+<summary><strong>Accounts</strong></summary>
+<br>
+
+Optional, and off until a [Supabase](https://supabase.com) project is connected: [`supabase/README.md`](supabase/README.md) says how, and `supabase/migrations/` has the tables and the rules about who may see what. People sign in with a password, a link in an email or Google. They have a profile with a name, a picture and a photo they cut out themselves, and can change or delete everything.
+
+- `libraries/utilities/account/` has all of it. `account-state.ts` knows who is signed in, `account-actions.ts` is everything somebody can do, and `account-profile.ts` is the only file that knows the tables
+- The code of Supabase is only downloaded by people who sign in
+- Results are saved on the device first. `play-data-sync.ts` brings them and those in the account together: it compares both with what they last agreed on, and `merge-play-data.ts` has a rule for each kind of result, so wins on two devices are added up and nothing is counted twice
+- Only the owner can see a photo. Others see the name and the picture. It is drawn anew before it is sent, so the place where it was taken does not go along
+- Signing out takes the results off the device
+
+Forms that go to the service use `service-form` and `form-field`. They keep a password out of the address when somebody is faster than the page, and `isBusy` on a button keeps the focus where it is. After signing in, people go back to the page they came from, see `return-place.ts`.
+
+The tests use the real library with a stand-in for the service, `libraries/utilities/testing/account-service.ts`.
+
+</details>
+
+<details>
 <summary><strong>Visitor statistics</strong></summary>
 <br>
 
@@ -349,7 +367,7 @@ Colours, spaces and sizes are CSS variables. `styles/themes/palettes/` holds six
 
 There are more than 3,100 unit and component tests, which cover about 95% of the lines. Rules are tested without a browser. Every game and shared component is also checked for accessibility with [axe](https://github.com/dequelabs/axe-core).
 
-The more than 500 end-to-end tests in [`e2e/`](e2e) use the finished site in Chrome, on a desktop and on a phone. They play every game to its end, start it in every mode, play every online game with two people in a room, and check the settings, the daily games, the tournament and playing without internet. Run `npm run build` first and then `npm run test:e2e`. It uses the Chrome on your computer.
+The more than 500 end-to-end tests in [`e2e/`](e2e) use the finished site in Chrome, on a desktop and on a phone. They play every game to its end, start it in every mode, play every online game with two people in a room, and check the accounts, the settings, the daily games, the tournament and playing without internet. Run `npm run build` first and then `npm run test:e2e`. It uses the Chrome on your computer. The tests of accounts are left out unless the site was built with `NEXT_PUBLIC_SUPABASE_URL=https://accounts.example` and any key.
 
 ESLint also looks after the layout of the code: natural sorting, an empty line between neighbouring JSX elements, and one around blocks and before a `return`. `npm run lint -- --fix` sets all of that right for you.
 
@@ -359,11 +377,13 @@ Every push to `main` is checked, built and published to GitHub Pages by [`deploy
 
 In **Settings → Pages**, **Source** is set to **GitHub Actions**. The workflow can also be started by hand with **Run workflow**.
 
-| Variable                  | Set by              | Purpose                                                           |
-| ------------------------- | ------------------- | ----------------------------------------------------------------- |
-| `NEXT_PUBLIC_BASE_PATH`   | The deploy workflow | The folder the site lives in, `/<repository name>`. Empty locally |
-| `NEXT_PUBLIC_SITE_ORIGIN` | The deploy workflow | The full address, for link previews                               |
-| `NEXT_PUBLIC_ICE_SERVERS` | You, optional       | STUN and TURN servers for online play                             |
+| Variable                                                              | Set by              | Purpose                                                           |
+| --------------------------------------------------------------------- | ------------------- | ----------------------------------------------------------------- |
+| `NEXT_PUBLIC_BASE_PATH`                                               | The deploy workflow | The folder the site lives in, `/<repository name>`. Empty locally |
+| `NEXT_PUBLIC_SITE_ORIGIN`                                             | The deploy workflow | The full address, for link previews                               |
+| `NEXT_PUBLIC_ICE_SERVERS`                                             | You, optional       | STUN and TURN servers for online play                             |
+| `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | You, optional       | Accounts, see [`supabase/README.md`](supabase/README.md)          |
+| `NEXT_PUBLIC_CONTACT_ADDRESS`                                         | You, with accounts  | Where people can write about their privacy                        |
 
 All of these end up in the browser, so never put a secret in them.
 
@@ -386,6 +406,6 @@ Names, pictures, sounds and data that are added have to follow [`instructions/11
 
 ## Credits
 
-Built with [Next.js](https://nextjs.org), [React](https://react.dev), [PeerJS](https://peerjs.com), [D3](https://d3js.org), [Lucide](https://lucide.dev) icons and the typefaces Bricolage Grotesque and Instrument Sans.
+Built with [Next.js](https://nextjs.org), [React](https://react.dev), [PeerJS](https://peerjs.com), [Supabase](https://supabase.com), [D3](https://d3js.org), [Lucide](https://lucide.dev) icons and the typefaces Bricolage Grotesque and Instrument Sans.
 
 Data: [world-countries](https://github.com/mledoze/countries), [Natural Earth](https://www.naturalearthdata.com) through [world-atlas](https://github.com/topojson/world-atlas), [country-flag-icons](https://gitlab.com/catamphetamine/country-flag-icons), [turkey-map-react](https://www.npmjs.com/package/turkey-map-react), the public domain word list ENABLE by Alan Beale and M. Cooper, and SCOWL by Kevin Atkinson. The photos in Landmark Pin come from Wikimedia Commons while you play, with their maker and licence.

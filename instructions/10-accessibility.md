@@ -78,6 +78,7 @@ Automated tools catch roughly a third of issues. Keyboard and screen reader beha
 - Do not use `autoFocus`. Use `ref={focusOnMount}` from `@/libraries/utilities/focus`
 - A board of buttons uses `role="group"` with an accessible name. Do not use `role="grid"` or `gridcell` without row elements (axe reports it)
 - Custom widgets that need `role="application"` or a tabindex on a non-interactive element (the pin map, the line-up list) carry a narrow `eslint-disable` with a comment that explains why, and a keyboard alternative
+- A button that waits for an answer gets `isBusy`, not `disabled`, so that it keeps the focus. When a button disappears after a press, move the focus to what took its place with `focusOnMount`
 - Game results and round info are announced through live regions (`StatusLine`, the round-info panel)
 
 ## Testing

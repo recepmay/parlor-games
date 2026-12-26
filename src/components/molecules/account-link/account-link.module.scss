@@ -1,0 +1,52 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  display: grid;
+  flex: none;
+  width: rem(36);
+  height: rem(36);
+  place-items: center;
+  border-radius: 50%;
+  text-decoration: none;
+}
+
+.text {
+  display: none;
+}
+
+/* Below this there is no room for the word, and the picture has to do. */
+@media (width >= rem(800)) {
+  .withText {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    width: auto;
+    padding-inline: rem(10) rem(14);
+    border-radius: var(--radius-pill);
+    font-size: var(--size-sm);
+    font-weight: 650;
+  }
+
+  .text {
+    display: inline;
+  }
+
+  /* Somebody was signed in the last time, so the word would only disappear again. */
+  html[data-session] .checking {
+    display: grid;
+    width: rem(36);
+    padding: 0;
+  }
+
+  html[data-session] .checking .text {
+    display: none;
+  }
+}
+
+.root:hover {
+  background: var(--ink-100);
+}
+
+.root[aria-current] {
+  background: var(--color-surface);
+}

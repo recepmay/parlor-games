@@ -83,6 +83,8 @@ Each file in `palettes/` has three mixins with the same names as every other: `s
 - Design mobile first, then add `media-query-from`. Use the breakpoints in `variables/breakpoints.scss`
 - Games must work at 320px width without horizontal scrolling
 - Give game areas stable sizes so that results, banners and buttons do not move the layout. Overlays use absolute positioning or reserved space
+- On a phone the board comes first: the title is one line, the rules are behind the question mark, and the result stays below the board. A board takes its height from `--board-height`, which also knows a phone held sideways
+- `repeat()` does not work in the `grid-template` shorthand together with named areas. Use `grid-template-areas` and `grid-template-columns`
 
 ### Motion
 

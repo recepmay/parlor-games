@@ -1,5 +1,6 @@
 @use '@/styles/mixins/media-query' as *;
 @use '@/styles/functions/units' as *;
+@use '@/styles/variables/breakpoints' as *;
 
 .survey {
   margin: 0;
@@ -14,6 +15,11 @@
   margin: 0;
   padding: 0;
   list-style: none;
+
+  /* Beside each other there is room for all answers and the question on one screen. */
+  @include media-query-from($breakpoint-large) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .row {

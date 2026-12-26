@@ -4,6 +4,8 @@ import { useCallback, useSyncExternalStore } from 'react';
 
 import type { Outcome } from '@/types/game';
 
+import { STORED_TEXT_EVENT } from '@/libraries/utilities/browser/stored-text';
+
 export interface GameRecord {
   draw: number;
   lose: number;
@@ -78,9 +80,11 @@ function read(slug: string): GameRecord {
 function subscribe(listener: () => void) {
   listeners.add(listener);
   window.addEventListener('storage', listener);
+  window.addEventListener(STORED_TEXT_EVENT, listener);
 
   return () => {
     listeners.delete(listener);
     window.removeEventListener('storage', listener);
+    window.removeEventListener(STORED_TEXT_EVENT, listener);
   };
 }

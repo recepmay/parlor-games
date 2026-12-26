@@ -38,6 +38,10 @@ jobs:
           NEXT_PUBLIC_SITE_ORIGIN: https://${{ github.repository_owner }}.github.io
           # Optional. A repository variable holding a JSON list of STUN/TURN servers, see ice-servers.ts.
           NEXT_PUBLIC_ICE_SERVERS: ${{ vars.ICE_SERVERS }}
+          # Optional. Accounts, see supabase/README.md. All three can be read by everybody.
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_CONTACT_ADDRESS: ${{ vars.CONTACT_ADDRESS }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

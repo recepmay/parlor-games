@@ -5,11 +5,12 @@ import { useState } from 'react';
 
 import Heading from '@/components/atoms/heading/heading';
 import Text from '@/components/atoms/text/text';
+import AccountInvite from '@/components/molecules/account-invite/account-invite';
 import ActivityCalendar from '@/components/molecules/activity-calendar/activity-calendar';
 import ButtonLink from '@/components/molecules/button-link/button-link';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useIsInBrowser } from '@/libraries/hooks/browser/use-browser-value';
-import { useStoredText } from '@/libraries/hooks/browser/use-stored-text';
+import { useStoredChanges, useStoredText } from '@/libraries/hooks/browser/use-stored-text';
 import { useDailyResults } from '@/libraries/hooks/progress/use-daily-results';
 import {
   ACTIVITY_KEY,
@@ -95,7 +96,9 @@ function ActivitySection({ today }: { today: string }) {
 
 function Results() {
   const { t } = useT();
-  const [entries] = useState(readPlayedGames);
+  // Read again when results arrive, from the account or from another tab.
+  useStoredChanges();
+  const entries = readPlayedGames();
   const [today] = useState(() => dayKeyOf(new Date()));
   const { streak } = useDailyResults(today);
 
@@ -138,6 +141,8 @@ function Results() {
             <Text size="sm" tone="muted">
               {t('results.starsExplained')}
             </Text>
+
+            <AccountInvite />
           </div>
 
           <ActivitySection today={today} />

@@ -6,7 +6,9 @@ import TextField from '@/components/atoms/text-field/text-field';
 import Text from '@/components/atoms/text/text';
 import Button from '@/components/molecules/button/button';
 import InviteCard from '@/components/molecules/invite-card/invite-card';
+import PageSection from '@/components/molecules/page-section/page-section';
 import { useT } from '@/libraries/contexts/i18n-context';
+import { showAccountAgain } from '@/libraries/utilities/account/account-state';
 import { applyMotion } from '@/libraries/utilities/browser/motion';
 import { chooseRoomNetwork } from '@/libraries/utilities/online/choose-room-network';
 import {
@@ -23,7 +25,6 @@ import {
 import { exportPlayData, importPlayData } from '@/libraries/utilities/progress/play-data';
 
 import styles from '../settings-template.module.scss';
-import SettingsSection from './settings-section';
 
 type Step =
   | { kind: 'busy' }
@@ -104,6 +105,7 @@ function MoveSection() {
   const replace = (text: string) => {
     const outcome = importPlayData(text);
     applyMotion();
+    showAccountAgain();
     setStep({ kind: 'done', notice: outcome.ok ? 'moved' : 'loadFailed' });
   };
 
@@ -119,7 +121,7 @@ function MoveSection() {
   const isCodeInvalid = step.kind === 'done' && step.notice === 'codeInvalid';
 
   return (
-    <SettingsSection text={t('settings.moveText')} title={t('settings.moveTitle')}>
+    <PageSection text={t('settings.moveText')} title={t('settings.moveTitle')}>
       {step.kind === 'offering' && (
         <>
           <InviteCard
@@ -208,7 +210,7 @@ function MoveSection() {
       <p className={styles.notice} id={noticeId} role="status">
         {notice}
       </p>
-    </SettingsSection>
+    </PageSection>
   );
 }
 

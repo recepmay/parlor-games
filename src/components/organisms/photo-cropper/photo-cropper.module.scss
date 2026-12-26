@@ -1,0 +1,71 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--size-md);
+  font-weight: 750;
+}
+
+.area {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, #{rem(320)});
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: var(--color-surface-sunken);
+  cursor: grab;
+
+  /* The finger moves the photo and not the page. */
+  touch-action: none;
+}
+
+.area:active {
+  cursor: grabbing;
+}
+
+/* What is outside the circle goes away, and is shown darker. */
+.area::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 rem(2) #fff,
+    0 0 0 rem(320) rgb(0 0 0 / 60%);
+  content: '';
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.controls {
+  display: grid;
+  gap: var(--space-4);
+  width: min(100%, #{rem(320)});
+}
+
+.zoomRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.zoomRow > label {
+  flex: 1;
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

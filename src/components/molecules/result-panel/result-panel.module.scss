@@ -2,14 +2,14 @@
 @use '@/styles/variables/breakpoints' as *;
 @use '@/styles/functions/units' as *;
 
-/* Fills the round info's place, which has a fixed height, so a result never moves the page. */
+/* Beside a board it fills the place of the round info, so that a result never moves the page. */
 .root {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-content: safe center;
   align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--space-5);
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-lg);
   background: var(--panel-bg);
   outline: none;

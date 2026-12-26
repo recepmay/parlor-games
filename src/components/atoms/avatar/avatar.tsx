@@ -11,20 +11,29 @@ export interface AvatarProps {
   className?: string;
   /** Whose it is. The first letter stands in for a missing picture. */
   name: string;
+  /** A photo, as an address that is kept on the device. It goes before the picture. */
+  photo?: null | string;
   picture?: ProfilePicture;
-  /** `lg` is for the page about one person. */
-  size?: 'lg' | 'md';
+  /** `sm` fits in the header. `lg` is for the page about one person. */
+  size?: 'lg' | 'md' | 'sm';
 }
 
+const ICON_SIZES = { lg: 32, md: 20, sm: 16 };
+
 /** The picture of a person, always beside their name. It takes the colour `--seat-color` when there is one. */
-function Avatar({ className, name, picture, size = 'md' }: AvatarProps) {
+function Avatar({ className, name, photo, picture, size = 'md' }: AvatarProps) {
   return (
     <span
       aria-hidden="true"
       className={classNames(styles.root, styles[size], className)}
-      data-initial={picture ? undefined : initialOf(name)}
+      data-initial={photo || picture ? undefined : initialOf(name)}
     >
-      {picture && <Icon name={picture} size={size === 'lg' ? 32 : 20} />}
+      {photo ? (
+        // eslint-disable-next-line @next/next/no-img-element -- it is kept on the device, so there is nothing to load
+        <img alt="" className={styles.photo} src={photo} />
+      ) : (
+        picture && <Icon name={picture} size={ICON_SIZES[size]} />
+      )}
     </span>
   );
 }

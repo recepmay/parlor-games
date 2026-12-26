@@ -5,9 +5,9 @@ import { useId } from 'react';
 import Heading from '@/components/atoms/heading/heading';
 import Text from '@/components/atoms/text/text';
 
-import styles from '../settings-template.module.scss';
+import styles from './page-section.module.scss';
 
-export interface SettingsSectionProps {
+export interface PageSectionProps {
   children: ReactNode;
   /** Shown beside the title, such as the picture of a profile. */
   picture?: ReactNode;
@@ -15,12 +15,15 @@ export interface SettingsSectionProps {
   title: string;
 }
 
-/** One subject of the settings: what it is about, and on a wide screen beside that what can be done. */
-function SettingsSection({ children, picture, text, title }: SettingsSectionProps) {
+/**
+ * One subject of a page to read or fill in: what it is about, and on a wide screen beside that what
+ * can be done.
+ */
+function PageSection({ children, picture, text, title }: PageSectionProps) {
   const headingId = useId();
 
   return (
-    <section aria-labelledby={headingId} className={styles.section}>
+    <section aria-labelledby={headingId} className={styles.root}>
       <div className={styles.about}>
         {picture}
 
@@ -38,6 +41,6 @@ function SettingsSection({ children, picture, text, title }: SettingsSectionProp
   );
 }
 
-SettingsSection.displayName = 'SettingsSection';
+PageSection.displayName = 'PageSection';
 
-export default SettingsSection;
+export default PageSection;

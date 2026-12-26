@@ -1,6 +1,50 @@
+@use '@/styles/functions/units' as *;
+
 .root {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-2);
+}
+
+/*
+ * Four words do not fit beside each other on a phone. There the arrows stand the way they point, large
+ * enough to find without looking, and the words are only for who cannot see them.
+ */
+@media (width < rem(480)) {
+  .root {
+    display: grid;
+    grid-template-areas: '. up .' 'left down right';
+    grid-template-columns: repeat(3, rem(64));
+  }
+
+  .root > * {
+    min-height: rem(48);
+    gap: 0;
+    padding-inline: 0;
+  }
+
+  .root > * > span {
+    position: absolute;
+    overflow: hidden;
+    width: rem(1);
+    height: rem(1);
+    clip-path: inset(50%);
+  }
+
+  .up {
+    grid-area: up;
+  }
+
+  .left {
+    grid-area: left;
+  }
+
+  .down {
+    grid-area: down;
+  }
+
+  .right {
+    grid-area: right;
+  }
 }

@@ -3,26 +3,33 @@
 import { useState } from 'react';
 
 import Button from '@/components/molecules/button/button';
+import PageSection from '@/components/molecules/page-section/page-section';
 import { useT } from '@/libraries/contexts/i18n-context';
+import { useAccount } from '@/libraries/hooks/account/use-account';
+import { showAccountAgain } from '@/libraries/utilities/account/account-state';
 import { applyMotion } from '@/libraries/utilities/browser/motion';
 import { deletePlayData } from '@/libraries/utilities/progress/play-data';
 
 import styles from '../settings-template.module.scss';
-import SettingsSection from './settings-section';
 
 /** Removes everything the site keeps, after asking once more. */
 function DeleteSection() {
   const { t } = useT();
+  const isSignedIn = useAccount().status === 'signedIn';
   const [step, setStep] = useState<'asking' | 'deleted' | 'start'>('start');
 
   const deleteAll = () => {
     deletePlayData();
     applyMotion();
+    showAccountAgain();
     setStep('deleted');
   };
 
   return (
-    <SettingsSection text={t('settings.deleteText')} title={t('settings.deleteTitle')}>
+    <PageSection
+      text={t(isSignedIn ? 'settings.deleteTextAccount' : 'settings.deleteText')}
+      title={t('settings.deleteTitle')}
+    >
       <div className={styles.actions}>
         {step === 'asking' ? (
           <>
@@ -44,7 +51,7 @@ function DeleteSection() {
       <p className={styles.notice} role="status">
         {step === 'deleted' && t('settings.deleted')}
       </p>
-    </SettingsSection>
+    </PageSection>
   );
 }
 

@@ -43,6 +43,10 @@ jobs:
         env:
           HUSKY: '0'
       - run: npm run build
+        env:
+          # Not a real service. The tests answer in its place, see e2e/support/account.ts.
+          NEXT_PUBLIC_SUPABASE_URL: https://accounts.example
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: public-key
       # Chrome is already on this machine.
       - run: npm run test:e2e -- --shard=${{ matrix.part }}/3
       - uses: actions/upload-artifact@v4

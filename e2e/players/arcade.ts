@@ -60,8 +60,10 @@ export const sharpshooter: Player = {
   takeTurn: async (table) => {
     if (await table.press(ONWARDS)) return;
     const target = table.stage.locator('[aria-label^="Target, "]').first();
-    if ((await target.count()) > 0) await target.dispatchEvent('pointerdown');
-    if ((await target.count()) > 0) await target.dispatchEvent('click');
+    if ((await target.count()) === 0) return;
+    // It can be gone before the shot arrives. That is a miss and not a fault.
+    await target.dispatchEvent('pointerdown', {}, { timeout: 500 }).catch(() => undefined);
+    await target.dispatchEvent('click', {}, { timeout: 500 }).catch(() => undefined);
   },
 };
 

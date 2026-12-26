@@ -11,6 +11,8 @@ export function generateMetadata(): Metadata {
   return {
     alternates: canonicalFor('results/'),
     description: t('results.metaDescription'),
+    // About one device, so it is empty for everybody who comes from a search engine.
+    robots: { index: false },
     title: t('results.title'),
   };
 }

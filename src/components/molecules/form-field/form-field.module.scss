@@ -1,0 +1,57 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.box {
+  position: relative;
+  display: grid;
+}
+
+/* The text stops before the button. */
+.withButton input {
+  padding-inline-end: rem(52);
+}
+
+.show {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: rem(4);
+  display: grid;
+  width: rem(44);
+  height: rem(44);
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.show:hover {
+  color: var(--color-text);
+}
+
+.note {
+  margin: 0;
+  font-size: var(--size-sm);
+  color: var(--color-text-muted);
+}
+
+/* A problem takes the place of a hint of two lines without moving what is below it. */
+.withButton + .note {
+  min-height: 2lh;
+}
+
+.good {
+  font-weight: 600;
+  color: var(--mint-text);
+}
+
+.problem {
+  font-weight: 600;
+  color: var(--red-text);
+}

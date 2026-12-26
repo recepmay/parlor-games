@@ -18,7 +18,13 @@ export interface ButtonCommonProps {
 }
 
 export interface ButtonProps
-  extends ButtonCommonProps, Omit<ComponentPropsWithRef<'button'>, 'children'> {}
+  extends ButtonCommonProps, Omit<ComponentPropsWithRef<'button'>, 'children'> {
+  /**
+   * Something it started is not done yet. A press does nothing until then. Unlike with `disabled` it
+   * keeps the focus, so that somebody with a keyboard stays where they are.
+   */
+  isBusy?: boolean;
+}
 
 type Size = 'lg' | 'md' | 'sm';
 
@@ -61,6 +67,8 @@ function Button({
   fullWidth,
   icon,
   iconAfter,
+  isBusy = false,
+  onClick,
   size,
   type = 'button',
   variant,
@@ -68,7 +76,20 @@ function Button({
 }: ButtonProps) {
   return (
     <button
-      className={getButtonClassName({ children, className, fullWidth, size, variant })}
+      aria-busy={isBusy || undefined}
+      aria-disabled={isBusy || undefined}
+      className={getButtonClassName({
+        children,
+        className: classNames(isBusy && styles.busy, className),
+        fullWidth,
+        size,
+        variant,
+      })}
+      onClick={(event) => {
+        // Also keeps a form from being sent twice.
+        if (isBusy) event.preventDefault();
+        else onClick?.(event);
+      }}
       type={type}
       {...rest}
     >

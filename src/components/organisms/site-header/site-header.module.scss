@@ -1,4 +1,5 @@
 @use '@/styles/functions/units' as *;
+@use '@/styles/mixins/media-query' as *;
 
 .root {
   padding-block: var(--space-4);
@@ -120,6 +121,10 @@
   border-radius: 50%;
 }
 
+.look {
+  display: contents;
+}
+
 /* Where you are now. */
 .link[aria-current],
 .settings[aria-current] {
@@ -156,7 +161,7 @@
 
 /* The logo leads to the games as well, and the scoreboard and the footer to the settings, so where
    all links do not fit on one line these make room for the others. */
-@media (width < rem(600)) {
+@media (width < rem(680)) {
   .link {
     padding-inline: rem(8);
   }
@@ -167,6 +172,13 @@
 
   .narrow {
     display: inline;
+  }
+}
+
+/* On a phone held sideways every line counts for the board. */
+@include media-query-phone-sideways {
+  .root {
+    padding-block: var(--space-2) 0;
   }
 }
 

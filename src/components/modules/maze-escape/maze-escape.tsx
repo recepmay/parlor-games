@@ -80,11 +80,6 @@ function MazeEscape({ difficulty, onFinish }: GameProps) {
     { enabled: isPlaying }
   );
 
-  const restart = () => {
-    setGame(createEscape(difficulty, Math.random));
-    setIsPaused(false);
-  };
-
   const result = useMemo<GameResult | null>(() => {
     if (isPlaying) return null;
     const escaped = game.phase === 'escaped';
@@ -291,10 +286,6 @@ function MazeEscape({ difficulty, onFinish }: GameProps) {
           variant="pause"
         >
           {isPaused ? t('play.mazeEscape.resume') : t('play.mazeEscape.pause')}
-        </Button>
-
-        <Button icon="restart" onClick={restart} variant="restart">
-          {t('play.mazeEscape.restart')}
         </Button>
       </div>
 

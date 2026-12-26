@@ -1,0 +1,53 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-7);
+
+  /* Who is signed in is only known in the browser. Until then the foot of the page stays out of sight. */
+  min-height: 100vh;
+  padding-block-start: var(--space-4);
+}
+
+/* The title of the page belongs to what follows it. */
+.root > h1 {
+  margin-block-end: calc(var(--space-4) * -1);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.narrow {
+  max-width: rem(440);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.photoRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.photo {
+  display: grid;
+  flex: none;
+  width: rem(120);
+  height: rem(120);
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  object-fit: cover;
+}

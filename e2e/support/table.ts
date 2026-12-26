@@ -26,6 +26,9 @@ interface GameButton {
   name: string;
 }
 
+/** A field that is there takes text at once. Waiting longer would only be for one that has gone. */
+const SOON = { timeout: 1000 };
+
 /**
  * A game that is open in the browser, and the hands of the person who plays it. Time only passes
  * when the test says so, which makes a game of a minute take a second.
@@ -181,9 +184,17 @@ export class Table {
       .first();
 
     if ((await field.count()) === 0 || !(await field.isVisible())) return false;
-    // A field for numbers takes nothing else.
-    const isForNumbers = (await field.getAttribute('type')) === 'number';
-    await field.fill(isForNumbers ? String(Number(text) || Math.ceil(this.random() * 20)) : text);
+
+    try {
+      // A field for numbers takes nothing else.
+      const isForNumbers = (await field.getAttribute('type', SOON)) === 'number';
+      const number = String(Number(text) || Math.ceil(this.random() * 20));
+      await field.fill(isForNumbers ? number : text, SOON);
+    } catch {
+      // Time was up while the answer was on its way.
+      return false;
+    }
+
     // Some games go on at the last letter, and then the field is gone.
     await this.pressKey('Enter');
 

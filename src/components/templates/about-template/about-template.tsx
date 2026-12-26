@@ -4,6 +4,7 @@ import Heading from '@/components/atoms/heading/heading';
 import Text from '@/components/atoms/text/text';
 import ButtonLink from '@/components/molecules/button-link/button-link';
 import PageTemplate from '@/components/templates/page-template/page-template';
+import { CONTACT_ADDRESS, hasAccounts } from '@/libraries/constants/account-service';
 import { GAMES } from '@/libraries/constants/games';
 import { BASE_PATH, REPORT_ADDRESS } from '@/libraries/constants/site-address';
 import { getTranslator } from '@/libraries/getters/get-translator';
@@ -52,7 +53,11 @@ function AboutTemplate() {
           <>
             {points([
               ...list('about.privacy.points'),
+              ...(hasAccounts ? list('about.privacy.withAccounts') : []),
               t(hasStatistics ? 'about.privacy.withStatistics' : 'about.privacy.withoutStatistics'),
+              ...(CONTACT_ADDRESS
+                ? [t('about.privacy.contact', { address: CONTACT_ADDRESS })]
+                : []),
             ])}
 
             <ButtonLink href="/settings/" icon="settings" size="sm" variant="secondary">

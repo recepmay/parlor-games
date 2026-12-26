@@ -39,7 +39,7 @@ describe('a game of Tangram', () => {
     press('Flip over');
   });
 
-  it('is dragged with a finger, and starts again on request', () => {
+  it('is dragged with a finger', () => {
     sitAt(Tangram);
     const board = screen.getByRole('group', { name: 'Silhouette and loose pieces' });
     board.getBoundingClientRect = () => ({ height: 400, left: 0, top: 0, width: 300 }) as DOMRect;
@@ -51,7 +51,5 @@ describe('a game of Tangram', () => {
     fireEvent.pointerMove(piece, { clientX: 140, clientY: 260, pointerId: 1 });
     fireEvent.pointerUp(piece, { pointerId: 1 });
     expect(piece.getAttribute('points')).not.toBe(before);
-    press('New game');
-    expect(loose()).toHaveLength(7);
   });
 });

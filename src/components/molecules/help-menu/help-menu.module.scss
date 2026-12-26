@@ -1,0 +1,44 @@
+@use '@/styles/functions/units' as *;
+
+.toggle {
+  display: grid;
+  flex: none;
+  width: rem(44);
+  height: rem(44);
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.toggle:hover,
+.toggle:has(+ :popover-open) {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.panel {
+  width: min(rem(480), calc(100% - rem(32)));
+  max-height: calc(100dvh - rem(64));
+  margin: auto;
+  padding: var(--space-5);
+  overflow-y: auto;
+  border: rem(1) solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--lift);
+  color: var(--color-text);
+  text-align: start;
+}
+
+.panel:popover-open {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.panel::backdrop {
+  background: rgb(0 0 0 / 45%);
+}

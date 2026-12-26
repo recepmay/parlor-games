@@ -28,3 +28,16 @@
 .md {
   font-size: var(--size-md);
 }
+
+.sm {
+  width: rem(30);
+  height: rem(30);
+  font-size: var(--size-sm);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}

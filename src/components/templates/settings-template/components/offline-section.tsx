@@ -3,11 +3,11 @@
 import { useState } from 'react';
 
 import Button from '@/components/molecules/button/button';
+import PageSection from '@/components/molecules/page-section/page-section';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { saveAllGames, type SaveProgress } from '@/libraries/utilities/browser/offline';
 
 import styles from '../settings-template.module.scss';
-import SettingsSection from './settings-section';
 
 /** Keeps every game on the device, for playing without internet. */
 function OfflineSection() {
@@ -21,7 +21,7 @@ function OfflineSection() {
   };
 
   return (
-    <SettingsSection text={t('settings.offlineText')} title={t('settings.offlineTitle')}>
+    <PageSection text={t('settings.offlineText')} title={t('settings.offlineTitle')}>
       {progress?.status !== 'done' && (
         <div className={styles.actions}>
           <Button disabled={isSaving} icon="download" onClick={save} variant="secondary">
@@ -40,7 +40,7 @@ function OfflineSection() {
             percent: Math.floor((progress.savedCount / progress.totalCount) * 100),
           })}
       </p>
-    </SettingsSection>
+    </PageSection>
   );
 }
 
