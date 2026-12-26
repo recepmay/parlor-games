@@ -36,7 +36,7 @@ const FEEDBACK_MILLISECONDS = 900;
 const LOW_TIME_SECONDS = 5;
 const SYMBOLS_PER_CARD: Readonly<Record<Difficulty, number>> = { easy: 4, hard: 8, medium: 6 };
 
-function SymbolSnap({ difficulty, mode, onFinish }: GameProps) {
+function SymbolSnap({ difficulty, mode, onFinish, players }: GameProps) {
   const { t } = useT();
   const later = useLater();
   const isLocal = mode === 'local';
@@ -58,8 +58,10 @@ function SymbolSnap({ difficulty, mode, onFinish }: GameProps) {
 
   const playerName = useCallback(
     (index: number): string =>
-      isLocal ? t('play.symbolSnap.playerName', { number: index + 1 }) : t('common.you'),
-    [isLocal, t]
+      isLocal
+        ? players[index]?.name || t('play.symbolSnap.playerName', { number: index + 1 })
+        : t('common.you'),
+    [isLocal, players, t]
   );
 
   const start = () => {

@@ -74,12 +74,12 @@ function RockPaperScissors({ difficulty, mode, onFinish, online, players }: Game
     first: isOnline
       ? (players[localPlayer - 1]?.name ?? t('common.you'))
       : local
-        ? t('common.player1')
+        ? (players[0]?.name ?? t('common.player1'))
         : t('common.you'),
     second: isOnline
       ? (players[opponentSeatIndex]?.name ?? t('common.player2'))
       : local
-        ? t('common.player2')
+        ? (players[1]?.name ?? t('common.player2'))
         : t('common.cpu'),
   };
 
@@ -146,16 +146,26 @@ function RockPaperScissors({ difficulty, mode, onFinish, online, players }: Game
     if (phase === 'reveal') nextRef.current?.focus();
   }, [phase]);
 
+  const summary =
+    local || isOnline
+      ? t('race.summaryNamed', {
+          first: names.first,
+          firstScore: scores.first,
+          second: names.second,
+          secondScore: scores.second,
+        })
+      : t('race.summary', { cpu: scores.second, you: scores.first });
+
   useEffect(() => {
     if (!matchOver) return;
 
     return later(() => {
       onFinish({
         outcome: scores.first > scores.second ? 'win' : 'lose',
-        summary: t('race.summary', { cpu: scores.second, you: scores.first }),
+        summary,
       });
     }, 1400);
-  }, [matchOver, scores, later, onFinish, t]);
+  }, [matchOver, scores, later, onFinish, summary]);
 
   const nextRound = () => {
     setFirstPick(null);

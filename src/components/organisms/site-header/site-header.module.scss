@@ -121,6 +121,17 @@
   border-radius: 50%;
 }
 
+/* On a phone it is below the game instead, where somebody looks for the next one. */
+.finder {
+  display: none;
+}
+
+@media (width >= rem(480)) {
+  .finder {
+    display: contents;
+  }
+}
+
 .look {
   display: contents;
 }
@@ -161,7 +172,7 @@
 
 /* The logo leads to the games as well, and the scoreboard and the footer to the settings, so where
    all links do not fit on one line these make room for the others. */
-@media (width < rem(680)) {
+@media (width < rem(720)) {
   .link {
     padding-inline: rem(8);
   }

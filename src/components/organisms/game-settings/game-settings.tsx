@@ -1,5 +1,7 @@
 'use client';
 
+import type { ReactNode } from 'react';
+
 import Link from 'next/link';
 
 import type { GameRecord } from '@/libraries/hooks/progress/use-record';
@@ -48,6 +50,8 @@ export interface GameSettingsProps {
   roster: Roster;
   /** Receives the place where a game draws its own settings, such as the size of a maze. */
   slotRef: (element: HTMLElement | null) => void;
+  /** In place of the record, when people share this device. */
+  tableScore?: ReactNode;
 }
 
 /** Everything a person can choose before and during a game on this device, and their record. */
@@ -64,6 +68,7 @@ function GameSettings({
   record,
   roster,
   slotRef,
+  tableScore,
 }: GameSettingsProps) {
   const { t } = useT();
   const isShared = mode === 'local' || mode === 'party';
@@ -152,6 +157,8 @@ function GameSettings({
       <Button fullWidth icon="restart" onClick={onRestart} variant="restart">
         {t('game.restart')}
       </Button>
+
+      {tableScore && <ControlField label={t('tableScore.title')}>{tableScore}</ControlField>}
 
       {!isShared && (
         <ControlField label={t('game.stats')}>

@@ -1,0 +1,35 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.list {
+  display: grid;
+  width: 100%;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-block-end: rem(1) solid var(--color-border);
+  font-weight: 600;
+}
+
+.row dt {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.row dd {
+  margin: 0;
+  font-size: var(--size-lg);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}

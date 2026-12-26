@@ -9,10 +9,12 @@ import type { GameResult, Level, PlayMode } from '@/types/game';
 import Confetti from '@/components/atoms/confetti/confetti';
 import Text from '@/components/atoms/text/text';
 import ButtonLink from '@/components/molecules/button-link/button-link';
-import HelpMenu from '@/components/molecules/help-menu/help-menu';
 import OutcomeToast from '@/components/molecules/outcome-toast/outcome-toast';
+import PanelMenu from '@/components/molecules/panel-menu/panel-menu';
+import RuleExample from '@/components/molecules/rule-example/rule-example';
 import RuleList from '@/components/molecules/rule-list/rule-list';
 import StandingsList from '@/components/molecules/standings-list/standings-list';
+import TableScore from '@/components/molecules/table-score/table-score';
 import GameActions from '@/components/organisms/game-actions/game-actions';
 import GameRules from '@/components/organisms/game-rules/game-rules';
 import GameSettings from '@/components/organisms/game-settings/game-settings';
@@ -22,6 +24,7 @@ import RoomChat from '@/components/organisms/room-chat/room-chat';
 import RoomPanel from '@/components/organisms/room-panel/room-panel';
 import GameLoader from '@/components/utilities/game-loader/game-loader';
 import { type GameSlug, getGame, hasLevels } from '@/libraries/constants/games';
+import { hasRuleExample, RULE_EXAMPLES } from '@/libraries/constants/rule-examples';
 import { ControlsHintContext } from '@/libraries/contexts/controls-hint-context';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { ScorePanelContext } from '@/libraries/contexts/score-panel-context';
@@ -30,6 +33,7 @@ import { StatusPanelContext } from '@/libraries/contexts/status-panel-context';
 import { useScrollKeyGuard } from '@/libraries/hooks/browser/use-scroll-key-guard';
 import { useRoundResult } from '@/libraries/hooks/game/use-round-result';
 import { type RunAward, useRunRewards } from '@/libraries/hooks/game/use-run-rewards';
+import { useTableScore } from '@/libraries/hooks/progress/use-table-score';
 import { freshSeed } from '@/libraries/utilities/game/seeded-random';
 import { buildChatLines } from '@/libraries/utilities/online/chat-lines';
 import { canBeChallenge } from '@/libraries/utilities/progress/challenge-link';
@@ -151,9 +155,14 @@ function GameTemplate({ fixedRun, room, slug }: GameTemplateProps) {
     starCount: award?.stars?.now ?? 0,
   });
 
+  // A tournament and a match by link keep their own score.
+  const isAtTable = isShared && !room && !fixedRun;
+  const { clearScore, countMatch, score: tableScore } = useTableScore(roster);
+
   const finishRun = (reported: GameResult) => {
     const judged = fixedRun?.judge?.(reported) ?? reported;
     if (!handleFinish(judged)) return;
+    if (isAtTable) countMatch(judged);
     if (canBeSaved) forgetSavedRun(slug);
     fixedRun?.onFinish(reported);
   };
@@ -192,7 +201,7 @@ function GameTemplate({ fixedRun, room, slug }: GameTemplateProps) {
         <RelayMatch
           difficulty={difficulty}
           key={runKey}
-          onFinish={handleFinish}
+          onFinish={finishRun}
           ranking={meta.scoreRanking}
           roster={roster}
           slug={slug}
@@ -225,7 +234,14 @@ function GameTemplate({ fixedRun, room, slug }: GameTemplateProps) {
 
     if (isNewBest) return t('result.newBest');
 
-    return isShared ? t(`result.local.${outcome}`) : t(`result.${outcome}`);
+    if (!isShared) return t(`result.${outcome}`);
+    const [first, second] = roster;
+    // Between two people the outcome is that of the first.
+    const winner = outcome === 'win' ? first : outcome === 'lose' ? second : undefined;
+
+    return winner && roster.length === 2
+      ? t('relay.winner', { name: winner.name })
+      : t(`result.local.${outcome}`);
   };
 
   /** Something bigger than one win. An achievement is rarer than a level, so it goes first. */
@@ -259,6 +275,10 @@ function GameTemplate({ fixedRun, room, slug }: GameTemplateProps) {
 
   const note = t(`games.${slug}.note`);
   const rules = list(`games.${slug}.rules`);
+
+  const example = hasRuleExample(slug) && (
+    <RuleExample boards={RULE_EXAMPLES[slug]} captions={list(`games.${slug}.example`)} />
+  );
 
   const keysHint = maybe(`games.${slug}.controls.keys`);
   const touchHint = maybe(`games.${slug}.controls.touch`);
@@ -298,11 +318,11 @@ function GameTemplate({ fixedRun, room, slug }: GameTemplateProps) {
                   <div className={styles.titleActions}>
                     {!room && <GameActions slug={slug} />}
 
-                    <HelpMenu title={t('game.howToPlay')}>
+                    <PanelMenu icon="help" title={t('game.howToPlay')}>
                       <Text>{t(`games.${slug}.tagline`)}</Text>
 
-                      <RuleList note={note} rules={rules} />
-                    </HelpMenu>
+                      <RuleList example={example} note={note} rules={rules} />
+                    </PanelMenu>
                   </div>
                 </div>
 
@@ -320,6 +340,7 @@ function GameTemplate({ fixedRun, room, slug }: GameTemplateProps) {
                       onPlayAgain={room ? room.start : fixedRun?.isOnce ? undefined : restart}
                       result={result}
                       room={room}
+                      standing={isAtTable && roster.length === 2 ? tableScore : undefined}
                       tone={tone}
                     />
                   )}
@@ -339,6 +360,7 @@ function GameTemplate({ fixedRun, room, slug }: GameTemplateProps) {
                     record={record}
                     roster={roster}
                     slotRef={setSettingsTarget}
+                    tableScore={isAtTable && <TableScore onClear={clearScore} score={tableScore} />}
                   />
                 )}
 
@@ -385,7 +407,12 @@ function GameTemplate({ fixedRun, room, slug }: GameTemplateProps) {
               <div className={styles.splitAfter}>
                 {fixedRun?.panel}
 
-                <GameRules heading={t('game.howToPlay')} note={note} rules={rules} />
+                <GameRules
+                  example={example}
+                  heading={t('game.howToPlay')}
+                  note={note}
+                  rules={rules}
+                />
               </div>
             </div>
           </ControlsHintContext>

@@ -84,8 +84,8 @@ function WordChain({ difficulty, mode, onFinish, online, players }: GameProps) {
   const names: Record<Player, string> = isAgainstComputer
     ? { 1: t('common.you'), 2: t('common.cpu') }
     : {
-        1: (isOnline && players[0]?.name) || t('common.player1'),
-        2: (isOnline && players[1]?.name) || t('common.player2'),
+        1: players[0]?.name || t('common.player1'),
+        2: players[1]?.name || t('common.player2'),
       };
 
   const { dictionary, index } = useMemo(() => {

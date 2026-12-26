@@ -3,7 +3,9 @@ import { expect, type Page, test } from '@playwright/test';
 import { expectNoSidewaysScroll } from './support/checks';
 
 /** Both sides of every step in the width of the header, and the usual sizes of phones and tablets. */
-const WIDTHS = [320, 360, 390, 430, 479, 480, 599, 600, 679, 680, 768, 820, 1024, 1151, 1152, 1280];
+const WIDTHS = [
+  320, 360, 390, 430, 479, 480, 599, 600, 680, 719, 720, 768, 820, 1024, 1151, 1152, 1280,
+];
 
 const bottomOf = async (page: Page, name: string) => {
   const box = await page.getByRole('group', { name }).first().boundingBox();

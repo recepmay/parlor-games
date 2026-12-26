@@ -26,7 +26,12 @@ const renderGame = (
 ) => {
   render(
     <I18nProvider>
-      <WordChain {...GAME_PROPS_STUB} difficulty={difficulty} mode={mode} onFinish={onFinish} />
+      <WordChain
+        {...(mode === 'local' ? LOCAL_GAME_PROPS_STUB : GAME_PROPS_STUB)}
+        difficulty={difficulty}
+        mode={mode}
+        onFinish={onFinish}
+      />
     </I18nProvider>
   );
 

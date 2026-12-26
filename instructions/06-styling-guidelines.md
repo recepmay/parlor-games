@@ -84,6 +84,7 @@ Each file in `palettes/` has three mixins with the same names as every other: `s
 - Games must work at 320px width without horizontal scrolling
 - Give game areas stable sizes so that results, banners and buttons do not move the layout. Overlays use absolute positioning or reserved space
 - On a phone the board comes first: the title is one line, the rules are behind the question mark, and the result stays below the board. A board takes its height from `--board-height`, which also knows a phone held sideways
+- The colours of Iris are the original ones of the owner. Do not make them paler
 - `repeat()` does not work in the `grid-template` shorthand together with named areas. Use `grid-template-areas` and `grid-template-columns`
 
 ### Motion

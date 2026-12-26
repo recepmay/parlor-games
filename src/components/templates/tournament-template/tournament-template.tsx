@@ -1,7 +1,6 @@
 'use client';
 
-import classNames from 'classnames';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import type { GameResult } from '@/types/game';
 
@@ -167,37 +166,23 @@ function TournamentMatch({ names, onDone, onWinner, slug }: TournamentMatchProps
   );
 }
 
-function TournamentPage() {
-  const [tournament, setTournament] = useState(readTournament);
+/** A knock-out tournament for three to eight people who share one device. */
+function TournamentTemplate() {
+  // The form is already in the page that is sent. A tournament that goes on is only known here.
+  const canReadTournament = useIsInBrowser();
+  const kept = useMemo(() => (canReadTournament ? readTournament() : null), [canReadTournament]);
+  const [changed, setChanged] = useState<null | Tournament | undefined>();
+  const tournament = changed === undefined ? kept : changed;
 
   const change = (next: null | Tournament) => {
     keepTournament(next);
-    setTournament(next);
+    setChanged(next);
   };
 
   return tournament ? (
     <RunningTournament onEnd={() => change(null)} start={tournament} />
   ) : (
     <TournamentSetup onStart={change} />
-  );
-}
-
-/** A knock-out tournament for three to eight people who share one device. */
-function TournamentTemplate() {
-  const { t } = useT();
-  const canReadTournament = useIsInBrowser();
-  if (canReadTournament) return <TournamentPage />;
-
-  return (
-    <div className={classNames(styles.setup, styles.space)}>
-      <header className={styles.intro}>
-        <Heading as="h1" size="xl">
-          {t('tournament.title')}
-        </Heading>
-
-        <Text tone="muted">{t('tournament.lead')}</Text>
-      </header>
-    </div>
   );
 }
 

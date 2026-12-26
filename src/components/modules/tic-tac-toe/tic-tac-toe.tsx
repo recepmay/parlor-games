@@ -126,6 +126,18 @@ function TicTacToe({ difficulty, mode, onFinish, online, players }: GameProps) {
     play(message.cell, mark);
   }
 
+  const { 1: firstName, 2: secondName } = useSideNames({ isAgainstCpu: !local, players });
+  const names = { O: secondName, X: firstName };
+
+  const summary = local
+    ? t('race.summaryNamed', {
+        first: names.X,
+        firstScore: scores.X,
+        second: names.O,
+        secondScore: scores.O,
+      })
+    : t('race.summary', { cpu: scores.O, you: scores.X });
+
   // Report the match once the final board has been seen for a moment.
   useEffect(() => {
     if (!matchWinner) return;
@@ -133,10 +145,10 @@ function TicTacToe({ difficulty, mode, onFinish, online, players }: GameProps) {
     return later(() => {
       onFinish({
         outcome: matchWinner === viewerMark ? 'win' : 'lose',
-        summary: t('race.summary', { cpu: scores[otherMark(viewerMark)], you: scores[viewerMark] }),
+        summary,
       });
     }, 900);
-  }, [matchWinner, scores, onFinish, later, t, viewerMark]);
+  }, [matchWinner, onFinish, later, summary, viewerMark]);
 
   useEffect(() => {
     if (roundEnd && !matchWinner) nextRef.current?.focus();
@@ -152,9 +164,6 @@ function TicTacToe({ difficulty, mode, onFinish, online, players }: GameProps) {
     play(index, turn);
     if (isOnline) sendMove({ cell: index, kind: 'mark' });
   };
-
-  const { 1: firstName, 2: secondName } = useSideNames({ isAgainstCpu: !local, players });
-  const names = { O: secondName, X: firstName };
 
   const status = (() => {
     if (roundEnd) {

@@ -136,6 +136,7 @@ export function summarise(
       headline: t('play.symbolSnap.winnerHeadline', { name: playerName(winner) }),
       outcome: winner === 0 ? 'win' : 'lose',
       summary,
+      winnerPosition: winner,
     };
   }
 
@@ -148,5 +149,6 @@ export function summarise(
           }),
     outcome: 'draw',
     summary,
+    winnerPosition: null,
   };
 }

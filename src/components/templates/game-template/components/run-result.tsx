@@ -1,5 +1,6 @@
 import type { RunAward } from '@/libraries/hooks/game/use-run-rewards';
 import type { RoomController } from '@/libraries/hooks/online/use-room-session';
+import type { TableScore } from '@/libraries/utilities/progress/table-score';
 import type { GameResult, Outcome } from '@/types/game';
 
 import Icon from '@/components/atoms/icon/icon';
@@ -21,6 +22,8 @@ export interface RunResultProps {
   onPlayAgain?: () => void;
   result: GameResult;
   room?: RoomController;
+  /** The score of the evening, between two people at this device. */
+  standing?: TableScore;
   tone: Outcome;
 }
 
@@ -33,10 +36,21 @@ function RunResult({
   onPlayAgain,
   result,
   room,
+  standing,
   tone,
 }: RunResultProps) {
   const { t } = useT();
   const { backAction, waitingLabel } = useRoomActions(room);
+
+  const standingLine =
+    standing &&
+    t('tableScore.line', {
+      names: standing.names
+        .map((name, position) =>
+          t('tableScore.entry', { count: standing.wins[position] ?? 0, name })
+        )
+        .join(', '),
+    });
 
   return (
     <ResultPanel
@@ -71,7 +85,7 @@ function RunResult({
       onPlayAgain={onPlayAgain}
       outcome={tone}
       playAgainLabel={t('game.playAgain')}
-      summary={result.summary}
+      summary={[result.summary, standingLine].filter(Boolean).join(' ')}
       waitingLabel={waitingLabel}
     />
   );

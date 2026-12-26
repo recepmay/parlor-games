@@ -12,6 +12,7 @@ import { useLater } from '@/libraries/hooks/browser/use-later';
 import { useStoredText } from '@/libraries/hooks/browser/use-stored-text';
 import { useWindowKey } from '@/libraries/hooks/browser/use-window-key';
 import { useGameLoop } from '@/libraries/hooks/game/use-game-loop';
+import { useSideNames } from '@/libraries/hooks/game/use-side-names';
 import { PALETTE_KEY } from '@/libraries/utilities/browser/theme';
 import layout from '@/styles/layout.module.scss';
 
@@ -50,7 +51,7 @@ interface Palette {
   you: string;
 }
 
-function PaddleDuel({ difficulty, mode, onFinish }: GameProps) {
+function PaddleDuel({ difficulty, mode, onFinish, players }: GameProps) {
   const { t } = useT();
   const later = useLater();
   const local = mode === 'local';
@@ -66,10 +67,8 @@ function PaddleDuel({ difficulty, mode, onFinish }: GameProps) {
   const [phase, setPhase] = useState<'over' | 'ready' | 'running'>('ready');
   const running = phase === 'running';
 
-  const names = {
-    left: local ? t('common.player1') : t('common.you'),
-    right: local ? t('common.player2') : t('common.cpu'),
-  };
+  const { 1: left, 2: right } = useSideNames({ isAgainstCpu: !local, players });
+  const names = { left, right };
 
   const draw = () => {
     const canvas = canvasRef.current;
@@ -203,7 +202,9 @@ function PaddleDuel({ difficulty, mode, onFinish }: GameProps) {
         tone: leader === 'left' ? ('you' as const) : ('cpu' as const),
       }
     : {
-        text: local ? t('play.paddleDuel.hintLocal') : t('play.paddleDuel.hint'),
+        text: local
+          ? t('play.paddleDuel.hintLocal', { first: names.left, second: names.right })
+          : t('play.paddleDuel.hint'),
         tone: 'neutral' as const,
       };
 

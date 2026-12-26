@@ -11,6 +11,7 @@ import Button from '@/components/molecules/button/button';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useBestTime } from '@/libraries/hooks/game/use-best-time';
 import { useMatchResult } from '@/libraries/hooks/game/use-match-result';
+import { useSideNames } from '@/libraries/hooks/game/use-side-names';
 import { focusOnMount } from '@/libraries/utilities/browser/focus';
 import { outcomeOf, type Player } from '@/libraries/utilities/game/two-player';
 import layout from '@/styles/layout.module.scss';
@@ -34,7 +35,7 @@ import styles from './reaction-test.module.scss';
 const DUPLICATE_INPUT_WINDOW_MILLISECONDS = 400;
 const PRESS_KEYS = [' ', 'Enter'];
 
-function ReactionTest({ difficulty, mode, onFinish }: GameProps) {
+function ReactionTest({ difficulty, mode, onFinish, players }: GameProps) {
   const { t } = useT();
   const playMode = mode === 'local' ? 'local' : 'solo';
   const isLocal = playMode === 'local';
@@ -43,7 +44,7 @@ function ReactionTest({ difficulty, mode, onFinish }: GameProps) {
   const lastInputAt = useRef(-Infinity);
   const average = useBestTime(isLocal ? undefined : 'reaction-test:average');
   const single = useBestTime(isLocal ? undefined : 'reaction-test:single');
-  const names: Record<Player, string> = { 1: t('common.player1'), 2: t('common.player2') };
+  const names = useSideNames({ isAgainstCpu: false, players });
 
   // The wait before the signal. Leaving the waiting phase (a false start, a restart, closing the game) cancels it.
   useEffect(() => {

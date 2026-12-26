@@ -80,6 +80,11 @@ export interface GameResult {
   standings?: readonly Standing[];
   /** Short line shown under the headline, e.g. "3 – 1". Already translated. */
   summary?: string;
+  /**
+   * The place of the winner at this device, or null for a draw. For games in which more people can
+   * take part than the site knows by name.
+   */
+  winnerPosition?: null | number;
 }
 
 /** What a game with five levels receives. Every `Difficulty` is also a `Level`. */

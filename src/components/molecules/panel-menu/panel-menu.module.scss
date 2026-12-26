@@ -32,6 +32,7 @@
   box-shadow: var(--lift);
   color: var(--color-text);
   text-align: start;
+  white-space: normal;
 }
 
 .panel:popover-open {

@@ -401,7 +401,8 @@
       "wrong": "Not that one. Wrong guesses: {count}. Keep trying.",
       "answerWas": "The answer was {answer}.",
       "slotsLabel": "Answer with {count} letters"
-    }
+    },
+    "summaryNamed": "Final score: {first} {firstScore}, {second} {secondScore}."
   },
   "games": {
     "tic-tac-toe": {
@@ -456,7 +457,11 @@
         "A blue disc means the right letter in the right place. An orange ring means the letter is in the word but elsewhere. A grey disc means it is not in the word.",
         "Solve it first to win. You get seven guesses, and you can see how many the CPU has used. In solo mode there is only you and the word."
       ],
-      "note": "If you use up your guesses and the CPU solves it, the CPU wins. If neither solves it, it is a draw."
+      "note": "If you use up your guesses and the CPU solves it, the CPU wins. If neither solves it, it is a draw.",
+      "example": [
+        "P is in the right place. L, A and N are in the word, but elsewhere. T is not.",
+        "The word was PANEL."
+      ]
     },
     "dragon-nap": {
       "title": "Dragon's Nap",
@@ -811,7 +816,8 @@
         "The CPU names a target tile. Build that tile before the board fills up and you win.",
         "If no move is left before you get there, you lose."
       ],
-      "note": "Easy aims for 256, medium for 512 and hard for 1024."
+      "note": "Easy aims for 256, medium for 512 and hard for 1024.",
+      "example": ["Slide to the left.", "Equal tiles that meet become one, and a new tile appears."]
     },
     "minesweeper": {
       "title": "Minesweeper",
@@ -822,7 +828,11 @@
         "Right-click a square, or turn on flag mode on a phone, to flag a mine you have found.",
         "Open every safe square to win. Open a mine and you lose."
       ],
-      "note": "Easy has 8 mines on an 8 by 8 field, medium 16 on 10 by 10 and hard 30 on 12 by 12."
+      "note": "Easy has 8 mines on an 8 by 8 field, medium 16 on 10 by 10 and hard 30 on 12 by 12.",
+      "example": [
+        "Every 1 touches one mine, so the closed square has it.",
+        "A 2 touches two mines."
+      ]
     },
     "snake-run": {
       "title": "Snake",
@@ -913,7 +923,11 @@
         "A move must flip at least one disc. If you have no legal move, your turn is skipped.",
         "When neither player can move, the player with more discs wins."
       ],
-      "note": "Dots on the board show where you can play. Corners are hard to take back."
+      "note": "Dots on the board show where you can play. Corners are hard to take back.",
+      "example": [
+        "Two white discs stand between a black one and an empty square.",
+        "Black plays there, and both turn black."
+      ]
     },
     "sudoku": {
       "title": "Sudoku",
@@ -947,7 +961,8 @@
         "Every puzzle is built from real presses, so it can always be solved.",
         "Harder levels start with more lights on. Use a hint to see a press that belongs to a solution."
       ],
-      "note": "Use the arrow keys to move between lights and Space or Enter to press. Fewer moves is better."
+      "note": "Use the arrow keys to move between lights and Space or Enter to press. Fewer moves is better.",
+      "example": ["Press the light in the middle.", "It switches, and so do the four around it."]
     },
     "ring-sort": {
       "title": "Ring Sort",
@@ -969,7 +984,11 @@
         "Clear every arrow to win.",
         "Every puzzle can be solved, and taking an arrow out never blocks another one. Use a hint to see an arrow that can leave now."
       ],
-      "note": "Choose the grid size in the settings. Tab moves between arrows, and Space or Enter slides one out. Less time is better."
+      "note": "Choose the grid size in the settings. Tab moves between arrows, and Space or Enter slides one out. Less time is better.",
+      "example": [
+        "The blue arrow points right, but another one is in its way.",
+        "Take that one out first, and the way is free."
+      ]
     },
     "shikaku": {
       "title": "Shikaku",
@@ -980,7 +999,11 @@
         "Tap a cell and then the opposite corner, or drag across the cells. Tap a rectangle to take it away.",
         "Every puzzle is cut from a real solution, so it can always be solved. A hint draws one rectangle for you."
       ],
-      "note": "Choose the grid size in the settings. With a keyboard, use the arrow keys to move and Space or Enter to choose each corner. Less time is better."
+      "note": "Choose the grid size in the settings. With a keyboard, use the arrow keys to move and Space or Enter to choose each corner. Less time is better.",
+      "example": [
+        "Every number wants a rectangle of that many cells.",
+        "Together they fill the grid, with one number in each."
+      ]
     },
     "kings": {
       "title": "Kings",
@@ -991,7 +1014,11 @@
         "Tap a cell once for a dot that reminds you there is no king there, twice for a king, and a third time to clear it.",
         "Every puzzle has exactly one solution. A hint places one king for you."
       ],
-      "note": "Choose the grid size in the settings. With a keyboard, use the arrow keys to move and Space or Enter to change a cell. Less time is better."
+      "note": "Choose the grid size in the settings. With a keyboard, use the arrow keys to move and Space or Enter to change a cell. Less time is better.",
+      "example": [
+        "Four rows, four columns and four colours, so four kings.",
+        "One in each of them, and no two touch."
+      ]
     },
     "train-tracks": {
       "title": "Train Tracks",
@@ -1026,7 +1053,11 @@
         "A clue fades when its line matches. When every row and column matches, the picture is revealed.",
         "Every puzzle can be solved by logic, with no guessing. Bigger grids are harder."
       ],
-      "note": "Use the arrow keys to move, F to fill and X to mark. Reset board clears your cells without changing the puzzle."
+      "note": "Use the arrow keys to move, F to fill and X to mark. Reset board clears your cells without changing the puzzle.",
+      "example": [
+        "3 1 means three filled cells, a gap, and then one.",
+        "In a row of five there is only one way to do that."
+      ]
     },
     "number-detective": {
       "title": "Number Detective",
@@ -1060,7 +1091,11 @@
         "Make the whole board one colour before you run out of moves.",
         "Every level can be won. Harder levels have a bigger board and fewer spare moves."
       ],
-      "note": "Every colour also has its own symbol. Press 1 to 6 on the keyboard to pick a colour. Fewer moves is better."
+      "note": "Every colour also has its own symbol. Press 1 to 6 on the keyboard to pick a colour. Fewer moves is better.",
+      "example": [
+        "Your block starts in the top-left corner. Pick yellow.",
+        "It turns yellow and takes in all the yellow it touches."
+      ]
     },
     "gap-glider": {
       "title": "Gap Glider",
@@ -2299,7 +2334,7 @@
       "canvasLabel": "Paddle Duel court",
       "firstTo": "First to {count}",
       "hint": "Move your paddle with W and S, the arrow keys or by dragging.",
-      "hintLocal": "Player 1: W and S. Player 2: arrow keys. Or drag on your side.",
+      "hintLocal": "{first}: W and S. {second}: arrow keys. Or drag on your side.",
       "winner": "{name} {name:win|wins} the match.",
       "summary": "{nameOne} {pointsOne}, {nameTwo} {pointsTwo}"
     },
@@ -2862,7 +2897,7 @@
       "winner": "{name} {name:win|wins} {first} to {second}.",
       "summary": "Final score {first} to {second}.",
       "firstTo": "First to {limit}",
-      "controlsHint": "Player 1: W A S D, or drag on the bottom half. Player 2: arrow keys, or drag on the top half."
+      "controlsHint": "{first}: W A S D, or drag on the bottom half. {second}: arrow keys, or drag on the top half."
     },
     "guessTheNumber": {
       "attempts": "Attempts",
@@ -4156,5 +4191,21 @@
     "invite": "These results are only in this browser.",
     "inviteLink": "Save them in a free account",
     "passwordGood": "This is a good password."
+  },
+  "tableScore": {
+    "title": "Today at this table",
+    "empty": "Counts who wins today, over all the games you play together.",
+    "clear": "Start at zero",
+    "line": "{names} so far.",
+    "entry": "{name} {count}"
+  },
+  "finder": {
+    "open": "Find a game",
+    "label": "Find a game",
+    "placeholder": "Name, type or how to play",
+    "recent": "Your last games",
+    "results": "{count} {count:game|games}",
+    "none": "No game fits. Try another word.",
+    "all": "See all games"
   }
 }

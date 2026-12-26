@@ -13,8 +13,9 @@ import { COUNTRIES } from '@/libraries/constants/game-data/countries';
 import { useLocalized, useT } from '@/libraries/contexts/i18n-context';
 import { useCountdown } from '@/libraries/hooks/game/use-countdown';
 import { useMatchResult } from '@/libraries/hooks/game/use-match-result';
+import { useSideNames } from '@/libraries/hooks/game/use-side-names';
 import { focusOnMount } from '@/libraries/utilities/browser/focus';
-import { outcomeOf, type Player } from '@/libraries/utilities/game/two-player';
+import { outcomeOf } from '@/libraries/utilities/game/two-player';
 import englishContent from '@/locales/en/content/categories.json';
 import layout from '@/styles/layout.module.scss';
 
@@ -38,7 +39,7 @@ import {
 /** One entry for every language. Only this game downloads it. */
 const CONTENT = { en: englishContent };
 
-function Categories({ difficulty, mode, onFinish }: GameProps) {
+function Categories({ difficulty, mode, onFinish, players }: GameProps) {
   const { t } = useT();
   const categories = useLocalized(CONTENT);
 
@@ -55,7 +56,7 @@ function Categories({ difficulty, mode, onFinish }: GameProps) {
 
   const [rejection, setRejection] = useState<AnswerCheck | null>(null);
   const secondsPerRound = SECONDS_BY_DIFFICULTY[difficulty];
-  const names: Record<Player, string> = { 1: t('common.player1'), 2: t('common.player2') };
+  const names = useSideNames({ isAgainstCpu: false, players });
   const isAsking = game.phase === 'asking';
   const runKey = `round-${game.roundIndex}`;
 

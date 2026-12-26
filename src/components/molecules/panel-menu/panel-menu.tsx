@@ -1,19 +1,24 @@
 'use client';
 
-import { type ReactNode, useId } from 'react';
+import { type ReactNode, type Ref, useId } from 'react';
+
+import type { IconName } from '@/libraries/constants/icons';
 
 import Heading from '@/components/atoms/heading/heading';
 import Icon from '@/components/atoms/icon/icon';
 
-import styles from './help-menu.module.scss';
+import styles from './panel-menu.module.scss';
 
-export interface HelpMenuProps {
+export interface PanelMenuProps {
   children: ReactNode;
+  icon: IconName;
+  onOpenChange?: (isOpen: boolean) => void;
+  panelRef?: Ref<HTMLDivElement>;
   title: string;
 }
 
-/** A question mark with the help behind it. It opens over the page, so a game stays where it is. */
-function HelpMenu({ children, title }: HelpMenuProps) {
+/** A small button with a panel behind it. It opens over the page, so a game stays where it is. */
+function PanelMenu({ children, icon, onOpenChange, panelRef, title }: PanelMenuProps) {
   const panelId = useId();
   const titleId = useId();
 
@@ -26,14 +31,16 @@ function HelpMenu({ children, title }: HelpMenuProps) {
         title={title}
         type="button"
       >
-        <Icon name="help" size={20} />
+        <Icon name={icon} size={20} />
       </button>
 
       <div
         aria-labelledby={titleId}
         className={styles.panel}
         id={panelId}
+        onToggle={(event) => onOpenChange?.(event.newState === 'open')}
         popover="auto"
+        ref={panelRef}
         role="dialog"
       >
         <Heading as="h2" id={titleId} size="lg">
@@ -46,6 +53,6 @@ function HelpMenu({ children, title }: HelpMenuProps) {
   );
 }
 
-HelpMenu.displayName = 'HelpMenu';
+PanelMenu.displayName = 'PanelMenu';
 
-export default HelpMenu;
+export default PanelMenu;

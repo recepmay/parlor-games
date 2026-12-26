@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { foldText, matchesSearch, type SearchableGame } from './game-search';
+import { findGames, foldText, matchesSearch, type SearchableGame } from './game-search';
 
 const CHESS_LIKE: SearchableGame = {
   categoryLabel: 'Brain',
@@ -53,5 +53,22 @@ describe('matchesSearch', () => {
   it('needs every word to match', () => {
     expect(matchesSearch(CHESS_LIKE, 'brain multiplayer')).toBe(true);
     expect(matchesSearch(CHESS_LIKE, 'brain solo')).toBe(false);
+  });
+});
+
+describe('findGames', () => {
+  it('puts games first that have the words in their name', () => {
+    const titles = findGames(
+      [
+        { ...CHESS_LIKE, tagline: 'Not a word search.', title: 'Letters' },
+        { ...CHESS_LIKE, title: 'Crossword' },
+        { ...CHESS_LIKE, title: 'Fill the Word' },
+        { ...CHESS_LIKE, title: 'Word Chain' },
+        { ...CHESS_LIKE, title: 'Checkers' },
+      ],
+      'Word'
+    ).map(({ title }) => title);
+
+    expect(titles).toEqual(['Word Chain', 'Fill the Word', 'Crossword', 'Letters']);
   });
 });

@@ -45,6 +45,8 @@ Free, on any phone, tablet or computer. An account is optional.
 | **Scoreboard**        | Your points in every category, beside those of friends who sent you their scorecard, and 21 achievements.                                           |
 | **Continue**          | Close a puzzle or a board game halfway, and it goes on at the next visit. Moves can be taken back, and a finished board game can be looked back at. |
 | **Play by link**      | Nine board games in your own time: the moves travel back and forth in a link.                                                                       |
+| **Two at one device** | The names you type are used in every game, with a score over all games of the evening.                                                              |
+| **Find a game**       | From every page, with the search button or Ctrl and K.                                                                                              |
 | **Tournament**        | A knock-out bracket for three to eight people on one device.                                                                                        |
 | **Statistics**        | Win rate, wins in a row, a calendar of what was played, and a page with the settings.                                                               |
 | **Stars and records** | Up to three stars for each game. Everything is saved in the browser, and can go to another device with a code, or into a file.                      |

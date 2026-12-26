@@ -1,7 +1,7 @@
 'use client';
 
 import classNames from 'classnames';
-import { type PointerEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { type PointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import type { GameProps, GameResult } from '@/types/game';
 
@@ -42,15 +42,19 @@ const PLAYER_COUNTS = Array.from(
   (_, offset) => MIN_PLAYERS + offset
 );
 
-function FirstToTap({ onFinish }: GameProps) {
+function FirstToTap({ onFinish, players }: GameProps) {
   const { t } = useT();
   const [playerCount, setPlayerCount] = useState(readStoredPlayerCount);
   const [game, setGame] = useState<FingerState | null>(null);
   const signalShownAt = useRef(0);
   const lastInputAt = useRef(-Infinity);
 
-  const playerName = (player: PlayerIndex) =>
-    t('play.firstToTap.playerName', { number: player + 1 });
+  // Two of them can have a name of their own. More people can play this one.
+  const playerName = useCallback(
+    (player: PlayerIndex) =>
+      players[player]?.name || t('play.firstToTap.playerName', { number: player + 1 }),
+    [players, t]
+  );
 
   // The random countdown. Leaving the waiting phase cancels it, so a restart or closing the game leaves no timer behind.
   const phase = game?.phase;
@@ -71,12 +75,13 @@ function FirstToTap({ onFinish }: GameProps) {
 
     return {
       headline: t('play.firstToTap.winnerHeadline', {
-        name: t('play.firstToTap.playerName', { number: game.matchWinner + 1 }),
+        name: playerName(game.matchWinner),
       }),
       outcome: 'win',
       summary: t('play.firstToTap.summary', { scores: game.scores.join(' – ') }),
+      winnerPosition: game.matchWinner,
     };
-  }, [game, t]);
+  }, [game, playerName, t]);
 
   useMatchResult(result, onFinish);
 

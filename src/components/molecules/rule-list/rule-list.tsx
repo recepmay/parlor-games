@@ -1,14 +1,20 @@
+import type { ReactNode } from 'react';
+
 import styles from './rule-list.module.scss';
 
 export interface RuleListProps {
+  /** Shown first: a picture says it quicker. */
+  example?: ReactNode;
   note?: string;
   rules: readonly string[];
 }
 
 /** How a game is played, step by step. */
-function RuleList({ note, rules }: RuleListProps) {
+function RuleList({ example, note, rules }: RuleListProps) {
   return (
     <>
+      {example}
+
       <ol className={styles.list}>
         {rules.map((rule) => (
           <li key={rule}>{rule}</li>

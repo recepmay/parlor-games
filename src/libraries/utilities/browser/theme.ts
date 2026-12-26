@@ -22,7 +22,7 @@ export const DEFAULT_PALETTE: Palette = 'iris';
 export const PAGE_COLOURS: Readonly<Record<Palette, Readonly<Record<Theme, string>>>> = {
   cloud: { dark: '#161719', light: '#f6f6f3' },
   cocoa: { dark: '#1f1510', light: '#fbf5ec' },
-  iris: { dark: '#151525', light: '#f5f5fc' },
+  iris: { dark: '#131030', light: '#f5f5fc' },
   matcha: { dark: '#101a12', light: '#f4f8eb' },
   peony: { dark: '#20111e', light: '#fcf3f8' },
   tide: { dark: '#021b1f', light: '#eef8f9' },

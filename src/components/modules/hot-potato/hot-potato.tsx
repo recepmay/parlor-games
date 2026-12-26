@@ -12,6 +12,7 @@ import { useT } from '@/libraries/contexts/i18n-context';
 import { useWindowKey } from '@/libraries/hooks/browser/use-window-key';
 import { useGameLoop } from '@/libraries/hooks/game/use-game-loop';
 import { useMatchResult } from '@/libraries/hooks/game/use-match-result';
+import { useSideNames } from '@/libraries/hooks/game/use-side-names';
 import { focusOnMount } from '@/libraries/utilities/browser/focus';
 import { outcomeOf, type Player, PLAYERS } from '@/libraries/utilities/game/two-player';
 import layout from '@/styles/layout.module.scss';
@@ -34,10 +35,10 @@ const PASS_KEYS: Record<string, Player> = { a: 1, A: 1, l: 2, L: 2 };
 const SLOWEST_TICK_SECONDS = 1.1;
 const FASTEST_TICK_SECONDS = 0.18;
 
-function HotPotato({ onFinish }: GameProps) {
+function HotPotato({ onFinish, players }: GameProps) {
   const { t } = useT();
   const [match, setMatch] = useState<PotatoState>(createMatch);
-  const names: Record<Player, string> = { 1: t('common.player1'), 2: t('common.player2') };
+  const names = useSideNames({ isAgainstCpu: false, players });
   const isRunning = match.phase === 'running';
 
   useGameLoop((deltaMs) => setMatch((current) => advance(current, deltaMs)), isRunning);
@@ -65,7 +66,7 @@ function HotPotato({ onFinish }: GameProps) {
         second: roundsWon(match, 2),
       }),
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- the names only change with the language
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the names of this moment, also when they change later
   }, [match, t]);
 
   useMatchResult(result, onFinish);

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import { I18nProvider } from '@/libraries/contexts/i18n-context';
-import { GAME_PROPS_STUB } from '@/types/game.stubs';
+import { GAME_PROPS_STUB, LOCAL_GAME_PROPS_STUB } from '@/types/game.stubs';
 
 import HigherOrLower from './higher-or-lower';
 import { LOCAL_GUESSES_PER_PLAYER } from './higher-or-lower.logic';
@@ -14,7 +14,11 @@ beforeEach(() => window.localStorage.clear());
 const renderGame = (mode: 'local' | 'solo', onFinish = vi.fn()) => {
   render(
     <I18nProvider>
-      <HigherOrLower {...GAME_PROPS_STUB} mode={mode} onFinish={onFinish} />
+      <HigherOrLower
+        {...(mode === 'local' ? LOCAL_GAME_PROPS_STUB : GAME_PROPS_STUB)}
+        mode={mode}
+        onFinish={onFinish}
+      />
     </I18nProvider>
   );
 

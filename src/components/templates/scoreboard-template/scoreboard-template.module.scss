@@ -13,6 +13,17 @@
   padding-block: var(--space-4) 0;
 }
 
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+/* Somebody who has played before does not see zero points first. See `RECENT_GAMES_SCRIPT`. */
+html[data-recent-games] .waiting {
+  visibility: hidden;
+}
+
 .board {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

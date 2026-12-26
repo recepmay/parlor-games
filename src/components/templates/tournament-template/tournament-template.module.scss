@@ -3,11 +3,6 @@
 @use '@/styles/variables/breakpoints' as *;
 
 /* Keeps the foot of the page out of sight until it is known whether a tournament is under way. */
-.space {
-  align-content: start;
-  min-height: 100vh;
-}
-
 .root,
 .setup {
   display: grid;

@@ -12,8 +12,9 @@ import PassScreen from '@/components/molecules/pass-screen/pass-screen';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useCountdown } from '@/libraries/hooks/game/use-countdown';
 import { useMatchResult } from '@/libraries/hooks/game/use-match-result';
+import { useSideNames } from '@/libraries/hooks/game/use-side-names';
 import { focusOnMount } from '@/libraries/utilities/browser/focus';
-import { outcomeOf, type Player } from '@/libraries/utilities/game/two-player';
+import { outcomeOf } from '@/libraries/utilities/game/two-player';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -34,10 +35,10 @@ const SYMBOLS: Record<Operation, string> = {
   subtract: '−',
 };
 
-function MathDuel({ difficulty, onFinish }: GameProps) {
+function MathDuel({ difficulty, onFinish, players }: GameProps) {
   const { t } = useT();
   const [duel, setDuel] = useState(() => createDuel(difficulty));
-  const names: Record<Player, string> = { 1: t('common.player1'), 2: t('common.player2') };
+  const names = useSideNames({ isAgainstCpu: false, players });
   const isPlaying = duel.phase === 'playing';
 
   const finishTurn = useCallback(() => setDuel((current) => endTurn(current)), []);
@@ -63,7 +64,7 @@ function MathDuel({ difficulty, onFinish }: GameProps) {
           })
         : t('play.mathDuel.tieScore', { score: duel.scores[1] }),
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- the names only change with the language
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the names of this moment, also when they change later
   }, [duel, t]);
 
   useMatchResult(result, onFinish);

@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import { I18nProvider } from '@/libraries/contexts/i18n-context';
-import { GAME_PROPS_STUB } from '@/types/game.stubs';
+import { GAME_PROPS_STUB, LOCAL_GAME_PROPS_STUB } from '@/types/game.stubs';
 
 import SymbolSnap from './symbol-snap';
 import { SETTINGS } from './symbol-snap.logic';
@@ -22,7 +22,12 @@ afterEach(() => {
 const renderGame = (mode: 'local' | 'solo', onFinish = vi.fn()) => {
   render(
     <I18nProvider>
-      <SymbolSnap {...GAME_PROPS_STUB} difficulty="easy" mode={mode} onFinish={onFinish} />
+      <SymbolSnap
+        {...(mode === 'local' ? LOCAL_GAME_PROPS_STUB : GAME_PROPS_STUB)}
+        difficulty="easy"
+        mode={mode}
+        onFinish={onFinish}
+      />
     </I18nProvider>
   );
 

@@ -1,5 +1,6 @@
 'use client';
 
+import classNames from 'classnames';
 import { useState } from 'react';
 
 import Heading from '@/components/atoms/heading/heading';
@@ -24,7 +25,7 @@ import PlayerLevelCard from './components/player-level-card';
 import PointsGuide from './components/points-guide';
 import styles from './scoreboard-template.module.scss';
 
-function Scoreboard() {
+function Scoreboard({ isReady }: { isReady: boolean }) {
   const { t } = useT();
   const [filter, setFilter] = useState<ScoreboardFilter>('all');
   const { byCategory, ledger, playerLevel, total } = usePoints();
@@ -72,7 +73,7 @@ function Scoreboard() {
         </div>
       </section>
 
-      <AchievementList />
+      {isReady && <AchievementList />}
 
       <PointsGuide />
     </>
@@ -90,7 +91,10 @@ function ScoreboardTemplate() {
         {t('scoreboard.title')}
       </Heading>
 
-      {canReadPoints && <Scoreboard />}
+      {/* Already in the page that is sent. Somebody with points sees it once theirs are read. */}
+      <div className={classNames(styles.content, !canReadPoints && styles.waiting)}>
+        <Scoreboard isReady={canReadPoints} />
+      </div>
     </div>
   );
 }

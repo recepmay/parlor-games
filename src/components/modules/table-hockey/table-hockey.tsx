@@ -301,7 +301,9 @@ function TableHockey({ onFinish, players }: GameProps) {
         scale={CANVAS_SCALE}
       />
 
-      <p className={layout.hint}>{t('play.tableHockey.controlsHint')}</p>
+      <p className={layout.hint}>
+        {t('play.tableHockey.controlsHint', { first: names[1], second: names[2] })}
+      </p>
 
       <StatusLine tone={status.tone}>{status.text}</StatusLine>
     </div>

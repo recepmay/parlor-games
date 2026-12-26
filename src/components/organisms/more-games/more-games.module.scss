@@ -8,6 +8,20 @@
   margin-block-start: var(--space-7);
 }
 
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* On a wider screen it is in the header. */
+@media (width >= rem(480)) {
+  .finder {
+    display: none;
+  }
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -1,5 +1,6 @@
 import Heading from '@/components/atoms/heading/heading';
 import CatalogTile from '@/components/organisms/catalog-tile/catalog-tile';
+import GameFinder from '@/components/organisms/game-finder/game-finder';
 import { type GameSlug, getGame } from '@/libraries/constants/games';
 import { getTranslator } from '@/libraries/getters/get-translator';
 import { similarGames } from '@/libraries/utilities/catalog/similar-games';
@@ -16,9 +17,15 @@ function MoreGames({ slug }: MoreGamesProps) {
 
   return (
     <section aria-labelledby="more-games-heading" className={styles.root}>
-      <Heading as="h2" id="more-games-heading" size="lg">
-        {t('game.moreLikeThis')}
-      </Heading>
+      <div className={styles.head}>
+        <Heading as="h2" id="more-games-heading" size="lg">
+          {t('game.moreLikeThis')}
+        </Heading>
+
+        <span className={styles.finder}>
+          <GameFinder />
+        </span>
+      </div>
 
       <ul className={styles.grid}>
         {similarGames(slug).map((similarSlug) => {

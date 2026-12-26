@@ -88,6 +88,8 @@ describe('Chip', () => {
 - Keep rules, scoring and data picking in `<game>.logic.ts`, and test them
 - Reuse `ChoiceRace`, `TypedRace` and `RaceFrame` for first-to-answer games instead of building a new shell
 - Timers and listeners use the hooks in `@/libraries/hooks/` (`useGameLoop`, `useStopwatch`, `useCountdown`, `useSecondTick`, `useLater`, `useWindowKey`) so they are cleaned up
+- A game for two on one device takes the names from `players`, with `useSideNames`. It never writes "Player 1" itself
+- A rule that is easier to see than to read gets a small board in `constants/rule-examples.ts`
 - Puzzles report with `usePuzzleResult`, other games with `useMatchResult`
 
 ### Focus

@@ -8,6 +8,7 @@ import AccountLink from '@/components/molecules/account-link/account-link';
 import LookMenu from '@/components/molecules/look-menu/look-menu';
 import NavLink from '@/components/molecules/nav-link/nav-link';
 import PointsLink from '@/components/molecules/points-link/points-link';
+import GameFinder from '@/components/organisms/game-finder/game-finder';
 import { hasAccounts } from '@/libraries/constants/account-service';
 import { getTranslator } from '@/libraries/getters/get-translator';
 import layout from '@/styles/layout.module.scss';
@@ -67,6 +68,10 @@ function SiteHeader() {
 
             <span className={styles.narrow}>{t('site.playOnlineShort')}</span>
           </NavLink>
+
+          <span className={styles.finder}>
+            <GameFinder hasShortcut />
+          </span>
 
           <PointsLink />
 

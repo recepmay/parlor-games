@@ -1,0 +1,60 @@
+@use '@/styles/functions/units' as *;
+
+.panel {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.input {
+  width: 100%;
+  min-height: rem(48);
+  padding: var(--space-2) var(--space-4);
+  border: rem(1) solid var(--color-control-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.count {
+  min-height: 1lh;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: rem(44);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+}
+
+.link:hover,
+.link:focus-visible {
+  background: var(--ink-100);
+}
+
+.title {
+  font-weight: 650;
+}
+
+.category {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}

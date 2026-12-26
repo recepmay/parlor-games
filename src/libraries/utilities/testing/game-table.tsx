@@ -6,7 +6,7 @@ import type { GameProps, GameResult, Level } from '@/types/game';
 
 import { I18nProvider } from '@/libraries/contexts/i18n-context';
 import { randomFromSeed } from '@/libraries/utilities/game/seeded-random';
-import { GAME_PROPS_STUB } from '@/types/game.stubs';
+import { GAME_PROPS_STUB, LOCAL_GAME_PROPS_STUB } from '@/types/game.stubs';
 
 type Choices = Omit<Partial<GameProps>, 'difficulty'> & {
   difficulty?: Level;
@@ -51,7 +51,11 @@ export function sitAt(
   render(
     <StrictMode>
       <I18nProvider>
-        <Game {...GAME_PROPS_STUB} {...choices} onFinish={onFinish} />
+        <Game
+          {...(choices.mode === 'local' ? LOCAL_GAME_PROPS_STUB : GAME_PROPS_STUB)}
+          {...choices}
+          onFinish={onFinish}
+        />
       </I18nProvider>
     </StrictMode>
   );

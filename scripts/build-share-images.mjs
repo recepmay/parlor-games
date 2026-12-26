@@ -13,7 +13,7 @@ const FOLDER = join(OUTPUT, 'share');
 const SIZE = { height: 630, width: 1200 };
 
 /** The dark side of Iris, see `styles/themes/palettes/iris.scss`. */
-const COLOURS = { ground: '#151525', muted: '#cfd0dc', text: '#f3f3f8' };
+const COLOURS = { ground: '#131030', muted: '#cfcaee', text: '#f4f2ff' };
 const CATEGORY_COLOURS = {
   bluff: { ink: '#121122', tile: '#fd9ac6' },
   brain: { ink: '#fff', tile: '#8259db' },

@@ -49,3 +49,22 @@ export function matchesSearch(game: SearchableGame, query: string): boolean {
 
   return words.every((word) => haystack.includes(word));
 }
+
+/** 0 is best: the name starts with it, then a word of the name does, and then everything else. */
+function placeOf({ aka = '', title }: SearchableGame, query: string): number {
+  const text = foldText(query).trim();
+  const names = [title, aka].map(foldText);
+  if (names.some((name) => name.startsWith(text))) return 0;
+  if (names.some((name) => name.includes(` ${text}`))) return 1;
+
+  return names.some((name) => name.includes(text)) ? 2 : 3;
+}
+
+/** The games that fit what somebody typed, those with the words in their name first. */
+export const findGames = <Game extends SearchableGame>(
+  games: readonly Game[],
+  query: string
+): Game[] =>
+  games
+    .filter((game) => matchesSearch(game, query))
+    .toSorted((first, second) => placeOf(first, query) - placeOf(second, query));

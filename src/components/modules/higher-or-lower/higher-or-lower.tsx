@@ -11,8 +11,9 @@ import PlayingCard from '@/components/molecules/playing-card/playing-card';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { useBestScore } from '@/libraries/hooks/game/use-best-score';
 import { useMatchResult } from '@/libraries/hooks/game/use-match-result';
+import { useSideNames } from '@/libraries/hooks/game/use-side-names';
 import { rankLabel } from '@/libraries/utilities/game/cards';
-import { outcomeOf, type Player } from '@/libraries/utilities/game/two-player';
+import { outcomeOf } from '@/libraries/utilities/game/two-player';
 import layout from '@/styles/layout.module.scss';
 
 import {
@@ -33,13 +34,13 @@ import styles from './higher-or-lower.module.scss';
 
 const CARD_NAMES: Record<number, string> = { 11: 'jack', 12: 'queen', 13: 'king', 14: 'ace' };
 
-function HigherOrLower({ mode, onFinish }: GameProps) {
+function HigherOrLower({ mode, onFinish, players }: GameProps) {
   const { t } = useT();
   const playMode = mode === 'local' ? 'local' : 'solo';
   const isLocal = playMode === 'local';
   const [game, setGame] = useState<HigherLowerState>(() => createGame(playMode));
   const { best, submit } = useBestScore(isLocal ? undefined : 'higher-or-lower-streak');
-  const names: Record<Player, string> = { 1: t('common.player1'), 2: t('common.player2') };
+  const names = useSideNames({ isAgainstCpu: false, players });
 
   const describeCard = useCallback(
     (card: HigherLowerState['current']) =>

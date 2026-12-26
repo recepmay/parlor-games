@@ -1,0 +1,114 @@
+@use '@/styles/functions/units' as *;
+
+.root {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, rem(32)));
+  gap: rem(3);
+}
+
+.square {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border: rem(1) solid transparent;
+  border-radius: rem(4);
+  color: #fff;
+  font-size: var(--size-sm);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.empty {
+  border-color: var(--color-border-strong);
+}
+
+.open,
+.clue {
+  color: var(--color-text);
+}
+
+.clue {
+  padding-inline-end: rem(6);
+  place-items: center end;
+  font-size: var(--size-xs);
+  word-spacing: rem(3);
+}
+
+.open {
+  background: var(--ink-100);
+}
+
+.blue {
+  background: var(--color-you);
+}
+
+.ink {
+  background: var(--ink-600);
+  color: var(--color-surface);
+}
+
+.purple {
+  background: var(--grape-500);
+}
+
+.green,
+.yellow {
+  color: var(--on-bright);
+}
+
+.green {
+  background: var(--mint-500);
+}
+
+.yellow {
+  background: var(--sun-500);
+}
+
+/* In the word, but somewhere else. */
+.near {
+  border: rem(2) solid var(--color-accent);
+  color: var(--color-text);
+}
+
+.darkDisc,
+.whiteDisc {
+  border: rem(1) solid var(--ink-500);
+  border-radius: 50%;
+}
+
+/* The discs are black and white in every theme, because the rules name these colours. */
+.darkDisc {
+  background: var(--on-bright);
+}
+
+.whiteDisc {
+  background: #fff;
+}
+
+.marked {
+  outline: rem(2) solid var(--color-text);
+  outline-offset: rem(1);
+}
+
+.caption {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  line-height: 1.4;
+}
