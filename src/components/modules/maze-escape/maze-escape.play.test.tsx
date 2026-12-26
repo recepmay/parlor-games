@@ -10,7 +10,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('a game of Maze Escape', () => {
   it('ends when the time is up, but not while it is paused', () => {
-    const onFinish = sitAt(MazeEscape, { difficulty: 'hard' });
+    const onFinish = sitAt(MazeEscape, { difficulty: 'hard', frameMilliseconds: 80 });
     fireEvent.keyDown(window, { key: 'p' });
     wait(3_000);
     fireEvent.keyDown(window, { key: 'p' });

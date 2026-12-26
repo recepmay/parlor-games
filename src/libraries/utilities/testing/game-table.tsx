@@ -8,7 +8,12 @@ import { I18nProvider } from '@/libraries/contexts/i18n-context';
 import { randomFromSeed } from '@/libraries/utilities/game/seeded-random';
 import { GAME_PROPS_STUB } from '@/types/game.stubs';
 
-type Choices = Omit<Partial<GameProps>, 'difficulty'> & { difficulty?: Level; seed?: number };
+type Choices = Omit<Partial<GameProps>, 'difficulty'> & {
+  difficulty?: Level;
+  /** The time between two pictures. A long match needs far less work on a slower screen. */
+  frameMilliseconds?: number;
+  seed?: number;
+};
 
 /** Any game, also one with five levels. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the props differ only in the level
@@ -31,9 +36,10 @@ const blankContext = (): CanvasRenderingContext2D =>
  */
 export function sitAt(
   Game: Game,
-  { seed = 1, ...choices }: Choices = {}
+  { frameMilliseconds, seed = 1, ...choices }: Choices = {}
 ): Mock<(result: GameResult) => void> {
   vi.useFakeTimers();
+  if (frameMilliseconds) slowDownScreen(frameMilliseconds);
   vi.spyOn(Math, 'random').mockImplementation(randomFromSeed(seed));
 
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(
@@ -51,6 +57,15 @@ export function sitAt(
   );
 
   return onFinish;
+}
+
+/** A screen that shows a new picture less often than a real one. */
+function slowDownScreen(frameMilliseconds: number) {
+  vi.spyOn(window, 'requestAnimationFrame').mockImplementation((showFrame) =>
+    window.setTimeout(() => showFrame(performance.now()), frameMilliseconds)
+  );
+
+  vi.spyOn(window, 'cancelAnimationFrame').mockImplementation((id) => window.clearTimeout(id));
 }
 
 /** A little more than one frame: React shows the last one before the next one is worked out. */
