@@ -1,3 +1,5 @@
+import { stepDuration } from '@/components/modules/pattern-echo/pattern-echo.logic';
+
 import { memoryOf, ONWARDS, type Player } from './player';
 
 /** Holds a key down for the whole run. */
@@ -99,40 +101,55 @@ export const hockeyPlayers: Player = {
   },
 };
 
-const lastSequence = memoryOf<{ isPlaying: boolean; seen: string[] }>(() => ({
-  isPlaying: false,
+const echoMemory = memoryOf<{ isPaused: boolean; seen: string[]; shown: number }>(() => ({
+  isPaused: false,
   seen: [],
+  shown: 1,
 }));
 
-/** Watches the pads light up and plays the same pattern back. */
+/** Waits for the first light, looks once at each light that follows, and plays the pattern back. */
 export const patternPlayer: Player = {
   pace: 50,
   patience: 2_000,
   plays: 'to win',
+  startsAlone: true,
   takeTurn: async (table) => {
-    if (await table.press(/^start$/i)) return;
-    const memory = lastSequence(table);
-    const text = await table.text();
+    const memory = echoMemory(table);
 
-    if (/your turn/i.test(await table.page.locator('aside').first().innerText())) {
-      for (const pad of memory.seen) {
-        await table.press(new RegExp(`^${pad}$`));
-        await table.advance(120);
-      }
-
-      memory.seen = [];
-      memory.isPlaying = false;
-      await table.advance(300);
-
-      return;
+    if (!memory.isPaused) {
+      // On a slow machine a light would be out again before it is looked at.
+      memory.isPaused = true;
+      await table.pause();
+      await table.press(/^start$/i);
     }
 
-    const lit = await table.stage
-      .locator('button[class*="_lit"]')
-      .evaluateAll((pads) => pads[0]?.getAttribute('aria-label') ?? null);
+    const readLight = () =>
+      table.stage
+        .locator('button[class*="_lit"]')
+        .evaluateAll((pads) => pads[0]?.getAttribute('aria-label') ?? null);
 
-    if (lit && !memory.isPlaying) memory.seen.push(lit);
-    memory.isPlaying = lit !== null;
-    if (text === '') await table.advance(100);
+    if (memory.seen.length === 0) {
+      const first = await readLight();
+      if (!first) return;
+      memory.seen.push(first);
+      const step = stepDuration('medium', memory.shown);
+
+      while (memory.seen.length < memory.shown) {
+        await table.advance(step);
+        memory.seen.push((await readLight()) ?? '');
+      }
+
+      await table.advance(step);
+    }
+
+    for (const pad of memory.seen) {
+      await table.press(new RegExp(`^${pad}$`));
+      await table.advance(120);
+    }
+
+    memory.seen = [];
+    memory.shown += 1;
+    // The last pad that was pressed is out again before the next pattern starts.
+    await table.advance(300);
   },
 };

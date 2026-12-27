@@ -15,6 +15,9 @@ import {
 const root = document.documentElement;
 const barColour = () => document.querySelector('meta')?.getAttribute('content');
 
+/** Lets everything that waits for a promise happen. */
+const settle = () => new Promise((resolve) => setTimeout(resolve));
+
 const useLightDevice = () =>
   vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('light') }));
 
@@ -54,11 +57,15 @@ describe('the look of the site', () => {
     expect(root.dataset.theme).toBe('light');
   });
 
-  it('is changed inside one transition where the browser has them', () => {
+  it('is changed inside one transition where the browser has them', async () => {
     const startViewTransition = vi.fn((change: () => void) => {
       change();
 
-      return { ready: Promise.reject(new Error('skipped')) };
+      return {
+        finished: Promise.resolve(),
+        ready: Promise.reject(new Error('skipped')),
+        updateCallbackDone: Promise.resolve(),
+      };
     });
 
     Object.assign(document, { startViewTransition });
@@ -66,6 +73,42 @@ describe('the look of the site', () => {
 
     expect(startViewTransition).toHaveBeenCalledOnce();
     expect(root.dataset.palette).toBe('peony');
+    await settle();
+    Reflect.deleteProperty(document, 'startViewTransition');
+  });
+
+  it('never starts a second transition during the first, and keeps both changes', async () => {
+    const changed = Promise.withResolvers<void>();
+    const finished = Promise.withResolvers<void>();
+    let changeLater = () => {};
+
+    const startViewTransition = vi.fn((change: () => void) => {
+      changeLater = change;
+
+      return {
+        finished: finished.promise,
+        ready: Promise.reject(new Error('skipped')),
+        updateCallbackDone: changed.promise,
+      };
+    });
+
+    Object.assign(document, { startViewTransition });
+    switchPalette('peony', document.body);
+    switchTheme('light', document.body);
+    // The browser makes the first change a moment later.
+    changeLater();
+    changed.resolve();
+    await settle();
+
+    expect(startViewTransition).toHaveBeenCalledOnce();
+    expect(root.dataset).toMatchObject({ palette: 'peony', theme: 'light' });
+
+    finished.resolve();
+    await settle();
+    switchPalette('tide', document.body);
+    expect(startViewTransition).toHaveBeenCalledTimes(2);
+    finished.resolve();
+    await settle();
     Reflect.deleteProperty(document, 'startViewTransition');
   });
 

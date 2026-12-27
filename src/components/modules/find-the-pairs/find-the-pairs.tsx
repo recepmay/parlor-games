@@ -64,6 +64,7 @@ function FindThePairs({ difficulty, onFinish }: GameProps) {
       () =>
         onFinish({
           outcome: 'win',
+          seconds,
           summary: t('play.findThePairs.summary', {
             moves,
             score,

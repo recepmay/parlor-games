@@ -56,6 +56,7 @@ function FifteenPuzzle({ onFinish, progress }: GameProps) {
       () =>
         onFinish({
           outcome: 'win',
+          seconds,
           summary: t('play.fifteenPuzzle.summary', { moves, time: formatClock(seconds) }),
         }),
       FINISH_DELAY_MS

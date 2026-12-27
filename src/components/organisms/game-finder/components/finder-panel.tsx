@@ -4,18 +4,19 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { type FormEvent, type KeyboardEvent, useState } from 'react';
 
-import Icon from '@/components/atoms/icon/icon';
 import Text from '@/components/atoms/text/text';
+import GameLinks from '@/components/molecules/game-links/game-links';
 import { GAMES } from '@/libraries/constants/games';
 import { useT } from '@/libraries/contexts/i18n-context';
 import { focusOnMount } from '@/libraries/utilities/browser/focus';
-import { findGames } from '@/libraries/utilities/catalog/game-search';
+import { closestGames, findGames } from '@/libraries/utilities/catalog/game-search';
 import { parseRecentGames, readRecentSnapshot } from '@/libraries/utilities/progress/recent-games';
 
 import styles from '../game-finder.module.scss';
 
 /** More would not be looked at. The catalog has them all. */
 const MOST_RESULTS = 8;
+const MOST_GUESSES = 3;
 
 export interface FinderPanelProps {
   /** A game was chosen, so the panel can go. */
@@ -30,23 +31,37 @@ function FinderPanel({ onLeave }: FinderPanelProps) {
   const [recent] = useState(() => parseRecentGames(readRecentSnapshot()));
   const isSearching = query.trim() !== '';
 
-  const found = isSearching
-    ? findGames(
-        GAMES.map((game) => ({
-          aka: maybe(`games.${game.slug}.aka`),
-          categoryLabel: t(`categories.${game.category}`),
-          game,
-          modes: game.modes,
-          tagline: t(`games.${game.slug}.tagline`),
-          title: t(`games.${game.slug}.title`),
-        })),
-        query
-      ).map(({ game }) => game)
-    : recent;
+  const searchable = isSearching
+    ? GAMES.map((game) => ({
+        aka: maybe(`games.${game.slug}.aka`),
+        categoryLabel: t(`categories.${game.category}`),
+        game,
+        modes: game.modes,
+        tagline: t(`games.${game.slug}.tagline`),
+        title: t(`games.${game.slug}.title`),
+      }))
+    : [];
+
+  const found = findGames(searchable, query).map(({ game }) => game);
+
+  // With a typing mistake nothing fits, but it is mostly clear what was meant.
+  const closest =
+    isSearching && found.length === 0
+      ? closestGames(searchable, query, MOST_GUESSES).map(({ game }) => game)
+      : [];
+
+  const shown = !isSearching ? recent : found.length > 0 ? found : closest;
+
+  const countLine = () => {
+    if (!isSearching) return recent.length > 0 && t('finder.recent');
+    if (found.length > 0) return t('finder.results', { count: found.length });
+
+    return t(closest.length > 0 ? 'finder.closest' : 'finder.none');
+  };
 
   const openFirst = (event: FormEvent) => {
     event.preventDefault();
-    const [first] = found;
+    const [first] = shown;
     if (!isSearching || !first) return;
     onLeave();
     router.push(`/games/${first.slug}/`);
@@ -74,26 +89,10 @@ function FinderPanel({ onLeave }: FinderPanelProps) {
       </form>
 
       <p className={styles.count} role="status">
-        {isSearching
-          ? found.length === 0
-            ? t('finder.none')
-            : t('finder.results', { count: found.length })
-          : recent.length > 0 && t('finder.recent')}
+        {countLine()}
       </p>
 
-      <ul className={styles.list}>
-        {found.slice(0, MOST_RESULTS).map((game) => (
-          <li key={game.slug}>
-            <Link className={styles.link} href={`/games/${game.slug}`} onClick={onLeave}>
-              <Icon name={game.icon} size={20} />
-
-              <span className={styles.title}>{t(`games.${game.slug}.title`)}</span>
-
-              <span className={styles.category}>{t(`categories.${game.category}`)}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <GameLinks games={shown.slice(0, MOST_RESULTS)} onLeave={onLeave} />
 
       <Text size="sm">
         <Link href="/#games" onClick={onLeave}>

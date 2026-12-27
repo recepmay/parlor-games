@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import Heading from '@/components/atoms/heading/heading';
 import Text from '@/components/atoms/text/text';
 import ButtonLink from '@/components/molecules/button-link/button-link';
@@ -9,11 +11,13 @@ export interface MessageTemplateProps {
   /** The way back to the games. */
   actionLabel: string;
   body: string;
+  /** Between the text and the way back. */
+  children?: ReactNode;
   title: string;
 }
 
 /** A page that only has something to say: that it was not found, or that there is no internet. */
-function MessageTemplate({ actionLabel, body, title }: MessageTemplateProps) {
+function MessageTemplate({ actionLabel, body, children, title }: MessageTemplateProps) {
   return (
     <PageTemplate width="column">
       <div className={styles.root}>
@@ -22,6 +26,8 @@ function MessageTemplate({ actionLabel, body, title }: MessageTemplateProps) {
         </Heading>
 
         <Text tone="muted">{body}</Text>
+
+        {children}
 
         <ButtonLink href="/" icon="back">
           {actionLabel}

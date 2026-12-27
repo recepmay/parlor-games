@@ -69,6 +69,7 @@ function Kings({ onFinish, progress, seed }: GameProps) {
   const kingCount = marks.filter((mark) => mark === 'king').length;
 
   usePuzzleResult({
+    gridSize,
     isAssisted: hints > 0,
     isSolved: solved,
     onFinish,

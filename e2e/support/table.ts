@@ -51,8 +51,23 @@ export class Table {
   }
 
   async advance(milliseconds: number) {
-    if (this.clock === 'own') await this.page.clock.runFor(milliseconds);
-    else await this.page.waitForTimeout(Math.min(milliseconds, 400));
+    if (this.clock === 'real') {
+      await this.page.waitForTimeout(Math.min(milliseconds, 400));
+
+      return;
+    }
+
+    await this.page.clock.runFor(milliseconds);
+
+    // React draws in a message of its own. On a busy machine a test would otherwise look too early.
+    await this.page.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          const { port1, port2 } = new MessageChannel();
+          port1.onmessage = () => resolve();
+          port2.postMessage(null);
+        })
+    );
   }
 
   /** Everything that can be pressed and belongs to playing. */
@@ -139,6 +154,12 @@ export class Table {
   async openSettings() {
     const fold = this.page.getByRole('button', { expanded: false, name: /^Settings/ });
     if (await fold.isVisible()) await fold.click();
+  }
+
+  /** From now on time only passes with `advance`. Before that it also runs by itself. */
+  async pause() {
+    const now = await this.page.evaluate(() => Date.now());
+    await this.page.clock.pauseAt(now + 1_000);
   }
 
   pick<Item>(items: readonly Item[]): Item {

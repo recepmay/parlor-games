@@ -61,6 +61,8 @@ export interface GameProps {
 
 /** What every game reports to the shell when a match ends. */
 export interface GameResult {
+  /** The number of squares along a side, for a game with a choice of grids. */
+  gridSize?: number;
   /** Overrides the default "You won!" / "You lost" headline, for games with no opponent. Already translated. */
   headline?: string;
   /** True when hints or moves taken back helped with it. Such a win is worth less. */
@@ -70,6 +72,8 @@ export interface GameResult {
   outcome: Outcome;
   /** The final score, for games that are played for a score. It is what lets people take turns and compare. */
   score?: number;
+  /** How long it took. The site keeps the best time for each level and grid. */
+  seconds?: number;
   /** Rows of coloured squares that show how it went without giving the answer away. */
   shareGrid?: string;
   /** The result in a few characters, such as "4/6" or "1:23". */

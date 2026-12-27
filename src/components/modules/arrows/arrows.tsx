@@ -107,6 +107,7 @@ function Arrows({ difficulty, onFinish, progress, seed }: GameProps) {
   );
 
   usePuzzleResult({
+    gridSize,
     isAssisted: hints > 0,
     isSolved: solved,
     onFinish,

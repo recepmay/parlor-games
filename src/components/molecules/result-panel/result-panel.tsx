@@ -88,6 +88,7 @@ function ResultPanel({
     <section
       aria-live="polite"
       className={classNames(styles.root, styles[outcome])}
+      data-result-panel
       ref={ref}
       tabIndex={-1}
     >

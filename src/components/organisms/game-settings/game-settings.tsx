@@ -18,6 +18,7 @@ import GameStats from '@/components/molecules/game-stats/game-stats';
 import PlayerModePicker from '@/components/molecules/player-mode-picker/player-mode-picker';
 import RosterSettings from '@/components/molecules/roster-settings/roster-settings';
 import SettingsFold from '@/components/molecules/settings-fold/settings-fold';
+import BestTimes from '@/components/organisms/best-times/best-times';
 import { collectionHref, collectionOf } from '@/libraries/constants/collections';
 import { type GameMeta, type GameSlug, hasLevels } from '@/libraries/constants/games';
 import { hasFiveLevels } from '@/libraries/constants/level-games';
@@ -172,6 +173,12 @@ function GameSettings({
           />
 
           <WinRate record={record} slug={game.slug} />
+
+          <BestTimes
+            className={styles.winRate}
+            level={hasLevels(game, mode) ? difficulty : undefined}
+            slug={game.slug}
+          />
 
           {canHaveStars(game) && <StarGoal hasLevels={hasLevels(game, mode)} slug={game.slug} />}
         </ControlField>

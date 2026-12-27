@@ -81,6 +81,7 @@ function Nonogram({ difficulty, onFinish, progress }: GameProps) {
       () =>
         onFinish({
           outcome: 'win',
+          seconds,
           summary: t('play.nonogram.summary', { size, time: formatClock(seconds) }),
         }),
       FINISH_DELAY_MS

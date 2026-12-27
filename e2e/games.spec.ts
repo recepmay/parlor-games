@@ -6,7 +6,7 @@ import { type GameMeta, GAMES } from '@/libraries/constants/games';
 
 import { PLAYERS } from './players';
 import { DEFAULT_PACE, DEFAULT_PATIENCE } from './players/player';
-import { collectErrors, expectNoSidewaysScroll } from './support/checks';
+import { collectErrors, expectNoSidewaysScroll, expectRoomAroundMessage } from './support/checks';
 import { Table } from './support/table';
 
 /** The first thing that has to be pressed in many games. */
@@ -29,6 +29,7 @@ async function playToTheEnd(table: Table) {
   }
 
   await expect(table.result, 'the game ends with a result').toBeVisible();
+  await expectRoomAroundMessage(table.page);
   // Whatever still moves comes to rest.
   await table.advance(2_000);
 }

@@ -110,6 +110,7 @@ function Sudoku({ difficulty, onFinish, progress }: GameProps) {
           ? {
               isAssisted: nextHints > 0,
               outcome: 'win',
+              seconds,
               summary: t('play.sudoku.summaryWon', {
                 mistakes: nextMistakes,
                 time: formatClock(seconds),

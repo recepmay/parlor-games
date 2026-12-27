@@ -31,6 +31,8 @@ jobs:
   end-to-end:
     runs-on: ubuntu-latest
     strategy:
+      # One part that fails must not hide what the others find.
+      fail-fast: false
       matrix:
         part: [1, 2, 3]
     steps:

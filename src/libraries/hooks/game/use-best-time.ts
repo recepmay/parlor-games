@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from 'react';
 
-const storageKeyFor = (key: string) => `bentolino:best-time:${key}`;
+import { keepBestTime, readBestTime } from '@/libraries/utilities/progress/best-times';
 
 /**
  * The lowest time ever reached for a key, kept in localStorage. It is the counterpart of
@@ -10,7 +10,10 @@ const storageKeyFor = (key: string) => `bentolino:best-time:${key}`;
  * the previous best. Without a key nothing is kept.
  */
 export function useBestTime(key: string | undefined) {
-  const [best, setBest] = useState<null | number>(() => (key === undefined ? null : readBest(key)));
+  const [best, setBest] = useState<null | number>(() =>
+    key === undefined ? null : readBestTime(key)
+  );
+
   const bestRef = useRef(best);
 
   const submit = useCallback(
@@ -18,12 +21,7 @@ export function useBestTime(key: string | undefined) {
       if (key === undefined || (bestRef.current !== null && time >= bestRef.current)) return false;
       bestRef.current = time;
       setBest(time);
-
-      try {
-        window.localStorage.setItem(storageKeyFor(key), String(time));
-      } catch {
-        // Private mode or a full disk: the best time only lasts for this visit.
-      }
+      keepBestTime(key, time);
 
       return true;
     },
@@ -31,16 +29,4 @@ export function useBestTime(key: string | undefined) {
   );
 
   return { best, submit };
-}
-
-function readBest(key: string): null | number {
-  try {
-    const stored = window.localStorage.getItem(storageKeyFor(key));
-    if (stored === null) return null;
-    const parsed = Number(stored);
-
-    return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
-  } catch {
-    return null;
-  }
 }

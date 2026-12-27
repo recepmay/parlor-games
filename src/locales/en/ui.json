@@ -379,8 +379,8 @@
     }
   },
   "notFound": {
-    "title": "That game isn't here",
-    "body": "The page you asked for doesn't exist. Head back to the full list and pick another game.",
+    "title": "This page isn't here",
+    "body": "The address may be old or have a typing mistake in it.",
     "cta": "See all games"
   },
   "race": {
@@ -825,7 +825,8 @@
       "rules": [
         "Open squares to clear the field. A number tells you how many of the eight squares around it hold a mine.",
         "Your first click is always safe and opens an area.",
-        "Right-click a square, or turn on flag mode on a phone, to flag a mine you have found.",
+        "Right-click a square, or hold it with a finger, to flag a mine you have found. Flag mode does the same with every press.",
+        "When a number has all its flags, press it to open the other squares around it.",
         "Open every safe square to win. Open a mine and you lose."
       ],
       "note": "Easy has 8 mines on an 8 by 8 field, medium 16 on 10 by 10 and hard 30 on 12 by 12.",
@@ -1178,6 +1179,7 @@
       "tagline": "Only your own colour gets through.",
       "rules": [
         "Your gem drops all the time. Press Space or the up arrow, or tap the field or the Jump button, to make it hop.",
+        "You can also go by the signs: a bar, a triangle, a cross, or none at all.",
         "Rings, crosses and sliding bars are made of beads in four colours. The gem only passes through the colour it has.",
         "Fly through the small colour wheel before each obstacle to change your colour.",
         "Touching another colour, or falling off the bottom of the field, ends the run. Pass enough obstacles to win."
@@ -2245,11 +2247,20 @@
       "mines": "Mines",
       "flagsLeft": "Flags left: {count}",
       "boardLabel": "The minefield.",
-      "cell": "Row {row}, column {column}",
+      "cell": "Row {row}, column {column}, {state}",
       "flagMode": "Flag mode",
-      "hint": "Right-click or use flag mode to mark a mine.",
+      "hint": "Hold or right-click a square to flag it.",
       "boom": "You opened a mine.",
-      "cleared": "You cleared the field."
+      "cleared": "You cleared the field in {time}.",
+      "time": "Time",
+      "keys": "Arrow keys move, Enter opens and F places a flag.",
+      "state": {
+        "closed": "closed",
+        "flag": "flag",
+        "mine": "mine",
+        "near": "{count} {count:mine|mines} near",
+        "open": "open"
+      }
     },
     "snakeRun": {
       "title": "Apples",
@@ -4206,6 +4217,15 @@
     "recent": "Your last games",
     "results": "{count} {count:game|games}",
     "none": "No game fits. Try another word.",
-    "all": "See all games"
+    "all": "See all games",
+    "closest": "Did you mean one of these?"
+  },
+  "bestTime": {
+    "beaten": "Your best was {time}.",
+    "kept": "Your best is {time}.",
+    "one": "Best time: {time}.",
+    "many": "Best times: {times}.",
+    "entry": "{size} by {size} in {time}",
+    "new": "New best time!"
   }
 }

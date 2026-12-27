@@ -1,5 +1,6 @@
 import { isObject, isText } from '@/libraries/utilities/data/type-guards';
 import { ACTIVITY_KEY } from '@/libraries/utilities/progress/activity';
+import { BEST_TIME_PREFIX } from '@/libraries/utilities/progress/best-times';
 import { DAILY_ARCHIVE_KEY } from '@/libraries/utilities/progress/daily-archive';
 import { DAILY_DONE_KEY, DAILY_SCORES_KEY } from '@/libraries/utilities/progress/daily-challenge';
 import { FAVOURITES_KEY } from '@/libraries/utilities/progress/favourite-games';
@@ -14,7 +15,6 @@ import { STARS_KEY } from '@/libraries/utilities/progress/stars';
  */
 const RECORD_PREFIX = 'bentolino:record:';
 const BEST_SCORE_PREFIX = 'bentolino:best:';
-const BEST_TIME_PREFIX = 'bentolino:best-time:';
 
 /** As many as `activity.ts` and `scorecard.ts` keep. */
 const MOST_LATEST = 20;

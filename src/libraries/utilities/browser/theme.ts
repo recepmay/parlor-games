@@ -92,25 +92,36 @@ const shownLook = (): Look => {
 
 /** Keeps a choice of brightness and shows it, see `changeLook`. */
 export const switchTheme = (choice: ThemeChoice, origin: Element): void =>
-  changeLook(THEME_KEY, choice, { ...shownLook(), theme: themeOf(choice) }, origin);
+  changeLook(THEME_KEY, choice, { theme: themeOf(choice) }, origin);
 
 /** Keeps a choice of colours and shows them, see `changeLook`. */
 export const switchPalette = (palette: Palette, origin: Element): void =>
-  changeLook(PALETTE_KEY, palette, { ...shownLook(), palette }, origin);
+  changeLook(PALETTE_KEY, palette, { palette }, origin);
+
+/** The change that is being shown at the moment. */
+let runningChange: null | ViewTransition = null;
 
 /**
  * Keeps a choice and changes the page to it. The new colours open as a circle from the given element.
  * Everything changes in one picture, so no part of the page is ever behind the others. Without that
- * ability, or for people who asked for less motion, the change is immediate.
+ * ability, or for people who asked for less motion, the change is immediate. It is
+ * too while an earlier circle still opens: two at the same time can crash the tab in Chrome.
  */
-function changeLook(key: string, value: string, look: Look, origin: Element): void {
+function changeLook(key: string, value: string, look: Partial<Look>, origin: Element): void {
   const change = () => {
-    applyLook(look);
+    applyLook({ ...shownLook(), ...look });
     writeStoredText(key, value);
   };
 
   if (!('startViewTransition' in document) || wantsLessMotion()) {
     change();
+
+    return;
+  }
+
+  if (runningChange) {
+    // After the first change, because this one adds to it.
+    void runningChange.updateCallbackDone.then(change, change);
 
     return;
   }
@@ -126,9 +137,17 @@ function changeLook(key: string, value: string, look: Look, origin: Element): vo
 
   const circle = (radius: number) => `circle(${radius}px at ${centreX}px ${centreY}px)`;
 
-  document
-    .startViewTransition(change)
-    .ready.then(() => {
+  const transition = document.startViewTransition(change);
+  runningChange = transition;
+
+  const forget = () => {
+    runningChange = null;
+  };
+
+  void transition.finished.then(forget, forget);
+
+  transition.ready
+    .then(() => {
       document.documentElement.animate(
         { clipPath: [circle(0), circle(farthestCorner)] },
         {
@@ -139,6 +158,6 @@ function changeLook(key: string, value: string, look: Look, origin: Element): vo
       );
     })
     .catch(() => {
-      // Pressed again before the last change was done, or the tab is hidden. The theme is set anyway.
+      // The tab is hidden, for example. The theme is set anyway.
     });
 }

@@ -37,7 +37,7 @@
 .wires {
   display: grid;
   grid-template-columns: repeat(var(--wire-count), minmax(0, 1fr));
-  gap: var(--space-3);
+  gap: clamp(#{rem(3)}, 1.5vw, var(--space-3));
   width: 100%;
   max-width: min(rem(608), var(--board-height));
   margin-inline: auto;
@@ -47,7 +47,8 @@
   display: grid;
   place-items: end center;
   min-height: rem(144);
-  padding: var(--space-2);
+  padding-block: var(--space-2);
+  padding-inline: 0;
   border: rem(2) solid var(--color-text);
   border-radius: var(--radius-md);
   color: var(--color-text);
@@ -64,11 +65,19 @@
   outline-offset: rem(2);
 }
 
-.wireNumber {
-  min-width: var(--size-lg);
-  padding: var(--space-1);
+/* The name of the colour stands on the wire, for people who cannot tell the colours apart. */
+.wireTag {
+  display: grid;
+  justify-items: center;
+  padding: rem(2);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
+  font-size: var(--size-xs);
+  line-height: 1.2;
+}
+
+.wireNumber {
+  font-size: var(--size-md);
   font-weight: 800;
 }
 

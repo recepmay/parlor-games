@@ -26,35 +26,3 @@
   color: var(--color-text-muted);
   font-size: var(--size-sm);
 }
-
-.list {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.link {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: rem(44);
-  padding-inline: var(--space-3);
-  border-radius: var(--radius-md);
-  text-decoration: none;
-}
-
-.link:hover,
-.link:focus-visible {
-  background: var(--ink-100);
-}
-
-.title {
-  font-weight: 650;
-}
-
-.category {
-  color: var(--color-text-muted);
-  font-size: var(--size-sm);
-}

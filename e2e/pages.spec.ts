@@ -46,6 +46,12 @@ test('an address that does not exist leads back to the games', async ({ page }) 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/100 games/);
 });
 
+test('a typing mistake in the address of a game leads to that game', async ({ page }) => {
+  await page.goto('/games/minesweper/');
+  await page.getByRole('link', { name: 'Minesweeper' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Minesweeper');
+});
+
 test('the main menu leads to every part of the site', async ({ page }) => {
   await page.goto('/');
   const menu = page.getByRole('navigation', { name: 'Main' });

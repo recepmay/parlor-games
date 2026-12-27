@@ -95,6 +95,25 @@ export function reveal(field: Field, row: number, column: number): Field {
   return next;
 }
 
+/**
+ * Opens everything around a number that has all its flags. The other squares have to be safe then,
+ * unless a flag is wrong. Returns the same field when there is nothing to open.
+ */
+export function revealAround(field: Field, row: number, column: number): Field {
+  const cell = field[row]?.[column];
+  if (!cell?.revealed || cell.adjacent === 0) return field;
+  const around = neighboursOf(field, row, column);
+
+  const cellOf = ([aroundRow, aroundColumn]: [number, number]) =>
+    (field[aroundRow] as Cell[])[aroundColumn] as Cell;
+
+  if (around.filter((place) => cellOf(place).flagged).length !== cell.adjacent) return field;
+
+  return around
+    .filter((place) => !cellOf(place).flagged && !cellOf(place).revealed)
+    .reduce((opened, place) => reveal(opened, ...place), field);
+}
+
 export function toggleFlag(field: Field, row: number, column: number): Field {
   return field.map((cells, rowIndex) =>
     cells.map((cell, columnIndex) =>

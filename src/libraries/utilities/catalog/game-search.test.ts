@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { findGames, foldText, matchesSearch, type SearchableGame } from './game-search';
+import {
+  closestGames,
+  findGames,
+  foldText,
+  matchesSearch,
+  type SearchableGame,
+} from './game-search';
 
 const CHESS_LIKE: SearchableGame = {
   categoryLabel: 'Brain',
@@ -70,5 +76,34 @@ describe('findGames', () => {
     ).map(({ title }) => title);
 
     expect(titles).toEqual(['Word Chain', 'Fill the Word', 'Crossword', 'Letters']);
+  });
+});
+
+describe('closestGames', () => {
+  const games = [
+    { title: 'Minesweeper' },
+    { title: 'Sudoku' },
+    { title: 'Tic-Tac-Toe' },
+    { aka: 'Othello', title: 'Reversi' },
+    { title: 'Find the Pairs' },
+  ];
+
+  const titlesFor = (text: string) => closestGames(games, text, 3).map(({ title }) => title);
+
+  it.each([
+    ['minesweper', 'Minesweeper'],
+    ['sudoko', 'Sudoku'],
+    ['tictactoe', 'Tic-Tac-Toe'],
+    ['otello', 'Reversi'],
+    ['find-pairs', 'Find the Pairs'],
+    ['play-sudoku-online', 'Sudoku'],
+  ])('takes %s for %s', (typed, title) => {
+    expect(titlesFor(typed)[0]).toBe(title);
+  });
+
+  it('suggests nothing for something else, or for almost nothing', () => {
+    expect(titlesFor('privacy-settings')).toEqual([]);
+    expect(titlesFor('su')).toEqual([]);
+    expect(titlesFor('')).toEqual([]);
   });
 });

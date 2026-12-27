@@ -33,6 +33,42 @@ test('a puzzle that was closed halfway goes on where it was', async ({ page }) =
   await expect(page.getByText('Continue').first()).toBeVisible();
 });
 
+test('a faster solution is a new best time, and stays with the game', async ({ page }) => {
+  const key = 'bentolino:best-time:find-the-pairs-medium';
+  await page.addInitScript((name) => {
+    if (localStorage.getItem(name) === null) localStorage.setItem(name, '3599');
+  }, key);
+  const table = new Table(page, 'find-the-pairs');
+  await table.open();
+
+  for (let turn = 0; turn < 200 && !(await table.isOver()); turn++) {
+    await PLAYERS['find-the-pairs'].takeTurn(table, turn);
+    await table.advance(PLAYERS['find-the-pairs'].pace ?? 450);
+  }
+
+  await expect(table.result).toContainText('New best time!');
+  await expect(table.result).toContainText('Your best was 59:59.');
+  const seconds = await page.evaluate((name) => Number(localStorage.getItem(name)), key);
+  expect(seconds).toBeGreaterThan(0);
+  expect(seconds).toBeLessThan(3599);
+  await table.openSettings();
+  await expect(page.getByText(/^Best time: \d/)).toBeVisible();
+});
+
+test('a square is flagged by holding it with a finger', async ({ page }) => {
+  await page.goto('/games/minesweeper/');
+  const field = page.getByRole('group', { name: 'The minefield.' });
+  await field.getByRole('button').first().click();
+  const closed = field.getByRole('button', { name: /, closed$/ }).first();
+  const place = (await closed.getAttribute('aria-label'))?.replace(', closed', '') ?? '';
+  const square = field.getByRole('button', { name: new RegExp(`^${place},`) });
+  await square.dispatchEvent('pointerdown', { pointerType: 'touch' });
+  await expect(square).toHaveAccessibleName(`${place}, flag`);
+  await square.dispatchEvent('pointerup', { pointerType: 'touch' });
+  await square.dispatchEvent('click');
+  await expect(square).toHaveAccessibleName(`${place}, flag`);
+});
+
 test('a move can be taken back', async ({ page }) => {
   const table = new Table(page, 'four-in-a-row');
   await table.open();

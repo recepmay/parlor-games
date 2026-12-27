@@ -42,25 +42,33 @@ const SECTION_ANGLE = FULL_TURN / COLOR_COUNT;
 const BALL_OUTLINE_WIDTH = 2;
 /** From one bead of a ring to the next, in beads. */
 const BEAD_SPACING = 0.95;
+/** How far a sign reaches from its middle, of the width it stands on. */
+const SIGN_SHARE = 0.28;
+const SIGN_LINE_WIDTH = 2.2;
 
 const COLORS = {
   flame: ['--flame-500', '#ff7a45'],
   grape: ['--grape-300', '#c1b1fc'],
+  ink: ['--on-bright', '#120e2b'],
   mint: ['--mint-500', '#21c08b'],
   outline: ['--ink-900', '#14112e'],
   sky: ['--color-surface-sunken', '#181536'],
   sun: ['--sun-500', '#ffc21a'],
 } as const;
 
+/** What the obstacles are drawn with. The colours are in the order the game numbers them. */
+interface Paint {
+  colors: string[];
+  /** For the sign on each colour. */
+  ink: string;
+}
+
 type Palette = Record<keyof typeof COLORS, string>;
 
-/** The four colours in the order the game numbers them. */
-const sectionColors = (palette: Palette) => [
-  palette.grape,
-  palette.mint,
-  palette.sun,
-  palette.flame,
-];
+const paintOf = (palette: Palette): Paint => ({
+  colors: [palette.grape, palette.mint, palette.sun, palette.flame],
+  ink: palette.ink,
+});
 
 function ColorGates({ difficulty, onFinish, seed }: LevelGameProps) {
   const { t } = useT();
@@ -85,18 +93,18 @@ function ColorGates({ difficulty, onFinish, seed }: LevelGameProps) {
     if (!scene) return;
     const { colors, context } = scene;
     const current = play.current;
-    const quarters = sectionColors(colors);
+    const paint = paintOf(colors);
     context.fillStyle = colors.sky;
     context.fillRect(0, 0, FIELD_WIDTH, FIELD_HEIGHT);
 
     for (const obstacle of current.obstacles) {
-      drawObstacle(context, obstacle, obstacle.y - current.cameraTop, quarters);
+      drawObstacle(context, obstacle, obstacle.y - current.cameraTop, paint);
       if (!obstacle.switcherTaken)
-        drawSwitcher(context, obstacle.switcherY - current.cameraTop, quarters);
+        drawSwitcher(context, obstacle.switcherY - current.cameraTop, paint);
     }
 
     const ballCenterY = current.ballY - current.cameraTop;
-    context.fillStyle = quarters[current.color] as string;
+    context.fillStyle = paint.colors[current.color] as string;
     context.strokeStyle = colors.outline;
     context.lineWidth = BALL_OUTLINE_WIDTH;
     context.beginPath();
@@ -107,6 +115,7 @@ function ColorGates({ difficulty, onFinish, seed }: LevelGameProps) {
     context.closePath();
     context.fill();
     context.stroke();
+    drawSign(context, paint, current.color, CENTER_X, ballCenterY, BALL_RADIUS * 2);
   };
 
   useEffect(() => {
@@ -191,7 +200,7 @@ function drawBars(
   context: CanvasRenderingContext2D,
   centerY: number,
   offset: number,
-  colors: string[]
+  paint: Paint
 ) {
   const segmentWidth = FIELD_WIDTH / COLOR_COUNT;
 
@@ -199,7 +208,8 @@ function drawBars(
   for (let segment = -COLOR_COUNT; segment < COLOR_COUNT * 2; segment++) {
     const left = segment * segmentWidth + offset;
     const wrapped = ((left % FIELD_WIDTH) + FIELD_WIDTH) % FIELD_WIDTH;
-    context.fillStyle = colors[((segment % COLOR_COUNT) + COLOR_COUNT) % COLOR_COUNT] as string;
+    const index = ((segment % COLOR_COUNT) + COLOR_COUNT) % COLOR_COUNT;
+    context.fillStyle = paint.colors[index] as string;
     context.fillRect(wrapped, centerY - BARS.thickness / 2, segmentWidth, BARS.thickness);
     context.fillRect(
       wrapped - FIELD_WIDTH,
@@ -207,6 +217,12 @@ function drawBars(
       segmentWidth,
       BARS.thickness
     );
+
+    for (const part of [0.2, 0.5, 0.8]) {
+      const markX = wrapped + segmentWidth * part;
+      drawSign(context, paint, index, markX, centerY, BARS.thickness);
+      drawSign(context, paint, index, markX - FIELD_WIDTH, centerY, BARS.thickness);
+    }
   }
 }
 
@@ -214,14 +230,16 @@ function drawCross(
   context: CanvasRenderingContext2D,
   centerY: number,
   turned: number,
-  colors: string[]
+  paint: Paint
 ) {
-  colors.forEach((color, arm) => {
+  paint.colors.forEach((color, arm) => {
     context.save();
     context.translate(CENTER_X, centerY);
     context.rotate(turned + arm * SECTION_ANGLE);
     context.fillStyle = color;
     context.fillRect(0, -CROSS.thickness / 2, CROSS.length, CROSS.thickness);
+    for (const part of [0.4, 0.8])
+      drawSign(context, paint, arm, CROSS.length * part, 0, CROSS.thickness);
     context.restore();
   });
 }
@@ -230,14 +248,14 @@ function drawObstacle(
   context: CanvasRenderingContext2D,
   obstacle: Obstacle,
   centerY: number,
-  colors: string[]
+  paint: Paint
 ) {
   switch (obstacle.kind) {
     case 'bars':
-      drawBars(context, centerY, obstacle.angle, colors);
+      drawBars(context, centerY, obstacle.angle, paint);
       break;
     case 'cross':
-      drawCross(context, centerY, obstacle.angle, colors);
+      drawCross(context, centerY, obstacle.angle, paint);
       break;
     case 'double-ring':
       drawRingSections(
@@ -246,7 +264,7 @@ function drawObstacle(
         obstacle.angle,
         DOUBLE_RING.outer.radius,
         DOUBLE_RING.outer.thickness,
-        colors
+        paint
       );
       drawRingSections(
         context,
@@ -254,11 +272,11 @@ function drawObstacle(
         -obstacle.angle,
         DOUBLE_RING.inner.radius,
         DOUBLE_RING.inner.thickness,
-        colors
+        paint
       );
       break;
     case 'ring':
-      drawRingSections(context, centerY, obstacle.angle, RING.radius, RING.thickness, colors);
+      drawRingSections(context, centerY, obstacle.angle, RING.radius, RING.thickness, paint);
       break;
   }
 }
@@ -269,31 +287,68 @@ function drawRingSections(
   turned: number,
   radius: number,
   thickness: number,
-  colors: string[]
+  paint: Paint
 ) {
   const middle = radius - thickness / 2;
   const beadsPerSection = Math.round((middle * SECTION_ANGLE) / (thickness * BEAD_SPACING));
 
-  colors.forEach((color, section) => {
-    context.fillStyle = color;
-
+  paint.colors.forEach((color, section) => {
     for (let bead = 0; bead < beadsPerSection; bead++) {
       const angle = turned + (section + (bead + 0.5) / beadsPerSection) * SECTION_ANGLE;
+      const beadX = CENTER_X + Math.cos(angle) * middle;
+      const beadY = centerY + Math.sin(angle) * middle;
+      context.fillStyle = color;
       context.beginPath();
-      context.arc(
-        CENTER_X + Math.cos(angle) * middle,
-        centerY + Math.sin(angle) * middle,
-        thickness / 2,
-        0,
-        FULL_TURN
-      );
+      context.arc(beadX, beadY, thickness / 2, 0, FULL_TURN);
       context.fill();
+      drawSign(context, paint, section, beadX, beadY, thickness);
     }
   });
 }
 
-function drawSwitcher(context: CanvasRenderingContext2D, centerY: number, colors: string[]) {
-  colors.forEach((color, section) => {
+/** Each colour also has a sign: none, a bar, a triangle or a cross. So nobody has to tell colours apart. */
+function drawSign(
+  context: CanvasRenderingContext2D,
+  paint: Paint,
+  index: number,
+  centerX: number,
+  centerY: number,
+  space: number
+) {
+  const reach = space * SIGN_SHARE;
+  context.save();
+  context.fillStyle = paint.ink;
+  context.strokeStyle = paint.ink;
+  context.lineWidth = SIGN_LINE_WIDTH;
+  context.beginPath();
+
+  switch (index) {
+    // The first colour is the plain one.
+    case 0:
+      break;
+    case 1:
+      context.fillRect(centerX - reach, centerY - reach * 0.4, reach * 2, reach * 0.8);
+      break;
+    case 2:
+      context.moveTo(centerX, centerY - reach);
+      context.lineTo(centerX + reach, centerY + reach * 0.8);
+      context.lineTo(centerX - reach, centerY + reach * 0.8);
+      context.closePath();
+      context.fill();
+      break;
+    default:
+      context.moveTo(centerX - reach * 0.8, centerY - reach * 0.8);
+      context.lineTo(centerX + reach * 0.8, centerY + reach * 0.8);
+      context.moveTo(centerX + reach * 0.8, centerY - reach * 0.8);
+      context.lineTo(centerX - reach * 0.8, centerY + reach * 0.8);
+      context.stroke();
+  }
+
+  context.restore();
+}
+
+function drawSwitcher(context: CanvasRenderingContext2D, centerY: number, paint: Paint) {
+  paint.colors.forEach((color, section) => {
     context.fillStyle = color;
     context.beginPath();
     context.moveTo(CENTER_X, centerY);

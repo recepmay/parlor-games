@@ -24,6 +24,11 @@
   font-weight: 800;
   color: var(--ink-950);
   cursor: pointer;
+
+  /* Holding a square places a flag, and not the menu or the magnifier of the phone. */
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .cell:hover:not(.open) {

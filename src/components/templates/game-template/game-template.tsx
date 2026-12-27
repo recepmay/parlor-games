@@ -1,7 +1,7 @@
 'use client';
 
 import classNames from 'classnames';
-import { type MouseEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import type { RoomController, RoomState } from '@/libraries/hooks/online/use-room-session';
 import type { GameResult, Level, PlayMode } from '@/types/game';
@@ -34,8 +34,10 @@ import { useScrollKeyGuard } from '@/libraries/hooks/browser/use-scroll-key-guar
 import { useRoundResult } from '@/libraries/hooks/game/use-round-result';
 import { type RunAward, useRunRewards } from '@/libraries/hooks/game/use-run-rewards';
 import { useTableScore } from '@/libraries/hooks/progress/use-table-score';
+import { formatClock } from '@/libraries/utilities/game/clock';
 import { freshSeed } from '@/libraries/utilities/game/seeded-random';
 import { buildChatLines } from '@/libraries/utilities/online/chat-lines';
+import { judgeTime } from '@/libraries/utilities/progress/best-times';
 import { canBeChallenge } from '@/libraries/utilities/progress/challenge-link';
 import { rememberRecentGame } from '@/libraries/utilities/progress/recent-games';
 import { forgetSavedRun, savedRunOf } from '@/libraries/utilities/progress/saved-run';
@@ -85,6 +87,7 @@ function GameTemplate({ fixedRun, room, slug }: GameTemplateProps) {
   }, []);
 
   // An unfinished run of this game goes on at the next visit. A run that is fixed keeps its own steps.
+  const momentRef = useRef<HTMLDivElement>(null);
   const canBeSaved = !fixedRun && !room && mode !== 'party';
 
   const savedRun = useMemo(
@@ -159,8 +162,25 @@ function GameTemplate({ fixedRun, room, slug }: GameTemplateProps) {
   const isAtTable = isShared && !room && !fixedRun;
   const { clearScore, countMatch, score: tableScore } = useTableScore(roster);
 
+  /** Adds what the time says, for somebody who plays alone. A puzzle that others get too has its own list. */
+  const withBestTime = (reported: GameResult): GameResult => {
+    if (isShared || isOnline || fixedRun) return reported;
+    const verdict = judgeTime(reported, { level: hasLevelChoice ? difficulty : undefined, slug });
+    if (!verdict || verdict.earlier === null) return reported;
+
+    const line = t(verdict.isBeaten ? 'bestTime.beaten' : 'bestTime.kept', {
+      time: formatClock(verdict.earlier),
+    });
+
+    return {
+      ...reported,
+      ...(verdict.isBeaten && { isNewBest: true }),
+      summary: [reported.summary, line].filter(Boolean).join(' '),
+    };
+  };
+
   const finishRun = (reported: GameResult) => {
-    const judged = fixedRun?.judge?.(reported) ?? reported;
+    const judged = fixedRun?.judge?.(reported) ?? withBestTime(reported);
     if (!handleFinish(judged)) return;
     if (isAtTable) countMatch(judged);
     if (canBeSaved) forgetSavedRun(slug);
@@ -232,7 +252,7 @@ function GameTemplate({ fixedRun, room, slug }: GameTemplateProps) {
       if (winner) return t('room.watchedWin', { name: winner.name });
     }
 
-    if (isNewBest) return t('result.newBest');
+    if (isNewBest) return t(result?.seconds === undefined ? 'result.newBest' : 'bestTime.new');
 
     if (!isShared) return t(`result.${outcome}`);
     const [first, second] = roster;
@@ -328,7 +348,10 @@ function GameTemplate({ fixedRun, room, slug }: GameTemplateProps) {
 
                 {/* Beside the board one place of a fixed height for both, so that nothing moves. Above it,
                     only the info: the result comes below the board. */}
-                <div className={classNames(styles.moment, result && styles.momentDone)}>
+                <div
+                  className={classNames(styles.moment, result && styles.momentDone)}
+                  ref={momentRef}
+                >
                   <RoundInfo goal={fixedRun?.goal} slotRef={setInfoTarget} />
 
                   {result && tone && (
@@ -421,6 +444,7 @@ function GameTemplate({ fixedRun, room, slug }: GameTemplateProps) {
 
       {isAnnounced && tone && tone !== 'draw' && (
         <OutcomeToast
+          besideRef={momentRef}
           key={runId}
           subtitle={isShared ? result.summary : (milestone ?? result.headline)}
           title={isShared || result.isNewBest ? headline : t(`result.banner.${tone}`)}

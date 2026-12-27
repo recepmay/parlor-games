@@ -9,6 +9,9 @@
   inset-block-start: var(--space-5);
   inset-inline: var(--space-4);
   z-index: 30;
+
+  /* The room that is always left between the message and the result. */
+  padding-block-end: var(--space-4);
   display: flex;
   justify-content: center;
   pointer-events: none;

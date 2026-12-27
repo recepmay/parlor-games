@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { render } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import OutcomeToast from './outcome-toast';
@@ -24,5 +24,28 @@ describe('OutcomeToast', () => {
 
     expect(getByText('You won!')).toBeInTheDocument();
     expect(getByText('2 – 1')).toBeInTheDocument();
+  });
+
+  it('makes room for a result that comes close while the page is scrolled', () => {
+    const place = document.createElement('div');
+    const result = place.appendChild(document.createElement('section'));
+
+    const resultAt = (top: number) =>
+      vi.spyOn(result, 'getBoundingClientRect').mockReturnValue(new DOMRect(-10, top, 300, 100));
+
+    resultAt(500);
+
+    const { container } = render(
+      <OutcomeToast {...OUTCOME_TOAST_STUB} besideRef={{ current: place }} />
+    );
+
+    const message = container.firstElementChild as HTMLElement;
+    expect(message.style.insetBlockStart).toBe('');
+    resultAt(-50);
+    fireEvent.scroll(window);
+    expect(message.style.insetBlockStart).toBe('50px');
+    resultAt(500);
+    fireEvent.scroll(window);
+    expect(message.style.insetBlockStart).toBe('');
   });
 });

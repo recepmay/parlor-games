@@ -198,7 +198,11 @@ function WireCutter({ difficulty, onFinish }: GameProps) {
               onClick={() => setGame((current) => cutWire(current, position))}
               type="button"
             >
-              <span className={styles.wireNumber}>{position + 1}</span>
+              <span className={styles.wireTag}>
+                <span className={styles.wireNumber}>{position + 1}</span>
+
+                {colourName(wire.colour)}
+              </span>
             </button>
           );
         })}

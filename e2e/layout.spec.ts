@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 
-import { expectNoSidewaysScroll } from './support/checks';
+import { expectNoSidewaysScroll, expectRoomAroundMessage } from './support/checks';
 
 /** Both sides of every step in the width of the header, and the usual sizes of phones and tablets. */
 const WIDTHS = [
@@ -64,3 +64,48 @@ test('the arrows on a phone stand the way they point', async ({ page }) => {
   expect(south.x + south.width).toBeLessThanOrEqual(east.x);
   expect(Math.min(north.width, north.height)).toBeGreaterThanOrEqual(44);
 });
+
+/** With the rules unfolded, the result can be anywhere on the screen, also right at the top. */
+const SCREENS = [
+  { height: 568, width: 320 },
+  { height: 700, width: 360 },
+  { height: 844, width: 390 },
+  { height: 360, width: 740 },
+  { height: 1024, width: 768 },
+  { height: 768, width: 1366 },
+];
+
+for (const screen of SCREENS) {
+  for (const share of [0, 0.85, 0.9, 1]) {
+    const place = `${screen.width} by ${screen.height}, scrolled ${share * 100}%`;
+
+    test(`the message and the result stay apart at ${place}`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name === 'phone', 'the sizes are the same there');
+      await page.setViewportSize(screen);
+      await page.goto('/games/hangman/');
+      const start = page.getByRole('button', { name: /^start/i });
+      if (await start.count()) await start.click();
+
+      await page.evaluate((part) => {
+        for (const fold of document.querySelectorAll('main details:last-of-type'))
+          (fold as HTMLDetailsElement).open = true;
+        document.documentElement.style.scrollBehavior = 'auto';
+        window.scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * part);
+      }, share);
+
+      const result = page.locator('[data-result-panel]');
+
+      // The first keys can come before the page listens.
+      await expect(async () => {
+        for (const letter of 'zxqjvkwybfgphmdcultrnsioae') {
+          if (await result.count()) break;
+          await page.keyboard.press(letter);
+        }
+
+        await expect(result).toBeVisible({ timeout: 1_000 });
+      }).toPass();
+
+      expect(await expectRoomAroundMessage(page), 'there is a message').toBe(true);
+    });
+  }
+}

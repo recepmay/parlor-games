@@ -51,3 +51,36 @@ export async function expectNoSidewaysScroll(page: Page) {
 
   expect(overflow, 'the page is wider than the screen').toBeLessThanOrEqual(0);
 }
+
+/** Less than this between two panels looks like a mistake. */
+const LEAST_ROOM = 8;
+
+/** The message at the end of a match leaves some room to the result, wherever that stands. */
+export async function expectRoomAroundMessage(page: Page) {
+  const measure = () =>
+    page.evaluate(() => {
+      const message = document.querySelector('[data-outcome-message]');
+      const result = document.querySelector('[data-result-panel]');
+      if (!message || !result) return null;
+      // Both may still be moving to their place, so what counts is where the message ends up.
+      const root = message.getBoundingClientRect();
+      const card = message.firstElementChild?.getBoundingClientRect() ?? root;
+      const ground = Number.parseFloat(getComputedStyle(message).paddingBlockEnd);
+      const panel = result.getBoundingClientRect();
+
+      return Math.max(
+        panel.top - (root.bottom - ground),
+        root.top - panel.bottom,
+        panel.left - card.right,
+        card.left - panel.right
+      );
+    });
+
+  if ((await measure()) === null) return false;
+  // The page may be moving at this moment. The message follows in the next picture.
+  await expect
+    .poll(measure, { message: 'room around the message', timeout: 1_000 })
+    .toBeGreaterThanOrEqual(LEAST_ROOM);
+
+  return true;
+}

@@ -8,6 +8,7 @@ import { useMatchResult } from '@/libraries/hooks/game/use-match-result';
 import { formatClock } from '@/libraries/utilities/game/clock';
 
 export interface PuzzleResultOptions {
+  gridSize: number;
   /** True when a hint was used. */
   isAssisted: boolean;
   isSolved: boolean;
@@ -22,6 +23,7 @@ export interface PuzzleResultOptions {
 
 /** Reports a solved puzzle. A puzzle cannot be lost, and its time is what people compare. */
 export function usePuzzleResult({
+  gridSize,
   isAssisted,
   isSolved,
   onFinish,
@@ -32,9 +34,17 @@ export function usePuzzleResult({
   const result = useMemo<GameResult | null>(
     () =>
       isSolved
-        ? { isAssisted, outcome: 'win', shortResult: formatClock(seconds), sizeStep, summary }
+        ? {
+            gridSize,
+            isAssisted,
+            outcome: 'win',
+            seconds,
+            shortResult: formatClock(seconds),
+            sizeStep,
+            summary,
+          }
         : null,
-    [isAssisted, isSolved, seconds, sizeStep, summary]
+    [gridSize, isAssisted, isSolved, seconds, sizeStep, summary]
   );
 
   useMatchResult(result, onFinish);

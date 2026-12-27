@@ -369,7 +369,7 @@ Colours, spaces and sizes are CSS variables. `styles/themes/palettes/` holds six
 
 There are more than 3,100 unit and component tests, which cover about 95% of the lines. Rules are tested without a browser. Every game and shared component is also checked for accessibility with [axe](https://github.com/dequelabs/axe-core).
 
-The more than 500 end-to-end tests in [`e2e/`](e2e) use the finished site in Chrome, on a desktop and on a phone. They play every game to its end, start it in every mode, play every online game with two people in a room, and check the accounts, the settings, the daily games, the tournament and playing without internet. Run `npm run build` first and then `npm run test:e2e`. It uses the Chrome on your computer. The tests of accounts are left out unless the site was built with `NEXT_PUBLIC_SUPABASE_URL=https://accounts.example` and any key.
+The more than 500 end-to-end tests in [`e2e/`](e2e) use the finished site in Chrome, on a desktop and on a phone. They play every game to its end, start it in every mode, play every online game with two people in a room, and check the accounts, the settings, the daily games, the tournament and playing without internet. Run `npm run build` first and then `npm run test:e2e`. GitHub records every test (`--trace=on` does the same here), which can bring out faults that a plain run does not show. It uses the Chrome on your computer. The tests of accounts are left out unless the site was built with `NEXT_PUBLIC_SUPABASE_URL=https://accounts.example` and any key.
 
 ESLint also looks after the layout of the code: natural sorting, an empty line between neighbouring JSX elements, and one around blocks and before a `return`. `npm run lint -- --fix` sets all of that right for you.
 

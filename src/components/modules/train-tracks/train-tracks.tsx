@@ -95,6 +95,7 @@ function TrainTracks({ difficulty, onFinish, progress, seed }: GameProps) {
   const trackCount = marks.filter((mark) => mark === 'track').length;
 
   usePuzzleResult({
+    gridSize,
     isAssisted: hints > 0,
     isSolved: solved,
     onFinish,

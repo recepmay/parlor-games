@@ -16,6 +16,7 @@ describe('usePuzzleResult', () => {
     const { rerender } = renderHook(
       ({ isSolved }) =>
         usePuzzleResult({
+          gridSize: 7,
           isAssisted: false,
           isSolved,
           onFinish,
@@ -34,8 +35,10 @@ describe('usePuzzleResult', () => {
     act(() => void vi.advanceTimersByTime(LONGER_THAN_THE_DELAY));
 
     expect(onFinish).toHaveBeenCalledExactlyOnceWith({
+      gridSize: 7,
       isAssisted: false,
       outcome: 'win',
+      seconds: 83,
       shortResult: '1:23',
       sizeStep: 2,
       summary: 'Solved in 1:23',

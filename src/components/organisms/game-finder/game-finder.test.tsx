@@ -40,6 +40,9 @@ describe('GameFinder', () => {
     expect(screen.getByRole('status')).toHaveTextContent('No game fits. Try another word.');
     fireEvent.submit(form);
     expect(push).not.toHaveBeenCalled();
+    type('sodoku');
+    expect(screen.getByRole('status')).toHaveTextContent('Did you mean one of these?');
+    expect(names()[0]).toBe('SudokuBrain');
     type('sudo');
     expect(names()).toEqual(['SudokuBrain']);
     fireEvent.submit(form);

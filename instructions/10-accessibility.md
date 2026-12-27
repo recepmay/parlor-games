@@ -103,3 +103,8 @@ Prefer `getByRole(..., { name })` and `getByLabelText` in tests — if a query b
 - ✅ Role-based queries make tests more robust
 - ⚠️ Slightly more markup and test code per component
 - ⚠️ Contrast and screen reader behaviour still need manual checks
+
+## Colours are never the only clue
+
+- When a player has to tell colours apart, each colour also has a sign or its name on it (see Color Gates and Wire Cutter).
+- A button with a second action, such as a flag in Minesweeper, takes a right click, a long press and a key. Use `useLongPress`.

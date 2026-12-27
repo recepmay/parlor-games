@@ -82,6 +82,7 @@ function Shikaku({ difficulty, onFinish, progress, seed }: GameProps) {
   const rightCount = rects.filter((rect) => isRectRight(rect, puzzle)).length;
 
   usePuzzleResult({
+    gridSize,
     isAssisted: hints > 0,
     isSolved: solved,
     onFinish,
