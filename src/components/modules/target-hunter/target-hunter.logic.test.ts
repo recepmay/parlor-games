@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { randomFromSeed } from '@/libraries/utilities/game/seeded-random';
+
 import {
   accuracyOf,
   advance,
@@ -140,15 +142,11 @@ describe('the clock', () => {
 
   it('spawns every size over time', () => {
     const sizes = new Set<string>();
+    const random = randomFromSeed(1);
     let play = newPlay();
 
     for (let frame = 0; frame < 400; frame++) {
-      play = advance(
-        { ...play, targets: [] },
-        0.05,
-        { ...rules, duration: 1000 },
-        Math.random
-      ).play;
+      play = advance({ ...play, targets: [] }, 0.05, { ...rules, duration: 1000 }, random).play;
       for (const spawned of play.targets) sizes.add(spawned.size);
     }
 
